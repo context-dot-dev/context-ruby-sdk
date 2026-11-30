@@ -3031,15 +3031,18 @@ module ContextDev
           sig { returns(String) }
           attr_accessor :host
 
+          # Port the proxy listens on, from 1 to 65535.
           sig { returns(Integer) }
           attr_accessor :port
 
+          # Password for proxy authentication, if it needs one.
           sig { returns(T.nilable(String)) }
           attr_reader :password
 
           sig { params(password: String).void }
           attr_writer :password
 
+          # Username for proxy authentication, if it needs one.
           sig { returns(T.nilable(String)) }
           attr_reader :username
 
@@ -3061,8 +3064,11 @@ module ContextDev
           def self.new(
             # Public hostname or IPv4 address of the proxy, without protocol or port.
             host:,
+            # Port the proxy listens on, from 1 to 65535.
             port:,
+            # Password for proxy authentication, if it needs one.
             password: nil,
+            # Username for proxy authentication, if it needs one.
             username: nil
           )
           end

@@ -1461,16 +1461,19 @@ module ContextDev
           required :host, String
 
           # @!attribute port
+          #   Port the proxy listens on, from 1 to 65535.
           #
           #   @return [Integer]
           required :port, Integer
 
           # @!attribute password
+          #   Password for proxy authentication, if it needs one.
           #
           #   @return [String, nil]
           optional :password, String
 
           # @!attribute username
+          #   Username for proxy authentication, if it needs one.
           #
           #   @return [String, nil]
           optional :username, String
@@ -1483,11 +1486,11 @@ module ContextDev
           #
           #   @param host [String] Public hostname or IPv4 address of the proxy, without protocol or port.
           #
-          #   @param port [Integer]
+          #   @param port [Integer] Port the proxy listens on, from 1 to 65535.
           #
-          #   @param password [String]
+          #   @param password [String] Password for proxy authentication, if it needs one.
           #
-          #   @param username [String]
+          #   @param username [String] Username for proxy authentication, if it needs one.
         end
 
         # Which iframes to inline in HTML and text outputs. Screenshots always show
