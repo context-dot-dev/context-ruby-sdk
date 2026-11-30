@@ -452,7 +452,8 @@ module ContextDev
             end
             attr_writer :screenshot
 
-            # Final URL after redirects and browser actions.
+            # Final URL after redirects and browser actions. When the site blocks the request,
+            # the URL the request reached before the block.
             sig { returns(String) }
             attr_accessor :url
 
@@ -561,7 +562,8 @@ module ContextDev
               request_id:,
               # Screenshot as a base64 image data URL.
               screenshot:,
-              # Final URL after redirects and browser actions.
+              # Final URL after redirects and browser actions. When the site blocks the request,
+              # the URL the request reached before the block.
               url:,
               # `true` when at least one requested output succeeded but others failed or are
               # incomplete. Absent otherwise.
@@ -3318,7 +3320,8 @@ module ContextDev
             end
             attr_writer :screenshot
 
-            # Final URL after redirects and browser actions.
+            # Final URL after redirects and browser actions. When the site blocks the request,
+            # the URL the request reached before the block.
             sig { returns(String) }
             attr_accessor :url
 
@@ -3428,7 +3431,8 @@ module ContextDev
               request_id:,
               # Screenshot as a base64 image data URL.
               screenshot:,
-              # Final URL after redirects and browser actions.
+              # Final URL after redirects and browser actions. When the site blocks the request,
+              # the URL the request reached before the block.
               url:,
               # `true` when at least one requested output succeeded but others failed or are
               # incomplete. Absent otherwise.

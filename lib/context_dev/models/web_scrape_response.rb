@@ -87,7 +87,8 @@ module ContextDev
       required :screenshot, -> { ContextDev::Models::WebScrapeResponse::Screenshot }
 
       # @!attribute url
-      #   Final URL after redirects and browser actions.
+      #   Final URL after redirects and browser actions. When the site blocks the request,
+      #   the URL the request reached before the block.
       #
       #   @return [String]
       required :url, String
@@ -135,7 +136,7 @@ module ContextDev
       #
       #   @param screenshot [ContextDev::Models::WebScrapeResponse::Screenshot] Screenshot as a base64 image data URL.
       #
-      #   @param url [String] Final URL after redirects and browser actions.
+      #   @param url [String] Final URL after redirects and browser actions. When the site blocks the request,
       #
       #   @param is_partial [Boolean, ContextDev::Models::WebScrapeResponse::IsPartial] `true` when at least one requested output succeeded but others failed or are inc
       #
