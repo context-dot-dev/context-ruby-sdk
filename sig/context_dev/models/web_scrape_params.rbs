@@ -716,6 +716,7 @@ module ContextDev
         {
           actions: ::Array[ContextDev::Models::WebScrapeParams::SharedParams::action],
           country: String,
+          custom_proxy: ContextDev::WebScrapeParams::SharedParams::CustomProxy,
           dismiss_cookies: bool,
           dismiss_popups: bool,
           exclude_selectors: ::Array[String],
@@ -741,6 +742,12 @@ module ContextDev
         attr_reader country: String?
 
         def country=: (String) -> String
+
+        attr_reader custom_proxy: ContextDev::WebScrapeParams::SharedParams::CustomProxy?
+
+        def custom_proxy=: (
+          ContextDev::WebScrapeParams::SharedParams::CustomProxy
+        ) -> ContextDev::WebScrapeParams::SharedParams::CustomProxy
 
         attr_reader dismiss_cookies: bool?
 
@@ -809,6 +816,7 @@ module ContextDev
         def initialize: (
           ?actions: ::Array[ContextDev::Models::WebScrapeParams::SharedParams::action],
           ?country: String,
+          ?custom_proxy: ContextDev::WebScrapeParams::SharedParams::CustomProxy,
           ?dismiss_cookies: bool,
           ?dismiss_popups: bool,
           ?exclude_selectors: ::Array[String],
@@ -827,6 +835,7 @@ module ContextDev
         def to_hash: -> {
           actions: ::Array[ContextDev::Models::WebScrapeParams::SharedParams::action],
           country: String,
+          custom_proxy: ContextDev::WebScrapeParams::SharedParams::CustomProxy,
           dismiss_cookies: bool,
           dismiss_popups: bool,
           exclude_selectors: ::Array[String],
@@ -961,6 +970,37 @@ module ContextDev
           end
 
           def self?.variants: -> ::Array[ContextDev::Models::WebScrapeParams::SharedParams::action]
+        end
+
+        type custom_proxy =
+          { host: String, port: Integer, password: String, username: String }
+
+        class CustomProxy < ContextDev::Internal::Type::BaseModel
+          attr_accessor host: String
+
+          attr_accessor port: Integer
+
+          attr_reader password: String?
+
+          def password=: (String) -> String
+
+          attr_reader username: String?
+
+          def username=: (String) -> String
+
+          def initialize: (
+            host: String,
+            port: Integer,
+            ?password: String,
+            ?username: String
+          ) -> void
+
+          def to_hash: -> {
+            host: String,
+            port: Integer,
+            password: String,
+            username: String
+          }
         end
 
         type include_frames = bool | :auto

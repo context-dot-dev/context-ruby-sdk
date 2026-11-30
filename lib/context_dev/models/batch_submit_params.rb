@@ -1330,6 +1330,19 @@ module ContextDev
                 #   @return [String, nil]
                 optional :country, String
 
+                # @!attribute custom_proxy
+                #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
+                #   Not supported in batches, and cannot be combined with `country`, `profile`,
+                #   `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
+                #   `phone-numbers`, and `links`.
+                #
+                #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::CustomProxy, nil]
+                optional :custom_proxy,
+                         -> {
+                           ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::CustomProxy
+                         },
+                         api_name: :customProxy
+
                 # @!attribute dismiss_cookies
                 #   Accept cookie banners before actions and capture.
                 #
@@ -1436,7 +1449,7 @@ module ContextDev
                          },
                          api_name: :waitFor
 
-                # @!method initialize(actions: nil, country: nil, dismiss_cookies: nil, dismiss_popups: nil, exclude_selectors: nil, headers: nil, include_frames: nil, include_selectors: nil, main_content_only: nil, parsers: nil, profile: nil, settle_animations: nil, theme: nil, viewport: nil, wait_for: nil)
+                # @!method initialize(actions: nil, country: nil, custom_proxy: nil, dismiss_cookies: nil, dismiss_popups: nil, exclude_selectors: nil, headers: nil, include_frames: nil, include_selectors: nil, main_content_only: nil, parsers: nil, profile: nil, settle_animations: nil, theme: nil, viewport: nil, wait_for: nil)
                 #   Some parameter documentations has been truncated, see
                 #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams}
                 #   for more details.
@@ -1446,6 +1459,8 @@ module ContextDev
                 #   @param actions [Array<ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::WaitFor>] Browser steps to run in order before capture. Requires a paid plan. Skips the ca
                 #
                 #   @param country [String] Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`. Case-insensit
+                #
+                #   @param custom_proxy [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::CustomProxy] Your own HTTP proxy. The page is fetched only through it and skips the cache. No
                 #
                 #   @param dismiss_cookies [Boolean] Accept cookie banners before actions and capture.
                 #
@@ -1647,6 +1662,44 @@ module ContextDev
 
                   # @!method self.variants
                   #   @return [Array(ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::WaitFor)]
+                end
+
+                # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams#custom_proxy
+                class CustomProxy < ContextDev::Internal::Type::BaseModel
+                  # @!attribute host
+                  #   Public hostname or IPv4 address of the proxy, without protocol or port.
+                  #
+                  #   @return [String]
+                  required :host, String
+
+                  # @!attribute port
+                  #
+                  #   @return [Integer]
+                  required :port, Integer
+
+                  # @!attribute password
+                  #
+                  #   @return [String, nil]
+                  optional :password, String
+
+                  # @!attribute username
+                  #
+                  #   @return [String, nil]
+                  optional :username, String
+
+                  # @!method initialize(host:, port:, password: nil, username: nil)
+                  #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
+                  #   Not supported in batches, and cannot be combined with `country`, `profile`,
+                  #   `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
+                  #   `phone-numbers`, and `links`.
+                  #
+                  #   @param host [String] Public hostname or IPv4 address of the proxy, without protocol or port.
+                  #
+                  #   @param port [Integer]
+                  #
+                  #   @param password [String]
+                  #
+                  #   @param username [String]
                 end
 
                 # Which iframes to inline in HTML and text outputs. Screenshots always show
@@ -4700,6 +4753,19 @@ module ContextDev
                 #   @return [String, nil]
                 optional :country, String
 
+                # @!attribute custom_proxy
+                #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
+                #   Not supported in batches, and cannot be combined with `country`, `profile`,
+                #   `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
+                #   `phone-numbers`, and `links`.
+                #
+                #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::CustomProxy, nil]
+                optional :custom_proxy,
+                         -> {
+                           ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::CustomProxy
+                         },
+                         api_name: :customProxy
+
                 # @!attribute dismiss_cookies
                 #   Accept cookie banners before actions and capture.
                 #
@@ -4806,7 +4872,7 @@ module ContextDev
                          },
                          api_name: :waitFor
 
-                # @!method initialize(actions: nil, country: nil, dismiss_cookies: nil, dismiss_popups: nil, exclude_selectors: nil, headers: nil, include_frames: nil, include_selectors: nil, main_content_only: nil, parsers: nil, profile: nil, settle_animations: nil, theme: nil, viewport: nil, wait_for: nil)
+                # @!method initialize(actions: nil, country: nil, custom_proxy: nil, dismiss_cookies: nil, dismiss_popups: nil, exclude_selectors: nil, headers: nil, include_frames: nil, include_selectors: nil, main_content_only: nil, parsers: nil, profile: nil, settle_animations: nil, theme: nil, viewport: nil, wait_for: nil)
                 #   Some parameter documentations has been truncated, see
                 #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams}
                 #   for more details.
@@ -4816,6 +4882,8 @@ module ContextDev
                 #   @param actions [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::WaitFor>] Browser steps to run in order before capture. Requires a paid plan. Skips the ca
                 #
                 #   @param country [String] Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`. Case-insensit
+                #
+                #   @param custom_proxy [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::CustomProxy] Your own HTTP proxy. The page is fetched only through it and skips the cache. No
                 #
                 #   @param dismiss_cookies [Boolean] Accept cookie banners before actions and capture.
                 #
@@ -5017,6 +5085,44 @@ module ContextDev
 
                   # @!method self.variants
                   #   @return [Array(ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::WaitFor)]
+                end
+
+                # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams#custom_proxy
+                class CustomProxy < ContextDev::Internal::Type::BaseModel
+                  # @!attribute host
+                  #   Public hostname or IPv4 address of the proxy, without protocol or port.
+                  #
+                  #   @return [String]
+                  required :host, String
+
+                  # @!attribute port
+                  #
+                  #   @return [Integer]
+                  required :port, Integer
+
+                  # @!attribute password
+                  #
+                  #   @return [String, nil]
+                  optional :password, String
+
+                  # @!attribute username
+                  #
+                  #   @return [String, nil]
+                  optional :username, String
+
+                  # @!method initialize(host:, port:, password: nil, username: nil)
+                  #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
+                  #   Not supported in batches, and cannot be combined with `country`, `profile`,
+                  #   `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
+                  #   `phone-numbers`, and `links`.
+                  #
+                  #   @param host [String] Public hostname or IPv4 address of the proxy, without protocol or port.
+                  #
+                  #   @param port [Integer]
+                  #
+                  #   @param password [String]
+                  #
+                  #   @param username [String]
                 end
 
                 # Which iframes to inline in HTML and text outputs. Screenshots always show

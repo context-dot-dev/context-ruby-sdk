@@ -2719,6 +2719,27 @@ module ContextDev
                 sig { params(country: String).void }
                 attr_writer :country
 
+                # Your own HTTP proxy. The page is fetched only through it and skips the cache.
+                # Not supported in batches, and cannot be combined with `country`, `profile`,
+                # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
+                # `phone-numbers`, and `links`.
+                sig do
+                  returns(
+                    T.nilable(
+                      ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::CustomProxy
+                    )
+                  )
+                end
+                attr_reader :custom_proxy
+
+                sig do
+                  params(
+                    custom_proxy:
+                      ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::CustomProxy::OrHash
+                  ).void
+                end
+                attr_writer :custom_proxy
+
                 # Accept cookie banners before actions and capture.
                 sig { returns(T.nilable(T::Boolean)) }
                 attr_reader :dismiss_cookies
@@ -2913,6 +2934,8 @@ module ContextDev
                         )
                       ],
                     country: String,
+                    custom_proxy:
+                      ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::CustomProxy::OrHash,
                     dismiss_cookies: T::Boolean,
                     dismiss_popups: T::Boolean,
                     exclude_selectors: T::Array[String],
@@ -2947,6 +2970,11 @@ module ContextDev
                   # Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`.
                   # Case-insensitive.
                   country: nil,
+                  # Your own HTTP proxy. The page is fetched only through it and skips the cache.
+                  # Not supported in batches, and cannot be combined with `country`, `profile`,
+                  # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
+                  # `phone-numbers`, and `links`.
+                  custom_proxy: nil,
                   # Accept cookie banners before actions and capture.
                   dismiss_cookies: nil,
                   # Close other popups before actions and capture.
@@ -3001,6 +3029,8 @@ module ContextDev
                           )
                         ],
                       country: String,
+                      custom_proxy:
+                        ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::CustomProxy,
                       dismiss_cookies: T::Boolean,
                       dismiss_popups: T::Boolean,
                       exclude_selectors: T::Array[String],
@@ -3368,6 +3398,69 @@ module ContextDev
                     )
                   end
                   def self.variants
+                  end
+                end
+
+                class CustomProxy < ContextDev::Internal::Type::BaseModel
+                  OrHash =
+                    T.type_alias do
+                      T.any(
+                        ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::CustomProxy,
+                        ContextDev::Internal::AnyHash
+                      )
+                    end
+
+                  # Public hostname or IPv4 address of the proxy, without protocol or port.
+                  sig { returns(String) }
+                  attr_accessor :host
+
+                  sig { returns(Integer) }
+                  attr_accessor :port
+
+                  sig { returns(T.nilable(String)) }
+                  attr_reader :password
+
+                  sig { params(password: String).void }
+                  attr_writer :password
+
+                  sig { returns(T.nilable(String)) }
+                  attr_reader :username
+
+                  sig { params(username: String).void }
+                  attr_writer :username
+
+                  # Your own HTTP proxy. The page is fetched only through it and skips the cache.
+                  # Not supported in batches, and cannot be combined with `country`, `profile`,
+                  # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
+                  # `phone-numbers`, and `links`.
+                  sig do
+                    params(
+                      host: String,
+                      port: Integer,
+                      password: String,
+                      username: String
+                    ).returns(T.attached_class)
+                  end
+                  def self.new(
+                    # Public hostname or IPv4 address of the proxy, without protocol or port.
+                    host:,
+                    port:,
+                    password: nil,
+                    username: nil
+                  )
+                  end
+
+                  sig do
+                    override.returns(
+                      {
+                        host: String,
+                        port: Integer,
+                        password: String,
+                        username: String
+                      }
+                    )
+                  end
+                  def to_hash
                   end
                 end
 
@@ -10940,6 +11033,27 @@ module ContextDev
                 sig { params(country: String).void }
                 attr_writer :country
 
+                # Your own HTTP proxy. The page is fetched only through it and skips the cache.
+                # Not supported in batches, and cannot be combined with `country`, `profile`,
+                # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
+                # `phone-numbers`, and `links`.
+                sig do
+                  returns(
+                    T.nilable(
+                      ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::CustomProxy
+                    )
+                  )
+                end
+                attr_reader :custom_proxy
+
+                sig do
+                  params(
+                    custom_proxy:
+                      ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::CustomProxy::OrHash
+                  ).void
+                end
+                attr_writer :custom_proxy
+
                 # Accept cookie banners before actions and capture.
                 sig { returns(T.nilable(T::Boolean)) }
                 attr_reader :dismiss_cookies
@@ -11134,6 +11248,8 @@ module ContextDev
                         )
                       ],
                     country: String,
+                    custom_proxy:
+                      ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::CustomProxy::OrHash,
                     dismiss_cookies: T::Boolean,
                     dismiss_popups: T::Boolean,
                     exclude_selectors: T::Array[String],
@@ -11168,6 +11284,11 @@ module ContextDev
                   # Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`.
                   # Case-insensitive.
                   country: nil,
+                  # Your own HTTP proxy. The page is fetched only through it and skips the cache.
+                  # Not supported in batches, and cannot be combined with `country`, `profile`,
+                  # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
+                  # `phone-numbers`, and `links`.
+                  custom_proxy: nil,
                   # Accept cookie banners before actions and capture.
                   dismiss_cookies: nil,
                   # Close other popups before actions and capture.
@@ -11222,6 +11343,8 @@ module ContextDev
                           )
                         ],
                       country: String,
+                      custom_proxy:
+                        ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::CustomProxy,
                       dismiss_cookies: T::Boolean,
                       dismiss_popups: T::Boolean,
                       exclude_selectors: T::Array[String],
@@ -11589,6 +11712,69 @@ module ContextDev
                     )
                   end
                   def self.variants
+                  end
+                end
+
+                class CustomProxy < ContextDev::Internal::Type::BaseModel
+                  OrHash =
+                    T.type_alias do
+                      T.any(
+                        ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::CustomProxy,
+                        ContextDev::Internal::AnyHash
+                      )
+                    end
+
+                  # Public hostname or IPv4 address of the proxy, without protocol or port.
+                  sig { returns(String) }
+                  attr_accessor :host
+
+                  sig { returns(Integer) }
+                  attr_accessor :port
+
+                  sig { returns(T.nilable(String)) }
+                  attr_reader :password
+
+                  sig { params(password: String).void }
+                  attr_writer :password
+
+                  sig { returns(T.nilable(String)) }
+                  attr_reader :username
+
+                  sig { params(username: String).void }
+                  attr_writer :username
+
+                  # Your own HTTP proxy. The page is fetched only through it and skips the cache.
+                  # Not supported in batches, and cannot be combined with `country`, `profile`,
+                  # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
+                  # `phone-numbers`, and `links`.
+                  sig do
+                    params(
+                      host: String,
+                      port: Integer,
+                      password: String,
+                      username: String
+                    ).returns(T.attached_class)
+                  end
+                  def self.new(
+                    # Public hostname or IPv4 address of the proxy, without protocol or port.
+                    host:,
+                    port:,
+                    password: nil,
+                    username: nil
+                  )
+                  end
+
+                  sig do
+                    override.returns(
+                      {
+                        host: String,
+                        port: Integer,
+                        password: String,
+                        username: String
+                      }
+                    )
+                  end
+                  def to_hash
                   end
                 end
 
