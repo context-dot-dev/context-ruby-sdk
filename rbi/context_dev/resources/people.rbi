@@ -54,40 +54,24 @@ module ContextDev
       end
 
       # Find people from a plain-language description, such as
-      # `VPs of sales at solar companies in California`. Each result includes the
-      # current role and employer, location, years of experience, skills, schools, and
-      # public profile URLs. Pages with no matches are free.
+      # `VPs of sales at solar companies in California` (`semantic`, the default), or
+      # from exact filters such as titles, location and years of experience
+      # (`explicit`). Each result includes the current role and employer, location,
+      # years of experience, skills, schools, and public profile URLs. Pages with no
+      # matches are free.
       sig do
         params(
-          query: String,
-          cursor: String,
-          filters: ContextDev::PersonSearchParams::Filters::OrHash,
-          mode: ContextDev::PersonSearchParams::Mode::OrSymbol,
-          tags: T::Array[String],
-          zdr: ContextDev::PersonSearchParams::Zdr::OrSymbol,
+          body:
+            T.any(
+              ContextDev::PersonSearchParams::Body::Semantic::OrHash,
+              ContextDev::PersonSearchParams::Body::Explicit::OrHash
+            ),
           request_options: ContextDev::RequestOptions::OrHash
         ).returns(ContextDev::Models::PersonSearchResponse)
       end
       def search(
-        # Plain-language description of the people to find. Up to 500 characters in `fast`
-        # mode and 5000 in `ultra` mode.
-        query:,
-        # Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-        # same `query`, `mode`, and `filters` with it.
-        cursor: nil,
-        # Constraints every result must match, in addition to `query`.
-        filters: nil,
-        # `fast` matches people on basic criteria such as role, location, or background;
-        # `ultra` runs a deeper search, checks every candidate against each criterion in
-        # your query, and adds a `match` score. Complex `ultra` searches can take up to 30
-        # seconds, so set your client timeout to match.
-        mode: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
-        tags: nil,
-        # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
-        # your organization has ZDR.
-        zdr: nil,
+        # Find people from a plain-language description.
+        body:,
         request_options: {}
       )
       end

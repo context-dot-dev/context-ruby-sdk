@@ -25,7 +25,7 @@ class ContextDev::Test::Resources::PeopleTest < ContextDev::Test::ResourceTest
   def test_search_required_params
     skip("Mock server tests are disabled")
 
-    response = @context_dev.people.search(query: "VPs of sales at solar companies in California")
+    response = @context_dev.people.search(body: {query: "VPs of sales at solar companies in California"})
 
     assert_pattern do
       response => ContextDev::Models::PersonSearchResponse

@@ -49,27 +49,16 @@ module ContextDev
         )
       end
 
-      # Some parameter documentations has been truncated, see
-      # {ContextDev::Models::PersonSearchParams} for more details.
-      #
       # Find people from a plain-language description, such as
-      # `VPs of sales at solar companies in California`. Each result includes the
-      # current role and employer, location, years of experience, skills, schools, and
-      # public profile URLs. Pages with no matches are free.
+      # `VPs of sales at solar companies in California` (`semantic`, the default), or
+      # from exact filters such as titles, location and years of experience
+      # (`explicit`). Each result includes the current role and employer, location,
+      # years of experience, skills, schools, and public profile URLs. Pages with no
+      # matches are free.
       #
-      # @overload search(query:, cursor: nil, filters: nil, mode: nil, tags: nil, zdr: nil, request_options: {})
+      # @overload search(body:, request_options: {})
       #
-      # @param query [String] Plain-language description of the people to find. Up to 500 characters in `fast`
-      #
-      # @param cursor [String] Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-      #
-      # @param filters [ContextDev::Models::PersonSearchParams::Filters] Constraints every result must match, in addition to `query`.
-      #
-      # @param mode [Symbol, ContextDev::Models::PersonSearchParams::Mode] `fast` matches people on basic criteria such as role, location, or background; `
-      #
-      # @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
-      #
-      # @param zdr [Symbol, ContextDev::Models::PersonSearchParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
+      # @param body [ContextDev::Models::PersonSearchParams::Body::Semantic, ContextDev::Models::PersonSearchParams::Body::Explicit] Find people from a plain-language description.
       #
       # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -81,7 +70,7 @@ module ContextDev
         @client.request(
           method: :post,
           path: "people/search",
-          body: parsed,
+          body: parsed[:body],
           model: ContextDev::Models::PersonSearchResponse,
           options: options
         )
