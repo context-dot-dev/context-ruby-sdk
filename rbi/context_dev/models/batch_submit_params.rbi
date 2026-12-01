@@ -2720,9 +2720,8 @@ module ContextDev
                 attr_writer :country
 
                 # Your own HTTP proxy. The page is fetched only through it and skips the cache.
-                # Not supported in batches, and cannot be combined with `country`, `profile`,
-                # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
-                # `phone-numbers`, and `links`.
+                # Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
+                # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
                 sig do
                   returns(
                     T.nilable(
@@ -2971,9 +2970,8 @@ module ContextDev
                   # Case-insensitive.
                   country: nil,
                   # Your own HTTP proxy. The page is fetched only through it and skips the cache.
-                  # Not supported in batches, and cannot be combined with `country`, `profile`,
-                  # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
-                  # `phone-numbers`, and `links`.
+                  # Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
+                  # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
                   custom_proxy: nil,
                   # Accept cookie banners before actions and capture.
                   dismiss_cookies: nil,
@@ -3433,9 +3431,8 @@ module ContextDev
                   attr_writer :username
 
                   # Your own HTTP proxy. The page is fetched only through it and skips the cache.
-                  # Not supported in batches, and cannot be combined with `country`, `profile`,
-                  # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
-                  # `phone-numbers`, and `links`.
+                  # Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
+                  # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
                   sig do
                     params(
                       host: String,
@@ -11040,9 +11037,8 @@ module ContextDev
                 attr_writer :country
 
                 # Your own HTTP proxy. The page is fetched only through it and skips the cache.
-                # Not supported in batches, and cannot be combined with `country`, `profile`,
-                # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
-                # `phone-numbers`, and `links`.
+                # Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
+                # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
                 sig do
                   returns(
                     T.nilable(
@@ -11291,9 +11287,8 @@ module ContextDev
                   # Case-insensitive.
                   country: nil,
                   # Your own HTTP proxy. The page is fetched only through it and skips the cache.
-                  # Not supported in batches, and cannot be combined with `country`, `profile`,
-                  # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
-                  # `phone-numbers`, and `links`.
+                  # Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
+                  # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
                   custom_proxy: nil,
                   # Accept cookie banners before actions and capture.
                   dismiss_cookies: nil,
@@ -11753,9 +11748,8 @@ module ContextDev
                   attr_writer :username
 
                   # Your own HTTP proxy. The page is fetched only through it and skips the cache.
-                  # Not supported in batches, and cannot be combined with `country`, `profile`,
-                  # `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
-                  # `phone-numbers`, and `links`.
+                  # Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
+                  # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
                   sig do
                     params(
                       host: String,

@@ -26,6 +26,18 @@ module ContextDev
       end
       attr_writer :country
 
+      # Your own HTTP proxy. Pages are fetched only through it and skip the cache.
+      # Cannot be combined with `country`.
+      sig { returns(T.nilable(ContextDev::WebWebCrawlMdParams::CustomProxy)) }
+      attr_reader :custom_proxy
+
+      sig do
+        params(
+          custom_proxy: ContextDev::WebWebCrawlMdParams::CustomProxy::OrHash
+        ).void
+      end
+      attr_writer :custom_proxy
+
       # Remove elements matching these CSS selectors. Overrides `includeSelectors`.
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :exclude_selectors
@@ -225,6 +237,7 @@ module ContextDev
         params(
           url: String,
           country: ContextDev::WebWebCrawlMdParams::Country::OrSymbol,
+          custom_proxy: ContextDev::WebWebCrawlMdParams::CustomProxy::OrHash,
           exclude_selectors: T.nilable(T::Array[String]),
           exclude_url_regex: String,
           follow_subdomains: T::Boolean,
@@ -262,6 +275,9 @@ module ContextDev
         url:,
         # Country to fetch from, as an ISO 3166-1 alpha-2 code.
         country: nil,
+        # Your own HTTP proxy. Pages are fetched only through it and skip the cache.
+        # Cannot be combined with `country`.
+        custom_proxy: nil,
         # Remove elements matching these CSS selectors. Overrides `includeSelectors`.
         exclude_selectors: nil,
         # Never follow or scrape URLs matching this regex, even when they match
@@ -332,6 +348,7 @@ module ContextDev
           {
             url: String,
             country: ContextDev::WebWebCrawlMdParams::Country::OrSymbol,
+            custom_proxy: ContextDev::WebWebCrawlMdParams::CustomProxy,
             exclude_selectors: T.nilable(T::Array[String]),
             exclude_url_regex: String,
             follow_subdomains: T::Boolean,
@@ -589,6 +606,68 @@ module ContextDev
           )
         end
         def self.values
+        end
+      end
+
+      class CustomProxy < ContextDev::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              ContextDev::WebWebCrawlMdParams::CustomProxy,
+              ContextDev::Internal::AnyHash
+            )
+          end
+
+        # Public hostname or IPv4 address of the proxy, without protocol or port.
+        sig { returns(String) }
+        attr_accessor :host
+
+        # Port the proxy listens on, from 1 to 65535.
+        sig { returns(Integer) }
+        attr_accessor :port
+
+        # Password for proxy authentication, if it needs one.
+        sig { returns(T.nilable(String)) }
+        attr_reader :password
+
+        sig { params(password: String).void }
+        attr_writer :password
+
+        # Username for proxy authentication, if it needs one.
+        sig { returns(T.nilable(String)) }
+        attr_reader :username
+
+        sig { params(username: String).void }
+        attr_writer :username
+
+        # Your own HTTP proxy. Pages are fetched only through it and skip the cache.
+        # Cannot be combined with `country`.
+        sig do
+          params(
+            host: String,
+            port: Integer,
+            password: String,
+            username: String
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # Public hostname or IPv4 address of the proxy, without protocol or port.
+          host:,
+          # Port the proxy listens on, from 1 to 65535.
+          port:,
+          # Password for proxy authentication, if it needs one.
+          password: nil,
+          # Username for proxy authentication, if it needs one.
+          username: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            { host: String, port: Integer, password: String, username: String }
+          )
+        end
+        def to_hash
         end
       end
 

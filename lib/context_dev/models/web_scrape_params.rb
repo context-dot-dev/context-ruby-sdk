@@ -1144,9 +1144,8 @@ module ContextDev
 
         # @!attribute custom_proxy
         #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
-        #   Not supported in batches, and cannot be combined with `country`, `profile`,
-        #   `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
-        #   `phone-numbers`, and `links`.
+        #   Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
+        #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
         #
         #   @return [ContextDev::Models::WebScrapeParams::SharedParams::CustomProxy, nil]
         optional :custom_proxy,
@@ -1259,7 +1258,7 @@ module ContextDev
         #
         #   @param country [String] Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`. Case-insensit
         #
-        #   @param custom_proxy [ContextDev::Models::WebScrapeParams::SharedParams::CustomProxy] Your own HTTP proxy. The page is fetched only through it and skips the cache. No
+        #   @param custom_proxy [ContextDev::Models::WebScrapeParams::SharedParams::CustomProxy] Your own HTTP proxy. The page is fetched only through it and skips the cache. Ca
         #
         #   @param dismiss_cookies [Boolean] Accept cookie banners before actions and capture.
         #
@@ -1480,9 +1479,8 @@ module ContextDev
 
           # @!method initialize(host:, port:, password: nil, username: nil)
           #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
-          #   Not supported in batches, and cannot be combined with `country`, `profile`,
-          #   `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
-          #   `phone-numbers`, and `links`.
+          #   Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
+          #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
           #
           #   @param host [String] Public hostname or IPv4 address of the proxy, without protocol or port.
           #

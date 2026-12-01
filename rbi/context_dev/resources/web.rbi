@@ -133,6 +133,7 @@ module ContextDev
       sig do
         params(
           domain: String,
+          custom_proxy: ContextDev::WebMapURLsParams::CustomProxy::OrHash,
           exclude_url_regex: String,
           headers: T::Hash[Symbol, String],
           include_subdomains: T::Boolean,
@@ -150,6 +151,8 @@ module ContextDev
       def map_urls(
         # Domain to map, such as `stripe.com`.
         domain:,
+        # Your own HTTP proxy. The site is fetched only through it and skips the cache.
+        custom_proxy: nil,
         # Leave out URLs matching this regex, even when they match `urlRegex`.
         exclude_url_regex: nil,
         # HTTP headers to send to the target site. Requests with headers skip the cache.
@@ -405,6 +408,7 @@ module ContextDev
         params(
           url: String,
           country: ContextDev::WebWebCrawlMdParams::Country::OrSymbol,
+          custom_proxy: ContextDev::WebWebCrawlMdParams::CustomProxy::OrHash,
           exclude_selectors: T.nilable(T::Array[String]),
           exclude_url_regex: String,
           follow_subdomains: T::Boolean,
@@ -442,6 +446,9 @@ module ContextDev
         url:,
         # Country to fetch from, as an ISO 3166-1 alpha-2 code.
         country: nil,
+        # Your own HTTP proxy. Pages are fetched only through it and skip the cache.
+        # Cannot be combined with `country`.
+        custom_proxy: nil,
         # Remove elements matching these CSS selectors. Overrides `includeSelectors`.
         exclude_selectors: nil,
         # Never follow or scrape URLs matching this regex, even when they match

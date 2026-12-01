@@ -3,6 +3,7 @@ module ContextDev
     type web_map_urls_params =
       {
         domain: String,
+        custom_proxy: ContextDev::WebMapURLsParams::CustomProxy,
         exclude_url_regex: String,
         headers: ::Hash[Symbol, String],
         include_subdomains: bool,
@@ -22,6 +23,12 @@ module ContextDev
       include ContextDev::Internal::Type::RequestParameters
 
       attr_accessor domain: String
+
+      attr_reader custom_proxy: ContextDev::WebMapURLsParams::CustomProxy?
+
+      def custom_proxy=: (
+        ContextDev::WebMapURLsParams::CustomProxy
+      ) -> ContextDev::WebMapURLsParams::CustomProxy
 
       attr_reader exclude_url_regex: String?
 
@@ -73,6 +80,7 @@ module ContextDev
 
       def initialize: (
         domain: String,
+        ?custom_proxy: ContextDev::WebMapURLsParams::CustomProxy,
         ?exclude_url_regex: String,
         ?headers: ::Hash[Symbol, String],
         ?include_subdomains: bool,
@@ -89,6 +97,7 @@ module ContextDev
 
       def to_hash: -> {
         domain: String,
+        custom_proxy: ContextDev::WebMapURLsParams::CustomProxy,
         exclude_url_regex: String,
         headers: ::Hash[Symbol, String],
         include_subdomains: bool,
@@ -102,6 +111,37 @@ module ContextDev
         zdr: ContextDev::Models::WebMapURLsParams::zdr,
         request_options: ContextDev::RequestOptions
       }
+
+      type custom_proxy =
+        { host: String, port: Integer, password: String, username: String }
+
+      class CustomProxy < ContextDev::Internal::Type::BaseModel
+        attr_accessor host: String
+
+        attr_accessor port: Integer
+
+        attr_reader password: String?
+
+        def password=: (String) -> String
+
+        attr_reader username: String?
+
+        def username=: (String) -> String
+
+        def initialize: (
+          host: String,
+          port: Integer,
+          ?password: String,
+          ?username: String
+        ) -> void
+
+        def to_hash: -> {
+          host: String,
+          port: Integer,
+          password: String,
+          username: String
+        }
+      end
 
       type timeout_opts =
         {

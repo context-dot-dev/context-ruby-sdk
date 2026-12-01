@@ -134,9 +134,11 @@ module ContextDev
       # language when available. Filter with regex patterns, or rank by topic with
       # `search` for 1 extra credit. Newly discovered URLs can lack metadata.
       #
-      # @overload map_urls(domain:, exclude_url_regex: nil, headers: nil, include_subdomains: nil, max_links: nil, policies: nil, search: nil, sitemap_url: nil, tags: nil, timeout_opts: nil, url_regex: nil, zdr: nil, request_options: {})
+      # @overload map_urls(domain:, custom_proxy: nil, exclude_url_regex: nil, headers: nil, include_subdomains: nil, max_links: nil, policies: nil, search: nil, sitemap_url: nil, tags: nil, timeout_opts: nil, url_regex: nil, zdr: nil, request_options: {})
       #
       # @param domain [String] Domain to map, such as `stripe.com`.
+      #
+      # @param custom_proxy [ContextDev::Models::WebMapURLsParams::CustomProxy] Your own HTTP proxy. The site is fetched only through it and skips the cache.
       #
       # @param exclude_url_regex [String] Leave out URLs matching this regex, even when they match `urlRegex`.
       #
@@ -172,6 +174,7 @@ module ContextDev
           method: :get,
           path: "web/urls",
           query: query.transform_keys(
+            custom_proxy: "customProxy",
             exclude_url_regex: "excludeUrlRegex",
             include_subdomains: "includeSubdomains",
             max_links: "maxLinks",
@@ -367,11 +370,13 @@ module ContextDev
       # metadata. Control scope with depth limits, regex patterns, and subdomain rules.
       # For larger crawls, use a batch.
       #
-      # @overload web_crawl_md(url:, country: nil, exclude_selectors: nil, exclude_url_regex: nil, follow_subdomains: nil, include_frames: nil, include_images: nil, include_links: nil, include_selectors: nil, max_age_ms: nil, max_depth: nil, max_pages: nil, pdf: nil, policies: nil, settle_animations: nil, shorten_base64_images: nil, source_preference: nil, stop_after_ms: nil, tags: nil, timeout_opts: nil, url_regex: nil, use_main_content_only: nil, wait_for_ms: nil, zdr: nil, request_options: {})
+      # @overload web_crawl_md(url:, country: nil, custom_proxy: nil, exclude_selectors: nil, exclude_url_regex: nil, follow_subdomains: nil, include_frames: nil, include_images: nil, include_links: nil, include_selectors: nil, max_age_ms: nil, max_depth: nil, max_pages: nil, pdf: nil, policies: nil, settle_animations: nil, shorten_base64_images: nil, source_preference: nil, stop_after_ms: nil, tags: nil, timeout_opts: nil, url_regex: nil, use_main_content_only: nil, wait_for_ms: nil, zdr: nil, request_options: {})
       #
       # @param url [String] Start URL, including `http://` or `https://`.
       #
       # @param country [Symbol, ContextDev::Models::WebWebCrawlMdParams::Country] Country to fetch from, as an ISO 3166-1 alpha-2 code.
+      #
+      # @param custom_proxy [ContextDev::Models::WebWebCrawlMdParams::CustomProxy] Your own HTTP proxy. Pages are fetched only through it and skip the cache. Canno
       #
       # @param exclude_selectors [Array<String>, nil] Remove elements matching these CSS selectors. Overrides `includeSelectors`.
       #

@@ -4,6 +4,7 @@ module ContextDev
       {
         url: String,
         country: ContextDev::Models::WebWebCrawlMdParams::country,
+        custom_proxy: ContextDev::WebWebCrawlMdParams::CustomProxy,
         exclude_selectors: ::Array[String]?,
         exclude_url_regex: String,
         follow_subdomains: bool,
@@ -40,6 +41,12 @@ module ContextDev
       def country=: (
         ContextDev::Models::WebWebCrawlMdParams::country
       ) -> ContextDev::Models::WebWebCrawlMdParams::country
+
+      attr_reader custom_proxy: ContextDev::WebWebCrawlMdParams::CustomProxy?
+
+      def custom_proxy=: (
+        ContextDev::WebWebCrawlMdParams::CustomProxy
+      ) -> ContextDev::WebWebCrawlMdParams::CustomProxy
 
       attr_accessor exclude_selectors: ::Array[String]?
 
@@ -134,6 +141,7 @@ module ContextDev
       def initialize: (
         url: String,
         ?country: ContextDev::Models::WebWebCrawlMdParams::country,
+        ?custom_proxy: ContextDev::WebWebCrawlMdParams::CustomProxy,
         ?exclude_selectors: ::Array[String]?,
         ?exclude_url_regex: String,
         ?follow_subdomains: bool,
@@ -162,6 +170,7 @@ module ContextDev
       def to_hash: -> {
         url: String,
         country: ContextDev::Models::WebWebCrawlMdParams::country,
+        custom_proxy: ContextDev::WebWebCrawlMdParams::CustomProxy,
         exclude_selectors: ::Array[String]?,
         exclude_url_regex: String,
         follow_subdomains: bool,
@@ -602,6 +611,37 @@ module ContextDev
         ZW: :zw
 
         def self?.values: -> ::Array[ContextDev::Models::WebWebCrawlMdParams::country]
+      end
+
+      type custom_proxy =
+        { host: String, port: Integer, password: String, username: String }
+
+      class CustomProxy < ContextDev::Internal::Type::BaseModel
+        attr_accessor host: String
+
+        attr_accessor port: Integer
+
+        attr_reader password: String?
+
+        def password=: (String) -> String
+
+        attr_reader username: String?
+
+        def username=: (String) -> String
+
+        def initialize: (
+          host: String,
+          port: Integer,
+          ?password: String,
+          ?username: String
+        ) -> void
+
+        def to_hash: -> {
+          host: String,
+          port: Integer,
+          password: String,
+          username: String
+        }
       end
 
       type include_frames = bool | :auto

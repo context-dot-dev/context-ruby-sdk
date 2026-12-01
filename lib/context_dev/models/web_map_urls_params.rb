@@ -13,6 +13,12 @@ module ContextDev
       #   @return [String]
       required :domain, String
 
+      # @!attribute custom_proxy
+      #   Your own HTTP proxy. The site is fetched only through it and skips the cache.
+      #
+      #   @return [ContextDev::Models::WebMapURLsParams::CustomProxy, nil]
+      optional :custom_proxy, -> { ContextDev::WebMapURLsParams::CustomProxy }
+
       # @!attribute exclude_url_regex
       #   Leave out URLs matching this regex, even when they match `urlRegex`.
       #
@@ -84,11 +90,13 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::WebMapURLsParams::Zdr, nil]
       optional :zdr, enum: -> { ContextDev::WebMapURLsParams::Zdr }
 
-      # @!method initialize(domain:, exclude_url_regex: nil, headers: nil, include_subdomains: nil, max_links: nil, policies: nil, search: nil, sitemap_url: nil, tags: nil, timeout_opts: nil, url_regex: nil, zdr: nil, request_options: {})
+      # @!method initialize(domain:, custom_proxy: nil, exclude_url_regex: nil, headers: nil, include_subdomains: nil, max_links: nil, policies: nil, search: nil, sitemap_url: nil, tags: nil, timeout_opts: nil, url_regex: nil, zdr: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::WebMapURLsParams} for more details.
       #
       #   @param domain [String] Domain to map, such as `stripe.com`.
+      #
+      #   @param custom_proxy [ContextDev::Models::WebMapURLsParams::CustomProxy] Your own HTTP proxy. The site is fetched only through it and skips the cache.
       #
       #   @param exclude_url_regex [String] Leave out URLs matching this regex, even when they match `urlRegex`.
       #
@@ -113,6 +121,43 @@ module ContextDev
       #   @param zdr [Symbol, ContextDev::Models::WebMapURLsParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
+
+      class CustomProxy < ContextDev::Internal::Type::BaseModel
+        # @!attribute host
+        #   Public hostname or IPv4 address of the proxy, without protocol or port.
+        #
+        #   @return [String]
+        required :host, String
+
+        # @!attribute port
+        #   Port the proxy listens on, from 1 to 65535.
+        #
+        #   @return [Integer]
+        required :port, Integer
+
+        # @!attribute password
+        #   Password for proxy authentication, if it needs one.
+        #
+        #   @return [String, nil]
+        optional :password, String
+
+        # @!attribute username
+        #   Username for proxy authentication, if it needs one.
+        #
+        #   @return [String, nil]
+        optional :username, String
+
+        # @!method initialize(host:, port:, password: nil, username: nil)
+        #   Your own HTTP proxy. The site is fetched only through it and skips the cache.
+        #
+        #   @param host [String] Public hostname or IPv4 address of the proxy, without protocol or port.
+        #
+        #   @param port [Integer] Port the proxy listens on, from 1 to 65535.
+        #
+        #   @param password [String] Password for proxy authentication, if it needs one.
+        #
+        #   @param username [String] Username for proxy authentication, if it needs one.
+      end
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel
         # @!attribute milliseconds

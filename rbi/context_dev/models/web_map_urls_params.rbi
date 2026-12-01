@@ -15,6 +15,17 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :domain
 
+      # Your own HTTP proxy. The site is fetched only through it and skips the cache.
+      sig { returns(T.nilable(ContextDev::WebMapURLsParams::CustomProxy)) }
+      attr_reader :custom_proxy
+
+      sig do
+        params(
+          custom_proxy: ContextDev::WebMapURLsParams::CustomProxy::OrHash
+        ).void
+      end
+      attr_writer :custom_proxy
+
       # Leave out URLs matching this regex, even when they match `urlRegex`.
       sig { returns(T.nilable(String)) }
       attr_reader :exclude_url_regex
@@ -104,6 +115,7 @@ module ContextDev
       sig do
         params(
           domain: String,
+          custom_proxy: ContextDev::WebMapURLsParams::CustomProxy::OrHash,
           exclude_url_regex: String,
           headers: T::Hash[Symbol, String],
           include_subdomains: T::Boolean,
@@ -121,6 +133,8 @@ module ContextDev
       def self.new(
         # Domain to map, such as `stripe.com`.
         domain:,
+        # Your own HTTP proxy. The site is fetched only through it and skips the cache.
+        custom_proxy: nil,
         # Leave out URLs matching this regex, even when they match `urlRegex`.
         exclude_url_regex: nil,
         # HTTP headers to send to the target site. Requests with headers skip the cache.
@@ -156,6 +170,7 @@ module ContextDev
         override.returns(
           {
             domain: String,
+            custom_proxy: ContextDev::WebMapURLsParams::CustomProxy,
             exclude_url_regex: String,
             headers: T::Hash[Symbol, String],
             include_subdomains: T::Boolean,
@@ -172,6 +187,67 @@ module ContextDev
         )
       end
       def to_hash
+      end
+
+      class CustomProxy < ContextDev::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              ContextDev::WebMapURLsParams::CustomProxy,
+              ContextDev::Internal::AnyHash
+            )
+          end
+
+        # Public hostname or IPv4 address of the proxy, without protocol or port.
+        sig { returns(String) }
+        attr_accessor :host
+
+        # Port the proxy listens on, from 1 to 65535.
+        sig { returns(Integer) }
+        attr_accessor :port
+
+        # Password for proxy authentication, if it needs one.
+        sig { returns(T.nilable(String)) }
+        attr_reader :password
+
+        sig { params(password: String).void }
+        attr_writer :password
+
+        # Username for proxy authentication, if it needs one.
+        sig { returns(T.nilable(String)) }
+        attr_reader :username
+
+        sig { params(username: String).void }
+        attr_writer :username
+
+        # Your own HTTP proxy. The site is fetched only through it and skips the cache.
+        sig do
+          params(
+            host: String,
+            port: Integer,
+            password: String,
+            username: String
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # Public hostname or IPv4 address of the proxy, without protocol or port.
+          host:,
+          # Port the proxy listens on, from 1 to 65535.
+          port:,
+          # Password for proxy authentication, if it needs one.
+          password: nil,
+          # Username for proxy authentication, if it needs one.
+          username: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            { host: String, port: Integer, password: String, username: String }
+          )
+        end
+        def to_hash
+        end
       end
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel

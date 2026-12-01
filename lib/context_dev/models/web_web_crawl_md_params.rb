@@ -19,6 +19,13 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::WebWebCrawlMdParams::Country, nil]
       optional :country, enum: -> { ContextDev::WebWebCrawlMdParams::Country }
 
+      # @!attribute custom_proxy
+      #   Your own HTTP proxy. Pages are fetched only through it and skip the cache.
+      #   Cannot be combined with `country`.
+      #
+      #   @return [ContextDev::Models::WebWebCrawlMdParams::CustomProxy, nil]
+      optional :custom_proxy, -> { ContextDev::WebWebCrawlMdParams::CustomProxy }, api_name: :customProxy
+
       # @!attribute exclude_selectors
       #   Remove elements matching these CSS selectors. Overrides `includeSelectors`.
       #
@@ -180,13 +187,15 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::WebWebCrawlMdParams::Zdr, nil]
       optional :zdr, enum: -> { ContextDev::WebWebCrawlMdParams::Zdr }
 
-      # @!method initialize(url:, country: nil, exclude_selectors: nil, exclude_url_regex: nil, follow_subdomains: nil, include_frames: nil, include_images: nil, include_links: nil, include_selectors: nil, max_age_ms: nil, max_depth: nil, max_pages: nil, pdf: nil, policies: nil, settle_animations: nil, shorten_base64_images: nil, source_preference: nil, stop_after_ms: nil, tags: nil, timeout_opts: nil, url_regex: nil, use_main_content_only: nil, wait_for_ms: nil, zdr: nil, request_options: {})
+      # @!method initialize(url:, country: nil, custom_proxy: nil, exclude_selectors: nil, exclude_url_regex: nil, follow_subdomains: nil, include_frames: nil, include_images: nil, include_links: nil, include_selectors: nil, max_age_ms: nil, max_depth: nil, max_pages: nil, pdf: nil, policies: nil, settle_animations: nil, shorten_base64_images: nil, source_preference: nil, stop_after_ms: nil, tags: nil, timeout_opts: nil, url_regex: nil, use_main_content_only: nil, wait_for_ms: nil, zdr: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::WebWebCrawlMdParams} for more details.
       #
       #   @param url [String] Start URL, including `http://` or `https://`.
       #
       #   @param country [Symbol, ContextDev::Models::WebWebCrawlMdParams::Country] Country to fetch from, as an ISO 3166-1 alpha-2 code.
+      #
+      #   @param custom_proxy [ContextDev::Models::WebWebCrawlMdParams::CustomProxy] Your own HTTP proxy. Pages are fetched only through it and skip the cache. Canno
       #
       #   @param exclude_selectors [Array<String>, nil] Remove elements matching these CSS selectors. Overrides `includeSelectors`.
       #
@@ -445,6 +454,44 @@ module ContextDev
 
         # @!method self.values
         #   @return [Array<Symbol>]
+      end
+
+      class CustomProxy < ContextDev::Internal::Type::BaseModel
+        # @!attribute host
+        #   Public hostname or IPv4 address of the proxy, without protocol or port.
+        #
+        #   @return [String]
+        required :host, String
+
+        # @!attribute port
+        #   Port the proxy listens on, from 1 to 65535.
+        #
+        #   @return [Integer]
+        required :port, Integer
+
+        # @!attribute password
+        #   Password for proxy authentication, if it needs one.
+        #
+        #   @return [String, nil]
+        optional :password, String
+
+        # @!attribute username
+        #   Username for proxy authentication, if it needs one.
+        #
+        #   @return [String, nil]
+        optional :username, String
+
+        # @!method initialize(host:, port:, password: nil, username: nil)
+        #   Your own HTTP proxy. Pages are fetched only through it and skip the cache.
+        #   Cannot be combined with `country`.
+        #
+        #   @param host [String] Public hostname or IPv4 address of the proxy, without protocol or port.
+        #
+        #   @param port [Integer] Port the proxy listens on, from 1 to 65535.
+        #
+        #   @param password [String] Password for proxy authentication, if it needs one.
+        #
+        #   @param username [String] Username for proxy authentication, if it needs one.
       end
 
       # Which iframe contents to include in each page's Markdown. `auto` inlines only

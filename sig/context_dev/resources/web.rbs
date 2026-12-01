@@ -36,6 +36,7 @@ module ContextDev
 
       def map_urls: (
         domain: String,
+        ?custom_proxy: ContextDev::WebMapURLsParams::CustomProxy,
         ?exclude_url_regex: String,
         ?headers: ::Hash[Symbol, String],
         ?include_subdomains: bool,
@@ -110,6 +111,7 @@ module ContextDev
       def web_crawl_md: (
         url: String,
         ?country: ContextDev::Models::WebWebCrawlMdParams::country,
+        ?custom_proxy: ContextDev::WebWebCrawlMdParams::CustomProxy,
         ?exclude_selectors: ::Array[String]?,
         ?exclude_url_regex: String,
         ?follow_subdomains: bool,
