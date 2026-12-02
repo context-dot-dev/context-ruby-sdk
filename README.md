@@ -180,12 +180,12 @@ context_dev.web.scrape(
 
 ### Timeouts
 
-By default, requests will time out after 60 seconds. You can use the timeout option to configure or disable this:
+By default, requests will time out after 120 seconds. You can use the timeout option to configure or disable this:
 
 ```ruby
 # Configure the default for all requests:
 context_dev = ContextDev::Client.new(
-  timeout: nil # default is 60
+  timeout: nil # default is 120
 )
 
 # Or, configure per-request:

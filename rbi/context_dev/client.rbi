@@ -4,7 +4,7 @@ module ContextDev
   class Client < ContextDev::Internal::Transport::BaseClient
     DEFAULT_MAX_RETRIES = 2
 
-    DEFAULT_TIMEOUT_IN_SECONDS = T.let(60.0, Float)
+    DEFAULT_TIMEOUT_IN_SECONDS = T.let(120.0, Float)
 
     DEFAULT_INITIAL_RETRY_DELAY = T.let(0.5, Float)
 
