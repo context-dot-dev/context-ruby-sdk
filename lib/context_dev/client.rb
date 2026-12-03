@@ -15,7 +15,7 @@ module ContextDev
     # Default max retry delay in seconds.
     DEFAULT_MAX_RETRY_DELAY = 8.0
 
-    # @return [String]
+    # @return [String, nil]
     attr_reader :api_key
 
     # Convert uploaded files, such as PDFs and Office documents, into Markdown.
@@ -107,10 +107,6 @@ module ContextDev
     )
       base_url ||= "https://api.context.dev/v1"
 
-      if api_key.nil?
-        raise ArgumentError.new("api_key is required, and can be set via environ: \"CONTEXT_DEV_API_KEY\"")
-      end
-
       headers = {}
       custom_headers_env = ENV["CONTEXT_DEV_CUSTOM_HEADERS"]
       unless custom_headers_env.nil?
@@ -124,7 +120,7 @@ module ContextDev
         headers = parsed.merge(headers)
       end
 
-      @api_key = api_key.to_s
+      @api_key = api_key&.to_s
 
       super(
         base_url: base_url,

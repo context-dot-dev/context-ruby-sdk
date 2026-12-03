@@ -10,7 +10,7 @@ module ContextDev
 
     DEFAULT_MAX_RETRY_DELAY = T.let(8.0, Float)
 
-    sig { returns(String) }
+    sig { returns(T.nilable(String)) }
     attr_reader :api_key
 
     # Convert uploaded files, such as PDFs and Office documents, into Markdown.
