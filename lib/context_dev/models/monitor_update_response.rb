@@ -746,7 +746,7 @@ module ContextDev
 
         class MonitorsExtractBaseline < ContextDev::Internal::Type::BaseModel
           # @!attribute captured_at
-          #   When the baseline was last captured or updated.
+          #   When `data` was last extracted.
           #
           #   @return [Time]
           required :captured_at, Time
@@ -772,7 +772,7 @@ module ContextDev
           #   Baseline for an `extract` target: the tracked pages and the data last extracted
           #   from them.
           #
-          #   @param captured_at [Time] When the baseline was last captured or updated.
+          #   @param captured_at [Time] When `data` was last extracted.
           #
           #   @param data [Object] Latest extracted data, matching the target's `schema`. Refreshed at most once a
           #

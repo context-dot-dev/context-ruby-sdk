@@ -1325,7 +1325,7 @@ module ContextDev
               )
             end
 
-          # When the baseline was last captured or updated.
+          # When `data` was last extracted.
           sig { returns(Time) }
           attr_accessor :captured_at
 
@@ -1348,7 +1348,7 @@ module ContextDev
             ).returns(T.attached_class)
           end
           def self.new(
-            # When the baseline was last captured or updated.
+            # When `data` was last extracted.
             captured_at:,
             # Latest extracted data, matching the target's `schema`. Refreshed at most once a
             # day; `null` before the first capture.
