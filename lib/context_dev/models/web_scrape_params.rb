@@ -732,9 +732,9 @@ module ContextDev
           optional :limit, Integer
 
           # @!attribute sort
-          #   Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-          #   `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-          #   earliest reviews first.
+          #   Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+          #   `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+          #   returns the earliest reviews first. Only this parser accepts it.
           #
           #   @return [Symbol, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser::Sort, nil]
           optional :sort, enum: -> { ContextDev::WebScrapeParams::ParseParams::PrebuiltParser::Sort }
@@ -748,7 +748,7 @@ module ContextDev
           #
           #   @param limit [Integer] Maximum number of reviews (`google-maps-reviews`, default 100), comments (`reddi
           #
-          #   @param sort [Symbol, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser::Sort] Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`, `highes
+          #   @param sort [Symbol, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser::Sort] Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`, `
           #
           #   @param type [Symbol, :prebuilt] Use a prebuilt parser instead of custom rules.
 
@@ -963,9 +963,9 @@ module ContextDev
             #   @return [Array<Symbol>]
           end
 
-          # Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-          # `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-          # earliest reviews first.
+          # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+          # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+          # returns the earliest reviews first. Only this parser accepts it.
           #
           # @see ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser#sort
           module Sort

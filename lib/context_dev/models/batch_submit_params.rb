@@ -912,9 +912,9 @@ module ContextDev
                   optional :limit, Integer
 
                   # @!attribute sort
-                  #   Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-                  #   `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-                  #   earliest reviews first.
+                  #   Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+                  #   `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+                  #   returns the earliest reviews first. Only this parser accepts it.
                   #
                   #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::Sort, nil]
                   optional :sort,
@@ -929,7 +929,7 @@ module ContextDev
                   #
                   #   @param limit [Integer] Maximum number of reviews (`google-maps-reviews`, default 100), comments (`reddi
                   #
-                  #   @param sort [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::Sort] Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`, `highes
+                  #   @param sort [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::Sort] Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`, `
                   #
                   #   @param type [Symbol, :prebuilt] Use a prebuilt parser instead of custom rules.
 
@@ -1144,9 +1144,9 @@ module ContextDev
                     #   @return [Array<Symbol>]
                   end
 
-                  # Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-                  # `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-                  # earliest reviews first.
+                  # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+                  # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+                  # returns the earliest reviews first. Only this parser accepts it.
                   #
                   # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser#sort
                   module Sort
@@ -4336,9 +4336,9 @@ module ContextDev
                   optional :limit, Integer
 
                   # @!attribute sort
-                  #   Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-                  #   `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-                  #   earliest reviews first.
+                  #   Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+                  #   `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+                  #   returns the earliest reviews first. Only this parser accepts it.
                   #
                   #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::Sort, nil]
                   optional :sort,
@@ -4353,7 +4353,7 @@ module ContextDev
                   #
                   #   @param limit [Integer] Maximum number of reviews (`google-maps-reviews`, default 100), comments (`reddi
                   #
-                  #   @param sort [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::Sort] Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`, `highes
+                  #   @param sort [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::Sort] Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`, `
                   #
                   #   @param type [Symbol, :prebuilt] Use a prebuilt parser instead of custom rules.
 
@@ -4568,9 +4568,9 @@ module ContextDev
                     #   @return [Array<Symbol>]
                   end
 
-                  # Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-                  # `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-                  # earliest reviews first.
+                  # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+                  # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+                  # returns the earliest reviews first. Only this parser accepts it.
                   #
                   # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser#sort
                   module Sort

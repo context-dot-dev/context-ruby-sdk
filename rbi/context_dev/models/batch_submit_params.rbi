@@ -1707,9 +1707,9 @@ module ContextDev
                   sig { params(limit: Integer).void }
                   attr_writer :limit
 
-                  # Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-                  # `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-                  # earliest reviews first.
+                  # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+                  # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+                  # returns the earliest reviews first. Only this parser accepts it.
                   sig do
                     returns(
                       T.nilable(
@@ -1915,9 +1915,9 @@ module ContextDev
                     # (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`,
                     # and `reddit-user`, default 100) to return. Only these parsers accept it.
                     limit: nil,
-                    # Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-                    # `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-                    # earliest reviews first.
+                    # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+                    # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+                    # returns the earliest reviews first. Only this parser accepts it.
                     sort: nil,
                     # Use a prebuilt parser instead of custom rules.
                     type: :prebuilt
@@ -2280,9 +2280,9 @@ module ContextDev
                     end
                   end
 
-                  # Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-                  # `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-                  # earliest reviews first.
+                  # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+                  # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+                  # returns the earliest reviews first. Only this parser accepts it.
                   module Sort
                     extend ContextDev::Internal::Type::Enum
 
@@ -10024,9 +10024,9 @@ module ContextDev
                   sig { params(limit: Integer).void }
                   attr_writer :limit
 
-                  # Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-                  # `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-                  # earliest reviews first.
+                  # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+                  # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+                  # returns the earliest reviews first. Only this parser accepts it.
                   sig do
                     returns(
                       T.nilable(
@@ -10232,9 +10232,9 @@ module ContextDev
                     # (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`,
                     # and `reddit-user`, default 100) to return. Only these parsers accept it.
                     limit: nil,
-                    # Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-                    # `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-                    # earliest reviews first.
+                    # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+                    # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+                    # returns the earliest reviews first. Only this parser accepts it.
                     sort: nil,
                     # Use a prebuilt parser instead of custom rules.
                     type: :prebuilt
@@ -10597,9 +10597,9 @@ module ContextDev
                     end
                   end
 
-                  # Order of `data.reviews` for `google-maps-reviews`. `newest`, `relevant`,
-                  # `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the
-                  # earliest reviews first.
+                  # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
+                  # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
+                  # returns the earliest reviews first. Only this parser accepts it.
                   module Sort
                     extend ContextDev::Internal::Type::Enum
 
