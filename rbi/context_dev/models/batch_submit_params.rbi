@@ -1558,12 +1558,15 @@ module ContextDev
                   #   URL (`filters[nps_score][]=1` to `5`) and ignores other filters, sort orders,
                   #   and pages.
                   # - `instagram-profile`: Public profile URLs (`instagram.com/{username}`). Returns
-                  #   one profile in `data`: bio, links, follower and post counts, category,
-                  #   business address, `similar_accounts`, and `latest_posts` (up to the 12 posts
-                  #   at the top of the profile, newest first). Instagram lists pinned posts first,
-                  #   so posts with `is_pinned: true` can be older. When Instagram shows only a
-                  #   rounded post count (such as 32K), `post_count` is that rounded number and
-                  #   `is_post_count_rounded` is `true`.
+                  #   one profile in `data`: bio, links, follower and post counts, verified and
+                  #   private flags, and `latest_posts` (up to the 12 posts at the top of the
+                  #   profile, newest first). Instagram no longer shows signed-out visitors business
+                  #   details or similar accounts, so `is_business_account`,
+                  #   `is_professional_account`, `category`, and `business_address` are `null` and
+                  #   `similar_accounts` is empty. Instagram lists pinned posts first, so posts with
+                  #   `is_pinned: true` can be older. When Instagram shows only a rounded post count
+                  #   (such as 32K), `post_count` is that rounded number and `is_post_count_rounded`
+                  #   is `true`.
                   # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                   #   `data`: caption, hashtags, mentions, like, comment, and view counts
                   #   (`like_count` and `view_count` are `null` when the owner hides them), media
@@ -1784,12 +1787,15 @@ module ContextDev
                     #   URL (`filters[nps_score][]=1` to `5`) and ignores other filters, sort orders,
                     #   and pages.
                     # - `instagram-profile`: Public profile URLs (`instagram.com/{username}`). Returns
-                    #   one profile in `data`: bio, links, follower and post counts, category,
-                    #   business address, `similar_accounts`, and `latest_posts` (up to the 12 posts
-                    #   at the top of the profile, newest first). Instagram lists pinned posts first,
-                    #   so posts with `is_pinned: true` can be older. When Instagram shows only a
-                    #   rounded post count (such as 32K), `post_count` is that rounded number and
-                    #   `is_post_count_rounded` is `true`.
+                    #   one profile in `data`: bio, links, follower and post counts, verified and
+                    #   private flags, and `latest_posts` (up to the 12 posts at the top of the
+                    #   profile, newest first). Instagram no longer shows signed-out visitors business
+                    #   details or similar accounts, so `is_business_account`,
+                    #   `is_professional_account`, `category`, and `business_address` are `null` and
+                    #   `similar_accounts` is empty. Instagram lists pinned posts first, so posts with
+                    #   `is_pinned: true` can be older. When Instagram shows only a rounded post count
+                    #   (such as 32K), `post_count` is that rounded number and `is_post_count_rounded`
+                    #   is `true`.
                     # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                     #   `data`: caption, hashtags, mentions, like, comment, and view counts
                     #   (`like_count` and `view_count` are `null` when the owner hides them), media
@@ -1988,12 +1994,15 @@ module ContextDev
                   #   URL (`filters[nps_score][]=1` to `5`) and ignores other filters, sort orders,
                   #   and pages.
                   # - `instagram-profile`: Public profile URLs (`instagram.com/{username}`). Returns
-                  #   one profile in `data`: bio, links, follower and post counts, category,
-                  #   business address, `similar_accounts`, and `latest_posts` (up to the 12 posts
-                  #   at the top of the profile, newest first). Instagram lists pinned posts first,
-                  #   so posts with `is_pinned: true` can be older. When Instagram shows only a
-                  #   rounded post count (such as 32K), `post_count` is that rounded number and
-                  #   `is_post_count_rounded` is `true`.
+                  #   one profile in `data`: bio, links, follower and post counts, verified and
+                  #   private flags, and `latest_posts` (up to the 12 posts at the top of the
+                  #   profile, newest first). Instagram no longer shows signed-out visitors business
+                  #   details or similar accounts, so `is_business_account`,
+                  #   `is_professional_account`, `category`, and `business_address` are `null` and
+                  #   `similar_accounts` is empty. Instagram lists pinned posts first, so posts with
+                  #   `is_pinned: true` can be older. When Instagram shows only a rounded post count
+                  #   (such as 32K), `post_count` is that rounded number and `is_post_count_rounded`
+                  #   is `true`.
                   # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                   #   `data`: caption, hashtags, mentions, like, comment, and view counts
                   #   (`like_count` and `view_count` are `null` when the owner hides them), media
@@ -9884,12 +9893,15 @@ module ContextDev
                   #   URL (`filters[nps_score][]=1` to `5`) and ignores other filters, sort orders,
                   #   and pages.
                   # - `instagram-profile`: Public profile URLs (`instagram.com/{username}`). Returns
-                  #   one profile in `data`: bio, links, follower and post counts, category,
-                  #   business address, `similar_accounts`, and `latest_posts` (up to the 12 posts
-                  #   at the top of the profile, newest first). Instagram lists pinned posts first,
-                  #   so posts with `is_pinned: true` can be older. When Instagram shows only a
-                  #   rounded post count (such as 32K), `post_count` is that rounded number and
-                  #   `is_post_count_rounded` is `true`.
+                  #   one profile in `data`: bio, links, follower and post counts, verified and
+                  #   private flags, and `latest_posts` (up to the 12 posts at the top of the
+                  #   profile, newest first). Instagram no longer shows signed-out visitors business
+                  #   details or similar accounts, so `is_business_account`,
+                  #   `is_professional_account`, `category`, and `business_address` are `null` and
+                  #   `similar_accounts` is empty. Instagram lists pinned posts first, so posts with
+                  #   `is_pinned: true` can be older. When Instagram shows only a rounded post count
+                  #   (such as 32K), `post_count` is that rounded number and `is_post_count_rounded`
+                  #   is `true`.
                   # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                   #   `data`: caption, hashtags, mentions, like, comment, and view counts
                   #   (`like_count` and `view_count` are `null` when the owner hides them), media
@@ -10110,12 +10122,15 @@ module ContextDev
                     #   URL (`filters[nps_score][]=1` to `5`) and ignores other filters, sort orders,
                     #   and pages.
                     # - `instagram-profile`: Public profile URLs (`instagram.com/{username}`). Returns
-                    #   one profile in `data`: bio, links, follower and post counts, category,
-                    #   business address, `similar_accounts`, and `latest_posts` (up to the 12 posts
-                    #   at the top of the profile, newest first). Instagram lists pinned posts first,
-                    #   so posts with `is_pinned: true` can be older. When Instagram shows only a
-                    #   rounded post count (such as 32K), `post_count` is that rounded number and
-                    #   `is_post_count_rounded` is `true`.
+                    #   one profile in `data`: bio, links, follower and post counts, verified and
+                    #   private flags, and `latest_posts` (up to the 12 posts at the top of the
+                    #   profile, newest first). Instagram no longer shows signed-out visitors business
+                    #   details or similar accounts, so `is_business_account`,
+                    #   `is_professional_account`, `category`, and `business_address` are `null` and
+                    #   `similar_accounts` is empty. Instagram lists pinned posts first, so posts with
+                    #   `is_pinned: true` can be older. When Instagram shows only a rounded post count
+                    #   (such as 32K), `post_count` is that rounded number and `is_post_count_rounded`
+                    #   is `true`.
                     # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                     #   `data`: caption, hashtags, mentions, like, comment, and view counts
                     #   (`like_count` and `view_count` are `null` when the owner hides them), media
@@ -10314,12 +10329,15 @@ module ContextDev
                   #   URL (`filters[nps_score][]=1` to `5`) and ignores other filters, sort orders,
                   #   and pages.
                   # - `instagram-profile`: Public profile URLs (`instagram.com/{username}`). Returns
-                  #   one profile in `data`: bio, links, follower and post counts, category,
-                  #   business address, `similar_accounts`, and `latest_posts` (up to the 12 posts
-                  #   at the top of the profile, newest first). Instagram lists pinned posts first,
-                  #   so posts with `is_pinned: true` can be older. When Instagram shows only a
-                  #   rounded post count (such as 32K), `post_count` is that rounded number and
-                  #   `is_post_count_rounded` is `true`.
+                  #   one profile in `data`: bio, links, follower and post counts, verified and
+                  #   private flags, and `latest_posts` (up to the 12 posts at the top of the
+                  #   profile, newest first). Instagram no longer shows signed-out visitors business
+                  #   details or similar accounts, so `is_business_account`,
+                  #   `is_professional_account`, `category`, and `business_address` are `null` and
+                  #   `similar_accounts` is empty. Instagram lists pinned posts first, so posts with
+                  #   `is_pinned: true` can be older. When Instagram shows only a rounded post count
+                  #   (such as 32K), `post_count` is that rounded number and `is_post_count_rounded`
+                  #   is `true`.
                   # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                   #   `data`: caption, hashtags, mentions, like, comment, and view counts
                   #   (`like_count` and `view_count` are `null` when the owner hides them), media
