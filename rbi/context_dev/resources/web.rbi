@@ -188,10 +188,13 @@ module ContextDev
       # fields, product data, highlights, or schema-matched JSON in one request. Choose
       # the outputs in `formats`; each one succeeds or fails on its own. Handles PDF,
       # Word, Excel, PowerPoint, and 40 other file formats.
+      #
+      # Basic Markdown and HTML scrapes also work without an API key, with rate limits.
+      # Other outputs and options need an API key.
       sig do
         params(
-          formats: ContextDev::WebScrapeParams::Formats::OrHash,
           url: String,
+          formats: ContextDev::WebScrapeParams::Formats::OrHash,
           highlights_params:
             ContextDev::WebScrapeParams::HighlightsParams::OrHash,
           image_params: ContextDev::WebScrapeParams::ImageParams::OrHash,
@@ -215,10 +218,11 @@ module ContextDev
         ).returns(ContextDev::Models::WebScrapeResponse)
       end
       def scrape(
-        # Outputs to return. Set at least one to `true`.
-        formats:,
         # Public HTTP or HTTPS URL to scrape.
         url:,
+        # Outputs to return. Set at least one to `true`. Defaults to Markdown only
+        # (`{ "markdown": true }`) when omitted.
+        formats: nil,
         # Query for the `highlights` output. Required when `formats.highlights` is `true`,
         # and allowed only then.
         highlights_params: nil,
@@ -333,6 +337,9 @@ module ContextDev
       # Search the web and get ranked results, with optional page Markdown or
       # query-relevant passages for each one. Supports search operators and filters for
       # domain, freshness, country, and language.
+      #
+      # Basic searches also work without an API key, with rate limits. Markdown and
+      # highlights need an API key.
       sig do
         params(
           query: String,

@@ -52,8 +52,8 @@ module ContextDev
       ) -> ContextDev::Models::WebMapURLsResponse
 
       def scrape: (
-        formats: ContextDev::WebScrapeParams::Formats,
         url: String,
+        ?formats: ContextDev::WebScrapeParams::Formats,
         ?highlights_params: ContextDev::WebScrapeParams::HighlightsParams,
         ?image_params: ContextDev::WebScrapeParams::ImageParams,
         ?json_params: ContextDev::WebScrapeParams::JsonParams,

@@ -195,11 +195,14 @@ module ContextDev
       # the outputs in `formats`; each one succeeds or fails on its own. Handles PDF,
       # Word, Excel, PowerPoint, and 40 other file formats.
       #
-      # @overload scrape(formats:, url:, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
+      # Basic Markdown and HTML scrapes also work without an API key, with rate limits.
+      # Other outputs and options need an API key.
       #
-      # @param formats [ContextDev::Models::WebScrapeParams::Formats] Outputs to return. Set at least one to `true`.
+      # @overload scrape(url:, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #
       # @param url [String] Public HTTP or HTTPS URL to scrape.
+      #
+      # @param formats [ContextDev::Models::WebScrapeParams::Formats] Outputs to return. Set at least one to `true`. Defaults to Markdown only (`{ "ma
       #
       # @param highlights_params [ContextDev::Models::WebScrapeParams::HighlightsParams] Query for the `highlights` output. Required when `formats.highlights` is `true`,
       #
@@ -316,6 +319,9 @@ module ContextDev
       # Search the web and get ranked results, with optional page Markdown or
       # query-relevant passages for each one. Supports search operators and filters for
       # domain, freshness, country, and language.
+      #
+      # Basic searches also work without an API key, with rate limits. Markdown and
+      # highlights need an API key.
       #
       # @overload search(query:, country: nil, description_max_characters: nil, exclude_domains: nil, freshness: nil, highlights_options: nil, include_domains: nil, languages: nil, markdown_options: nil, num_results: nil, policies: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #

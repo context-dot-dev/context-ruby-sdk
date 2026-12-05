@@ -11,16 +11,17 @@ module ContextDev
           T.any(ContextDev::WebScrapeParams, ContextDev::Internal::AnyHash)
         end
 
-      # Outputs to return. Set at least one to `true`.
-      sig { returns(ContextDev::WebScrapeParams::Formats) }
+      # Public HTTP or HTTPS URL to scrape.
+      sig { returns(String) }
+      attr_accessor :url
+
+      # Outputs to return. Set at least one to `true`. Defaults to Markdown only
+      # (`{ "markdown": true }`) when omitted.
+      sig { returns(T.nilable(ContextDev::WebScrapeParams::Formats)) }
       attr_reader :formats
 
       sig { params(formats: ContextDev::WebScrapeParams::Formats::OrHash).void }
       attr_writer :formats
-
-      # Public HTTP or HTTPS URL to scrape.
-      sig { returns(String) }
-      attr_accessor :url
 
       # Query for the `highlights` output. Required when `formats.highlights` is `true`,
       # and allowed only then.
@@ -174,8 +175,8 @@ module ContextDev
 
       sig do
         params(
-          formats: ContextDev::WebScrapeParams::Formats::OrHash,
           url: String,
+          formats: ContextDev::WebScrapeParams::Formats::OrHash,
           highlights_params:
             ContextDev::WebScrapeParams::HighlightsParams::OrHash,
           image_params: ContextDev::WebScrapeParams::ImageParams::OrHash,
@@ -199,10 +200,11 @@ module ContextDev
         ).returns(T.attached_class)
       end
       def self.new(
-        # Outputs to return. Set at least one to `true`.
-        formats:,
         # Public HTTP or HTTPS URL to scrape.
         url:,
+        # Outputs to return. Set at least one to `true`. Defaults to Markdown only
+        # (`{ "markdown": true }`) when omitted.
+        formats: nil,
         # Query for the `highlights` output. Required when `formats.highlights` is `true`,
         # and allowed only then.
         highlights_params: nil,
@@ -244,8 +246,8 @@ module ContextDev
       sig do
         override.returns(
           {
-            formats: ContextDev::WebScrapeParams::Formats,
             url: String,
+            formats: ContextDev::WebScrapeParams::Formats,
             highlights_params: ContextDev::WebScrapeParams::HighlightsParams,
             image_params: ContextDev::WebScrapeParams::ImageParams,
             json_params: ContextDev::WebScrapeParams::JsonParams,
@@ -343,7 +345,8 @@ module ContextDev
         sig { params(screenshot: T::Boolean).void }
         attr_writer :screenshot
 
-        # Outputs to return. Set at least one to `true`.
+        # Outputs to return. Set at least one to `true`. Defaults to Markdown only
+        # (`{ "markdown": true }`) when omitted.
         sig do
           params(
             bytes: T::Boolean,

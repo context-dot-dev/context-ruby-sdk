@@ -7,17 +7,18 @@ module ContextDev
       extend ContextDev::Internal::Type::RequestParameters::Converter
       include ContextDev::Internal::Type::RequestParameters
 
-      # @!attribute formats
-      #   Outputs to return. Set at least one to `true`.
-      #
-      #   @return [ContextDev::Models::WebScrapeParams::Formats]
-      required :formats, -> { ContextDev::WebScrapeParams::Formats }
-
       # @!attribute url
       #   Public HTTP or HTTPS URL to scrape.
       #
       #   @return [String]
       required :url, String
+
+      # @!attribute formats
+      #   Outputs to return. Set at least one to `true`. Defaults to Markdown only
+      #   (`{ "markdown": true }`) when omitted.
+      #
+      #   @return [ContextDev::Models::WebScrapeParams::Formats, nil]
+      optional :formats, -> { ContextDev::WebScrapeParams::Formats }
 
       # @!attribute highlights_params
       #   Query for the `highlights` output. Required when `formats.highlights` is `true`,
@@ -109,13 +110,13 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::WebScrapeParams::Zdr, nil]
       optional :zdr, enum: -> { ContextDev::WebScrapeParams::Zdr }
 
-      # @!method initialize(formats:, url:, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
+      # @!method initialize(url:, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::WebScrapeParams} for more details.
       #
-      #   @param formats [ContextDev::Models::WebScrapeParams::Formats] Outputs to return. Set at least one to `true`.
-      #
       #   @param url [String] Public HTTP or HTTPS URL to scrape.
+      #
+      #   @param formats [ContextDev::Models::WebScrapeParams::Formats] Outputs to return. Set at least one to `true`. Defaults to Markdown only (`{ "ma
       #
       #   @param highlights_params [ContextDev::Models::WebScrapeParams::HighlightsParams] Query for the `highlights` output. Required when `formats.highlights` is `true`,
       #
@@ -205,7 +206,8 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeParams::Formats} for more details.
         #
-        #   Outputs to return. Set at least one to `true`.
+        #   Outputs to return. Set at least one to `true`. Defaults to Markdown only
+        #   (`{ "markdown": true }`) when omitted.
         #
         #   @param bytes [Boolean] Return the original HTTP response body.
         #

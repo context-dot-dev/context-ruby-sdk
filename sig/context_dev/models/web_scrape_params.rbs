@@ -2,8 +2,8 @@ module ContextDev
   module Models
     type web_scrape_params =
       {
-        formats: ContextDev::WebScrapeParams::Formats,
         url: String,
+        formats: ContextDev::WebScrapeParams::Formats,
         highlights_params: ContextDev::WebScrapeParams::HighlightsParams,
         image_params: ContextDev::WebScrapeParams::ImageParams,
         json_params: ContextDev::WebScrapeParams::JsonParams,
@@ -24,9 +24,13 @@ module ContextDev
       extend ContextDev::Internal::Type::RequestParameters::Converter
       include ContextDev::Internal::Type::RequestParameters
 
-      attr_accessor formats: ContextDev::WebScrapeParams::Formats
-
       attr_accessor url: String
+
+      attr_reader formats: ContextDev::WebScrapeParams::Formats?
+
+      def formats=: (
+        ContextDev::WebScrapeParams::Formats
+      ) -> ContextDev::WebScrapeParams::Formats
 
       attr_reader highlights_params: ContextDev::WebScrapeParams::HighlightsParams?
 
@@ -101,8 +105,8 @@ module ContextDev
       ) -> ContextDev::Models::WebScrapeParams::zdr
 
       def initialize: (
-        formats: ContextDev::WebScrapeParams::Formats,
         url: String,
+        ?formats: ContextDev::WebScrapeParams::Formats,
         ?highlights_params: ContextDev::WebScrapeParams::HighlightsParams,
         ?image_params: ContextDev::WebScrapeParams::ImageParams,
         ?json_params: ContextDev::WebScrapeParams::JsonParams,
@@ -120,8 +124,8 @@ module ContextDev
       ) -> void
 
       def to_hash: -> {
-        formats: ContextDev::WebScrapeParams::Formats,
         url: String,
+        formats: ContextDev::WebScrapeParams::Formats,
         highlights_params: ContextDev::WebScrapeParams::HighlightsParams,
         image_params: ContextDev::WebScrapeParams::ImageParams,
         json_params: ContextDev::WebScrapeParams::JsonParams,

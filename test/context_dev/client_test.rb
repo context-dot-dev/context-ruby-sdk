@@ -33,7 +33,7 @@ class ContextDevTest < Minitest::Test
     context_dev = ContextDev::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(ContextDev::Errors::InternalServerError) do
-      context_dev.web.scrape(formats: {}, url: "https://example.com")
+      context_dev.web.scrape(url: "https://example.com")
     end
 
     assert_requested(:any, /./, times: 3)
@@ -45,7 +45,7 @@ class ContextDevTest < Minitest::Test
     context_dev = ContextDev::Client.new(base_url: "http://localhost", api_key: "My API Key", max_retries: 3)
 
     assert_raises(ContextDev::Errors::InternalServerError) do
-      context_dev.web.scrape(formats: {}, url: "https://example.com")
+      context_dev.web.scrape(url: "https://example.com")
     end
 
     assert_requested(:any, /./, times: 4)
@@ -57,7 +57,7 @@ class ContextDevTest < Minitest::Test
     context_dev = ContextDev::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(ContextDev::Errors::InternalServerError) do
-      context_dev.web.scrape(formats: {}, url: "https://example.com", request_options: {max_retries: 3})
+      context_dev.web.scrape(url: "https://example.com", request_options: {max_retries: 3})
     end
 
     assert_requested(:any, /./, times: 4)
@@ -69,7 +69,7 @@ class ContextDevTest < Minitest::Test
     context_dev = ContextDev::Client.new(base_url: "http://localhost", api_key: "My API Key", max_retries: 3)
 
     assert_raises(ContextDev::Errors::InternalServerError) do
-      context_dev.web.scrape(formats: {}, url: "https://example.com", request_options: {max_retries: 4})
+      context_dev.web.scrape(url: "https://example.com", request_options: {max_retries: 4})
     end
 
     assert_requested(:any, /./, times: 5)
@@ -85,7 +85,7 @@ class ContextDevTest < Minitest::Test
     context_dev = ContextDev::Client.new(base_url: "http://localhost", api_key: "My API Key", max_retries: 1)
 
     assert_raises(ContextDev::Errors::InternalServerError) do
-      context_dev.web.scrape(formats: {}, url: "https://example.com")
+      context_dev.web.scrape(url: "https://example.com")
     end
 
     assert_requested(:any, /./, times: 2)
@@ -105,7 +105,7 @@ class ContextDevTest < Minitest::Test
 
     Thread.current.thread_variable_set(:time_now, time_now)
     assert_raises(ContextDev::Errors::InternalServerError) do
-      context_dev.web.scrape(formats: {}, url: "https://example.com")
+      context_dev.web.scrape(url: "https://example.com")
     end
     Thread.current.thread_variable_set(:time_now, nil)
 
@@ -123,7 +123,7 @@ class ContextDevTest < Minitest::Test
     context_dev = ContextDev::Client.new(base_url: "http://localhost", api_key: "My API Key", max_retries: 1)
 
     assert_raises(ContextDev::Errors::InternalServerError) do
-      context_dev.web.scrape(formats: {}, url: "https://example.com")
+      context_dev.web.scrape(url: "https://example.com")
     end
 
     assert_requested(:any, /./, times: 2)
@@ -136,7 +136,7 @@ class ContextDevTest < Minitest::Test
     context_dev = ContextDev::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(ContextDev::Errors::InternalServerError) do
-      context_dev.web.scrape(formats: {}, url: "https://example.com")
+      context_dev.web.scrape(url: "https://example.com")
     end
 
     3.times do
@@ -151,7 +151,6 @@ class ContextDevTest < Minitest::Test
 
     assert_raises(ContextDev::Errors::InternalServerError) do
       context_dev.web.scrape(
-        formats: {},
         url: "https://example.com",
         request_options: {extra_headers: {"x-stainless-retry-count" => nil}}
       )
@@ -169,7 +168,6 @@ class ContextDevTest < Minitest::Test
 
     assert_raises(ContextDev::Errors::InternalServerError) do
       context_dev.web.scrape(
-        formats: {},
         url: "https://example.com",
         request_options: {extra_headers: {"x-stainless-retry-count" => "42"}}
       )
@@ -192,7 +190,7 @@ class ContextDevTest < Minitest::Test
     context_dev = ContextDev::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(ContextDev::Errors::APIConnectionError) do
-      context_dev.web.scrape(formats: {}, url: "https://example.com", request_options: {extra_headers: {}})
+      context_dev.web.scrape(url: "https://example.com", request_options: {extra_headers: {}})
     end
 
     recorded, = WebMock::RequestRegistry.instance.requested_signatures.hash.first
@@ -221,7 +219,7 @@ class ContextDevTest < Minitest::Test
     context_dev = ContextDev::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
     assert_raises(ContextDev::Errors::APIConnectionError) do
-      context_dev.web.scrape(formats: {}, url: "https://example.com", request_options: {extra_headers: {}})
+      context_dev.web.scrape(url: "https://example.com", request_options: {extra_headers: {}})
     end
 
     assert_requested(:get, "http://localhost/redirected", times: ContextDev::Client::MAX_REDIRECTS) do
@@ -246,7 +244,6 @@ class ContextDevTest < Minitest::Test
 
     assert_raises(ContextDev::Errors::APIConnectionError) do
       context_dev.web.scrape(
-        formats: {},
         url: "https://example.com",
         request_options: {extra_headers: {"authorization" => "Bearer xyz"}}
       )
@@ -277,7 +274,6 @@ class ContextDevTest < Minitest::Test
 
     assert_raises(ContextDev::Errors::APIConnectionError) do
       context_dev.web.scrape(
-        formats: {},
         url: "https://example.com",
         request_options: {extra_headers: {"authorization" => "Bearer xyz"}}
       )
@@ -294,7 +290,7 @@ class ContextDevTest < Minitest::Test
 
     context_dev = ContextDev::Client.new(base_url: "http://localhost", api_key: "My API Key")
 
-    context_dev.web.scrape(formats: {}, url: "https://example.com")
+    context_dev.web.scrape(url: "https://example.com")
 
     assert_requested(:any, /./) do |req|
       headers = req.headers.transform_keys(&:downcase)

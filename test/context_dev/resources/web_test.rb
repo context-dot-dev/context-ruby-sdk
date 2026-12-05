@@ -92,7 +92,7 @@ class ContextDev::Test::Resources::WebTest < ContextDev::Test::ResourceTest
   def test_scrape_required_params
     skip("Mock server tests are disabled")
 
-    response = @context_dev.web.scrape(formats: {}, url: "https://example.com")
+    response = @context_dev.web.scrape(url: "https://example.com")
 
     assert_pattern do
       response => ContextDev::Models::WebScrapeResponse
