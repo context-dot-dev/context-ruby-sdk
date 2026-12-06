@@ -1569,8 +1569,10 @@ module ContextDev
                   #   is `true`.
                   # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                   #   `data`: caption, hashtags, mentions, like, comment, and view counts
-                  #   (`like_count` and `view_count` are `null` when the owner hides them), media
-                  #   URLs, tagged users, collaborators, location, and about the top 14 comments in
+                  #   (`like_count` and `view_count` are `null` when the owner hides them; a reel's
+                  #   `view_count` is its play count, which Instagram shows signed-out visitors only
+                  #   for the owner's newest reels, so it is `null` for older ones), media URLs,
+                  #   tagged users, collaborators, location, and about the top 14 comments in
                   #   `data.comments`.
                   # - `instagram-feed`: Hashtag and keyword URLs (`/explore/tags/…`, `/popular/…`)
                   #   return the top posts; location URLs (`/explore/locations/{id}/…`) return
@@ -1798,8 +1800,10 @@ module ContextDev
                     #   is `true`.
                     # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                     #   `data`: caption, hashtags, mentions, like, comment, and view counts
-                    #   (`like_count` and `view_count` are `null` when the owner hides them), media
-                    #   URLs, tagged users, collaborators, location, and about the top 14 comments in
+                    #   (`like_count` and `view_count` are `null` when the owner hides them; a reel's
+                    #   `view_count` is its play count, which Instagram shows signed-out visitors only
+                    #   for the owner's newest reels, so it is `null` for older ones), media URLs,
+                    #   tagged users, collaborators, location, and about the top 14 comments in
                     #   `data.comments`.
                     # - `instagram-feed`: Hashtag and keyword URLs (`/explore/tags/…`, `/popular/…`)
                     #   return the top posts; location URLs (`/explore/locations/{id}/…`) return
@@ -2005,8 +2009,10 @@ module ContextDev
                   #   is `true`.
                   # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                   #   `data`: caption, hashtags, mentions, like, comment, and view counts
-                  #   (`like_count` and `view_count` are `null` when the owner hides them), media
-                  #   URLs, tagged users, collaborators, location, and about the top 14 comments in
+                  #   (`like_count` and `view_count` are `null` when the owner hides them; a reel's
+                  #   `view_count` is its play count, which Instagram shows signed-out visitors only
+                  #   for the owner's newest reels, so it is `null` for older ones), media URLs,
+                  #   tagged users, collaborators, location, and about the top 14 comments in
                   #   `data.comments`.
                   # - `instagram-feed`: Hashtag and keyword URLs (`/explore/tags/…`, `/popular/…`)
                   #   return the top posts; location URLs (`/explore/locations/{id}/…`) return
@@ -9904,8 +9910,10 @@ module ContextDev
                   #   is `true`.
                   # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                   #   `data`: caption, hashtags, mentions, like, comment, and view counts
-                  #   (`like_count` and `view_count` are `null` when the owner hides them), media
-                  #   URLs, tagged users, collaborators, location, and about the top 14 comments in
+                  #   (`like_count` and `view_count` are `null` when the owner hides them; a reel's
+                  #   `view_count` is its play count, which Instagram shows signed-out visitors only
+                  #   for the owner's newest reels, so it is `null` for older ones), media URLs,
+                  #   tagged users, collaborators, location, and about the top 14 comments in
                   #   `data.comments`.
                   # - `instagram-feed`: Hashtag and keyword URLs (`/explore/tags/…`, `/popular/…`)
                   #   return the top posts; location URLs (`/explore/locations/{id}/…`) return
@@ -10133,8 +10141,10 @@ module ContextDev
                     #   is `true`.
                     # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                     #   `data`: caption, hashtags, mentions, like, comment, and view counts
-                    #   (`like_count` and `view_count` are `null` when the owner hides them), media
-                    #   URLs, tagged users, collaborators, location, and about the top 14 comments in
+                    #   (`like_count` and `view_count` are `null` when the owner hides them; a reel's
+                    #   `view_count` is its play count, which Instagram shows signed-out visitors only
+                    #   for the owner's newest reels, so it is `null` for older ones), media URLs,
+                    #   tagged users, collaborators, location, and about the top 14 comments in
                     #   `data.comments`.
                     # - `instagram-feed`: Hashtag and keyword URLs (`/explore/tags/…`, `/popular/…`)
                     #   return the top posts; location URLs (`/explore/locations/{id}/…`) return
@@ -10340,8 +10350,10 @@ module ContextDev
                   #   is `true`.
                   # - `instagram-post`: Post and reel URLs (`/p/…`, `/reel/…`). Returns one post in
                   #   `data`: caption, hashtags, mentions, like, comment, and view counts
-                  #   (`like_count` and `view_count` are `null` when the owner hides them), media
-                  #   URLs, tagged users, collaborators, location, and about the top 14 comments in
+                  #   (`like_count` and `view_count` are `null` when the owner hides them; a reel's
+                  #   `view_count` is its play count, which Instagram shows signed-out visitors only
+                  #   for the owner's newest reels, so it is `null` for older ones), media URLs,
+                  #   tagged users, collaborators, location, and about the top 14 comments in
                   #   `data.comments`.
                   # - `instagram-feed`: Hashtag and keyword URLs (`/explore/tags/…`, `/popular/…`)
                   #   return the top posts; location URLs (`/explore/locations/{id}/…`) return
