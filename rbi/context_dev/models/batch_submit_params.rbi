@@ -1679,12 +1679,6 @@ module ContextDev
                   #   `subratings`, `photo_urls`, `owner_response` (`text`, `published_at`,
                   #   `author_name`), and `author` (`id`, `username`, `name`, `url`,
                   #   `contribution_count`). An unknown location returns no reviews.
-                  # - `car-rental-availability`: avis.com and budget.com vehicle-availability search
-                  #   URLs. Returns every vehicle with pay-now and pay-later prices in
-                  #   `data.vehicles`.
-                  # - `car-rental-locations`: avis.com and budget.com `/locations?keyword=` URLs.
-                  #   Returns rental branches with codes, addresses, coordinates, and hours in
-                  #   `data.locations`.
                   # - `emails`: Any page. Returns its email addresses in `data.emails`
                   #   (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
                   #   and visible text.
@@ -1910,12 +1904,6 @@ module ContextDev
                     #   `subratings`, `photo_urls`, `owner_response` (`text`, `published_at`,
                     #   `author_name`), and `author` (`id`, `username`, `name`, `url`,
                     #   `contribution_count`). An unknown location returns no reviews.
-                    # - `car-rental-availability`: avis.com and budget.com vehicle-availability search
-                    #   URLs. Returns every vehicle with pay-now and pay-later prices in
-                    #   `data.vehicles`.
-                    # - `car-rental-locations`: avis.com and budget.com `/locations?keyword=` URLs.
-                    #   Returns rental branches with codes, addresses, coordinates, and hours in
-                    #   `data.locations`.
                     # - `emails`: Any page. Returns its email addresses in `data.emails`
                     #   (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
                     #   and visible text.
@@ -2119,12 +2107,6 @@ module ContextDev
                   #   `subratings`, `photo_urls`, `owner_response` (`text`, `published_at`,
                   #   `author_name`), and `author` (`id`, `username`, `name`, `url`,
                   #   `contribution_count`). An unknown location returns no reviews.
-                  # - `car-rental-availability`: avis.com and budget.com vehicle-availability search
-                  #   URLs. Returns every vehicle with pay-now and pay-later prices in
-                  #   `data.vehicles`.
-                  # - `car-rental-locations`: avis.com and budget.com `/locations?keyword=` URLs.
-                  #   Returns rental branches with codes, addresses, coordinates, and hours in
-                  #   `data.locations`.
                   # - `emails`: Any page. Returns its email addresses in `data.emails`
                   #   (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
                   #   and visible text.
@@ -2265,16 +2247,6 @@ module ContextDev
                     TRIPADVISOR_REVIEWS =
                       T.let(
                         :"tripadvisor-reviews",
-                        ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::Parser::TaggedSymbol
-                      )
-                    CAR_RENTAL_AVAILABILITY =
-                      T.let(
-                        :"car-rental-availability",
-                        ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::Parser::TaggedSymbol
-                      )
-                    CAR_RENTAL_LOCATIONS =
-                      T.let(
-                        :"car-rental-locations",
                         ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::Parser::TaggedSymbol
                       )
                     EMAILS =
@@ -10020,12 +9992,6 @@ module ContextDev
                   #   `subratings`, `photo_urls`, `owner_response` (`text`, `published_at`,
                   #   `author_name`), and `author` (`id`, `username`, `name`, `url`,
                   #   `contribution_count`). An unknown location returns no reviews.
-                  # - `car-rental-availability`: avis.com and budget.com vehicle-availability search
-                  #   URLs. Returns every vehicle with pay-now and pay-later prices in
-                  #   `data.vehicles`.
-                  # - `car-rental-locations`: avis.com and budget.com `/locations?keyword=` URLs.
-                  #   Returns rental branches with codes, addresses, coordinates, and hours in
-                  #   `data.locations`.
                   # - `emails`: Any page. Returns its email addresses in `data.emails`
                   #   (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
                   #   and visible text.
@@ -10251,12 +10217,6 @@ module ContextDev
                     #   `subratings`, `photo_urls`, `owner_response` (`text`, `published_at`,
                     #   `author_name`), and `author` (`id`, `username`, `name`, `url`,
                     #   `contribution_count`). An unknown location returns no reviews.
-                    # - `car-rental-availability`: avis.com and budget.com vehicle-availability search
-                    #   URLs. Returns every vehicle with pay-now and pay-later prices in
-                    #   `data.vehicles`.
-                    # - `car-rental-locations`: avis.com and budget.com `/locations?keyword=` URLs.
-                    #   Returns rental branches with codes, addresses, coordinates, and hours in
-                    #   `data.locations`.
                     # - `emails`: Any page. Returns its email addresses in `data.emails`
                     #   (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
                     #   and visible text.
@@ -10460,12 +10420,6 @@ module ContextDev
                   #   `subratings`, `photo_urls`, `owner_response` (`text`, `published_at`,
                   #   `author_name`), and `author` (`id`, `username`, `name`, `url`,
                   #   `contribution_count`). An unknown location returns no reviews.
-                  # - `car-rental-availability`: avis.com and budget.com vehicle-availability search
-                  #   URLs. Returns every vehicle with pay-now and pay-later prices in
-                  #   `data.vehicles`.
-                  # - `car-rental-locations`: avis.com and budget.com `/locations?keyword=` URLs.
-                  #   Returns rental branches with codes, addresses, coordinates, and hours in
-                  #   `data.locations`.
                   # - `emails`: Any page. Returns its email addresses in `data.emails`
                   #   (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
                   #   and visible text.
@@ -10606,16 +10560,6 @@ module ContextDev
                     TRIPADVISOR_REVIEWS =
                       T.let(
                         :"tripadvisor-reviews",
-                        ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::Parser::TaggedSymbol
-                      )
-                    CAR_RENTAL_AVAILABILITY =
-                      T.let(
-                        :"car-rental-availability",
-                        ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::Parser::TaggedSymbol
-                      )
-                    CAR_RENTAL_LOCATIONS =
-                      T.let(
-                        :"car-rental-locations",
                         ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::Parser::TaggedSymbol
                       )
                     EMAILS =

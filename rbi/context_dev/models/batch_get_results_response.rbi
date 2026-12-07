@@ -2200,16 +2200,6 @@ module ContextDev
                     :"tripadvisor-reviews",
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
                   )
-                CAR_RENTAL_AVAILABILITY =
-                  T.let(
-                    :"car-rental-availability",
-                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
-                  )
-                CAR_RENTAL_LOCATIONS =
-                  T.let(
-                    :"car-rental-locations",
-                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
-                  )
                 EMAILS =
                   T.let(
                     :emails,
@@ -5067,16 +5057,6 @@ module ContextDev
                 TRIPADVISOR_REVIEWS =
                   T.let(
                     :"tripadvisor-reviews",
-                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
-                  )
-                CAR_RENTAL_AVAILABILITY =
-                  T.let(
-                    :"car-rental-availability",
-                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
-                  )
-                CAR_RENTAL_LOCATIONS =
-                  T.let(
-                    :"car-rental-locations",
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
                   )
                 EMAILS =

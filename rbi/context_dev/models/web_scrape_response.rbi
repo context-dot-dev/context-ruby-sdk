@@ -1837,16 +1837,6 @@ module ContextDev
               :"tripadvisor-reviews",
               ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
             )
-          CAR_RENTAL_AVAILABILITY =
-            T.let(
-              :"car-rental-availability",
-              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
-            )
-          CAR_RENTAL_LOCATIONS =
-            T.let(
-              :"car-rental-locations",
-              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
-            )
           EMAILS =
             T.let(
               :emails,

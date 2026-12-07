@@ -705,12 +705,6 @@ module ContextDev
           #     `subratings`, `photo_urls`, `owner_response` (`text`, `published_at`,
           #     `author_name`), and `author` (`id`, `username`, `name`, `url`,
           #     `contribution_count`). An unknown location returns no reviews.
-          #   - `car-rental-availability`: avis.com and budget.com vehicle-availability search
-          #     URLs. Returns every vehicle with pay-now and pay-later prices in
-          #     `data.vehicles`.
-          #   - `car-rental-locations`: avis.com and budget.com `/locations?keyword=` URLs.
-          #     Returns rental branches with codes, addresses, coordinates, and hours in
-          #     `data.locations`.
           #   - `emails`: Any page. Returns its email addresses in `data.emails`
           #     (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
           #     and visible text.
@@ -924,12 +918,6 @@ module ContextDev
           #   `subratings`, `photo_urls`, `owner_response` (`text`, `published_at`,
           #   `author_name`), and `author` (`id`, `username`, `name`, `url`,
           #   `contribution_count`). An unknown location returns no reviews.
-          # - `car-rental-availability`: avis.com and budget.com vehicle-availability search
-          #   URLs. Returns every vehicle with pay-now and pay-later prices in
-          #   `data.vehicles`.
-          # - `car-rental-locations`: avis.com and budget.com `/locations?keyword=` URLs.
-          #   Returns rental branches with codes, addresses, coordinates, and hours in
-          #   `data.locations`.
           # - `emails`: Any page. Returns its email addresses in `data.emails`
           #   (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
           #   and visible text.
@@ -969,8 +957,6 @@ module ContextDev
             YELP_SEARCH = :"yelp-search"
             YELP_REVIEWS = :"yelp-reviews"
             TRIPADVISOR_REVIEWS = :"tripadvisor-reviews"
-            CAR_RENTAL_AVAILABILITY = :"car-rental-availability"
-            CAR_RENTAL_LOCATIONS = :"car-rental-locations"
             EMAILS = :emails
             PHONE_NUMBERS = :"phone-numbers"
             LINKS = :links
