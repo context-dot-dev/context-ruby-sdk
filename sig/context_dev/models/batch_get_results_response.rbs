@@ -121,6 +121,7 @@ module ContextDev
               request_id: String,
               screenshot: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Screenshot,
               url: String,
+              actions_applied: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied],
               is_partial: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::is_partial,
               key_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::KeyMetadata
             }
@@ -154,6 +155,12 @@ module ContextDev
 
             attr_accessor url: String
 
+            attr_reader actions_applied: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied]?
+
+            def actions_applied=: (
+              ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied]
+            ) -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied]
+
             attr_reader is_partial: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::is_partial?
 
             def is_partial=: (
@@ -181,6 +188,7 @@ module ContextDev
               request_id: String,
               screenshot: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Screenshot,
               url: String,
+              ?actions_applied: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied],
               ?is_partial: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::is_partial,
               ?key_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::KeyMetadata
             ) -> void
@@ -200,6 +208,7 @@ module ContextDev
               request_id: String,
               screenshot: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Screenshot,
               url: String,
+              actions_applied: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied],
               is_partial: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::is_partial,
               key_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::KeyMetadata
             }
@@ -1227,6 +1236,75 @@ module ContextDev
               }
             end
 
+            type actions_applied =
+              {
+                instruction: String,
+                status: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied::status,
+                completion_evidence: String,
+                duration_ms: Float,
+                error: String,
+                method_: String,
+                target_description: String
+              }
+
+            class ActionsApplied < ContextDev::Internal::Type::BaseModel
+              attr_accessor instruction: String
+
+              attr_accessor status: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied::status
+
+              attr_reader completion_evidence: String?
+
+              def completion_evidence=: (String) -> String
+
+              attr_reader duration_ms: Float?
+
+              def duration_ms=: (Float) -> Float
+
+              attr_reader error: String?
+
+              def error=: (String) -> String
+
+              attr_reader method_: String?
+
+              def method_=: (String) -> String
+
+              attr_reader target_description: String?
+
+              def target_description=: (String) -> String
+
+              def initialize: (
+                instruction: String,
+                status: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied::status,
+                ?completion_evidence: String,
+                ?duration_ms: Float,
+                ?error: String,
+                ?method_: String,
+                ?target_description: String
+              ) -> void
+
+              def to_hash: -> {
+                instruction: String,
+                status: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied::status,
+                completion_evidence: String,
+                duration_ms: Float,
+                error: String,
+                method_: String,
+                target_description: String
+              }
+
+              type status = :applied | :failed | :skipped
+
+              module Status
+                extend ContextDev::Internal::Type::Enum
+
+                APPLIED: :applied
+                FAILED: :failed
+                SKIPPED: :skipped
+
+                def self?.values: -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied::status]
+              end
+            end
+
             type is_partial = true
 
             module IsPartial
@@ -1342,6 +1420,7 @@ module ContextDev
               request_id: String,
               screenshot: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Screenshot,
               url: String,
+              actions_applied: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied],
               is_partial: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::is_partial,
               key_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::KeyMetadata
             }
@@ -1375,6 +1454,12 @@ module ContextDev
 
             attr_accessor url: String
 
+            attr_reader actions_applied: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied]?
+
+            def actions_applied=: (
+              ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied]
+            ) -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied]
+
             attr_reader is_partial: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::is_partial?
 
             def is_partial=: (
@@ -1402,6 +1487,7 @@ module ContextDev
               request_id: String,
               screenshot: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Screenshot,
               url: String,
+              ?actions_applied: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied],
               ?is_partial: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::is_partial,
               ?key_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::KeyMetadata
             ) -> void
@@ -1421,6 +1507,7 @@ module ContextDev
               request_id: String,
               screenshot: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Screenshot,
               url: String,
+              actions_applied: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied],
               is_partial: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::is_partial,
               key_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::KeyMetadata
             }
@@ -2446,6 +2533,75 @@ module ContextDev
                 error_code: String,
                 message: String
               }
+            end
+
+            type actions_applied =
+              {
+                instruction: String,
+                status: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied::status,
+                completion_evidence: String,
+                duration_ms: Float,
+                error: String,
+                method_: String,
+                target_description: String
+              }
+
+            class ActionsApplied < ContextDev::Internal::Type::BaseModel
+              attr_accessor instruction: String
+
+              attr_accessor status: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied::status
+
+              attr_reader completion_evidence: String?
+
+              def completion_evidence=: (String) -> String
+
+              attr_reader duration_ms: Float?
+
+              def duration_ms=: (Float) -> Float
+
+              attr_reader error: String?
+
+              def error=: (String) -> String
+
+              attr_reader method_: String?
+
+              def method_=: (String) -> String
+
+              attr_reader target_description: String?
+
+              def target_description=: (String) -> String
+
+              def initialize: (
+                instruction: String,
+                status: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied::status,
+                ?completion_evidence: String,
+                ?duration_ms: Float,
+                ?error: String,
+                ?method_: String,
+                ?target_description: String
+              ) -> void
+
+              def to_hash: -> {
+                instruction: String,
+                status: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied::status,
+                completion_evidence: String,
+                duration_ms: Float,
+                error: String,
+                method_: String,
+                target_description: String
+              }
+
+              type status = :applied | :failed | :skipped
+
+              module Status
+                extend ContextDev::Internal::Type::Enum
+
+                APPLIED: :applied
+                FAILED: :failed
+                SKIPPED: :skipped
+
+                def self?.values: -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied::status]
+              end
             end
 
             type is_partial = true

@@ -114,6 +114,7 @@ class ContextDev::Test::Resources::WebTest < ContextDev::Test::ResourceTest
         request_id: String,
         screenshot: ContextDev::Models::WebScrapeResponse::Screenshot,
         url: String,
+        actions_applied: ^(ContextDev::Internal::Type::ArrayOf[ContextDev::Models::WebScrapeResponse::ActionsApplied]) | nil,
         is_partial: ContextDev::Models::WebScrapeResponse::IsPartial | nil,
         key_metadata: ContextDev::Models::WebScrapeResponse::KeyMetadata | nil
       }

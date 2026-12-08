@@ -152,6 +152,28 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :url
 
+      # One outcome per action in `sharedParams.actions`, in request order. Present when
+      # actions ran. When any action is not `applied`, every requested output fails with
+      # `ACTION_FAILED` and the request is not billed.
+      sig do
+        returns(
+          T.nilable(
+            T::Array[ContextDev::Models::WebScrapeResponse::ActionsApplied]
+          )
+        )
+      end
+      attr_reader :actions_applied
+
+      sig do
+        params(
+          actions_applied:
+            T::Array[
+              ContextDev::Models::WebScrapeResponse::ActionsApplied::OrHash
+            ]
+        ).void
+      end
+      attr_writer :actions_applied
+
       # `true` when at least one requested output succeeded but others failed or are
       # incomplete. Absent otherwise.
       sig do
@@ -203,6 +225,10 @@ module ContextDev
           request_id: String,
           screenshot: ContextDev::Models::WebScrapeResponse::Screenshot::OrHash,
           url: String,
+          actions_applied:
+            T::Array[
+              ContextDev::Models::WebScrapeResponse::ActionsApplied::OrHash
+            ],
           is_partial:
             ContextDev::Models::WebScrapeResponse::IsPartial::OrBoolean,
           key_metadata:
@@ -243,6 +269,10 @@ module ContextDev
         # Final URL after redirects and browser actions. When the site blocks the request,
         # the URL the request reached before the block.
         url:,
+        # One outcome per action in `sharedParams.actions`, in request order. Present when
+        # actions ran. When any action is not `applied`, every requested output fails with
+        # `ACTION_FAILED` and the request is not billed.
+        actions_applied: nil,
         # `true` when at least one requested output succeeded but others failed or are
         # incomplete. Absent otherwise.
         is_partial: nil,
@@ -269,6 +299,8 @@ module ContextDev
             request_id: String,
             screenshot: ContextDev::Models::WebScrapeResponse::Screenshot,
             url: String,
+            actions_applied:
+              T::Array[ContextDev::Models::WebScrapeResponse::ActionsApplied],
             is_partial:
               ContextDev::Models::WebScrapeResponse::IsPartial::TaggedBoolean,
             key_metadata: ContextDev::Models::WebScrapeResponse::KeyMetadata
@@ -2522,6 +2554,143 @@ module ContextDev
           )
         end
         def to_hash
+        end
+      end
+
+      class ActionsApplied < ContextDev::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              ContextDev::Models::WebScrapeResponse::ActionsApplied,
+              ContextDev::Internal::AnyHash
+            )
+          end
+
+        sig { returns(String) }
+        attr_accessor :instruction
+
+        # `applied`: the requested page state was visibly verified. `failed`: it was not
+        # verified. `skipped`: it was not attempted.
+        sig do
+          returns(
+            ContextDev::Models::WebScrapeResponse::ActionsApplied::Status::TaggedSymbol
+          )
+        end
+        attr_accessor :status
+
+        # Visible page evidence used to verify an applied action.
+        sig { returns(T.nilable(String)) }
+        attr_reader :completion_evidence
+
+        sig { params(completion_evidence: String).void }
+        attr_writer :completion_evidence
+
+        sig { returns(T.nilable(Float)) }
+        attr_reader :duration_ms
+
+        sig { params(duration_ms: Float).void }
+        attr_writer :duration_ms
+
+        sig { returns(T.nilable(String)) }
+        attr_reader :error
+
+        sig { params(error: String).void }
+        attr_writer :error
+
+        sig { returns(T.nilable(String)) }
+        attr_reader :method_
+
+        sig { params(method_: String).void }
+        attr_writer :method_
+
+        sig { returns(T.nilable(String)) }
+        attr_reader :target_description
+
+        sig { params(target_description: String).void }
+        attr_writer :target_description
+
+        sig do
+          params(
+            instruction: String,
+            status:
+              ContextDev::Models::WebScrapeResponse::ActionsApplied::Status::OrSymbol,
+            completion_evidence: String,
+            duration_ms: Float,
+            error: String,
+            method_: String,
+            target_description: String
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          instruction:,
+          # `applied`: the requested page state was visibly verified. `failed`: it was not
+          # verified. `skipped`: it was not attempted.
+          status:,
+          # Visible page evidence used to verify an applied action.
+          completion_evidence: nil,
+          duration_ms: nil,
+          error: nil,
+          method_: nil,
+          target_description: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              instruction: String,
+              status:
+                ContextDev::Models::WebScrapeResponse::ActionsApplied::Status::TaggedSymbol,
+              completion_evidence: String,
+              duration_ms: Float,
+              error: String,
+              method_: String,
+              target_description: String
+            }
+          )
+        end
+        def to_hash
+        end
+
+        # `applied`: the requested page state was visibly verified. `failed`: it was not
+        # verified. `skipped`: it was not attempted.
+        module Status
+          extend ContextDev::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                ContextDev::Models::WebScrapeResponse::ActionsApplied::Status
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          APPLIED =
+            T.let(
+              :applied,
+              ContextDev::Models::WebScrapeResponse::ActionsApplied::Status::TaggedSymbol
+            )
+          FAILED =
+            T.let(
+              :failed,
+              ContextDev::Models::WebScrapeResponse::ActionsApplied::Status::TaggedSymbol
+            )
+          SKIPPED =
+            T.let(
+              :skipped,
+              ContextDev::Models::WebScrapeResponse::ActionsApplied::Status::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                ContextDev::Models::WebScrapeResponse::ActionsApplied::Status::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
       end
 

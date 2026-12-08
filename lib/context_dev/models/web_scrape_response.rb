@@ -93,6 +93,16 @@ module ContextDev
       #   @return [String]
       required :url, String
 
+      # @!attribute actions_applied
+      #   One outcome per action in `sharedParams.actions`, in request order. Present when
+      #   actions ran. When any action is not `applied`, every requested output fails with
+      #   `ACTION_FAILED` and the request is not billed.
+      #
+      #   @return [Array<ContextDev::Models::WebScrapeResponse::ActionsApplied>, nil]
+      optional :actions_applied,
+               -> { ContextDev::Internal::Type::ArrayOf[ContextDev::Models::WebScrapeResponse::ActionsApplied] },
+               api_name: :actionsApplied
+
       # @!attribute is_partial
       #   `true` when at least one requested output succeeded but others failed or are
       #   incomplete. Absent otherwise.
@@ -106,7 +116,7 @@ module ContextDev
       #   @return [ContextDev::Models::WebScrapeResponse::KeyMetadata, nil]
       optional :key_metadata, -> { ContextDev::Models::WebScrapeResponse::KeyMetadata }
 
-      # @!method initialize(bytes:, cache_metadata:, highlights:, html:, images:, json:, markdown:, metadata:, parsed:, product:, profile:, request_id:, screenshot:, url:, is_partial: nil, key_metadata: nil)
+      # @!method initialize(bytes:, cache_metadata:, highlights:, html:, images:, json:, markdown:, metadata:, parsed:, product:, profile:, request_id:, screenshot:, url:, actions_applied: nil, is_partial: nil, key_metadata: nil)
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::WebScrapeResponse} for more details.
       #
@@ -137,6 +147,8 @@ module ContextDev
       #   @param screenshot [ContextDev::Models::WebScrapeResponse::Screenshot] Screenshot as a base64 image data URL.
       #
       #   @param url [String] Final URL after redirects and browser actions. When the site blocks the request,
+      #
+      #   @param actions_applied [Array<ContextDev::Models::WebScrapeResponse::ActionsApplied>] One outcome per action in `sharedParams.actions`, in request order. Present when
       #
       #   @param is_partial [Boolean, ContextDev::Models::WebScrapeResponse::IsPartial] `true` when at least one requested output succeeded but others failed or are inc
       #
@@ -1338,6 +1350,79 @@ module ContextDev
         #   @param error_code [String] Machine-readable error code. Present only when `success` is `false`.
         #
         #   @param message [String] Human-readable explanation of the error and how to resolve it.
+      end
+
+      class ActionsApplied < ContextDev::Internal::Type::BaseModel
+        # @!attribute instruction
+        #
+        #   @return [String]
+        required :instruction, String
+
+        # @!attribute status
+        #   `applied`: the requested page state was visibly verified. `failed`: it was not
+        #   verified. `skipped`: it was not attempted.
+        #
+        #   @return [Symbol, ContextDev::Models::WebScrapeResponse::ActionsApplied::Status]
+        required :status, enum: -> { ContextDev::Models::WebScrapeResponse::ActionsApplied::Status }
+
+        # @!attribute completion_evidence
+        #   Visible page evidence used to verify an applied action.
+        #
+        #   @return [String, nil]
+        optional :completion_evidence, String, api_name: :completionEvidence
+
+        # @!attribute duration_ms
+        #
+        #   @return [Float, nil]
+        optional :duration_ms, Float, api_name: :durationMs
+
+        # @!attribute error
+        #
+        #   @return [String, nil]
+        optional :error, String
+
+        # @!attribute method_
+        #
+        #   @return [String, nil]
+        optional :method_, String, api_name: :method
+
+        # @!attribute target_description
+        #
+        #   @return [String, nil]
+        optional :target_description, String, api_name: :targetDescription
+
+        # @!method initialize(instruction:, status:, completion_evidence: nil, duration_ms: nil, error: nil, method_: nil, target_description: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {ContextDev::Models::WebScrapeResponse::ActionsApplied} for more details.
+        #
+        #   @param instruction [String]
+        #
+        #   @param status [Symbol, ContextDev::Models::WebScrapeResponse::ActionsApplied::Status] `applied`: the requested page state was visibly verified. `failed`: it was not v
+        #
+        #   @param completion_evidence [String] Visible page evidence used to verify an applied action.
+        #
+        #   @param duration_ms [Float]
+        #
+        #   @param error [String]
+        #
+        #   @param method_ [String]
+        #
+        #   @param target_description [String]
+
+        # `applied`: the requested page state was visibly verified. `failed`: it was not
+        # verified. `skipped`: it was not attempted.
+        #
+        # @see ContextDev::Models::WebScrapeResponse::ActionsApplied#status
+        module Status
+          extend ContextDev::Internal::Type::Enum
+
+          APPLIED = :applied
+          FAILED = :failed
+          SKIPPED = :skipped
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
 
       # `true` when at least one requested output succeeded but others failed or are
