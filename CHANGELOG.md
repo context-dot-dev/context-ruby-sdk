@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.39.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.39.0...v2.39.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **scrape:** fail and stop billing scrapes whose browser actions did not apply ([#3721](https://github.com/context-dot-dev/context-ruby-sdk/issues/3721)) ([8e65d08](https://github.com/context-dot-dev/context-ruby-sdk/commit/8e65d0891b6cb8786677559905e552511731d7de))
+
 ## [2.39.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.38.2...v2.39.0) (2026-12-07)
 
 
