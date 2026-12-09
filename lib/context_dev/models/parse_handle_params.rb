@@ -26,6 +26,14 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::ParseHandleParams::Extension, nil]
       optional :extension, enum: -> { ContextDev::ParseHandleParams::Extension }
 
+      # @!attribute force_ocr
+      #   OCR every PDF page in the `pdf` page range, even pages with a readable text
+      #   layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
+      #   per page read.
+      #
+      #   @return [Boolean, nil]
+      optional :force_ocr, ContextDev::Internal::Type::Boolean
+
       # @!attribute include_images
       #   Include image references in the Markdown.
       #
@@ -85,7 +93,7 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::ParseHandleParams::Zdr, nil]
       optional :zdr, enum: -> { ContextDev::ParseHandleParams::Zdr }
 
-      # @!method initialize(body:, client: nil, extension: nil, include_images: nil, include_links: nil, include_numbered_pages: nil, ocr: nil, pdf: nil, shorten_base64_images: nil, tags: nil, use_main_content_only: nil, zdr: nil, request_options: {})
+      # @!method initialize(body:, client: nil, extension: nil, force_ocr: nil, include_images: nil, include_links: nil, include_numbered_pages: nil, ocr: nil, pdf: nil, shorten_base64_images: nil, tags: nil, use_main_content_only: nil, zdr: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::ParseHandleParams} for more details.
       #
@@ -94,6 +102,8 @@ module ContextDev
       #   @param client [String] Client identifier for usage attribution.
       #
       #   @param extension [Symbol, ContextDev::Models::ParseHandleParams::Extension] File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`, `m
+      #
+      #   @param force_ocr [Boolean] OCR every PDF page in the `pdf` page range, even pages with a readable text laye
       #
       #   @param include_images [Boolean] Include image references in the Markdown.
       #

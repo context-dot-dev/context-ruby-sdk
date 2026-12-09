@@ -11,13 +11,15 @@ module ContextDev
       # CSV, JSON, YAML, source code, subtitles, images, and WARC archives. Send the raw
       # bytes as the request body; set `ocr=true` to read scanned pages and images.
       #
-      # @overload handle(body:, client: nil, extension: nil, include_images: nil, include_links: nil, include_numbered_pages: nil, ocr: nil, pdf: nil, shorten_base64_images: nil, tags: nil, use_main_content_only: nil, zdr: nil, request_options: {})
+      # @overload handle(body:, client: nil, extension: nil, force_ocr: nil, include_images: nil, include_links: nil, include_numbered_pages: nil, ocr: nil, pdf: nil, shorten_base64_images: nil, tags: nil, use_main_content_only: nil, zdr: nil, request_options: {})
       #
       # @param body [Pathname, StringIO, IO, String, ContextDev::FilePart] Body param
       #
       # @param client [String] Query param: Client identifier for usage attribution.
       #
       # @param extension [Symbol, ContextDev::Models::ParseHandleParams::Extension] Query param: File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `jso
+      #
+      # @param force_ocr [Boolean] Query param: OCR every PDF page in the `pdf` page range, even pages with a reada
       #
       # @param include_images [Boolean] Query param: Include image references in the Markdown.
       #

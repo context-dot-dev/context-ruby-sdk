@@ -5,6 +5,7 @@ module ContextDev
         body: ContextDev::Internal::file_input,
         ?client: String,
         ?extension: ContextDev::Models::ParseHandleParams::extension,
+        ?force_ocr: bool,
         ?include_images: bool,
         ?include_links: bool,
         ?include_numbered_pages: bool,

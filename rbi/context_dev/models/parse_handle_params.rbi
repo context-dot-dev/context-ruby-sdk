@@ -36,6 +36,15 @@ module ContextDev
       end
       attr_writer :extension
 
+      # OCR every PDF page in the `pdf` page range, even pages with a readable text
+      # layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
+      # per page read.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :force_ocr
+
+      sig { params(force_ocr: T::Boolean).void }
+      attr_writer :force_ocr
+
       # Include image references in the Markdown.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :include_images
@@ -109,6 +118,7 @@ module ContextDev
           body: ContextDev::Internal::FileInput,
           client: String,
           extension: ContextDev::ParseHandleParams::Extension::OrSymbol,
+          force_ocr: T::Boolean,
           include_images: T::Boolean,
           include_links: T::Boolean,
           include_numbered_pages: T::Boolean,
@@ -129,6 +139,10 @@ module ContextDev
         # `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
         # `Content-Type` header is missing or generic.
         extension: nil,
+        # OCR every PDF page in the `pdf` page range, even pages with a readable text
+        # layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
+        # per page read.
+        force_ocr: nil,
         # Include image references in the Markdown.
         include_images: nil,
         # Keep link URLs in the Markdown.
@@ -162,6 +176,7 @@ module ContextDev
             body: ContextDev::Internal::FileInput,
             client: String,
             extension: ContextDev::ParseHandleParams::Extension::OrSymbol,
+            force_ocr: T::Boolean,
             include_images: T::Boolean,
             include_links: T::Boolean,
             include_numbered_pages: T::Boolean,
