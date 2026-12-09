@@ -4,6 +4,7 @@ module ContextDev
       {
         body: ContextDev::Internal::file_input,
         client: String,
+        describe_figures: bool,
         extension: ContextDev::Models::ParseHandleParams::extension,
         force_ocr: bool,
         include_images: bool,
@@ -27,6 +28,10 @@ module ContextDev
       attr_reader client: String?
 
       def client=: (String) -> String
+
+      attr_reader describe_figures: bool?
+
+      def describe_figures=: (bool) -> bool
 
       attr_reader extension: ContextDev::Models::ParseHandleParams::extension?
 
@@ -81,6 +86,7 @@ module ContextDev
       def initialize: (
         body: ContextDev::Internal::file_input,
         ?client: String,
+        ?describe_figures: bool,
         ?extension: ContextDev::Models::ParseHandleParams::extension,
         ?force_ocr: bool,
         ?include_images: bool,
@@ -98,6 +104,7 @@ module ContextDev
       def to_hash: -> {
         body: ContextDev::Internal::file_input,
         client: String,
+        describe_figures: bool,
         extension: ContextDev::Models::ParseHandleParams::extension,
         force_ocr: bool,
         include_images: bool,

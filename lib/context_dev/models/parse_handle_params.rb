@@ -18,6 +18,15 @@ module ContextDev
       #   @return [String, nil]
       optional :client, String
 
+      # @!attribute describe_figures
+      #   Describe each chart, diagram, map or picture in a PDF in words, so figures are
+      #   searchable. Each description follows the figure's caption as a
+      #   `> **[Figure description]**` quote, and states only what the figure shows, never
+      #   values read off it. Adds 1 credit per page with a described figure.
+      #
+      #   @return [Boolean, nil]
+      optional :describe_figures, ContextDev::Internal::Type::Boolean
+
       # @!attribute extension
       #   File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
       #   `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
@@ -93,13 +102,15 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::ParseHandleParams::Zdr, nil]
       optional :zdr, enum: -> { ContextDev::ParseHandleParams::Zdr }
 
-      # @!method initialize(body:, client: nil, extension: nil, force_ocr: nil, include_images: nil, include_links: nil, include_numbered_pages: nil, ocr: nil, pdf: nil, shorten_base64_images: nil, tags: nil, use_main_content_only: nil, zdr: nil, request_options: {})
+      # @!method initialize(body:, client: nil, describe_figures: nil, extension: nil, force_ocr: nil, include_images: nil, include_links: nil, include_numbered_pages: nil, ocr: nil, pdf: nil, shorten_base64_images: nil, tags: nil, use_main_content_only: nil, zdr: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::ParseHandleParams} for more details.
       #
       #   @param body [Pathname, StringIO, IO, String, ContextDev::FilePart]
       #
       #   @param client [String] Client identifier for usage attribution.
+      #
+      #   @param describe_figures [Boolean] Describe each chart, diagram, map or picture in a PDF in words, so figures are s
       #
       #   @param extension [Symbol, ContextDev::Models::ParseHandleParams::Extension] File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`, `m
       #

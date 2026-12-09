@@ -4,6 +4,7 @@ module ContextDev
       def handle: (
         body: ContextDev::Internal::file_input,
         ?client: String,
+        ?describe_figures: bool,
         ?extension: ContextDev::Models::ParseHandleParams::extension,
         ?force_ocr: bool,
         ?include_images: bool,

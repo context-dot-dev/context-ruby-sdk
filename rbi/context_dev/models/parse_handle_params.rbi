@@ -21,6 +21,16 @@ module ContextDev
       sig { params(client: String).void }
       attr_writer :client
 
+      # Describe each chart, diagram, map or picture in a PDF in words, so figures are
+      # searchable. Each description follows the figure's caption as a
+      # `> **[Figure description]**` quote, and states only what the figure shows, never
+      # values read off it. Adds 1 credit per page with a described figure.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :describe_figures
+
+      sig { params(describe_figures: T::Boolean).void }
+      attr_writer :describe_figures
+
       # File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
       # `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
       # `Content-Type` header is missing or generic.
@@ -117,6 +127,7 @@ module ContextDev
         params(
           body: ContextDev::Internal::FileInput,
           client: String,
+          describe_figures: T::Boolean,
           extension: ContextDev::ParseHandleParams::Extension::OrSymbol,
           force_ocr: T::Boolean,
           include_images: T::Boolean,
@@ -135,6 +146,11 @@ module ContextDev
         body:,
         # Client identifier for usage attribution.
         client: nil,
+        # Describe each chart, diagram, map or picture in a PDF in words, so figures are
+        # searchable. Each description follows the figure's caption as a
+        # `> **[Figure description]**` quote, and states only what the figure shows, never
+        # values read off it. Adds 1 credit per page with a described figure.
+        describe_figures: nil,
         # File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
         # `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
         # `Content-Type` header is missing or generic.
@@ -175,6 +191,7 @@ module ContextDev
           {
             body: ContextDev::Internal::FileInput,
             client: String,
+            describe_figures: T::Boolean,
             extension: ContextDev::ParseHandleParams::Extension::OrSymbol,
             force_ocr: T::Boolean,
             include_images: T::Boolean,
