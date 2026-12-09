@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.39.2](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.39.1...v2.39.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **parse:** ocr pdf pages whose text layer is garbage and add forceOcr ([#3766](https://github.com/context-dot-dev/context-ruby-sdk/issues/3766)) ([f635de9](https://github.com/context-dot-dev/context-ruby-sdk/commit/f635de9d95492bea48177f600684be2849eb0dd0))
+
 ## [2.39.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.39.0...v2.39.1) (2026-12-08)
 
 
