@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.40.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.39.2...v2.40.0) (2026-12-09)
+
+
+### Features
+
+* **parse:** describe pdf charts, diagrams and pictures with a vision model on request ([#3806](https://github.com/context-dot-dev/context-ruby-sdk/issues/3806)) ([fb342f4](https://github.com/context-dot-dev/context-ruby-sdk/commit/fb342f4b0396e6c45eaa1015e385cc5607da033c))
+
 ## [2.39.2](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.39.1...v2.39.2) (2026-12-09)
 
 
