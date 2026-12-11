@@ -201,6 +201,7 @@ module ContextDev
           json_params: ContextDev::WebScrapeParams::JsonParams::OrHash,
           markdown_params: ContextDev::WebScrapeParams::MarkdownParams::OrHash,
           max_age_ms: Integer,
+          network_params: ContextDev::WebScrapeParams::NetworkParams::OrHash,
           parse_params:
             T.any(
               ContextDev::WebScrapeParams::ParseParams::CustomParser::OrHash,
@@ -236,6 +237,9 @@ module ContextDev
         # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
         # Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
         max_age_ms: nil,
+        # URL patterns for the `network` output. Required when `formats.network` is
+        # `true`, and allowed only then.
+        network_params: nil,
         # Custom rules or a prebuilt parser for the `parsed` output. Required when
         # `formats.parse` is `true`, and allowed only then.
         parse_params: nil,

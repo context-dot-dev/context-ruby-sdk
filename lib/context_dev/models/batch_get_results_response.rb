@@ -180,6 +180,13 @@ module ContextDev
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata]
             required :metadata, -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata }
 
+            # @!attribute network
+            #   Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+            #   order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+            #
+            #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network]
+            required :network, -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network }
+
             # @!attribute parsed
             #   Fields extracted by `parseParams`. Custom rules return each field after content
             #   filters, with `null` when nothing matches (`[]` for `list` rules). Prebuilt
@@ -247,7 +254,7 @@ module ContextDev
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::KeyMetadata, nil]
             optional :key_metadata, -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::KeyMetadata }
 
-            # @!method initialize(bytes:, cache_metadata:, highlights:, html:, images:, json:, markdown:, metadata:, parsed:, product:, profile:, request_id:, screenshot:, url:, actions_applied: nil, is_partial: nil, key_metadata: nil)
+            # @!method initialize(bytes:, cache_metadata:, highlights:, html:, images:, json:, markdown:, metadata:, network:, parsed:, product:, profile:, request_id:, screenshot:, url:, actions_applied: nil, is_partial: nil, key_metadata: nil)
             #   Some parameter documentations has been truncated, see
             #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result} for more
             #   details.
@@ -269,6 +276,8 @@ module ContextDev
             #   @param markdown [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown] Page content as Markdown, after content filters.
             #
             #   @param metadata [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata] Page metadata. Fields are omitted when not found.
+            #
+            #   @param network [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network] Responses the page loaded from URLs matching `networkParams.urls`, in arrival or
             #
             #   @param parsed [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed] Fields extracted by `parseParams`. Custom rules return each field after content
             #
@@ -1048,6 +1057,116 @@ module ContextDev
               end
             end
 
+            # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result#network
+            class Network < ContextDev::Internal::Type::BaseModel
+              # @!attribute data
+              #
+              #   @return [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data>, nil]
+              required :data,
+                       -> { ContextDev::Internal::Type::ArrayOf[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data] },
+                       nil?: true
+
+              # @!attribute requested
+              #   Whether you requested this output in `formats`.
+              #
+              #   @return [Boolean]
+              required :requested, ContextDev::Internal::Type::Boolean
+
+              # @!attribute success
+              #   `true` when the output succeeded, `false` when it failed, `null` when it was not
+              #   requested.
+              #
+              #   @return [Boolean, nil]
+              required :success, ContextDev::Internal::Type::Boolean, nil?: true
+
+              # @!attribute error_code
+              #   Machine-readable error code. Present only when `success` is `false`.
+              #
+              #   @return [String, nil]
+              optional :error_code, String
+
+              # @!attribute message
+              #   Human-readable explanation of the error and how to resolve it.
+              #
+              #   @return [String, nil]
+              optional :message, String
+
+              # @!method initialize(data:, requested:, success:, error_code: nil, message: nil)
+              #   Some parameter documentations has been truncated, see
+              #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network} for
+              #   more details.
+              #
+              #   Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+              #   order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              #
+              #   @param data [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data>, nil]
+              #
+              #   @param requested [Boolean] Whether you requested this output in `formats`.
+              #
+              #   @param success [Boolean, nil] `true` when the output succeeded, `false` when it failed, `null` when it was not
+              #
+              #   @param error_code [String] Machine-readable error code. Present only when `success` is `false`.
+              #
+              #   @param message [String] Human-readable explanation of the error and how to resolve it.
+
+              class Data < ContextDev::Internal::Type::BaseModel
+                # @!attribute body
+                #   Response body after HTTP decompression, as text or base64 per `encoding`.
+                #
+                #   @return [String]
+                required :body, String
+
+                # @!attribute encoding
+                #   `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                #
+                #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::Encoding]
+                required :encoding,
+                         enum: -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::Encoding }
+
+                # @!attribute status
+                #   HTTP status code.
+                #
+                #   @return [Integer]
+                required :status, Integer
+
+                # @!attribute url
+                #   URL of the request.
+                #
+                #   @return [String]
+                required :url, String
+
+                # @!attribute content_type
+                #   `Content-Type` of the response. Absent when the response has none.
+                #
+                #   @return [String, nil]
+                optional :content_type, String, api_name: :contentType
+
+                # @!method initialize(body:, encoding:, status:, url:, content_type: nil)
+                #   @param body [String] Response body after HTTP decompression, as text or base64 per `encoding`.
+                #
+                #   @param encoding [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::Encoding] `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                #
+                #   @param status [Integer] HTTP status code.
+                #
+                #   @param url [String] URL of the request.
+                #
+                #   @param content_type [String] `Content-Type` of the response. Absent when the response has none.
+
+                # `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                #
+                # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data#encoding
+                module Encoding
+                  extend ContextDev::Internal::Type::Enum
+
+                  UTF8 = :utf8
+                  BASE64 = :base64
+
+                  # @!method self.values
+                  #   @return [Array<Symbol>]
+                end
+              end
+            end
+
             # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result#parsed
             class Parsed < ContextDev::Internal::Type::BaseModel
               # @!attribute data
@@ -1786,6 +1905,13 @@ module ContextDev
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata]
             required :metadata, -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata }
 
+            # @!attribute network
+            #   Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+            #   order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+            #
+            #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network]
+            required :network, -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network }
+
             # @!attribute parsed
             #   Fields extracted by `parseParams`. Custom rules return each field after content
             #   filters, with `null` when nothing matches (`[]` for `list` rules). Prebuilt
@@ -1854,7 +1980,7 @@ module ContextDev
             optional :key_metadata,
                      -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::KeyMetadata }
 
-            # @!method initialize(bytes:, cache_metadata:, highlights:, html:, images:, json:, markdown:, metadata:, parsed:, product:, profile:, request_id:, screenshot:, url:, actions_applied: nil, is_partial: nil, key_metadata: nil)
+            # @!method initialize(bytes:, cache_metadata:, highlights:, html:, images:, json:, markdown:, metadata:, network:, parsed:, product:, profile:, request_id:, screenshot:, url:, actions_applied: nil, is_partial: nil, key_metadata: nil)
             #   Some parameter documentations has been truncated, see
             #   {ContextDev::Models::BatchGetResultsResponse::Data::Error::Result} for more
             #   details.
@@ -1877,6 +2003,8 @@ module ContextDev
             #   @param markdown [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown] Page content as Markdown, after content filters.
             #
             #   @param metadata [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata] Page metadata. Fields are omitted when not found.
+            #
+            #   @param network [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network] Responses the page loaded from URLs matching `networkParams.urls`, in arrival or
             #
             #   @param parsed [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed] Fields extracted by `parseParams`. Custom rules return each field after content
             #
@@ -2653,6 +2781,116 @@ module ContextDev
 
                 # @type [ContextDev::Internal::Type::Converter]
                 StringArray = ContextDev::Internal::Type::ArrayOf[String]
+              end
+            end
+
+            # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result#network
+            class Network < ContextDev::Internal::Type::BaseModel
+              # @!attribute data
+              #
+              #   @return [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data>, nil]
+              required :data,
+                       -> { ContextDev::Internal::Type::ArrayOf[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data] },
+                       nil?: true
+
+              # @!attribute requested
+              #   Whether you requested this output in `formats`.
+              #
+              #   @return [Boolean]
+              required :requested, ContextDev::Internal::Type::Boolean
+
+              # @!attribute success
+              #   `true` when the output succeeded, `false` when it failed, `null` when it was not
+              #   requested.
+              #
+              #   @return [Boolean, nil]
+              required :success, ContextDev::Internal::Type::Boolean, nil?: true
+
+              # @!attribute error_code
+              #   Machine-readable error code. Present only when `success` is `false`.
+              #
+              #   @return [String, nil]
+              optional :error_code, String
+
+              # @!attribute message
+              #   Human-readable explanation of the error and how to resolve it.
+              #
+              #   @return [String, nil]
+              optional :message, String
+
+              # @!method initialize(data:, requested:, success:, error_code: nil, message: nil)
+              #   Some parameter documentations has been truncated, see
+              #   {ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network} for
+              #   more details.
+              #
+              #   Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+              #   order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              #
+              #   @param data [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data>, nil]
+              #
+              #   @param requested [Boolean] Whether you requested this output in `formats`.
+              #
+              #   @param success [Boolean, nil] `true` when the output succeeded, `false` when it failed, `null` when it was not
+              #
+              #   @param error_code [String] Machine-readable error code. Present only when `success` is `false`.
+              #
+              #   @param message [String] Human-readable explanation of the error and how to resolve it.
+
+              class Data < ContextDev::Internal::Type::BaseModel
+                # @!attribute body
+                #   Response body after HTTP decompression, as text or base64 per `encoding`.
+                #
+                #   @return [String]
+                required :body, String
+
+                # @!attribute encoding
+                #   `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                #
+                #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::Encoding]
+                required :encoding,
+                         enum: -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::Encoding }
+
+                # @!attribute status
+                #   HTTP status code.
+                #
+                #   @return [Integer]
+                required :status, Integer
+
+                # @!attribute url
+                #   URL of the request.
+                #
+                #   @return [String]
+                required :url, String
+
+                # @!attribute content_type
+                #   `Content-Type` of the response. Absent when the response has none.
+                #
+                #   @return [String, nil]
+                optional :content_type, String, api_name: :contentType
+
+                # @!method initialize(body:, encoding:, status:, url:, content_type: nil)
+                #   @param body [String] Response body after HTTP decompression, as text or base64 per `encoding`.
+                #
+                #   @param encoding [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::Encoding] `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                #
+                #   @param status [Integer] HTTP status code.
+                #
+                #   @param url [String] URL of the request.
+                #
+                #   @param content_type [String] `Content-Type` of the response. Absent when the response has none.
+
+                # `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                #
+                # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data#encoding
+                module Encoding
+                  extend ContextDev::Internal::Type::Enum
+
+                  UTF8 = :utf8
+                  BASE64 = :base64
+
+                  # @!method self.values
+                  #   @return [Array<Symbol>]
+                end
               end
             end
 

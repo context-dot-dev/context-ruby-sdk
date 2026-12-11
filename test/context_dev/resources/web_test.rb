@@ -108,6 +108,7 @@ class ContextDev::Test::Resources::WebTest < ContextDev::Test::ResourceTest
         json: ContextDev::Models::WebScrapeResponse::Json,
         markdown: ContextDev::Models::WebScrapeResponse::Markdown,
         metadata: ContextDev::Models::WebScrapeResponse::Metadata,
+        network: ContextDev::Models::WebScrapeResponse::Network,
         parsed: ContextDev::Models::WebScrapeResponse::Parsed,
         product: ContextDev::Models::WebScrapeResponse::Product,
         profile: ContextDev::Models::WebScrapeResponse::Profile | nil,

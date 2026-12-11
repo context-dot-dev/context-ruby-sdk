@@ -311,6 +311,25 @@ module ContextDev
               sig { params(max_age_ms: Integer).void }
               attr_writer :max_age_ms
 
+              # URL patterns for the `network` output. Required when `formats.network` is
+              # `true`, and allowed only then.
+              sig do
+                returns(
+                  T.nilable(
+                    ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams
+                  )
+                )
+              end
+              attr_reader :network_params
+
+              sig do
+                params(
+                  network_params:
+                    ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams::OrHash
+                ).void
+              end
+              attr_writer :network_params
+
               # Custom rules or a prebuilt parser for the `parsed` output. Required when
               # `formats.parse` is `true`, and allowed only then.
               sig do
@@ -455,6 +474,8 @@ module ContextDev
                   markdown_params:
                     ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams::OrHash,
                   max_age_ms: Integer,
+                  network_params:
+                    ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams::OrHash,
                   parse_params:
                     T.any(
                       ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::CustomParser::OrHash,
@@ -491,6 +512,9 @@ module ContextDev
                 # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
                 # Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
                 max_age_ms: nil,
+                # URL patterns for the `network` output. Required when `formats.network` is
+                # `true`, and allowed only then.
+                network_params: nil,
                 # Custom rules or a prebuilt parser for the `parsed` output. Required when
                 # `formats.parse` is `true`, and allowed only then.
                 parse_params: nil,
@@ -530,6 +554,8 @@ module ContextDev
                     markdown_params:
                       ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams,
                     max_age_ms: Integer,
+                    network_params:
+                      ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams,
                     parse_params:
                       T.any(
                         ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::CustomParser,
@@ -604,6 +630,16 @@ module ContextDev
                 sig { params(markdown: T::Boolean).void }
                 attr_writer :markdown
 
+                # Return the responses from URLs matching `networkParams.urls` that finished
+                # loading before the page was captured, such as the JSON behind prices. Raise
+                # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+                # the cache.
+                sig { returns(T.nilable(T::Boolean)) }
+                attr_reader :network
+
+                sig { params(network: T::Boolean).void }
+                attr_writer :network
+
                 # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
                 sig { returns(T.nilable(T::Boolean)) }
                 attr_reader :parse
@@ -634,6 +670,7 @@ module ContextDev
                     images: T::Boolean,
                     json: T::Boolean,
                     markdown: T::Boolean,
+                    network: T::Boolean,
                     parse: T::Boolean,
                     product: T::Boolean,
                     screenshot: T::Boolean
@@ -653,6 +690,11 @@ module ContextDev
                   json: nil,
                   # Return the page content, or a video transcript, as Markdown.
                   markdown: nil,
+                  # Return the responses from URLs matching `networkParams.urls` that finished
+                  # loading before the page was captured, such as the JSON behind prices. Raise
+                  # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+                  # the cache.
+                  network: nil,
                   # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
                   parse: nil,
                   # Return product details such as name, price, and availability.
@@ -671,6 +713,7 @@ module ContextDev
                       images: T::Boolean,
                       json: T::Boolean,
                       markdown: T::Boolean,
+                      network: T::Boolean,
                       parse: T::Boolean,
                       product: T::Boolean,
                       screenshot: T::Boolean
@@ -1172,6 +1215,33 @@ module ContextDev
                   end
                   def self.values
                   end
+                end
+              end
+
+              class NetworkParams < ContextDev::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams,
+                      ContextDev::Internal::AnyHash
+                    )
+                  end
+
+                # Full-URL patterns where `*` matches any characters.
+                sig { returns(T::Array[String]) }
+                attr_accessor :urls
+
+                # URL patterns for the `network` output. Required when `formats.network` is
+                # `true`, and allowed only then.
+                sig { params(urls: T::Array[String]).returns(T.attached_class) }
+                def self.new(
+                  # Full-URL patterns where `*` matches any characters.
+                  urls:
+                )
+                end
+
+                sig { override.returns({ urls: T::Array[String] }) }
+                def to_hash
                 end
               end
 
@@ -7222,6 +7292,25 @@ module ContextDev
               sig { params(max_age_ms: Integer).void }
               attr_writer :max_age_ms
 
+              # URL patterns for the `network` output. Required when `formats.network` is
+              # `true`, and allowed only then.
+              sig do
+                returns(
+                  T.nilable(
+                    ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams
+                  )
+                )
+              end
+              attr_reader :network_params
+
+              sig do
+                params(
+                  network_params:
+                    ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams::OrHash
+                ).void
+              end
+              attr_writer :network_params
+
               # Custom rules or a prebuilt parser for the `parsed` output. Required when
               # `formats.parse` is `true`, and allowed only then.
               sig do
@@ -7367,6 +7456,8 @@ module ContextDev
                   markdown_params:
                     ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams::OrHash,
                   max_age_ms: Integer,
+                  network_params:
+                    ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams::OrHash,
                   parse_params:
                     T.any(
                       ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::CustomParser::OrHash,
@@ -7403,6 +7494,9 @@ module ContextDev
                 # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
                 # Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
                 max_age_ms: nil,
+                # URL patterns for the `network` output. Required when `formats.network` is
+                # `true`, and allowed only then.
+                network_params: nil,
                 # Custom rules or a prebuilt parser for the `parsed` output. Required when
                 # `formats.parse` is `true`, and allowed only then.
                 parse_params: nil,
@@ -7443,6 +7537,8 @@ module ContextDev
                     markdown_params:
                       ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams,
                     max_age_ms: Integer,
+                    network_params:
+                      ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams,
                     parse_params:
                       T.any(
                         ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::CustomParser,
@@ -7517,6 +7613,16 @@ module ContextDev
                 sig { params(markdown: T::Boolean).void }
                 attr_writer :markdown
 
+                # Return the responses from URLs matching `networkParams.urls` that finished
+                # loading before the page was captured, such as the JSON behind prices. Raise
+                # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+                # the cache.
+                sig { returns(T.nilable(T::Boolean)) }
+                attr_reader :network
+
+                sig { params(network: T::Boolean).void }
+                attr_writer :network
+
                 # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
                 sig { returns(T.nilable(T::Boolean)) }
                 attr_reader :parse
@@ -7547,6 +7653,7 @@ module ContextDev
                     images: T::Boolean,
                     json: T::Boolean,
                     markdown: T::Boolean,
+                    network: T::Boolean,
                     parse: T::Boolean,
                     product: T::Boolean,
                     screenshot: T::Boolean
@@ -7566,6 +7673,11 @@ module ContextDev
                   json: nil,
                   # Return the page content, or a video transcript, as Markdown.
                   markdown: nil,
+                  # Return the responses from URLs matching `networkParams.urls` that finished
+                  # loading before the page was captured, such as the JSON behind prices. Raise
+                  # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+                  # the cache.
+                  network: nil,
                   # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
                   parse: nil,
                   # Return product details such as name, price, and availability.
@@ -7584,6 +7696,7 @@ module ContextDev
                       images: T::Boolean,
                       json: T::Boolean,
                       markdown: T::Boolean,
+                      network: T::Boolean,
                       parse: T::Boolean,
                       product: T::Boolean,
                       screenshot: T::Boolean
@@ -9485,6 +9598,33 @@ module ContextDev
                   end
                   def self.values
                   end
+                end
+              end
+
+              class NetworkParams < ContextDev::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams,
+                      ContextDev::Internal::AnyHash
+                    )
+                  end
+
+                # Full-URL patterns where `*` matches any characters.
+                sig { returns(T::Array[String]) }
+                attr_accessor :urls
+
+                # URL patterns for the `network` output. Required when `formats.network` is
+                # `true`, and allowed only then.
+                sig { params(urls: T::Array[String]).returns(T.attached_class) }
+                def self.new(
+                  # Full-URL patterns where `*` matches any characters.
+                  urls:
+                )
+                end
+
+                sig { override.returns({ urls: T::Array[String] }) }
+                def to_hash
                 end
               end
 

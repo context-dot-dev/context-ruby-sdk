@@ -115,6 +115,7 @@ module ContextDev
               json: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Json,
               markdown: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown,
               metadata: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata,
+              network: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network,
               parsed: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed,
               product: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Product,
               profile: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Profile?,
@@ -142,6 +143,8 @@ module ContextDev
             attr_accessor markdown: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown
 
             attr_accessor metadata: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata
+
+            attr_accessor network: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network
 
             attr_accessor parsed: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed
 
@@ -182,6 +185,7 @@ module ContextDev
               json: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Json,
               markdown: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown,
               metadata: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata,
+              network: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network,
               parsed: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed,
               product: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Product,
               profile: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Profile?,
@@ -202,6 +206,7 @@ module ContextDev
               json: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Json,
               markdown: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown,
               metadata: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata,
+              network: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network,
               parsed: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed,
               product: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Product,
               profile: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Profile?,
@@ -846,6 +851,97 @@ module ContextDev
               end
             end
 
+            type network =
+              {
+                data: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data]?,
+                requested: bool,
+                success: bool?,
+                error_code: String,
+                message: String
+              }
+
+            class Network < ContextDev::Internal::Type::BaseModel
+              attr_accessor data: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data]?
+
+              attr_accessor requested: bool
+
+              attr_accessor success: bool?
+
+              attr_reader error_code: String?
+
+              def error_code=: (String) -> String
+
+              attr_reader message: String?
+
+              def message=: (String) -> String
+
+              def initialize: (
+                data: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data]?,
+                requested: bool,
+                success: bool?,
+                ?error_code: String,
+                ?message: String
+              ) -> void
+
+              def to_hash: -> {
+                data: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data]?,
+                requested: bool,
+                success: bool?,
+                error_code: String,
+                message: String
+              }
+
+              type data =
+                {
+                  body: String,
+                  encoding: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::encoding,
+                  status: Integer,
+                  url: String,
+                  content_type: String
+                }
+
+              class Data < ContextDev::Internal::Type::BaseModel
+                attr_accessor body: String
+
+                attr_accessor encoding: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::encoding
+
+                attr_accessor status: Integer
+
+                attr_accessor url: String
+
+                attr_reader content_type: String?
+
+                def content_type=: (String) -> String
+
+                def initialize: (
+                  body: String,
+                  encoding: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::encoding,
+                  status: Integer,
+                  url: String,
+                  ?content_type: String
+                ) -> void
+
+                def to_hash: -> {
+                  body: String,
+                  encoding: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::encoding,
+                  status: Integer,
+                  url: String,
+                  content_type: String
+                }
+
+                type encoding = :utf8 | :base64
+
+                module Encoding
+                  extend ContextDev::Internal::Type::Enum
+
+                  UTF8: :utf8
+                  BASE64: :base64
+
+                  def self?.values: -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::encoding]
+                end
+              end
+            end
+
             type parsed =
               {
                 data: ::Hash[Symbol, top]?,
@@ -1434,6 +1530,7 @@ module ContextDev
               json: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Json,
               markdown: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown,
               metadata: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata,
+              network: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network,
               parsed: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed,
               product: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Product,
               profile: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Profile?,
@@ -1461,6 +1558,8 @@ module ContextDev
             attr_accessor markdown: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown
 
             attr_accessor metadata: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata
+
+            attr_accessor network: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network
 
             attr_accessor parsed: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed
 
@@ -1501,6 +1600,7 @@ module ContextDev
               json: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Json,
               markdown: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown,
               metadata: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata,
+              network: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network,
               parsed: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed,
               product: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Product,
               profile: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Profile?,
@@ -1521,6 +1621,7 @@ module ContextDev
               json: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Json,
               markdown: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown,
               metadata: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata,
+              network: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network,
               parsed: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed,
               product: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Product,
               profile: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Profile?,
@@ -2162,6 +2263,97 @@ module ContextDev
                 def self?.variants: -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata::twitter]
 
                 StringArray: ContextDev::Internal::Type::Converter
+              end
+            end
+
+            type network =
+              {
+                data: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data]?,
+                requested: bool,
+                success: bool?,
+                error_code: String,
+                message: String
+              }
+
+            class Network < ContextDev::Internal::Type::BaseModel
+              attr_accessor data: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data]?
+
+              attr_accessor requested: bool
+
+              attr_accessor success: bool?
+
+              attr_reader error_code: String?
+
+              def error_code=: (String) -> String
+
+              attr_reader message: String?
+
+              def message=: (String) -> String
+
+              def initialize: (
+                data: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data]?,
+                requested: bool,
+                success: bool?,
+                ?error_code: String,
+                ?message: String
+              ) -> void
+
+              def to_hash: -> {
+                data: ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data]?,
+                requested: bool,
+                success: bool?,
+                error_code: String,
+                message: String
+              }
+
+              type data =
+                {
+                  body: String,
+                  encoding: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::encoding,
+                  status: Integer,
+                  url: String,
+                  content_type: String
+                }
+
+              class Data < ContextDev::Internal::Type::BaseModel
+                attr_accessor body: String
+
+                attr_accessor encoding: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::encoding
+
+                attr_accessor status: Integer
+
+                attr_accessor url: String
+
+                attr_reader content_type: String?
+
+                def content_type=: (String) -> String
+
+                def initialize: (
+                  body: String,
+                  encoding: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::encoding,
+                  status: Integer,
+                  url: String,
+                  ?content_type: String
+                ) -> void
+
+                def to_hash: -> {
+                  body: String,
+                  encoding: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::encoding,
+                  status: Integer,
+                  url: String,
+                  content_type: String
+                }
+
+                type encoding = :utf8 | :base64
+
+                module Encoding
+                  extend ContextDev::Internal::Type::Enum
+
+                  UTF8: :utf8
+                  BASE64: :base64
+
+                  def self?.values: -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::encoding]
+                end
               end
             end
 

@@ -377,6 +377,23 @@ module ContextDev
             end
             attr_writer :metadata
 
+            # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+            # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+            sig do
+              returns(
+                ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network
+              )
+            end
+            attr_reader :network
+
+            sig do
+              params(
+                network:
+                  ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::OrHash
+              ).void
+            end
+            attr_writer :network
+
             # Fields extracted by `parseParams`. Custom rules return each field after content
             # filters, with `null` when nothing matches (`[]` for `list` rules). Prebuilt
             # parsers return the record or lists described under `parseParams.parser`.
@@ -537,6 +554,8 @@ module ContextDev
                   ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::OrHash,
                 metadata:
                   ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata::OrHash,
+                network:
+                  ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::OrHash,
                 parsed:
                   ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::OrHash,
                 product:
@@ -577,6 +596,9 @@ module ContextDev
               markdown:,
               # Page metadata. Fields are omitted when not found.
               metadata:,
+              # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+              # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              network:,
               # Fields extracted by `parseParams`. Custom rules return each field after content
               # filters, with `null` when nothing matches (`[]` for `list` rules). Prebuilt
               # parsers return the record or lists described under `parseParams.parser`.
@@ -624,6 +646,8 @@ module ContextDev
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown,
                   metadata:
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata,
+                  network:
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network,
                   parsed:
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed,
                   product:
@@ -2074,6 +2098,210 @@ module ContextDev
               end
             end
 
+            class Network < ContextDev::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network,
+                    ContextDev::Internal::AnyHash
+                  )
+                end
+
+              sig do
+                returns(
+                  T.nilable(
+                    T::Array[
+                      ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data
+                    ]
+                  )
+                )
+              end
+              attr_accessor :data
+
+              # Whether you requested this output in `formats`.
+              sig { returns(T::Boolean) }
+              attr_accessor :requested
+
+              # `true` when the output succeeded, `false` when it failed, `null` when it was not
+              # requested.
+              sig { returns(T.nilable(T::Boolean)) }
+              attr_accessor :success
+
+              # Machine-readable error code. Present only when `success` is `false`.
+              sig { returns(T.nilable(String)) }
+              attr_reader :error_code
+
+              sig { params(error_code: String).void }
+              attr_writer :error_code
+
+              # Human-readable explanation of the error and how to resolve it.
+              sig { returns(T.nilable(String)) }
+              attr_reader :message
+
+              sig { params(message: String).void }
+              attr_writer :message
+
+              # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+              # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              sig do
+                params(
+                  data:
+                    T.nilable(
+                      T::Array[
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::OrHash
+                      ]
+                    ),
+                  requested: T::Boolean,
+                  success: T.nilable(T::Boolean),
+                  error_code: String,
+                  message: String
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                data:,
+                # Whether you requested this output in `formats`.
+                requested:,
+                # `true` when the output succeeded, `false` when it failed, `null` when it was not
+                # requested.
+                success:,
+                # Machine-readable error code. Present only when `success` is `false`.
+                error_code: nil,
+                # Human-readable explanation of the error and how to resolve it.
+                message: nil
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    data:
+                      T.nilable(
+                        T::Array[
+                          ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data
+                        ]
+                      ),
+                    requested: T::Boolean,
+                    success: T.nilable(T::Boolean),
+                    error_code: String,
+                    message: String
+                  }
+                )
+              end
+              def to_hash
+              end
+
+              class Data < ContextDev::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data,
+                      ContextDev::Internal::AnyHash
+                    )
+                  end
+
+                # Response body after HTTP decompression, as text or base64 per `encoding`.
+                sig { returns(String) }
+                attr_accessor :body
+
+                # `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                sig do
+                  returns(
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::Encoding::TaggedSymbol
+                  )
+                end
+                attr_accessor :encoding
+
+                # HTTP status code.
+                sig { returns(Integer) }
+                attr_accessor :status
+
+                # URL of the request.
+                sig { returns(String) }
+                attr_accessor :url
+
+                # `Content-Type` of the response. Absent when the response has none.
+                sig { returns(T.nilable(String)) }
+                attr_reader :content_type
+
+                sig { params(content_type: String).void }
+                attr_writer :content_type
+
+                sig do
+                  params(
+                    body: String,
+                    encoding:
+                      ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::Encoding::OrSymbol,
+                    status: Integer,
+                    url: String,
+                    content_type: String
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # Response body after HTTP decompression, as text or base64 per `encoding`.
+                  body:,
+                  # `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                  encoding:,
+                  # HTTP status code.
+                  status:,
+                  # URL of the request.
+                  url:,
+                  # `Content-Type` of the response. Absent when the response has none.
+                  content_type: nil
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      body: String,
+                      encoding:
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::Encoding::TaggedSymbol,
+                      status: Integer,
+                      url: String,
+                      content_type: String
+                    }
+                  )
+                end
+                def to_hash
+                end
+
+                # `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                module Encoding
+                  extend ContextDev::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::Encoding
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  UTF8 =
+                    T.let(
+                      :utf8,
+                      ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::Encoding::TaggedSymbol
+                    )
+                  BASE64 =
+                    T.let(
+                      :base64,
+                      ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::Encoding::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data::Encoding::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
+                end
+              end
+            end
+
             class Parsed < ContextDev::Internal::Type::BaseModel
               OrHash =
                 T.type_alias do
@@ -3476,6 +3704,23 @@ module ContextDev
             end
             attr_writer :metadata
 
+            # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+            # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+            sig do
+              returns(
+                ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network
+              )
+            end
+            attr_reader :network
+
+            sig do
+              params(
+                network:
+                  ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::OrHash
+              ).void
+            end
+            attr_writer :network
+
             # Fields extracted by `parseParams`. Custom rules return each field after content
             # filters, with `null` when nothing matches (`[]` for `list` rules). Prebuilt
             # parsers return the record or lists described under `parseParams.parser`.
@@ -3637,6 +3882,8 @@ module ContextDev
                   ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::OrHash,
                 metadata:
                   ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata::OrHash,
+                network:
+                  ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::OrHash,
                 parsed:
                   ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::OrHash,
                 product:
@@ -3677,6 +3924,9 @@ module ContextDev
               markdown:,
               # Page metadata. Fields are omitted when not found.
               metadata:,
+              # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+              # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              network:,
               # Fields extracted by `parseParams`. Custom rules return each field after content
               # filters, with `null` when nothing matches (`[]` for `list` rules). Prebuilt
               # parsers return the record or lists described under `parseParams.parser`.
@@ -3724,6 +3974,8 @@ module ContextDev
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown,
                   metadata:
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata,
+                  network:
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network,
                   parsed:
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed,
                   product:
@@ -5171,6 +5423,210 @@ module ContextDev
                     ContextDev::Internal::Type::ArrayOf[String],
                     ContextDev::Internal::Type::Converter
                   )
+              end
+            end
+
+            class Network < ContextDev::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network,
+                    ContextDev::Internal::AnyHash
+                  )
+                end
+
+              sig do
+                returns(
+                  T.nilable(
+                    T::Array[
+                      ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data
+                    ]
+                  )
+                )
+              end
+              attr_accessor :data
+
+              # Whether you requested this output in `formats`.
+              sig { returns(T::Boolean) }
+              attr_accessor :requested
+
+              # `true` when the output succeeded, `false` when it failed, `null` when it was not
+              # requested.
+              sig { returns(T.nilable(T::Boolean)) }
+              attr_accessor :success
+
+              # Machine-readable error code. Present only when `success` is `false`.
+              sig { returns(T.nilable(String)) }
+              attr_reader :error_code
+
+              sig { params(error_code: String).void }
+              attr_writer :error_code
+
+              # Human-readable explanation of the error and how to resolve it.
+              sig { returns(T.nilable(String)) }
+              attr_reader :message
+
+              sig { params(message: String).void }
+              attr_writer :message
+
+              # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
+              # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              sig do
+                params(
+                  data:
+                    T.nilable(
+                      T::Array[
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::OrHash
+                      ]
+                    ),
+                  requested: T::Boolean,
+                  success: T.nilable(T::Boolean),
+                  error_code: String,
+                  message: String
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                data:,
+                # Whether you requested this output in `formats`.
+                requested:,
+                # `true` when the output succeeded, `false` when it failed, `null` when it was not
+                # requested.
+                success:,
+                # Machine-readable error code. Present only when `success` is `false`.
+                error_code: nil,
+                # Human-readable explanation of the error and how to resolve it.
+                message: nil
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    data:
+                      T.nilable(
+                        T::Array[
+                          ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data
+                        ]
+                      ),
+                    requested: T::Boolean,
+                    success: T.nilable(T::Boolean),
+                    error_code: String,
+                    message: String
+                  }
+                )
+              end
+              def to_hash
+              end
+
+              class Data < ContextDev::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data,
+                      ContextDev::Internal::AnyHash
+                    )
+                  end
+
+                # Response body after HTTP decompression, as text or base64 per `encoding`.
+                sig { returns(String) }
+                attr_accessor :body
+
+                # `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                sig do
+                  returns(
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::Encoding::TaggedSymbol
+                  )
+                end
+                attr_accessor :encoding
+
+                # HTTP status code.
+                sig { returns(Integer) }
+                attr_accessor :status
+
+                # URL of the request.
+                sig { returns(String) }
+                attr_accessor :url
+
+                # `Content-Type` of the response. Absent when the response has none.
+                sig { returns(T.nilable(String)) }
+                attr_reader :content_type
+
+                sig { params(content_type: String).void }
+                attr_writer :content_type
+
+                sig do
+                  params(
+                    body: String,
+                    encoding:
+                      ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::Encoding::OrSymbol,
+                    status: Integer,
+                    url: String,
+                    content_type: String
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # Response body after HTTP decompression, as text or base64 per `encoding`.
+                  body:,
+                  # `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                  encoding:,
+                  # HTTP status code.
+                  status:,
+                  # URL of the request.
+                  url:,
+                  # `Content-Type` of the response. Absent when the response has none.
+                  content_type: nil
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      body: String,
+                      encoding:
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::Encoding::TaggedSymbol,
+                      status: Integer,
+                      url: String,
+                      content_type: String
+                    }
+                  )
+                end
+                def to_hash
+                end
+
+                # `utf8` for text, JSON, XML, and HTML bodies; `base64` for others.
+                module Encoding
+                  extend ContextDev::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::Encoding
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  UTF8 =
+                    T.let(
+                      :utf8,
+                      ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::Encoding::TaggedSymbol
+                    )
+                  BASE64 =
+                    T.let(
+                      :base64,
+                      ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::Encoding::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data::Encoding::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
+                end
               end
             end
 

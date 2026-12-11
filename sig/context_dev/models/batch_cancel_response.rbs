@@ -98,6 +98,7 @@ module ContextDev
           images: bool,
           json: bool,
           markdown: bool,
+          network: bool,
           parse: bool,
           product: bool,
           screenshot: bool
@@ -128,6 +129,10 @@ module ContextDev
 
         def markdown=: (bool) -> bool
 
+        attr_reader network: bool?
+
+        def network=: (bool) -> bool
+
         attr_reader parse: bool?
 
         def parse=: (bool) -> bool
@@ -147,6 +152,7 @@ module ContextDev
           ?images: bool,
           ?json: bool,
           ?markdown: bool,
+          ?network: bool,
           ?parse: bool,
           ?product: bool,
           ?screenshot: bool
@@ -159,6 +165,7 @@ module ContextDev
           images: bool,
           json: bool,
           markdown: bool,
+          network: bool,
           parse: bool,
           product: bool,
           screenshot: bool

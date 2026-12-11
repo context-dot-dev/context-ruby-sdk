@@ -168,6 +168,17 @@ module ContextDev
               #   @return [Integer, nil]
               optional :max_age_ms, Integer, api_name: :maxAgeMs
 
+              # @!attribute network_params
+              #   URL patterns for the `network` output. Required when `formats.network` is
+              #   `true`, and allowed only then.
+              #
+              #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams, nil]
+              optional :network_params,
+                       -> {
+                         ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams
+                       },
+                       api_name: :networkParams
+
               # @!attribute parse_params
               #   Custom rules or a prebuilt parser for the `parsed` output. Required when
               #   `formats.parse` is `true`, and allowed only then.
@@ -235,7 +246,7 @@ module ContextDev
               optional :zdr,
                        enum: -> { ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Zdr }
 
-              # @!method initialize(formats:, urls:, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, parse_params: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil)
+              # @!method initialize(formats:, urls:, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil)
               #   Some parameter documentations has been truncated, see
               #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData}
               #   for more details.
@@ -256,6 +267,8 @@ module ContextDev
               #   @param markdown_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams] Options for the `markdown` output. Requires `formats.markdown: true`.
               #
               #   @param max_age_ms [Integer] Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defau
+              #
+              #   @param network_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams] URL patterns for the `network` output. Required when `formats.network` is `true`
               #
               #   @param parse_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::CustomParser, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser] Custom rules or a prebuilt parser for the `parsed` output. Required when `format
               #
@@ -310,6 +323,15 @@ module ContextDev
                 #   @return [Boolean, nil]
                 optional :markdown, ContextDev::Internal::Type::Boolean
 
+                # @!attribute network
+                #   Return the responses from URLs matching `networkParams.urls` that finished
+                #   loading before the page was captured, such as the JSON behind prices. Raise
+                #   `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+                #   the cache.
+                #
+                #   @return [Boolean, nil]
+                optional :network, ContextDev::Internal::Type::Boolean
+
                 # @!attribute parse
                 #   Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
                 #
@@ -328,7 +350,7 @@ module ContextDev
                 #   @return [Boolean, nil]
                 optional :screenshot, ContextDev::Internal::Type::Boolean
 
-                # @!method initialize(bytes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, parse: nil, product: nil, screenshot: nil)
+                # @!method initialize(bytes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, network: nil, parse: nil, product: nil, screenshot: nil)
                 #   Some parameter documentations has been truncated, see
                 #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Formats}
                 #   for more details.
@@ -346,6 +368,8 @@ module ContextDev
                 #   @param json [Boolean] Return an object matching `jsonParams.schema`, extracted from the page text and
                 #
                 #   @param markdown [Boolean] Return the page content, or a video transcript, as Markdown.
+                #
+                #   @param network [Boolean] Return the responses from URLs matching `networkParams.urls` that finished loadi
                 #
                 #   @param parse [Boolean] Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
                 #
@@ -569,6 +593,21 @@ module ContextDev
                   # @!method self.values
                   #   @return [Array<Symbol>]
                 end
+              end
+
+              # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#network_params
+              class NetworkParams < ContextDev::Internal::Type::BaseModel
+                # @!attribute urls
+                #   Full-URL patterns where `*` matches any characters.
+                #
+                #   @return [Array<String>]
+                required :urls, ContextDev::Internal::Type::ArrayOf[String]
+
+                # @!method initialize(urls:)
+                #   URL patterns for the `network` output. Required when `formats.network` is
+                #   `true`, and allowed only then.
+                #
+                #   @param urls [Array<String>] Full-URL patterns where `*` matches any characters.
               end
 
               # Custom rules or a prebuilt parser for the `parsed` output. Required when
@@ -3001,6 +3040,17 @@ module ContextDev
               #   @return [Integer, nil]
               optional :max_age_ms, Integer, api_name: :maxAgeMs
 
+              # @!attribute network_params
+              #   URL patterns for the `network` output. Required when `formats.network` is
+              #   `true`, and allowed only then.
+              #
+              #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams, nil]
+              optional :network_params,
+                       -> {
+                         ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams
+                       },
+                       api_name: :networkParams
+
               # @!attribute parse_params
               #   Custom rules or a prebuilt parser for the `parsed` output. Required when
               #   `formats.parse` is `true`, and allowed only then.
@@ -3067,7 +3117,7 @@ module ContextDev
               #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Zdr, nil]
               optional :zdr, enum: -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Zdr }
 
-              # @!method initialize(formats:, source:, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, parse_params: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil)
+              # @!method initialize(formats:, source:, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil)
               #   Some parameter documentations has been truncated, see
               #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData}
               #   for more details.
@@ -3088,6 +3138,8 @@ module ContextDev
               #   @param markdown_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams] Options for the `markdown` output. Requires `formats.markdown: true`.
               #
               #   @param max_age_ms [Integer] Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defau
+              #
+              #   @param network_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams] URL patterns for the `network` output. Required when `formats.network` is `true`
               #
               #   @param parse_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::CustomParser, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser] Custom rules or a prebuilt parser for the `parsed` output. Required when `format
               #
@@ -3142,6 +3194,15 @@ module ContextDev
                 #   @return [Boolean, nil]
                 optional :markdown, ContextDev::Internal::Type::Boolean
 
+                # @!attribute network
+                #   Return the responses from URLs matching `networkParams.urls` that finished
+                #   loading before the page was captured, such as the JSON behind prices. Raise
+                #   `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+                #   the cache.
+                #
+                #   @return [Boolean, nil]
+                optional :network, ContextDev::Internal::Type::Boolean
+
                 # @!attribute parse
                 #   Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
                 #
@@ -3160,7 +3221,7 @@ module ContextDev
                 #   @return [Boolean, nil]
                 optional :screenshot, ContextDev::Internal::Type::Boolean
 
-                # @!method initialize(bytes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, parse: nil, product: nil, screenshot: nil)
+                # @!method initialize(bytes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, network: nil, parse: nil, product: nil, screenshot: nil)
                 #   Some parameter documentations has been truncated, see
                 #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Formats}
                 #   for more details.
@@ -3178,6 +3239,8 @@ module ContextDev
                 #   @param json [Boolean] Return an object matching `jsonParams.schema`, extracted from the page text and
                 #
                 #   @param markdown [Boolean] Return the page content, or a video transcript, as Markdown.
+                #
+                #   @param network [Boolean] Return the responses from URLs matching `networkParams.urls` that finished loadi
                 #
                 #   @param parse [Boolean] Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
                 #
@@ -3995,6 +4058,21 @@ module ContextDev
                   # @!method self.values
                   #   @return [Array<Symbol>]
                 end
+              end
+
+              # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#network_params
+              class NetworkParams < ContextDev::Internal::Type::BaseModel
+                # @!attribute urls
+                #   Full-URL patterns where `*` matches any characters.
+                #
+                #   @return [Array<String>]
+                required :urls, ContextDev::Internal::Type::ArrayOf[String]
+
+                # @!method initialize(urls:)
+                #   URL patterns for the `network` output. Required when `formats.network` is
+                #   `true`, and allowed only then.
+                #
+                #   @param urls [Array<String>] Full-URL patterns where `*` matches any characters.
               end
 
               # Custom rules or a prebuilt parser for the `parsed` output. Required when

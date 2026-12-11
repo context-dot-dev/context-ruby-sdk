@@ -59,6 +59,7 @@ module ContextDev
         ?json_params: ContextDev::WebScrapeParams::JsonParams,
         ?markdown_params: ContextDev::WebScrapeParams::MarkdownParams,
         ?max_age_ms: Integer,
+        ?network_params: ContextDev::WebScrapeParams::NetworkParams,
         ?parse_params: ContextDev::Models::WebScrapeParams::parse_params,
         ?policies: ::Array[String],
         ?product_params: ContextDev::WebScrapeParams::ProductParams,

@@ -10,6 +10,7 @@ module ContextDev
         json: ContextDev::Models::WebScrapeResponse::Json,
         markdown: ContextDev::Models::WebScrapeResponse::Markdown,
         metadata: ContextDev::Models::WebScrapeResponse::Metadata,
+        network: ContextDev::Models::WebScrapeResponse::Network,
         parsed: ContextDev::Models::WebScrapeResponse::Parsed,
         product: ContextDev::Models::WebScrapeResponse::Product,
         profile: ContextDev::Models::WebScrapeResponse::Profile?,
@@ -37,6 +38,8 @@ module ContextDev
       attr_accessor markdown: ContextDev::Models::WebScrapeResponse::Markdown
 
       attr_accessor metadata: ContextDev::Models::WebScrapeResponse::Metadata
+
+      attr_accessor network: ContextDev::Models::WebScrapeResponse::Network
 
       attr_accessor parsed: ContextDev::Models::WebScrapeResponse::Parsed
 
@@ -77,6 +80,7 @@ module ContextDev
         json: ContextDev::Models::WebScrapeResponse::Json,
         markdown: ContextDev::Models::WebScrapeResponse::Markdown,
         metadata: ContextDev::Models::WebScrapeResponse::Metadata,
+        network: ContextDev::Models::WebScrapeResponse::Network,
         parsed: ContextDev::Models::WebScrapeResponse::Parsed,
         product: ContextDev::Models::WebScrapeResponse::Product,
         profile: ContextDev::Models::WebScrapeResponse::Profile?,
@@ -97,6 +101,7 @@ module ContextDev
         json: ContextDev::Models::WebScrapeResponse::Json,
         markdown: ContextDev::Models::WebScrapeResponse::Markdown,
         metadata: ContextDev::Models::WebScrapeResponse::Metadata,
+        network: ContextDev::Models::WebScrapeResponse::Network,
         parsed: ContextDev::Models::WebScrapeResponse::Parsed,
         product: ContextDev::Models::WebScrapeResponse::Product,
         profile: ContextDev::Models::WebScrapeResponse::Profile?,
@@ -738,6 +743,97 @@ module ContextDev
           def self?.variants: -> ::Array[ContextDev::Models::WebScrapeResponse::Metadata::twitter]
 
           StringArray: ContextDev::Internal::Type::Converter
+        end
+      end
+
+      type network =
+        {
+          data: ::Array[ContextDev::Models::WebScrapeResponse::Network::Data]?,
+          requested: bool,
+          success: bool?,
+          error_code: String,
+          message: String
+        }
+
+      class Network < ContextDev::Internal::Type::BaseModel
+        attr_accessor data: ::Array[ContextDev::Models::WebScrapeResponse::Network::Data]?
+
+        attr_accessor requested: bool
+
+        attr_accessor success: bool?
+
+        attr_reader error_code: String?
+
+        def error_code=: (String) -> String
+
+        attr_reader message: String?
+
+        def message=: (String) -> String
+
+        def initialize: (
+          data: ::Array[ContextDev::Models::WebScrapeResponse::Network::Data]?,
+          requested: bool,
+          success: bool?,
+          ?error_code: String,
+          ?message: String
+        ) -> void
+
+        def to_hash: -> {
+          data: ::Array[ContextDev::Models::WebScrapeResponse::Network::Data]?,
+          requested: bool,
+          success: bool?,
+          error_code: String,
+          message: String
+        }
+
+        type data =
+          {
+            body: String,
+            encoding: ContextDev::Models::WebScrapeResponse::Network::Data::encoding,
+            status: Integer,
+            url: String,
+            content_type: String
+          }
+
+        class Data < ContextDev::Internal::Type::BaseModel
+          attr_accessor body: String
+
+          attr_accessor encoding: ContextDev::Models::WebScrapeResponse::Network::Data::encoding
+
+          attr_accessor status: Integer
+
+          attr_accessor url: String
+
+          attr_reader content_type: String?
+
+          def content_type=: (String) -> String
+
+          def initialize: (
+            body: String,
+            encoding: ContextDev::Models::WebScrapeResponse::Network::Data::encoding,
+            status: Integer,
+            url: String,
+            ?content_type: String
+          ) -> void
+
+          def to_hash: -> {
+            body: String,
+            encoding: ContextDev::Models::WebScrapeResponse::Network::Data::encoding,
+            status: Integer,
+            url: String,
+            content_type: String
+          }
+
+          type encoding = :utf8 | :base64
+
+          module Encoding
+            extend ContextDev::Internal::Type::Enum
+
+            UTF8: :utf8
+            BASE64: :base64
+
+            def self?.values: -> ::Array[ContextDev::Models::WebScrapeResponse::Network::Data::encoding]
+          end
         end
       end
 

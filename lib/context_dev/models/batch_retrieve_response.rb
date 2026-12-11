@@ -242,6 +242,15 @@ module ContextDev
         #   @return [Boolean, nil]
         optional :markdown, ContextDev::Internal::Type::Boolean
 
+        # @!attribute network
+        #   Return the responses from URLs matching `networkParams.urls` that finished
+        #   loading before the page was captured, such as the JSON behind prices. Raise
+        #   `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+        #   the cache.
+        #
+        #   @return [Boolean, nil]
+        optional :network, ContextDev::Internal::Type::Boolean
+
         # @!attribute parse
         #   Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
         #
@@ -260,7 +269,7 @@ module ContextDev
         #   @return [Boolean, nil]
         optional :screenshot, ContextDev::Internal::Type::Boolean
 
-        # @!method initialize(bytes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, parse: nil, product: nil, screenshot: nil)
+        # @!method initialize(bytes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, network: nil, parse: nil, product: nil, screenshot: nil)
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::BatchRetrieveResponse::Formats} for more details.
         #
@@ -277,6 +286,8 @@ module ContextDev
         #   @param json [Boolean] Return an object matching `jsonParams.schema`, extracted from the page text and
         #
         #   @param markdown [Boolean] Return the page content, or a video transcript, as Markdown.
+        #
+        #   @param network [Boolean] Return the responses from URLs matching `networkParams.urls` that finished loadi
         #
         #   @param parse [Boolean] Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
         #

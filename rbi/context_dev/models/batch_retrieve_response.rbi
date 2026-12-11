@@ -386,6 +386,16 @@ module ContextDev
         sig { params(markdown: T::Boolean).void }
         attr_writer :markdown
 
+        # Return the responses from URLs matching `networkParams.urls` that finished
+        # loading before the page was captured, such as the JSON behind prices. Raise
+        # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+        # the cache.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :network
+
+        sig { params(network: T::Boolean).void }
+        attr_writer :network
+
         # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :parse
@@ -416,6 +426,7 @@ module ContextDev
             images: T::Boolean,
             json: T::Boolean,
             markdown: T::Boolean,
+            network: T::Boolean,
             parse: T::Boolean,
             product: T::Boolean,
             screenshot: T::Boolean
@@ -435,6 +446,11 @@ module ContextDev
           json: nil,
           # Return the page content, or a video transcript, as Markdown.
           markdown: nil,
+          # Return the responses from URLs matching `networkParams.urls` that finished
+          # loading before the page was captured, such as the JSON behind prices. Raise
+          # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
+          # the cache.
+          network: nil,
           # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
           parse: nil,
           # Return product details such as name, price, and availability.
@@ -453,6 +469,7 @@ module ContextDev
               images: T::Boolean,
               json: T::Boolean,
               markdown: T::Boolean,
+              network: T::Boolean,
               parse: T::Boolean,
               product: T::Boolean,
               screenshot: T::Boolean

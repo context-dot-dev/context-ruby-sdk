@@ -97,6 +97,7 @@ module ContextDev
                 json_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::JsonParams,
                 markdown_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams,
                 max_age_ms: Integer,
+                network_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams,
                 parse_params: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::parse_params,
                 product_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ProductParams,
                 screenshot_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ScreenshotParams,
@@ -138,6 +139,12 @@ module ContextDev
               attr_reader max_age_ms: Integer?
 
               def max_age_ms=: (Integer) -> Integer
+
+              attr_reader network_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams?
+
+              def network_params=: (
+                ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams
+              ) -> ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams
 
               attr_reader parse_params: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::parse_params?
 
@@ -187,6 +194,7 @@ module ContextDev
                 ?json_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::JsonParams,
                 ?markdown_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams,
                 ?max_age_ms: Integer,
+                ?network_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams,
                 ?parse_params: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::parse_params,
                 ?product_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ProductParams,
                 ?screenshot_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ScreenshotParams,
@@ -204,6 +212,7 @@ module ContextDev
                 json_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::JsonParams,
                 markdown_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams,
                 max_age_ms: Integer,
+                network_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams,
                 parse_params: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::parse_params,
                 product_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ProductParams,
                 screenshot_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ScreenshotParams,
@@ -221,6 +230,7 @@ module ContextDev
                   images: bool,
                   json: bool,
                   markdown: bool,
+                  network: bool,
                   parse: bool,
                   product: bool,
                   screenshot: bool
@@ -251,6 +261,10 @@ module ContextDev
 
                 def markdown=: (bool) -> bool
 
+                attr_reader network: bool?
+
+                def network=: (bool) -> bool
+
                 attr_reader parse: bool?
 
                 def parse=: (bool) -> bool
@@ -270,6 +284,7 @@ module ContextDev
                   ?images: bool,
                   ?json: bool,
                   ?markdown: bool,
+                  ?network: bool,
                   ?parse: bool,
                   ?product: bool,
                   ?screenshot: bool
@@ -282,6 +297,7 @@ module ContextDev
                   images: bool,
                   json: bool,
                   markdown: bool,
+                  network: bool,
                   parse: bool,
                   product: bool,
                   screenshot: bool
@@ -471,6 +487,16 @@ module ContextDev
 
                   def self?.values: -> ::Array[ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams::source_preference]
                 end
+              end
+
+              type network_params = { urls: ::Array[String] }
+
+              class NetworkParams < ContextDev::Internal::Type::BaseModel
+                attr_accessor urls: ::Array[String]
+
+                def initialize: (urls: ::Array[String]) -> void
+
+                def to_hash: -> { urls: ::Array[String] }
               end
 
               type parse_params =
@@ -2620,6 +2646,7 @@ module ContextDev
                 json_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::JsonParams,
                 markdown_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams,
                 max_age_ms: Integer,
+                network_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams,
                 parse_params: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::parse_params,
                 product_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ProductParams,
                 screenshot_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ScreenshotParams,
@@ -2661,6 +2688,12 @@ module ContextDev
               attr_reader max_age_ms: Integer?
 
               def max_age_ms=: (Integer) -> Integer
+
+              attr_reader network_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams?
+
+              def network_params=: (
+                ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams
+              ) -> ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams
 
               attr_reader parse_params: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::parse_params?
 
@@ -2710,6 +2743,7 @@ module ContextDev
                 ?json_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::JsonParams,
                 ?markdown_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams,
                 ?max_age_ms: Integer,
+                ?network_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams,
                 ?parse_params: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::parse_params,
                 ?product_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ProductParams,
                 ?screenshot_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ScreenshotParams,
@@ -2727,6 +2761,7 @@ module ContextDev
                 json_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::JsonParams,
                 markdown_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams,
                 max_age_ms: Integer,
+                network_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams,
                 parse_params: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::parse_params,
                 product_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ProductParams,
                 screenshot_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ScreenshotParams,
@@ -2744,6 +2779,7 @@ module ContextDev
                   images: bool,
                   json: bool,
                   markdown: bool,
+                  network: bool,
                   parse: bool,
                   product: bool,
                   screenshot: bool
@@ -2774,6 +2810,10 @@ module ContextDev
 
                 def markdown=: (bool) -> bool
 
+                attr_reader network: bool?
+
+                def network=: (bool) -> bool
+
                 attr_reader parse: bool?
 
                 def parse=: (bool) -> bool
@@ -2793,6 +2833,7 @@ module ContextDev
                   ?images: bool,
                   ?json: bool,
                   ?markdown: bool,
+                  ?network: bool,
                   ?parse: bool,
                   ?product: bool,
                   ?screenshot: bool
@@ -2805,6 +2846,7 @@ module ContextDev
                   images: bool,
                   json: bool,
                   markdown: bool,
+                  network: bool,
                   parse: bool,
                   product: bool,
                   screenshot: bool
@@ -3494,6 +3536,16 @@ module ContextDev
 
                   def self?.values: -> ::Array[ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams::source_preference]
                 end
+              end
+
+              type network_params = { urls: ::Array[String] }
+
+              class NetworkParams < ContextDev::Internal::Type::BaseModel
+                attr_accessor urls: ::Array[String]
+
+                def initialize: (urls: ::Array[String]) -> void
+
+                def to_hash: -> { urls: ::Array[String] }
               end
 
               type parse_params =
