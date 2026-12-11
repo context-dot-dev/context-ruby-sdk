@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.43.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.42.0...v2.43.0) (2026-12-11)
+
+
+### Features
+
+* **scrape:** report whether a page changed since the last scrape ([#3867](https://github.com/context-dot-dev/context-ruby-sdk/issues/3867)) ([8078c16](https://github.com/context-dot-dev/context-ruby-sdk/commit/8078c16da0fbc41468d310245ca503c6e2d2e5c4))
+
 ## [2.42.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.41.0...v2.42.0) (2026-12-11)
 
 
