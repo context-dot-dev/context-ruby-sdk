@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.42.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.41.0...v2.42.0) (2026-12-11)
+
+
+### Features
+
+* **scrape:** return background network responses matching URL patterns ([#3859](https://github.com/context-dot-dev/context-ruby-sdk/issues/3859)) ([4519d5a](https://github.com/context-dot-dev/context-ruby-sdk/commit/4519d5a1891e6b1c6b405080df1b23e0ba90d31a))
+
 ## [2.41.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.40.0...v2.41.0) (2026-12-11)
 
 
