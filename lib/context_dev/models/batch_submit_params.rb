@@ -119,6 +119,16 @@ module ContextDev
               required :urls,
                        -> { ContextDev::Internal::Type::ArrayOf[ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::URL] }
 
+              # @!attribute changes_params
+              #   Options for the `changes` output. Requires `formats.changes: true`.
+              #
+              #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams, nil]
+              optional :changes_params,
+                       -> {
+                         ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams
+                       },
+                       api_name: :changesParams
+
               # @!attribute highlights_params
               #   Query for the `highlights` output. Required when `formats.highlights` is `true`,
               #   and allowed only then.
@@ -246,7 +256,7 @@ module ContextDev
               optional :zdr,
                        enum: -> { ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Zdr }
 
-              # @!method initialize(formats:, urls:, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil)
+              # @!method initialize(formats:, urls:, changes_params: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil)
               #   Some parameter documentations has been truncated, see
               #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData}
               #   for more details.
@@ -257,6 +267,8 @@ module ContextDev
               #   @param formats [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Formats] Outputs to return. Set at least one to `true`.
               #
               #   @param urls [Array<ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::URL>] Pages to scrape, up to 100,000.
+              #
+              #   @param changes_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams] Options for the `changes` output. Requires `formats.changes: true`.
               #
               #   @param highlights_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::HighlightsParams] Query for the `highlights` output. Required when `formats.highlights` is `true`,
               #
@@ -291,6 +303,14 @@ module ContextDev
                 #
                 #   @return [Boolean, nil]
                 optional :bytes, ContextDev::Internal::Type::Boolean
+
+                # @!attribute changes
+                #   Report whether the page changed since your last scrape of this URL with the same
+                #   content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+                #   available with ZDR.
+                #
+                #   @return [Boolean, nil]
+                optional :changes, ContextDev::Internal::Type::Boolean
 
                 # @!attribute highlights
                 #   Return Markdown excerpts relevant to `highlightsParams.query`.
@@ -350,7 +370,7 @@ module ContextDev
                 #   @return [Boolean, nil]
                 optional :screenshot, ContextDev::Internal::Type::Boolean
 
-                # @!method initialize(bytes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, network: nil, parse: nil, product: nil, screenshot: nil)
+                # @!method initialize(bytes: nil, changes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, network: nil, parse: nil, product: nil, screenshot: nil)
                 #   Some parameter documentations has been truncated, see
                 #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Formats}
                 #   for more details.
@@ -358,6 +378,8 @@ module ContextDev
                 #   Outputs to return. Set at least one to `true`.
                 #
                 #   @param bytes [Boolean] Return the original HTTP response body.
+                #
+                #   @param changes [Boolean] Report whether the page changed since your last scrape of this URL with the same
                 #
                 #   @param highlights [Boolean] Return Markdown excerpts relevant to `highlightsParams.query`.
                 #
@@ -410,6 +432,34 @@ module ContextDev
                 #   @param item_id [String] Your ID for this page, returned with its result. The same URL can use different
                 #
                 #   @param meta [Hash{Symbol=>Object}] Custom JSON returned unchanged with this page's result.
+              end
+
+              # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#changes_params
+              class ChangesParams < ContextDev::Internal::Type::BaseModel
+                # @!attribute diff
+                #   Also return the lines added and removed since your last scrape, as
+                #   `changes.data.diff`.
+                #
+                #   @return [Boolean, nil]
+                optional :diff, ContextDev::Internal::Type::Boolean
+
+                # @!attribute stream_id
+                #   Keeps a separate change history for this URL. A scrape is compared only with
+                #   your last scrape that used the same `streamId`.
+                #
+                #   @return [String, nil]
+                optional :stream_id, String, api_name: :streamId
+
+                # @!method initialize(diff: nil, stream_id: nil)
+                #   Some parameter documentations has been truncated, see
+                #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams}
+                #   for more details.
+                #
+                #   Options for the `changes` output. Requires `formats.changes: true`.
+                #
+                #   @param diff [Boolean] Also return the lines added and removed since your last scrape, as `changes.data
+                #
+                #   @param stream_id [String] Keeps a separate change history for this URL. A scrape is compared only with you
               end
 
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#highlights_params
@@ -2991,6 +3041,16 @@ module ContextDev
               required :source,
                        union: -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source }
 
+              # @!attribute changes_params
+              #   Options for the `changes` output. Requires `formats.changes: true`.
+              #
+              #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams, nil]
+              optional :changes_params,
+                       -> {
+                         ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams
+                       },
+                       api_name: :changesParams
+
               # @!attribute highlights_params
               #   Query for the `highlights` output. Required when `formats.highlights` is `true`,
               #   and allowed only then.
@@ -3117,7 +3177,7 @@ module ContextDev
               #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Zdr, nil]
               optional :zdr, enum: -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Zdr }
 
-              # @!method initialize(formats:, source:, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil)
+              # @!method initialize(formats:, source:, changes_params: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil)
               #   Some parameter documentations has been truncated, see
               #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData}
               #   for more details.
@@ -3128,6 +3188,8 @@ module ContextDev
               #   @param formats [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Formats] Outputs to return. Set at least one to `true`.
               #
               #   @param source [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap] How to find pages to crawl.
+              #
+              #   @param changes_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams] Options for the `changes` output. Requires `formats.changes: true`.
               #
               #   @param highlights_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::HighlightsParams] Query for the `highlights` output. Required when `formats.highlights` is `true`,
               #
@@ -3162,6 +3224,14 @@ module ContextDev
                 #
                 #   @return [Boolean, nil]
                 optional :bytes, ContextDev::Internal::Type::Boolean
+
+                # @!attribute changes
+                #   Report whether the page changed since your last scrape of this URL with the same
+                #   content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+                #   available with ZDR.
+                #
+                #   @return [Boolean, nil]
+                optional :changes, ContextDev::Internal::Type::Boolean
 
                 # @!attribute highlights
                 #   Return Markdown excerpts relevant to `highlightsParams.query`.
@@ -3221,7 +3291,7 @@ module ContextDev
                 #   @return [Boolean, nil]
                 optional :screenshot, ContextDev::Internal::Type::Boolean
 
-                # @!method initialize(bytes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, network: nil, parse: nil, product: nil, screenshot: nil)
+                # @!method initialize(bytes: nil, changes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, network: nil, parse: nil, product: nil, screenshot: nil)
                 #   Some parameter documentations has been truncated, see
                 #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Formats}
                 #   for more details.
@@ -3229,6 +3299,8 @@ module ContextDev
                 #   Outputs to return. Set at least one to `true`.
                 #
                 #   @param bytes [Boolean] Return the original HTTP response body.
+                #
+                #   @param changes [Boolean] Report whether the page changed since your last scrape of this URL with the same
                 #
                 #   @param highlights [Boolean] Return Markdown excerpts relevant to `highlightsParams.query`.
                 #
@@ -3875,6 +3947,34 @@ module ContextDev
 
                 # @!method self.variants
                 #   @return [Array(ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap)]
+              end
+
+              # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#changes_params
+              class ChangesParams < ContextDev::Internal::Type::BaseModel
+                # @!attribute diff
+                #   Also return the lines added and removed since your last scrape, as
+                #   `changes.data.diff`.
+                #
+                #   @return [Boolean, nil]
+                optional :diff, ContextDev::Internal::Type::Boolean
+
+                # @!attribute stream_id
+                #   Keeps a separate change history for this URL. A scrape is compared only with
+                #   your last scrape that used the same `streamId`.
+                #
+                #   @return [String, nil]
+                optional :stream_id, String, api_name: :streamId
+
+                # @!method initialize(diff: nil, stream_id: nil)
+                #   Some parameter documentations has been truncated, see
+                #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams}
+                #   for more details.
+                #
+                #   Options for the `changes` output. Requires `formats.changes: true`.
+                #
+                #   @param diff [Boolean] Also return the lines added and removed since your last scrape, as `changes.data
+                #
+                #   @param stream_id [String] Keeps a separate change history for this URL. A scrape is compared only with you
               end
 
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#highlights_params

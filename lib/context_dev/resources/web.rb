@@ -192,15 +192,18 @@ module ContextDev
       #
       # Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed
       # fields, product data, highlights, or schema-matched JSON in one request. Choose
-      # the outputs in `formats`; each one succeeds or fails on its own. Handles PDF,
-      # Word, Excel, PowerPoint, and 40 other file formats.
+      # the outputs in `formats`; each one succeeds or fails on its own. Add
+      # `formats.changes` to learn whether a page changed since your last scrape.
+      # Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
       #
       # Basic Markdown and HTML scrapes also work without an API key, with rate limits.
       # Other outputs and options need an API key.
       #
-      # @overload scrape(url:, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
+      # @overload scrape(url:, changes_params: nil, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #
       # @param url [String] Public HTTP or HTTPS URL to scrape.
+      #
+      # @param changes_params [ContextDev::Models::WebScrapeParams::ChangesParams] Options for the `changes` output. Requires `formats.changes: true`.
       #
       # @param formats [ContextDev::Models::WebScrapeParams::Formats] Outputs to return. Set at least one to `true`. Defaults to Markdown only (`{ "ma
       #

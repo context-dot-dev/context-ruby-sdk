@@ -13,6 +13,12 @@ module ContextDev
       #   @return [String]
       required :url, String
 
+      # @!attribute changes_params
+      #   Options for the `changes` output. Requires `formats.changes: true`.
+      #
+      #   @return [ContextDev::Models::WebScrapeParams::ChangesParams, nil]
+      optional :changes_params, -> { ContextDev::WebScrapeParams::ChangesParams }, api_name: :changesParams
+
       # @!attribute formats
       #   Outputs to return. Set at least one to `true`. Defaults to Markdown only
       #   (`{ "markdown": true }`) when omitted.
@@ -117,11 +123,13 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::WebScrapeParams::Zdr, nil]
       optional :zdr, enum: -> { ContextDev::WebScrapeParams::Zdr }
 
-      # @!method initialize(url:, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
+      # @!method initialize(url:, changes_params: nil, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::WebScrapeParams} for more details.
       #
       #   @param url [String] Public HTTP or HTTPS URL to scrape.
+      #
+      #   @param changes_params [ContextDev::Models::WebScrapeParams::ChangesParams] Options for the `changes` output. Requires `formats.changes: true`.
       #
       #   @param formats [ContextDev::Models::WebScrapeParams::Formats] Outputs to return. Set at least one to `true`. Defaults to Markdown only (`{ "ma
       #
@@ -155,12 +163,46 @@ module ContextDev
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 
+      class ChangesParams < ContextDev::Internal::Type::BaseModel
+        # @!attribute diff
+        #   Also return the lines added and removed since your last scrape, as
+        #   `changes.data.diff`.
+        #
+        #   @return [Boolean, nil]
+        optional :diff, ContextDev::Internal::Type::Boolean
+
+        # @!attribute stream_id
+        #   Keeps a separate change history for this URL. A scrape is compared only with
+        #   your last scrape that used the same `streamId`.
+        #
+        #   @return [String, nil]
+        optional :stream_id, String, api_name: :streamId
+
+        # @!method initialize(diff: nil, stream_id: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {ContextDev::Models::WebScrapeParams::ChangesParams} for more details.
+        #
+        #   Options for the `changes` output. Requires `formats.changes: true`.
+        #
+        #   @param diff [Boolean] Also return the lines added and removed since your last scrape, as `changes.data
+        #
+        #   @param stream_id [String] Keeps a separate change history for this URL. A scrape is compared only with you
+      end
+
       class Formats < ContextDev::Internal::Type::BaseModel
         # @!attribute bytes
         #   Return the original HTTP response body.
         #
         #   @return [Boolean, nil]
         optional :bytes, ContextDev::Internal::Type::Boolean
+
+        # @!attribute changes
+        #   Report whether the page changed since your last scrape of this URL with the same
+        #   content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+        #   available with ZDR.
+        #
+        #   @return [Boolean, nil]
+        optional :changes, ContextDev::Internal::Type::Boolean
 
         # @!attribute highlights
         #   Return Markdown excerpts relevant to `highlightsParams.query`.
@@ -220,7 +262,7 @@ module ContextDev
         #   @return [Boolean, nil]
         optional :screenshot, ContextDev::Internal::Type::Boolean
 
-        # @!method initialize(bytes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, network: nil, parse: nil, product: nil, screenshot: nil)
+        # @!method initialize(bytes: nil, changes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, network: nil, parse: nil, product: nil, screenshot: nil)
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeParams::Formats} for more details.
         #
@@ -228,6 +270,8 @@ module ContextDev
         #   (`{ "markdown": true }`) when omitted.
         #
         #   @param bytes [Boolean] Return the original HTTP response body.
+        #
+        #   @param changes [Boolean] Report whether the page changed since your last scrape of this URL with the same
         #
         #   @param highlights [Boolean] Return Markdown excerpts relevant to `highlightsParams.query`.
         #

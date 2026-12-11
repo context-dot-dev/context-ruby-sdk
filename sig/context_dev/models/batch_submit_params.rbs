@@ -92,6 +92,7 @@ module ContextDev
               {
                 formats: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Formats,
                 urls: ::Array[ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::URL],
+                changes_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams,
                 highlights_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::HighlightsParams,
                 image_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams,
                 json_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::JsonParams,
@@ -111,6 +112,12 @@ module ContextDev
               attr_accessor formats: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Formats
 
               attr_accessor urls: ::Array[ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::URL]
+
+              attr_reader changes_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams?
+
+              def changes_params=: (
+                ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams
+              ) -> ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams
 
               attr_reader highlights_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::HighlightsParams?
 
@@ -189,6 +196,7 @@ module ContextDev
               def initialize: (
                 formats: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Formats,
                 urls: ::Array[ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::URL],
+                ?changes_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams,
                 ?highlights_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::HighlightsParams,
                 ?image_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams,
                 ?json_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::JsonParams,
@@ -207,6 +215,7 @@ module ContextDev
               def to_hash: -> {
                 formats: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Formats,
                 urls: ::Array[ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::URL],
+                changes_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams,
                 highlights_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::HighlightsParams,
                 image_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams,
                 json_params: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::JsonParams,
@@ -225,6 +234,7 @@ module ContextDev
               type formats =
                 {
                   bytes: bool,
+                  changes: bool,
                   highlights: bool,
                   html: bool,
                   images: bool,
@@ -240,6 +250,10 @@ module ContextDev
                 attr_reader bytes: bool?
 
                 def bytes=: (bool) -> bool
+
+                attr_reader changes: bool?
+
+                def changes=: (bool) -> bool
 
                 attr_reader highlights: bool?
 
@@ -279,6 +293,7 @@ module ContextDev
 
                 def initialize: (
                   ?bytes: bool,
+                  ?changes: bool,
                   ?highlights: bool,
                   ?html: bool,
                   ?images: bool,
@@ -292,6 +307,7 @@ module ContextDev
 
                 def to_hash: -> {
                   bytes: bool,
+                  changes: bool,
                   highlights: bool,
                   html: bool,
                   images: bool,
@@ -329,6 +345,22 @@ module ContextDev
                   item_id: String,
                   meta: ::Hash[Symbol, top]
                 }
+              end
+
+              type changes_params = { diff: bool, stream_id: String }
+
+              class ChangesParams < ContextDev::Internal::Type::BaseModel
+                attr_reader diff: bool?
+
+                def diff=: (bool) -> bool
+
+                attr_reader stream_id: String?
+
+                def stream_id=: (String) -> String
+
+                def initialize: (?diff: bool, ?stream_id: String) -> void
+
+                def to_hash: -> { diff: bool, stream_id: String }
               end
 
               type highlights_params =
@@ -2641,6 +2673,7 @@ module ContextDev
               {
                 formats: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Formats,
                 source: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::source,
+                changes_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams,
                 highlights_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::HighlightsParams,
                 image_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams,
                 json_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::JsonParams,
@@ -2660,6 +2693,12 @@ module ContextDev
               attr_accessor formats: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Formats
 
               attr_accessor source: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::source
+
+              attr_reader changes_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams?
+
+              def changes_params=: (
+                ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams
+              ) -> ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams
 
               attr_reader highlights_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::HighlightsParams?
 
@@ -2738,6 +2777,7 @@ module ContextDev
               def initialize: (
                 formats: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Formats,
                 source: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::source,
+                ?changes_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams,
                 ?highlights_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::HighlightsParams,
                 ?image_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams,
                 ?json_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::JsonParams,
@@ -2756,6 +2796,7 @@ module ContextDev
               def to_hash: -> {
                 formats: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Formats,
                 source: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::source,
+                changes_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams,
                 highlights_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::HighlightsParams,
                 image_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams,
                 json_params: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::JsonParams,
@@ -2774,6 +2815,7 @@ module ContextDev
               type formats =
                 {
                   bytes: bool,
+                  changes: bool,
                   highlights: bool,
                   html: bool,
                   images: bool,
@@ -2789,6 +2831,10 @@ module ContextDev
                 attr_reader bytes: bool?
 
                 def bytes=: (bool) -> bool
+
+                attr_reader changes: bool?
+
+                def changes=: (bool) -> bool
 
                 attr_reader highlights: bool?
 
@@ -2828,6 +2874,7 @@ module ContextDev
 
                 def initialize: (
                   ?bytes: bool,
+                  ?changes: bool,
                   ?highlights: bool,
                   ?html: bool,
                   ?images: bool,
@@ -2841,6 +2888,7 @@ module ContextDev
 
                 def to_hash: -> {
                   bytes: bool,
+                  changes: bool,
                   highlights: bool,
                   html: bool,
                   images: bool,
@@ -3378,6 +3426,22 @@ module ContextDev
                 end
 
                 def self?.variants: -> ::Array[ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::source]
+              end
+
+              type changes_params = { diff: bool, stream_id: String }
+
+              class ChangesParams < ContextDev::Internal::Type::BaseModel
+                attr_reader diff: bool?
+
+                def diff=: (bool) -> bool
+
+                attr_reader stream_id: String?
+
+                def stream_id=: (String) -> String
+
+                def initialize: (?diff: bool, ?stream_id: String) -> void
+
+                def to_hash: -> { diff: bool, stream_id: String }
               end
 
               type highlights_params =

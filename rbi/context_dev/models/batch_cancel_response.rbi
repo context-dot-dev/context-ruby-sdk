@@ -230,6 +230,15 @@ module ContextDev
         sig { params(bytes: T::Boolean).void }
         attr_writer :bytes
 
+        # Report whether the page changed since your last scrape of this URL with the same
+        # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+        # available with ZDR.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :changes
+
+        sig { params(changes: T::Boolean).void }
+        attr_writer :changes
+
         # Return Markdown excerpts relevant to `highlightsParams.query`.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :highlights
@@ -301,6 +310,7 @@ module ContextDev
         sig do
           params(
             bytes: T::Boolean,
+            changes: T::Boolean,
             highlights: T::Boolean,
             html: T::Boolean,
             images: T::Boolean,
@@ -315,6 +325,10 @@ module ContextDev
         def self.new(
           # Return the original HTTP response body.
           bytes: nil,
+          # Report whether the page changed since your last scrape of this URL with the same
+          # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+          # available with ZDR.
+          changes: nil,
           # Return Markdown excerpts relevant to `highlightsParams.query`.
           highlights: nil,
           # Return the rendered HTML.
@@ -344,6 +358,7 @@ module ContextDev
           override.returns(
             {
               bytes: T::Boolean,
+              changes: T::Boolean,
               highlights: T::Boolean,
               html: T::Boolean,
               images: T::Boolean,

@@ -140,6 +140,14 @@ module ContextDev
         #   @return [Boolean, nil]
         optional :bytes, ContextDev::Internal::Type::Boolean
 
+        # @!attribute changes
+        #   Report whether the page changed since your last scrape of this URL with the same
+        #   content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+        #   available with ZDR.
+        #
+        #   @return [Boolean, nil]
+        optional :changes, ContextDev::Internal::Type::Boolean
+
         # @!attribute highlights
         #   Return Markdown excerpts relevant to `highlightsParams.query`.
         #
@@ -198,13 +206,15 @@ module ContextDev
         #   @return [Boolean, nil]
         optional :screenshot, ContextDev::Internal::Type::Boolean
 
-        # @!method initialize(bytes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, network: nil, parse: nil, product: nil, screenshot: nil)
+        # @!method initialize(bytes: nil, changes: nil, highlights: nil, html: nil, images: nil, json: nil, markdown: nil, network: nil, parse: nil, product: nil, screenshot: nil)
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::BatchCancelResponse::Formats} for more details.
         #
         #   Formats requested for each page, as submitted in `input.data.formats`.
         #
         #   @param bytes [Boolean] Return the original HTTP response body.
+        #
+        #   @param changes [Boolean] Report whether the page changed since your last scrape of this URL with the same
         #
         #   @param highlights [Boolean] Return Markdown excerpts relevant to `highlightsParams.query`.
         #

@@ -4,6 +4,7 @@ module ContextDev
       {
         bytes: ContextDev::Models::WebScrapeResponse::Bytes,
         cache_metadata: ContextDev::Models::WebScrapeResponse::CacheMetadata,
+        changes: ContextDev::Models::WebScrapeResponse::Changes,
         highlights: ContextDev::Models::WebScrapeResponse::Highlights,
         html: ContextDev::Models::WebScrapeResponse::HTML,
         images: ContextDev::Models::WebScrapeResponse::Images,
@@ -26,6 +27,8 @@ module ContextDev
       attr_accessor bytes: ContextDev::Models::WebScrapeResponse::Bytes
 
       attr_accessor cache_metadata: ContextDev::Models::WebScrapeResponse::CacheMetadata
+
+      attr_accessor changes: ContextDev::Models::WebScrapeResponse::Changes
 
       attr_accessor highlights: ContextDev::Models::WebScrapeResponse::Highlights
 
@@ -74,6 +77,7 @@ module ContextDev
       def initialize: (
         bytes: ContextDev::Models::WebScrapeResponse::Bytes,
         cache_metadata: ContextDev::Models::WebScrapeResponse::CacheMetadata,
+        changes: ContextDev::Models::WebScrapeResponse::Changes,
         highlights: ContextDev::Models::WebScrapeResponse::Highlights,
         html: ContextDev::Models::WebScrapeResponse::HTML,
         images: ContextDev::Models::WebScrapeResponse::Images,
@@ -95,6 +99,7 @@ module ContextDev
       def to_hash: -> {
         bytes: ContextDev::Models::WebScrapeResponse::Bytes,
         cache_metadata: ContextDev::Models::WebScrapeResponse::CacheMetadata,
+        changes: ContextDev::Models::WebScrapeResponse::Changes,
         highlights: ContextDev::Models::WebScrapeResponse::Highlights,
         html: ContextDev::Models::WebScrapeResponse::HTML,
         images: ContextDev::Models::WebScrapeResponse::Images,
@@ -197,6 +202,91 @@ module ContextDev
           ZDR: :zdr
 
           def self?.values: -> ::Array[ContextDev::Models::WebScrapeResponse::CacheMetadata::status]
+        end
+      end
+
+      type changes =
+        {
+          data: ContextDev::Models::WebScrapeResponse::Changes::Data?,
+          requested: bool,
+          success: bool?,
+          error_code: String,
+          message: String
+        }
+
+      class Changes < ContextDev::Internal::Type::BaseModel
+        attr_accessor data: ContextDev::Models::WebScrapeResponse::Changes::Data?
+
+        attr_accessor requested: bool
+
+        attr_accessor success: bool?
+
+        attr_reader error_code: String?
+
+        def error_code=: (String) -> String
+
+        attr_reader message: String?
+
+        def message=: (String) -> String
+
+        def initialize: (
+          data: ContextDev::Models::WebScrapeResponse::Changes::Data?,
+          requested: bool,
+          success: bool?,
+          ?error_code: String,
+          ?message: String
+        ) -> void
+
+        def to_hash: -> {
+          data: ContextDev::Models::WebScrapeResponse::Changes::Data?,
+          requested: bool,
+          success: bool?,
+          error_code: String,
+          message: String
+        }
+
+        type data =
+          {
+            content_hash: String,
+            diff: String?,
+            previous_scrape_at: Time?,
+            status: ContextDev::Models::WebScrapeResponse::Changes::Data::status
+          }
+
+        class Data < ContextDev::Internal::Type::BaseModel
+          attr_accessor content_hash: String
+
+          attr_accessor diff: String?
+
+          attr_accessor previous_scrape_at: Time?
+
+          attr_accessor status: ContextDev::Models::WebScrapeResponse::Changes::Data::status
+
+          def initialize: (
+            content_hash: String,
+            diff: String?,
+            previous_scrape_at: Time?,
+            status: ContextDev::Models::WebScrapeResponse::Changes::Data::status
+          ) -> void
+
+          def to_hash: -> {
+            content_hash: String,
+            diff: String?,
+            previous_scrape_at: Time?,
+            status: ContextDev::Models::WebScrapeResponse::Changes::Data::status
+          }
+
+          type status = :new | :changed | :unchanged
+
+          module Status
+            extend ContextDev::Internal::Type::Enum
+
+            NEW: :new
+            CHANGED: :changed
+            UNCHANGED: :unchanged
+
+            def self?.values: -> ::Array[ContextDev::Models::WebScrapeResponse::Changes::Data::status]
+          end
         end
       end
 

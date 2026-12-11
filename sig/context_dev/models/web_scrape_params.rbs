@@ -3,6 +3,7 @@ module ContextDev
     type web_scrape_params =
       {
         url: String,
+        changes_params: ContextDev::WebScrapeParams::ChangesParams,
         formats: ContextDev::WebScrapeParams::Formats,
         highlights_params: ContextDev::WebScrapeParams::HighlightsParams,
         image_params: ContextDev::WebScrapeParams::ImageParams,
@@ -26,6 +27,12 @@ module ContextDev
       include ContextDev::Internal::Type::RequestParameters
 
       attr_accessor url: String
+
+      attr_reader changes_params: ContextDev::WebScrapeParams::ChangesParams?
+
+      def changes_params=: (
+        ContextDev::WebScrapeParams::ChangesParams
+      ) -> ContextDev::WebScrapeParams::ChangesParams
 
       attr_reader formats: ContextDev::WebScrapeParams::Formats?
 
@@ -113,6 +120,7 @@ module ContextDev
 
       def initialize: (
         url: String,
+        ?changes_params: ContextDev::WebScrapeParams::ChangesParams,
         ?formats: ContextDev::WebScrapeParams::Formats,
         ?highlights_params: ContextDev::WebScrapeParams::HighlightsParams,
         ?image_params: ContextDev::WebScrapeParams::ImageParams,
@@ -133,6 +141,7 @@ module ContextDev
 
       def to_hash: -> {
         url: String,
+        changes_params: ContextDev::WebScrapeParams::ChangesParams,
         formats: ContextDev::WebScrapeParams::Formats,
         highlights_params: ContextDev::WebScrapeParams::HighlightsParams,
         image_params: ContextDev::WebScrapeParams::ImageParams,
@@ -151,9 +160,26 @@ module ContextDev
         request_options: ContextDev::RequestOptions
       }
 
+      type changes_params = { diff: bool, stream_id: String }
+
+      class ChangesParams < ContextDev::Internal::Type::BaseModel
+        attr_reader diff: bool?
+
+        def diff=: (bool) -> bool
+
+        attr_reader stream_id: String?
+
+        def stream_id=: (String) -> String
+
+        def initialize: (?diff: bool, ?stream_id: String) -> void
+
+        def to_hash: -> { diff: bool, stream_id: String }
+      end
+
       type formats =
         {
           bytes: bool,
+          changes: bool,
           highlights: bool,
           html: bool,
           images: bool,
@@ -169,6 +195,10 @@ module ContextDev
         attr_reader bytes: bool?
 
         def bytes=: (bool) -> bool
+
+        attr_reader changes: bool?
+
+        def changes=: (bool) -> bool
 
         attr_reader highlights: bool?
 
@@ -208,6 +238,7 @@ module ContextDev
 
         def initialize: (
           ?bytes: bool,
+          ?changes: bool,
           ?highlights: bool,
           ?html: bool,
           ?images: bool,
@@ -221,6 +252,7 @@ module ContextDev
 
         def to_hash: -> {
           bytes: bool,
+          changes: bool,
           highlights: bool,
           html: bool,
           images: bool,

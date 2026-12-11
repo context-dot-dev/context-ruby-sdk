@@ -109,6 +109,7 @@ module ContextDev
             {
               bytes: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Bytes,
               cache_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::CacheMetadata,
+              changes: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes,
               highlights: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Highlights,
               html: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::HTML,
               images: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Images,
@@ -131,6 +132,8 @@ module ContextDev
             attr_accessor bytes: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Bytes
 
             attr_accessor cache_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::CacheMetadata
+
+            attr_accessor changes: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes
 
             attr_accessor highlights: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Highlights
 
@@ -179,6 +182,7 @@ module ContextDev
             def initialize: (
               bytes: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Bytes,
               cache_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::CacheMetadata,
+              changes: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes,
               highlights: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Highlights,
               html: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::HTML,
               images: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Images,
@@ -200,6 +204,7 @@ module ContextDev
             def to_hash: -> {
               bytes: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Bytes,
               cache_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::CacheMetadata,
+              changes: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes,
               highlights: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Highlights,
               html: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::HTML,
               images: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Images,
@@ -302,6 +307,91 @@ module ContextDev
                 ZDR: :zdr
 
                 def self?.values: -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::CacheMetadata::status]
+              end
+            end
+
+            type changes =
+              {
+                data: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data?,
+                requested: bool,
+                success: bool?,
+                error_code: String,
+                message: String
+              }
+
+            class Changes < ContextDev::Internal::Type::BaseModel
+              attr_accessor data: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data?
+
+              attr_accessor requested: bool
+
+              attr_accessor success: bool?
+
+              attr_reader error_code: String?
+
+              def error_code=: (String) -> String
+
+              attr_reader message: String?
+
+              def message=: (String) -> String
+
+              def initialize: (
+                data: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data?,
+                requested: bool,
+                success: bool?,
+                ?error_code: String,
+                ?message: String
+              ) -> void
+
+              def to_hash: -> {
+                data: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data?,
+                requested: bool,
+                success: bool?,
+                error_code: String,
+                message: String
+              }
+
+              type data =
+                {
+                  content_hash: String,
+                  diff: String?,
+                  previous_scrape_at: Time?,
+                  status: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::status
+                }
+
+              class Data < ContextDev::Internal::Type::BaseModel
+                attr_accessor content_hash: String
+
+                attr_accessor diff: String?
+
+                attr_accessor previous_scrape_at: Time?
+
+                attr_accessor status: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::status
+
+                def initialize: (
+                  content_hash: String,
+                  diff: String?,
+                  previous_scrape_at: Time?,
+                  status: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::status
+                ) -> void
+
+                def to_hash: -> {
+                  content_hash: String,
+                  diff: String?,
+                  previous_scrape_at: Time?,
+                  status: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::status
+                }
+
+                type status = :new | :changed | :unchanged
+
+                module Status
+                  extend ContextDev::Internal::Type::Enum
+
+                  NEW: :new
+                  CHANGED: :changed
+                  UNCHANGED: :unchanged
+
+                  def self?.values: -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::status]
+                end
               end
             end
 
@@ -1524,6 +1614,7 @@ module ContextDev
             {
               bytes: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Bytes,
               cache_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::CacheMetadata,
+              changes: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes,
               highlights: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Highlights,
               html: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::HTML,
               images: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Images,
@@ -1546,6 +1637,8 @@ module ContextDev
             attr_accessor bytes: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Bytes
 
             attr_accessor cache_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::CacheMetadata
+
+            attr_accessor changes: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes
 
             attr_accessor highlights: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Highlights
 
@@ -1594,6 +1687,7 @@ module ContextDev
             def initialize: (
               bytes: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Bytes,
               cache_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::CacheMetadata,
+              changes: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes,
               highlights: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Highlights,
               html: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::HTML,
               images: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Images,
@@ -1615,6 +1709,7 @@ module ContextDev
             def to_hash: -> {
               bytes: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Bytes,
               cache_metadata: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::CacheMetadata,
+              changes: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes,
               highlights: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Highlights,
               html: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::HTML,
               images: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Images,
@@ -1717,6 +1812,91 @@ module ContextDev
                 ZDR: :zdr
 
                 def self?.values: -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::CacheMetadata::status]
+              end
+            end
+
+            type changes =
+              {
+                data: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data?,
+                requested: bool,
+                success: bool?,
+                error_code: String,
+                message: String
+              }
+
+            class Changes < ContextDev::Internal::Type::BaseModel
+              attr_accessor data: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data?
+
+              attr_accessor requested: bool
+
+              attr_accessor success: bool?
+
+              attr_reader error_code: String?
+
+              def error_code=: (String) -> String
+
+              attr_reader message: String?
+
+              def message=: (String) -> String
+
+              def initialize: (
+                data: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data?,
+                requested: bool,
+                success: bool?,
+                ?error_code: String,
+                ?message: String
+              ) -> void
+
+              def to_hash: -> {
+                data: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data?,
+                requested: bool,
+                success: bool?,
+                error_code: String,
+                message: String
+              }
+
+              type data =
+                {
+                  content_hash: String,
+                  diff: String?,
+                  previous_scrape_at: Time?,
+                  status: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::status
+                }
+
+              class Data < ContextDev::Internal::Type::BaseModel
+                attr_accessor content_hash: String
+
+                attr_accessor diff: String?
+
+                attr_accessor previous_scrape_at: Time?
+
+                attr_accessor status: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::status
+
+                def initialize: (
+                  content_hash: String,
+                  diff: String?,
+                  previous_scrape_at: Time?,
+                  status: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::status
+                ) -> void
+
+                def to_hash: -> {
+                  content_hash: String,
+                  diff: String?,
+                  previous_scrape_at: Time?,
+                  status: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::status
+                }
+
+                type status = :new | :changed | :unchanged
+
+                module Status
+                  extend ContextDev::Internal::Type::Enum
+
+                  NEW: :new
+                  CHANGED: :changed
+                  UNCHANGED: :unchanged
+
+                  def self?.values: -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::status]
+                end
               end
             end
 

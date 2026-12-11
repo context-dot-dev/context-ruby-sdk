@@ -16,6 +16,14 @@ module ContextDev
       #   @return [ContextDev::Models::WebScrapeResponse::CacheMetadata]
       required :cache_metadata, -> { ContextDev::Models::WebScrapeResponse::CacheMetadata }
 
+      # @!attribute changes
+      #   Whether the page changed since your last scrape of this URL. Compares the page
+      #   Markdown, ignoring whitespace, with your last successful scrape that had
+      #   `formats.changes` on and the same content options.
+      #
+      #   @return [ContextDev::Models::WebScrapeResponse::Changes]
+      required :changes, -> { ContextDev::Models::WebScrapeResponse::Changes }
+
       # @!attribute highlights
       #   Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
       #   omitted text.
@@ -123,13 +131,15 @@ module ContextDev
       #   @return [ContextDev::Models::WebScrapeResponse::KeyMetadata, nil]
       optional :key_metadata, -> { ContextDev::Models::WebScrapeResponse::KeyMetadata }
 
-      # @!method initialize(bytes:, cache_metadata:, highlights:, html:, images:, json:, markdown:, metadata:, network:, parsed:, product:, profile:, request_id:, screenshot:, url:, actions_applied: nil, is_partial: nil, key_metadata: nil)
+      # @!method initialize(bytes:, cache_metadata:, changes:, highlights:, html:, images:, json:, markdown:, metadata:, network:, parsed:, product:, profile:, request_id:, screenshot:, url:, actions_applied: nil, is_partial: nil, key_metadata: nil)
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::WebScrapeResponse} for more details.
       #
       #   @param bytes [ContextDev::Models::WebScrapeResponse::Bytes] The original HTTP response body, unchanged by waits, actions, and filters.
       #
       #   @param cache_metadata [ContextDev::Models::WebScrapeResponse::CacheMetadata] Cache status of this response.
+      #
+      #   @param changes [ContextDev::Models::WebScrapeResponse::Changes] Whether the page changed since your last scrape of this URL. Compares the page M
       #
       #   @param highlights [ContextDev::Models::WebScrapeResponse::Highlights] Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks om
       #
@@ -270,6 +280,120 @@ module ContextDev
 
           # @!method self.values
           #   @return [Array<Symbol>]
+        end
+      end
+
+      # @see ContextDev::Models::WebScrapeResponse#changes
+      class Changes < ContextDev::Internal::Type::BaseModel
+        # @!attribute data
+        #   How the page compares with your last scrape of it.
+        #
+        #   @return [ContextDev::Models::WebScrapeResponse::Changes::Data, nil]
+        required :data, -> { ContextDev::Models::WebScrapeResponse::Changes::Data }, nil?: true
+
+        # @!attribute requested
+        #   Whether you requested this output in `formats`.
+        #
+        #   @return [Boolean]
+        required :requested, ContextDev::Internal::Type::Boolean
+
+        # @!attribute success
+        #   `true` when the output succeeded, `false` when it failed, `null` when it was not
+        #   requested.
+        #
+        #   @return [Boolean, nil]
+        required :success, ContextDev::Internal::Type::Boolean, nil?: true
+
+        # @!attribute error_code
+        #   Machine-readable error code. Present only when `success` is `false`.
+        #
+        #   @return [String, nil]
+        optional :error_code, String
+
+        # @!attribute message
+        #   Human-readable explanation of the error and how to resolve it.
+        #
+        #   @return [String, nil]
+        optional :message, String
+
+        # @!method initialize(data:, requested:, success:, error_code: nil, message: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {ContextDev::Models::WebScrapeResponse::Changes} for more details.
+        #
+        #   Whether the page changed since your last scrape of this URL. Compares the page
+        #   Markdown, ignoring whitespace, with your last successful scrape that had
+        #   `formats.changes` on and the same content options.
+        #
+        #   @param data [ContextDev::Models::WebScrapeResponse::Changes::Data, nil] How the page compares with your last scrape of it.
+        #
+        #   @param requested [Boolean] Whether you requested this output in `formats`.
+        #
+        #   @param success [Boolean, nil] `true` when the output succeeded, `false` when it failed, `null` when it was not
+        #
+        #   @param error_code [String] Machine-readable error code. Present only when `success` is `false`.
+        #
+        #   @param message [String] Human-readable explanation of the error and how to resolve it.
+
+        # @see ContextDev::Models::WebScrapeResponse::Changes#data
+        class Data < ContextDev::Internal::Type::BaseModel
+          # @!attribute content_hash
+          #   Fingerprint of the page content. Two scrapes with the same value returned the
+          #   same content.
+          #
+          #   @return [String]
+          required :content_hash, String, api_name: :contentHash
+
+          # @!attribute diff
+          #   Lines added (`+`) and removed (`-`) since your last scrape. `null` unless
+          #   `changesParams.diff` is set, `status` is `changed`, and the change is small
+          #   enough to diff: at most 400 changed lines on a page of up to 200,000 characters.
+          #
+          #   @return [String, nil]
+          required :diff, String, nil?: true
+
+          # @!attribute previous_scrape_at
+          #   When you last scraped this page. `null` when `status` is `new`.
+          #
+          #   @return [Time, nil]
+          required :previous_scrape_at, Time, api_name: :previousScrapeAt, nil?: true
+
+          # @!attribute status
+          #   `new` when you have not scraped this page with these content options before,
+          #   `changed` when its content differs from your last scrape, `unchanged` when it is
+          #   the same.
+          #
+          #   @return [Symbol, ContextDev::Models::WebScrapeResponse::Changes::Data::Status]
+          required :status, enum: -> { ContextDev::Models::WebScrapeResponse::Changes::Data::Status }
+
+          # @!method initialize(content_hash:, diff:, previous_scrape_at:, status:)
+          #   Some parameter documentations has been truncated, see
+          #   {ContextDev::Models::WebScrapeResponse::Changes::Data} for more details.
+          #
+          #   How the page compares with your last scrape of it.
+          #
+          #   @param content_hash [String] Fingerprint of the page content. Two scrapes with the same value returned the sa
+          #
+          #   @param diff [String, nil] Lines added (`+`) and removed (`-`) since your last scrape. `null` unless `chang
+          #
+          #   @param previous_scrape_at [Time, nil] When you last scraped this page. `null` when `status` is `new`.
+          #
+          #   @param status [Symbol, ContextDev::Models::WebScrapeResponse::Changes::Data::Status] `new` when you have not scraped this page with these content options before, `ch
+
+          # `new` when you have not scraped this page with these content options before,
+          # `changed` when its content differs from your last scrape, `unchanged` when it is
+          # the same.
+          #
+          # @see ContextDev::Models::WebScrapeResponse::Changes::Data#status
+          module Status
+            extend ContextDev::Internal::Type::Enum
+
+            NEW = :new
+            CHANGED = :changed
+            UNCHANGED = :unchanged
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
         end
       end
 

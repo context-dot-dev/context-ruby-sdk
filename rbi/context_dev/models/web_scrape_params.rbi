@@ -15,6 +15,17 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :url
 
+      # Options for the `changes` output. Requires `formats.changes: true`.
+      sig { returns(T.nilable(ContextDev::WebScrapeParams::ChangesParams)) }
+      attr_reader :changes_params
+
+      sig do
+        params(
+          changes_params: ContextDev::WebScrapeParams::ChangesParams::OrHash
+        ).void
+      end
+      attr_writer :changes_params
+
       # Outputs to return. Set at least one to `true`. Defaults to Markdown only
       # (`{ "markdown": true }`) when omitted.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::Formats)) }
@@ -188,6 +199,7 @@ module ContextDev
       sig do
         params(
           url: String,
+          changes_params: ContextDev::WebScrapeParams::ChangesParams::OrHash,
           formats: ContextDev::WebScrapeParams::Formats::OrHash,
           highlights_params:
             ContextDev::WebScrapeParams::HighlightsParams::OrHash,
@@ -215,6 +227,8 @@ module ContextDev
       def self.new(
         # Public HTTP or HTTPS URL to scrape.
         url:,
+        # Options for the `changes` output. Requires `formats.changes: true`.
+        changes_params: nil,
         # Outputs to return. Set at least one to `true`. Defaults to Markdown only
         # (`{ "markdown": true }`) when omitted.
         formats: nil,
@@ -263,6 +277,7 @@ module ContextDev
         override.returns(
           {
             url: String,
+            changes_params: ContextDev::WebScrapeParams::ChangesParams,
             formats: ContextDev::WebScrapeParams::Formats,
             highlights_params: ContextDev::WebScrapeParams::HighlightsParams,
             image_params: ContextDev::WebScrapeParams::ImageParams,
@@ -289,6 +304,50 @@ module ContextDev
       def to_hash
       end
 
+      class ChangesParams < ContextDev::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              ContextDev::WebScrapeParams::ChangesParams,
+              ContextDev::Internal::AnyHash
+            )
+          end
+
+        # Also return the lines added and removed since your last scrape, as
+        # `changes.data.diff`.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :diff
+
+        sig { params(diff: T::Boolean).void }
+        attr_writer :diff
+
+        # Keeps a separate change history for this URL. A scrape is compared only with
+        # your last scrape that used the same `streamId`.
+        sig { returns(T.nilable(String)) }
+        attr_reader :stream_id
+
+        sig { params(stream_id: String).void }
+        attr_writer :stream_id
+
+        # Options for the `changes` output. Requires `formats.changes: true`.
+        sig do
+          params(diff: T::Boolean, stream_id: String).returns(T.attached_class)
+        end
+        def self.new(
+          # Also return the lines added and removed since your last scrape, as
+          # `changes.data.diff`.
+          diff: nil,
+          # Keeps a separate change history for this URL. A scrape is compared only with
+          # your last scrape that used the same `streamId`.
+          stream_id: nil
+        )
+        end
+
+        sig { override.returns({ diff: T::Boolean, stream_id: String }) }
+        def to_hash
+        end
+      end
+
       class Formats < ContextDev::Internal::Type::BaseModel
         OrHash =
           T.type_alias do
@@ -304,6 +363,15 @@ module ContextDev
 
         sig { params(bytes: T::Boolean).void }
         attr_writer :bytes
+
+        # Report whether the page changed since your last scrape of this URL with the same
+        # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+        # available with ZDR.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :changes
+
+        sig { params(changes: T::Boolean).void }
+        attr_writer :changes
 
         # Return Markdown excerpts relevant to `highlightsParams.query`.
         sig { returns(T.nilable(T::Boolean)) }
@@ -377,6 +445,7 @@ module ContextDev
         sig do
           params(
             bytes: T::Boolean,
+            changes: T::Boolean,
             highlights: T::Boolean,
             html: T::Boolean,
             images: T::Boolean,
@@ -391,6 +460,10 @@ module ContextDev
         def self.new(
           # Return the original HTTP response body.
           bytes: nil,
+          # Report whether the page changed since your last scrape of this URL with the same
+          # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+          # available with ZDR.
+          changes: nil,
           # Return Markdown excerpts relevant to `highlightsParams.query`.
           highlights: nil,
           # Return the rendered HTML.
@@ -420,6 +493,7 @@ module ContextDev
           override.returns(
             {
               bytes: T::Boolean,
+              changes: T::Boolean,
               highlights: T::Boolean,
               html: T::Boolean,
               images: T::Boolean,

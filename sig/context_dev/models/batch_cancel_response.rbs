@@ -93,6 +93,7 @@ module ContextDev
       type formats =
         {
           bytes: bool,
+          changes: bool,
           highlights: bool,
           html: bool,
           images: bool,
@@ -108,6 +109,10 @@ module ContextDev
         attr_reader bytes: bool?
 
         def bytes=: (bool) -> bool
+
+        attr_reader changes: bool?
+
+        def changes=: (bool) -> bool
 
         attr_reader highlights: bool?
 
@@ -147,6 +152,7 @@ module ContextDev
 
         def initialize: (
           ?bytes: bool,
+          ?changes: bool,
           ?highlights: bool,
           ?html: bool,
           ?images: bool,
@@ -160,6 +166,7 @@ module ContextDev
 
         def to_hash: -> {
           bytes: bool,
+          changes: bool,
           highlights: bool,
           html: bool,
           images: bool,

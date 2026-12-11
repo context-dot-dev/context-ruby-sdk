@@ -32,6 +32,19 @@ module ContextDev
       end
       attr_writer :cache_metadata
 
+      # Whether the page changed since your last scrape of this URL. Compares the page
+      # Markdown, ignoring whitespace, with your last successful scrape that had
+      # `formats.changes` on and the same content options.
+      sig { returns(ContextDev::Models::WebScrapeResponse::Changes) }
+      attr_reader :changes
+
+      sig do
+        params(
+          changes: ContextDev::Models::WebScrapeResponse::Changes::OrHash
+        ).void
+      end
+      attr_writer :changes
+
       # Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
       # omitted text.
       sig { returns(ContextDev::Models::WebScrapeResponse::Highlights) }
@@ -224,6 +237,7 @@ module ContextDev
           bytes: ContextDev::Models::WebScrapeResponse::Bytes::OrHash,
           cache_metadata:
             ContextDev::Models::WebScrapeResponse::CacheMetadata::OrHash,
+          changes: ContextDev::Models::WebScrapeResponse::Changes::OrHash,
           highlights: ContextDev::Models::WebScrapeResponse::Highlights::OrHash,
           html: ContextDev::Models::WebScrapeResponse::HTML::OrHash,
           images: ContextDev::Models::WebScrapeResponse::Images::OrHash,
@@ -253,6 +267,10 @@ module ContextDev
         bytes:,
         # Cache status of this response.
         cache_metadata:,
+        # Whether the page changed since your last scrape of this URL. Compares the page
+        # Markdown, ignoring whitespace, with your last successful scrape that had
+        # `formats.changes` on and the same content options.
+        changes:,
         # Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
         # omitted text.
         highlights:,
@@ -303,6 +321,7 @@ module ContextDev
             bytes: ContextDev::Models::WebScrapeResponse::Bytes,
             cache_metadata:
               ContextDev::Models::WebScrapeResponse::CacheMetadata,
+            changes: ContextDev::Models::WebScrapeResponse::Changes,
             highlights: ContextDev::Models::WebScrapeResponse::Highlights,
             html: ContextDev::Models::WebScrapeResponse::HTML,
             images: ContextDev::Models::WebScrapeResponse::Images,
@@ -541,6 +560,220 @@ module ContextDev
             )
           end
           def self.values
+          end
+        end
+      end
+
+      class Changes < ContextDev::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              ContextDev::Models::WebScrapeResponse::Changes,
+              ContextDev::Internal::AnyHash
+            )
+          end
+
+        # How the page compares with your last scrape of it.
+        sig do
+          returns(
+            T.nilable(ContextDev::Models::WebScrapeResponse::Changes::Data)
+          )
+        end
+        attr_reader :data
+
+        sig do
+          params(
+            data:
+              T.nilable(
+                ContextDev::Models::WebScrapeResponse::Changes::Data::OrHash
+              )
+          ).void
+        end
+        attr_writer :data
+
+        # Whether you requested this output in `formats`.
+        sig { returns(T::Boolean) }
+        attr_accessor :requested
+
+        # `true` when the output succeeded, `false` when it failed, `null` when it was not
+        # requested.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_accessor :success
+
+        # Machine-readable error code. Present only when `success` is `false`.
+        sig { returns(T.nilable(String)) }
+        attr_reader :error_code
+
+        sig { params(error_code: String).void }
+        attr_writer :error_code
+
+        # Human-readable explanation of the error and how to resolve it.
+        sig { returns(T.nilable(String)) }
+        attr_reader :message
+
+        sig { params(message: String).void }
+        attr_writer :message
+
+        # Whether the page changed since your last scrape of this URL. Compares the page
+        # Markdown, ignoring whitespace, with your last successful scrape that had
+        # `formats.changes` on and the same content options.
+        sig do
+          params(
+            data:
+              T.nilable(
+                ContextDev::Models::WebScrapeResponse::Changes::Data::OrHash
+              ),
+            requested: T::Boolean,
+            success: T.nilable(T::Boolean),
+            error_code: String,
+            message: String
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # How the page compares with your last scrape of it.
+          data:,
+          # Whether you requested this output in `formats`.
+          requested:,
+          # `true` when the output succeeded, `false` when it failed, `null` when it was not
+          # requested.
+          success:,
+          # Machine-readable error code. Present only when `success` is `false`.
+          error_code: nil,
+          # Human-readable explanation of the error and how to resolve it.
+          message: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              data:
+                T.nilable(ContextDev::Models::WebScrapeResponse::Changes::Data),
+              requested: T::Boolean,
+              success: T.nilable(T::Boolean),
+              error_code: String,
+              message: String
+            }
+          )
+        end
+        def to_hash
+        end
+
+        class Data < ContextDev::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                ContextDev::Models::WebScrapeResponse::Changes::Data,
+                ContextDev::Internal::AnyHash
+              )
+            end
+
+          # Fingerprint of the page content. Two scrapes with the same value returned the
+          # same content.
+          sig { returns(String) }
+          attr_accessor :content_hash
+
+          # Lines added (`+`) and removed (`-`) since your last scrape. `null` unless
+          # `changesParams.diff` is set, `status` is `changed`, and the change is small
+          # enough to diff: at most 400 changed lines on a page of up to 200,000 characters.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :diff
+
+          # When you last scraped this page. `null` when `status` is `new`.
+          sig { returns(T.nilable(Time)) }
+          attr_accessor :previous_scrape_at
+
+          # `new` when you have not scraped this page with these content options before,
+          # `changed` when its content differs from your last scrape, `unchanged` when it is
+          # the same.
+          sig do
+            returns(
+              ContextDev::Models::WebScrapeResponse::Changes::Data::Status::TaggedSymbol
+            )
+          end
+          attr_accessor :status
+
+          # How the page compares with your last scrape of it.
+          sig do
+            params(
+              content_hash: String,
+              diff: T.nilable(String),
+              previous_scrape_at: T.nilable(Time),
+              status:
+                ContextDev::Models::WebScrapeResponse::Changes::Data::Status::OrSymbol
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # Fingerprint of the page content. Two scrapes with the same value returned the
+            # same content.
+            content_hash:,
+            # Lines added (`+`) and removed (`-`) since your last scrape. `null` unless
+            # `changesParams.diff` is set, `status` is `changed`, and the change is small
+            # enough to diff: at most 400 changed lines on a page of up to 200,000 characters.
+            diff:,
+            # When you last scraped this page. `null` when `status` is `new`.
+            previous_scrape_at:,
+            # `new` when you have not scraped this page with these content options before,
+            # `changed` when its content differs from your last scrape, `unchanged` when it is
+            # the same.
+            status:
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                content_hash: String,
+                diff: T.nilable(String),
+                previous_scrape_at: T.nilable(Time),
+                status:
+                  ContextDev::Models::WebScrapeResponse::Changes::Data::Status::TaggedSymbol
+              }
+            )
+          end
+          def to_hash
+          end
+
+          # `new` when you have not scraped this page with these content options before,
+          # `changed` when its content differs from your last scrape, `unchanged` when it is
+          # the same.
+          module Status
+            extend ContextDev::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  ContextDev::Models::WebScrapeResponse::Changes::Data::Status
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            NEW =
+              T.let(
+                :new,
+                ContextDev::Models::WebScrapeResponse::Changes::Data::Status::TaggedSymbol
+              )
+            CHANGED =
+              T.let(
+                :changed,
+                ContextDev::Models::WebScrapeResponse::Changes::Data::Status::TaggedSymbol
+              )
+            UNCHANGED =
+              T.let(
+                :unchanged,
+                ContextDev::Models::WebScrapeResponse::Changes::Data::Status::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  ContextDev::Models::WebScrapeResponse::Changes::Data::Status::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
           end
         end
       end

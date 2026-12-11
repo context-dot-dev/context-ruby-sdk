@@ -229,6 +229,24 @@ module ContextDev
               end
               attr_accessor :urls
 
+              # Options for the `changes` output. Requires `formats.changes: true`.
+              sig do
+                returns(
+                  T.nilable(
+                    ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams
+                  )
+                )
+              end
+              attr_reader :changes_params
+
+              sig do
+                params(
+                  changes_params:
+                    ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::OrHash
+                ).void
+              end
+              attr_writer :changes_params
+
               # Query for the `highlights` output. Required when `formats.highlights` is `true`,
               # and allowed only then.
               sig do
@@ -465,6 +483,8 @@ module ContextDev
                     T::Array[
                       ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::URL::OrHash
                     ],
+                  changes_params:
+                    ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::OrHash,
                   highlights_params:
                     ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::HighlightsParams::OrHash,
                   image_params:
@@ -499,6 +519,8 @@ module ContextDev
                 formats:,
                 # Pages to scrape, up to 100,000.
                 urls:,
+                # Options for the `changes` output. Requires `formats.changes: true`.
+                changes_params: nil,
                 # Query for the `highlights` output. Required when `formats.highlights` is `true`,
                 # and allowed only then.
                 highlights_params: nil,
@@ -545,6 +567,8 @@ module ContextDev
                       T::Array[
                         ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::URL
                       ],
+                    changes_params:
+                      ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams,
                     highlights_params:
                       ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::HighlightsParams,
                     image_params:
@@ -593,6 +617,15 @@ module ContextDev
 
                 sig { params(bytes: T::Boolean).void }
                 attr_writer :bytes
+
+                # Report whether the page changed since your last scrape of this URL with the same
+                # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+                # available with ZDR.
+                sig { returns(T.nilable(T::Boolean)) }
+                attr_reader :changes
+
+                sig { params(changes: T::Boolean).void }
+                attr_writer :changes
 
                 # Return Markdown excerpts relevant to `highlightsParams.query`.
                 sig { returns(T.nilable(T::Boolean)) }
@@ -665,6 +698,7 @@ module ContextDev
                 sig do
                   params(
                     bytes: T::Boolean,
+                    changes: T::Boolean,
                     highlights: T::Boolean,
                     html: T::Boolean,
                     images: T::Boolean,
@@ -679,6 +713,10 @@ module ContextDev
                 def self.new(
                   # Return the original HTTP response body.
                   bytes: nil,
+                  # Report whether the page changed since your last scrape of this URL with the same
+                  # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+                  # available with ZDR.
+                  changes: nil,
                   # Return Markdown excerpts relevant to `highlightsParams.query`.
                   highlights: nil,
                   # Return the rendered HTML.
@@ -708,6 +746,7 @@ module ContextDev
                   override.returns(
                     {
                       bytes: T::Boolean,
+                      changes: T::Boolean,
                       highlights: T::Boolean,
                       html: T::Boolean,
                       images: T::Boolean,
@@ -779,6 +818,54 @@ module ContextDev
                       meta: T::Hash[Symbol, T.anything]
                     }
                   )
+                end
+                def to_hash
+                end
+              end
+
+              class ChangesParams < ContextDev::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams,
+                      ContextDev::Internal::AnyHash
+                    )
+                  end
+
+                # Also return the lines added and removed since your last scrape, as
+                # `changes.data.diff`.
+                sig { returns(T.nilable(T::Boolean)) }
+                attr_reader :diff
+
+                sig { params(diff: T::Boolean).void }
+                attr_writer :diff
+
+                # Keeps a separate change history for this URL. A scrape is compared only with
+                # your last scrape that used the same `streamId`.
+                sig { returns(T.nilable(String)) }
+                attr_reader :stream_id
+
+                sig { params(stream_id: String).void }
+                attr_writer :stream_id
+
+                # Options for the `changes` output. Requires `formats.changes: true`.
+                sig do
+                  params(diff: T::Boolean, stream_id: String).returns(
+                    T.attached_class
+                  )
+                end
+                def self.new(
+                  # Also return the lines added and removed since your last scrape, as
+                  # `changes.data.diff`.
+                  diff: nil,
+                  # Keeps a separate change history for this URL. A scrape is compared only with
+                  # your last scrape that used the same `streamId`.
+                  stream_id: nil
+                )
+                end
+
+                sig do
+                  override.returns({ diff: T::Boolean, stream_id: String })
                 end
                 def to_hash
                 end
@@ -7210,6 +7297,24 @@ module ContextDev
               end
               attr_accessor :source
 
+              # Options for the `changes` output. Requires `formats.changes: true`.
+              sig do
+                returns(
+                  T.nilable(
+                    ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams
+                  )
+                )
+              end
+              attr_reader :changes_params
+
+              sig do
+                params(
+                  changes_params:
+                    ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::OrHash
+                ).void
+              end
+              attr_writer :changes_params
+
               # Query for the `highlights` output. Required when `formats.highlights` is `true`,
               # and allowed only then.
               sig do
@@ -7447,6 +7552,8 @@ module ContextDev
                       ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::OrHash,
                       ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap::OrHash
                     ),
+                  changes_params:
+                    ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::OrHash,
                   highlights_params:
                     ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::HighlightsParams::OrHash,
                   image_params:
@@ -7481,6 +7588,8 @@ module ContextDev
                 formats:,
                 # How to find pages to crawl.
                 source:,
+                # Options for the `changes` output. Requires `formats.changes: true`.
+                changes_params: nil,
                 # Query for the `highlights` output. Required when `formats.highlights` is `true`,
                 # and allowed only then.
                 highlights_params: nil,
@@ -7528,6 +7637,8 @@ module ContextDev
                         ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL,
                         ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap
                       ),
+                    changes_params:
+                      ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams,
                     highlights_params:
                       ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::HighlightsParams,
                     image_params:
@@ -7576,6 +7687,15 @@ module ContextDev
 
                 sig { params(bytes: T::Boolean).void }
                 attr_writer :bytes
+
+                # Report whether the page changed since your last scrape of this URL with the same
+                # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+                # available with ZDR.
+                sig { returns(T.nilable(T::Boolean)) }
+                attr_reader :changes
+
+                sig { params(changes: T::Boolean).void }
+                attr_writer :changes
 
                 # Return Markdown excerpts relevant to `highlightsParams.query`.
                 sig { returns(T.nilable(T::Boolean)) }
@@ -7648,6 +7768,7 @@ module ContextDev
                 sig do
                   params(
                     bytes: T::Boolean,
+                    changes: T::Boolean,
                     highlights: T::Boolean,
                     html: T::Boolean,
                     images: T::Boolean,
@@ -7662,6 +7783,10 @@ module ContextDev
                 def self.new(
                   # Return the original HTTP response body.
                   bytes: nil,
+                  # Report whether the page changed since your last scrape of this URL with the same
+                  # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
+                  # available with ZDR.
+                  changes: nil,
                   # Return Markdown excerpts relevant to `highlightsParams.query`.
                   highlights: nil,
                   # Return the rendered HTML.
@@ -7691,6 +7816,7 @@ module ContextDev
                   override.returns(
                     {
                       bytes: T::Boolean,
+                      changes: T::Boolean,
                       highlights: T::Boolean,
                       html: T::Boolean,
                       images: T::Boolean,
@@ -9164,6 +9290,54 @@ module ContextDev
                   )
                 end
                 def self.variants
+                end
+              end
+
+              class ChangesParams < ContextDev::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams,
+                      ContextDev::Internal::AnyHash
+                    )
+                  end
+
+                # Also return the lines added and removed since your last scrape, as
+                # `changes.data.diff`.
+                sig { returns(T.nilable(T::Boolean)) }
+                attr_reader :diff
+
+                sig { params(diff: T::Boolean).void }
+                attr_writer :diff
+
+                # Keeps a separate change history for this URL. A scrape is compared only with
+                # your last scrape that used the same `streamId`.
+                sig { returns(T.nilable(String)) }
+                attr_reader :stream_id
+
+                sig { params(stream_id: String).void }
+                attr_writer :stream_id
+
+                # Options for the `changes` output. Requires `formats.changes: true`.
+                sig do
+                  params(diff: T::Boolean, stream_id: String).returns(
+                    T.attached_class
+                  )
+                end
+                def self.new(
+                  # Also return the lines added and removed since your last scrape, as
+                  # `changes.data.diff`.
+                  diff: nil,
+                  # Keeps a separate change history for this URL. A scrape is compared only with
+                  # your last scrape that used the same `streamId`.
+                  stream_id: nil
+                )
+                end
+
+                sig do
+                  override.returns({ diff: T::Boolean, stream_id: String })
+                end
+                def to_hash
                 end
               end
 
