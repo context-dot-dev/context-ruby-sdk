@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.41.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.40.0...v2.41.0) (2026-12-11)
+
+
+### Features
+
+* **scrape:** report whether markdown was published by the site or converted from html ([#3819](https://github.com/context-dot-dev/context-ruby-sdk/issues/3819)) ([cf401cd](https://github.com/context-dot-dev/context-ruby-sdk/commit/cf401cd1401ad04b7baa74c1ea730f1da97fb906))
+
 ## [2.40.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.39.2...v2.40.0) (2026-12-09)
 
 
