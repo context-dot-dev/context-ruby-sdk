@@ -595,7 +595,16 @@ module ContextDev
         #   @return [String, nil]
         optional :message, String
 
-        # @!method initialize(data:, requested:, success:, error_code: nil, message: nil)
+        # @!attribute source
+        #   Where the Markdown came from: `markdown-direct` when the site published it,
+        #   `html-conversion` when we converted the page HTML. A page that switches source
+        #   changes its Markdown without its content changing. Omitted when neither applies,
+        #   such as for PDFs and other files.
+        #
+        #   @return [Symbol, ContextDev::Models::WebScrapeResponse::Markdown::Source, nil]
+        optional :source, enum: -> { ContextDev::Models::WebScrapeResponse::Markdown::Source }
+
+        # @!method initialize(data:, requested:, success:, error_code: nil, message: nil, source: nil)
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeResponse::Markdown} for more details.
         #
@@ -610,6 +619,24 @@ module ContextDev
         #   @param error_code [String] Machine-readable error code. Present only when `success` is `false`.
         #
         #   @param message [String] Human-readable explanation of the error and how to resolve it.
+        #
+        #   @param source [Symbol, ContextDev::Models::WebScrapeResponse::Markdown::Source] Where the Markdown came from: `markdown-direct` when the site published it, `htm
+
+        # Where the Markdown came from: `markdown-direct` when the site published it,
+        # `html-conversion` when we converted the page HTML. A page that switches source
+        # changes its Markdown without its content changing. Omitted when neither applies,
+        # such as for PDFs and other files.
+        #
+        # @see ContextDev::Models::WebScrapeResponse::Markdown#source
+        module Source
+          extend ContextDev::Internal::Type::Enum
+
+          MARKDOWN_DIRECT = :"markdown-direct"
+          HTML_CONVERSION = :"html-conversion"
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
 
       # @see ContextDev::Models::WebScrapeResponse#metadata

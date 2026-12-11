@@ -566,7 +566,8 @@ module ContextDev
                 requested: bool,
                 success: bool?,
                 error_code: String,
-                message: String
+                message: String,
+                source: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::source
               }
 
             class Markdown < ContextDev::Internal::Type::BaseModel
@@ -584,12 +585,19 @@ module ContextDev
 
               def message=: (String) -> String
 
+              attr_reader source: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::source?
+
+              def source=: (
+                ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::source
+              ) -> ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::source
+
               def initialize: (
                 data: String?,
                 requested: bool,
                 success: bool?,
                 ?error_code: String,
-                ?message: String
+                ?message: String,
+                ?source: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::source
               ) -> void
 
               def to_hash: -> {
@@ -597,8 +605,20 @@ module ContextDev
                 requested: bool,
                 success: bool?,
                 error_code: String,
-                message: String
+                message: String,
+                source: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::source
               }
+
+              type source = :"markdown-direct" | :"html-conversion"
+
+              module Source
+                extend ContextDev::Internal::Type::Enum
+
+                MARKDOWN_DIRECT: :"markdown-direct"
+                HTML_CONVERSION: :"html-conversion"
+
+                def self?.values: -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::source]
+              end
             end
 
             type metadata =
@@ -1865,7 +1885,8 @@ module ContextDev
                 requested: bool,
                 success: bool?,
                 error_code: String,
-                message: String
+                message: String,
+                source: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::source
               }
 
             class Markdown < ContextDev::Internal::Type::BaseModel
@@ -1883,12 +1904,19 @@ module ContextDev
 
               def message=: (String) -> String
 
+              attr_reader source: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::source?
+
+              def source=: (
+                ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::source
+              ) -> ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::source
+
               def initialize: (
                 data: String?,
                 requested: bool,
                 success: bool?,
                 ?error_code: String,
-                ?message: String
+                ?message: String,
+                ?source: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::source
               ) -> void
 
               def to_hash: -> {
@@ -1896,8 +1924,20 @@ module ContextDev
                 requested: bool,
                 success: bool?,
                 error_code: String,
-                message: String
+                message: String,
+                source: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::source
               }
+
+              type source = :"markdown-direct" | :"html-conversion"
+
+              module Source
+                extend ContextDev::Internal::Type::Enum
+
+                MARKDOWN_DIRECT: :"markdown-direct"
+                HTML_CONVERSION: :"html-conversion"
+
+                def self?.values: -> ::Array[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::source]
+              end
             end
 
             type metadata =

@@ -1453,6 +1453,27 @@ module ContextDev
               sig { params(message: String).void }
               attr_writer :message
 
+              # Where the Markdown came from: `markdown-direct` when the site published it,
+              # `html-conversion` when we converted the page HTML. A page that switches source
+              # changes its Markdown without its content changing. Omitted when neither applies,
+              # such as for PDFs and other files.
+              sig do
+                returns(
+                  T.nilable(
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::Source::TaggedSymbol
+                  )
+                )
+              end
+              attr_reader :source
+
+              sig do
+                params(
+                  source:
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::Source::OrSymbol
+                ).void
+              end
+              attr_writer :source
+
               # Page content as Markdown, after content filters.
               sig do
                 params(
@@ -1460,7 +1481,9 @@ module ContextDev
                   requested: T::Boolean,
                   success: T.nilable(T::Boolean),
                   error_code: String,
-                  message: String
+                  message: String,
+                  source:
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::Source::OrSymbol
                 ).returns(T.attached_class)
               end
               def self.new(
@@ -1473,7 +1496,12 @@ module ContextDev
                 # Machine-readable error code. Present only when `success` is `false`.
                 error_code: nil,
                 # Human-readable explanation of the error and how to resolve it.
-                message: nil
+                message: nil,
+                # Where the Markdown came from: `markdown-direct` when the site published it,
+                # `html-conversion` when we converted the page HTML. A page that switches source
+                # changes its Markdown without its content changing. Omitted when neither applies,
+                # such as for PDFs and other files.
+                source: nil
               )
               end
 
@@ -1484,11 +1512,51 @@ module ContextDev
                     requested: T::Boolean,
                     success: T.nilable(T::Boolean),
                     error_code: String,
-                    message: String
+                    message: String,
+                    source:
+                      ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::Source::TaggedSymbol
                   }
                 )
               end
               def to_hash
+              end
+
+              # Where the Markdown came from: `markdown-direct` when the site published it,
+              # `html-conversion` when we converted the page HTML. A page that switches source
+              # changes its Markdown without its content changing. Omitted when neither applies,
+              # such as for PDFs and other files.
+              module Source
+                extend ContextDev::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::Source
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                MARKDOWN_DIRECT =
+                  T.let(
+                    :"markdown-direct",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::Source::TaggedSymbol
+                  )
+                HTML_CONVERSION =
+                  T.let(
+                    :"html-conversion",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::Source::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::Source::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
               end
             end
 
@@ -4485,6 +4553,27 @@ module ContextDev
               sig { params(message: String).void }
               attr_writer :message
 
+              # Where the Markdown came from: `markdown-direct` when the site published it,
+              # `html-conversion` when we converted the page HTML. A page that switches source
+              # changes its Markdown without its content changing. Omitted when neither applies,
+              # such as for PDFs and other files.
+              sig do
+                returns(
+                  T.nilable(
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::Source::TaggedSymbol
+                  )
+                )
+              end
+              attr_reader :source
+
+              sig do
+                params(
+                  source:
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::Source::OrSymbol
+                ).void
+              end
+              attr_writer :source
+
               # Page content as Markdown, after content filters.
               sig do
                 params(
@@ -4492,7 +4581,9 @@ module ContextDev
                   requested: T::Boolean,
                   success: T.nilable(T::Boolean),
                   error_code: String,
-                  message: String
+                  message: String,
+                  source:
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::Source::OrSymbol
                 ).returns(T.attached_class)
               end
               def self.new(
@@ -4505,7 +4596,12 @@ module ContextDev
                 # Machine-readable error code. Present only when `success` is `false`.
                 error_code: nil,
                 # Human-readable explanation of the error and how to resolve it.
-                message: nil
+                message: nil,
+                # Where the Markdown came from: `markdown-direct` when the site published it,
+                # `html-conversion` when we converted the page HTML. A page that switches source
+                # changes its Markdown without its content changing. Omitted when neither applies,
+                # such as for PDFs and other files.
+                source: nil
               )
               end
 
@@ -4516,11 +4612,51 @@ module ContextDev
                     requested: T::Boolean,
                     success: T.nilable(T::Boolean),
                     error_code: String,
-                    message: String
+                    message: String,
+                    source:
+                      ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::Source::TaggedSymbol
                   }
                 )
               end
               def to_hash
+              end
+
+              # Where the Markdown came from: `markdown-direct` when the site published it,
+              # `html-conversion` when we converted the page HTML. A page that switches source
+              # changes its Markdown without its content changing. Omitted when neither applies,
+              # such as for PDFs and other files.
+              module Source
+                extend ContextDev::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::Source
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                MARKDOWN_DIRECT =
+                  T.let(
+                    :"markdown-direct",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::Source::TaggedSymbol
+                  )
+                HTML_CONVERSION =
+                  T.let(
+                    :"html-conversion",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::Source::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::Source::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
               end
             end
 
