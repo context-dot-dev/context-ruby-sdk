@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.44.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.44.0...v2.44.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **web-extract:** fetch crawled pages with their trailing slash and default to return-partial ([#3901](https://github.com/context-dot-dev/context-ruby-sdk/issues/3901)) ([c1cb374](https://github.com/context-dot-dev/context-ruby-sdk/commit/c1cb374faba99dcbb4dbfd18e247e518b985ea7e))
+
 ## [2.44.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.43.0...v2.44.0) (2026-12-12)
 
 
