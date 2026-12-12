@@ -347,9 +347,20 @@ module ContextDev
                 }
               end
 
-              type changes_params = { diff: bool, stream_id: String }
+              type changes_params =
+                {
+                  compare_by: ::Array[ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::compare_by],
+                  diff: bool,
+                  stream_id: String
+                }
 
               class ChangesParams < ContextDev::Internal::Type::BaseModel
+                attr_reader compare_by: ::Array[ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::compare_by]?
+
+                def compare_by=: (
+                  ::Array[ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::compare_by]
+                ) -> ::Array[ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::compare_by]
+
                 attr_reader diff: bool?
 
                 def diff=: (bool) -> bool
@@ -358,9 +369,28 @@ module ContextDev
 
                 def stream_id=: (String) -> String
 
-                def initialize: (?diff: bool, ?stream_id: String) -> void
+                def initialize: (
+                  ?compare_by: ::Array[ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::compare_by],
+                  ?diff: bool,
+                  ?stream_id: String
+                ) -> void
 
-                def to_hash: -> { diff: bool, stream_id: String }
+                def to_hash: -> {
+                  compare_by: ::Array[ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::compare_by],
+                  diff: bool,
+                  stream_id: String
+                }
+
+                type compare_by = :content | :etag
+
+                module CompareBy
+                  extend ContextDev::Internal::Type::Enum
+
+                  CONTENT: :content
+                  ETAG: :etag
+
+                  def self?.values: -> ::Array[ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::compare_by]
+                end
               end
 
               type highlights_params =
@@ -3428,9 +3458,20 @@ module ContextDev
                 def self?.variants: -> ::Array[ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::source]
               end
 
-              type changes_params = { diff: bool, stream_id: String }
+              type changes_params =
+                {
+                  compare_by: ::Array[ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::compare_by],
+                  diff: bool,
+                  stream_id: String
+                }
 
               class ChangesParams < ContextDev::Internal::Type::BaseModel
+                attr_reader compare_by: ::Array[ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::compare_by]?
+
+                def compare_by=: (
+                  ::Array[ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::compare_by]
+                ) -> ::Array[ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::compare_by]
+
                 attr_reader diff: bool?
 
                 def diff=: (bool) -> bool
@@ -3439,9 +3480,28 @@ module ContextDev
 
                 def stream_id=: (String) -> String
 
-                def initialize: (?diff: bool, ?stream_id: String) -> void
+                def initialize: (
+                  ?compare_by: ::Array[ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::compare_by],
+                  ?diff: bool,
+                  ?stream_id: String
+                ) -> void
 
-                def to_hash: -> { diff: bool, stream_id: String }
+                def to_hash: -> {
+                  compare_by: ::Array[ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::compare_by],
+                  diff: bool,
+                  stream_id: String
+                }
+
+                type compare_by = :content | :etag
+
+                module CompareBy
+                  extend ContextDev::Internal::Type::Enum
+
+                  CONTENT: :content
+                  ETAG: :etag
+
+                  def self?.values: -> ::Array[ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::compare_by]
+                end
               end
 
               type highlights_params =

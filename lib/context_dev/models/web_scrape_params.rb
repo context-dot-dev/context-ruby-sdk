@@ -164,6 +164,18 @@ module ContextDev
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 
       class ChangesParams < ContextDev::Internal::Type::BaseModel
+        # @!attribute compare_by
+        #   Checks that decide `changes.data.status`: `content` compares the page content,
+        #   `etag` compares its `ETag` header. The page is `changed` when any listed check
+        #   changed. An `etag` check falls back to `content` when the page has no `ETag`.
+        #
+        #   @return [Array<Symbol, ContextDev::Models::WebScrapeParams::ChangesParams::CompareBy>, nil]
+        optional :compare_by,
+                 -> {
+                   ContextDev::Internal::Type::ArrayOf[enum: ContextDev::WebScrapeParams::ChangesParams::CompareBy]
+                 },
+                 api_name: :compareBy
+
         # @!attribute diff
         #   Also return the lines added and removed since your last scrape, as
         #   `changes.data.diff`.
@@ -178,15 +190,27 @@ module ContextDev
         #   @return [String, nil]
         optional :stream_id, String, api_name: :streamId
 
-        # @!method initialize(diff: nil, stream_id: nil)
+        # @!method initialize(compare_by: nil, diff: nil, stream_id: nil)
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeParams::ChangesParams} for more details.
         #
         #   Options for the `changes` output. Requires `formats.changes: true`.
         #
+        #   @param compare_by [Array<Symbol, ContextDev::Models::WebScrapeParams::ChangesParams::CompareBy>] Checks that decide `changes.data.status`: `content` compares the page content, `
+        #
         #   @param diff [Boolean] Also return the lines added and removed since your last scrape, as `changes.data
         #
         #   @param stream_id [String] Keeps a separate change history for this URL. A scrape is compared only with you
+
+        module CompareBy
+          extend ContextDev::Internal::Type::Enum
+
+          CONTENT = :content
+          ETAG = :etag
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
 
       class Formats < ContextDev::Internal::Type::BaseModel

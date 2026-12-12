@@ -478,6 +478,13 @@ module ContextDev
 
               # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes#data
               class Data < ContextDev::Internal::Type::BaseModel
+                # @!attribute checks
+                #   Each check on its own, whichever ones `changesParams.compareBy` used.
+                #
+                #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks]
+                required :checks,
+                         -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks }
+
                 # @!attribute content_hash
                 #   Fingerprint of the page content. Two scrapes with the same value returned the
                 #   same content.
@@ -501,19 +508,21 @@ module ContextDev
 
                 # @!attribute status
                 #   `new` when you have not scraped this page with these content options before,
-                #   `changed` when its content differs from your last scrape, `unchanged` when it is
-                #   the same.
+                #   `changed` when any check in `changesParams.compareBy` changed since your last
+                #   scrape, `unchanged` otherwise.
                 #
                 #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Status]
                 required :status,
                          enum: -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Status }
 
-                # @!method initialize(content_hash:, diff:, previous_scrape_at:, status:)
+                # @!method initialize(checks:, content_hash:, diff:, previous_scrape_at:, status:)
                 #   Some parameter documentations has been truncated, see
                 #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data}
                 #   for more details.
                 #
                 #   How the page compares with your last scrape of it.
+                #
+                #   @param checks [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks] Each check on its own, whichever ones `changesParams.compareBy` used.
                 #
                 #   @param content_hash [String] Fingerprint of the page content. Two scrapes with the same value returned the sa
                 #
@@ -523,9 +532,69 @@ module ContextDev
                 #
                 #   @param status [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Status] `new` when you have not scraped this page with these content options before, `ch
 
+                # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data#checks
+                class Checks < ContextDev::Internal::Type::BaseModel
+                  # @!attribute content
+                  #   Whether the page content changed since your last scrape. `null` when `status` is
+                  #   `new`.
+                  #
+                  #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Content, nil]
+                  required :content,
+                           enum: -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Content },
+                           nil?: true
+
+                  # @!attribute etag
+                  #   Whether the page's `ETag` header changed since your last scrape. `null` when
+                  #   this scrape or the last one had no `ETag`.
+                  #
+                  #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag, nil]
+                  required :etag,
+                           enum: -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag },
+                           nil?: true
+
+                  # @!method initialize(content:, etag:)
+                  #   Some parameter documentations has been truncated, see
+                  #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks}
+                  #   for more details.
+                  #
+                  #   Each check on its own, whichever ones `changesParams.compareBy` used.
+                  #
+                  #   @param content [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Content, nil] Whether the page content changed since your last scrape. `null` when `status` is
+                  #
+                  #   @param etag [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag, nil] Whether the page's `ETag` header changed since your last scrape. `null` when thi
+
+                  # Whether the page content changed since your last scrape. `null` when `status` is
+                  # `new`.
+                  #
+                  # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks#content
+                  module Content
+                    extend ContextDev::Internal::Type::Enum
+
+                    CHANGED = :changed
+                    UNCHANGED = :unchanged
+
+                    # @!method self.values
+                    #   @return [Array<Symbol>]
+                  end
+
+                  # Whether the page's `ETag` header changed since your last scrape. `null` when
+                  # this scrape or the last one had no `ETag`.
+                  #
+                  # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks#etag
+                  module Etag
+                    extend ContextDev::Internal::Type::Enum
+
+                    CHANGED = :changed
+                    UNCHANGED = :unchanged
+
+                    # @!method self.values
+                    #   @return [Array<Symbol>]
+                  end
+                end
+
                 # `new` when you have not scraped this page with these content options before,
-                # `changed` when its content differs from your last scrape, `unchanged` when it is
-                # the same.
+                # `changed` when any check in `changesParams.compareBy` changed since your last
+                # scrape, `unchanged` otherwise.
                 #
                 # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data#status
                 module Status
@@ -2334,6 +2403,13 @@ module ContextDev
 
               # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes#data
               class Data < ContextDev::Internal::Type::BaseModel
+                # @!attribute checks
+                #   Each check on its own, whichever ones `changesParams.compareBy` used.
+                #
+                #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks]
+                required :checks,
+                         -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks }
+
                 # @!attribute content_hash
                 #   Fingerprint of the page content. Two scrapes with the same value returned the
                 #   same content.
@@ -2357,19 +2433,21 @@ module ContextDev
 
                 # @!attribute status
                 #   `new` when you have not scraped this page with these content options before,
-                #   `changed` when its content differs from your last scrape, `unchanged` when it is
-                #   the same.
+                #   `changed` when any check in `changesParams.compareBy` changed since your last
+                #   scrape, `unchanged` otherwise.
                 #
                 #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Status]
                 required :status,
                          enum: -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Status }
 
-                # @!method initialize(content_hash:, diff:, previous_scrape_at:, status:)
+                # @!method initialize(checks:, content_hash:, diff:, previous_scrape_at:, status:)
                 #   Some parameter documentations has been truncated, see
                 #   {ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data}
                 #   for more details.
                 #
                 #   How the page compares with your last scrape of it.
+                #
+                #   @param checks [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks] Each check on its own, whichever ones `changesParams.compareBy` used.
                 #
                 #   @param content_hash [String] Fingerprint of the page content. Two scrapes with the same value returned the sa
                 #
@@ -2379,9 +2457,69 @@ module ContextDev
                 #
                 #   @param status [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Status] `new` when you have not scraped this page with these content options before, `ch
 
+                # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data#checks
+                class Checks < ContextDev::Internal::Type::BaseModel
+                  # @!attribute content
+                  #   Whether the page content changed since your last scrape. `null` when `status` is
+                  #   `new`.
+                  #
+                  #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Content, nil]
+                  required :content,
+                           enum: -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Content },
+                           nil?: true
+
+                  # @!attribute etag
+                  #   Whether the page's `ETag` header changed since your last scrape. `null` when
+                  #   this scrape or the last one had no `ETag`.
+                  #
+                  #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag, nil]
+                  required :etag,
+                           enum: -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag },
+                           nil?: true
+
+                  # @!method initialize(content:, etag:)
+                  #   Some parameter documentations has been truncated, see
+                  #   {ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks}
+                  #   for more details.
+                  #
+                  #   Each check on its own, whichever ones `changesParams.compareBy` used.
+                  #
+                  #   @param content [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Content, nil] Whether the page content changed since your last scrape. `null` when `status` is
+                  #
+                  #   @param etag [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag, nil] Whether the page's `ETag` header changed since your last scrape. `null` when thi
+
+                  # Whether the page content changed since your last scrape. `null` when `status` is
+                  # `new`.
+                  #
+                  # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks#content
+                  module Content
+                    extend ContextDev::Internal::Type::Enum
+
+                    CHANGED = :changed
+                    UNCHANGED = :unchanged
+
+                    # @!method self.values
+                    #   @return [Array<Symbol>]
+                  end
+
+                  # Whether the page's `ETag` header changed since your last scrape. `null` when
+                  # this scrape or the last one had no `ETag`.
+                  #
+                  # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks#etag
+                  module Etag
+                    extend ContextDev::Internal::Type::Enum
+
+                    CHANGED = :changed
+                    UNCHANGED = :unchanged
+
+                    # @!method self.values
+                    #   @return [Array<Symbol>]
+                  end
+                end
+
                 # `new` when you have not scraped this page with these content options before,
-                # `changed` when its content differs from your last scrape, `unchanged` when it is
-                # the same.
+                # `changed` when any check in `changesParams.compareBy` changed since your last
+                # scrape, `unchanged` otherwise.
                 #
                 # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data#status
                 module Status

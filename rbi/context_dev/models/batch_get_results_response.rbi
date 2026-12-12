@@ -1034,6 +1034,22 @@ module ContextDev
                     )
                   end
 
+                # Each check on its own, whichever ones `changesParams.compareBy` used.
+                sig do
+                  returns(
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks
+                  )
+                end
+                attr_reader :checks
+
+                sig do
+                  params(
+                    checks:
+                      ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::OrHash
+                  ).void
+                end
+                attr_writer :checks
+
                 # Fingerprint of the page content. Two scrapes with the same value returned the
                 # same content.
                 sig { returns(String) }
@@ -1050,8 +1066,8 @@ module ContextDev
                 attr_accessor :previous_scrape_at
 
                 # `new` when you have not scraped this page with these content options before,
-                # `changed` when its content differs from your last scrape, `unchanged` when it is
-                # the same.
+                # `changed` when any check in `changesParams.compareBy` changed since your last
+                # scrape, `unchanged` otherwise.
                 sig do
                   returns(
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Status::TaggedSymbol
@@ -1062,6 +1078,8 @@ module ContextDev
                 # How the page compares with your last scrape of it.
                 sig do
                   params(
+                    checks:
+                      ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::OrHash,
                     content_hash: String,
                     diff: T.nilable(String),
                     previous_scrape_at: T.nilable(Time),
@@ -1070,6 +1088,8 @@ module ContextDev
                   ).returns(T.attached_class)
                 end
                 def self.new(
+                  # Each check on its own, whichever ones `changesParams.compareBy` used.
+                  checks:,
                   # Fingerprint of the page content. Two scrapes with the same value returned the
                   # same content.
                   content_hash:,
@@ -1080,8 +1100,8 @@ module ContextDev
                   # When you last scraped this page. `null` when `status` is `new`.
                   previous_scrape_at:,
                   # `new` when you have not scraped this page with these content options before,
-                  # `changed` when its content differs from your last scrape, `unchanged` when it is
-                  # the same.
+                  # `changed` when any check in `changesParams.compareBy` changed since your last
+                  # scrape, `unchanged` otherwise.
                   status:
                 )
                 end
@@ -1089,6 +1109,8 @@ module ContextDev
                 sig do
                   override.returns(
                     {
+                      checks:
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks,
                       content_hash: String,
                       diff: T.nilable(String),
                       previous_scrape_at: T.nilable(Time),
@@ -1100,9 +1122,153 @@ module ContextDev
                 def to_hash
                 end
 
+                class Checks < ContextDev::Internal::Type::BaseModel
+                  OrHash =
+                    T.type_alias do
+                      T.any(
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks,
+                        ContextDev::Internal::AnyHash
+                      )
+                    end
+
+                  # Whether the page content changed since your last scrape. `null` when `status` is
+                  # `new`.
+                  sig do
+                    returns(
+                      T.nilable(
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Content::TaggedSymbol
+                      )
+                    )
+                  end
+                  attr_accessor :content
+
+                  # Whether the page's `ETag` header changed since your last scrape. `null` when
+                  # this scrape or the last one had no `ETag`.
+                  sig do
+                    returns(
+                      T.nilable(
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag::TaggedSymbol
+                      )
+                    )
+                  end
+                  attr_accessor :etag
+
+                  # Each check on its own, whichever ones `changesParams.compareBy` used.
+                  sig do
+                    params(
+                      content:
+                        T.nilable(
+                          ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Content::OrSymbol
+                        ),
+                      etag:
+                        T.nilable(
+                          ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag::OrSymbol
+                        )
+                    ).returns(T.attached_class)
+                  end
+                  def self.new(
+                    # Whether the page content changed since your last scrape. `null` when `status` is
+                    # `new`.
+                    content:,
+                    # Whether the page's `ETag` header changed since your last scrape. `null` when
+                    # this scrape or the last one had no `ETag`.
+                    etag:
+                  )
+                  end
+
+                  sig do
+                    override.returns(
+                      {
+                        content:
+                          T.nilable(
+                            ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Content::TaggedSymbol
+                          ),
+                        etag:
+                          T.nilable(
+                            ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag::TaggedSymbol
+                          )
+                      }
+                    )
+                  end
+                  def to_hash
+                  end
+
+                  # Whether the page content changed since your last scrape. `null` when `status` is
+                  # `new`.
+                  module Content
+                    extend ContextDev::Internal::Type::Enum
+
+                    TaggedSymbol =
+                      T.type_alias do
+                        T.all(
+                          Symbol,
+                          ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Content
+                        )
+                      end
+                    OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                    CHANGED =
+                      T.let(
+                        :changed,
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Content::TaggedSymbol
+                      )
+                    UNCHANGED =
+                      T.let(
+                        :unchanged,
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Content::TaggedSymbol
+                      )
+
+                    sig do
+                      override.returns(
+                        T::Array[
+                          ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Content::TaggedSymbol
+                        ]
+                      )
+                    end
+                    def self.values
+                    end
+                  end
+
+                  # Whether the page's `ETag` header changed since your last scrape. `null` when
+                  # this scrape or the last one had no `ETag`.
+                  module Etag
+                    extend ContextDev::Internal::Type::Enum
+
+                    TaggedSymbol =
+                      T.type_alias do
+                        T.all(
+                          Symbol,
+                          ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag
+                        )
+                      end
+                    OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                    CHANGED =
+                      T.let(
+                        :changed,
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag::TaggedSymbol
+                      )
+                    UNCHANGED =
+                      T.let(
+                        :unchanged,
+                        ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag::TaggedSymbol
+                      )
+
+                    sig do
+                      override.returns(
+                        T::Array[
+                          ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag::TaggedSymbol
+                        ]
+                      )
+                    end
+                    def self.values
+                    end
+                  end
+                end
+
                 # `new` when you have not scraped this page with these content options before,
-                # `changed` when its content differs from your last scrape, `unchanged` when it is
-                # the same.
+                # `changed` when any check in `changesParams.compareBy` changed since your last
+                # scrape, `unchanged` otherwise.
                 module Status
                   extend ContextDev::Internal::Type::Enum
 
@@ -4606,6 +4772,22 @@ module ContextDev
                     )
                   end
 
+                # Each check on its own, whichever ones `changesParams.compareBy` used.
+                sig do
+                  returns(
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks
+                  )
+                end
+                attr_reader :checks
+
+                sig do
+                  params(
+                    checks:
+                      ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::OrHash
+                  ).void
+                end
+                attr_writer :checks
+
                 # Fingerprint of the page content. Two scrapes with the same value returned the
                 # same content.
                 sig { returns(String) }
@@ -4622,8 +4804,8 @@ module ContextDev
                 attr_accessor :previous_scrape_at
 
                 # `new` when you have not scraped this page with these content options before,
-                # `changed` when its content differs from your last scrape, `unchanged` when it is
-                # the same.
+                # `changed` when any check in `changesParams.compareBy` changed since your last
+                # scrape, `unchanged` otherwise.
                 sig do
                   returns(
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Status::TaggedSymbol
@@ -4634,6 +4816,8 @@ module ContextDev
                 # How the page compares with your last scrape of it.
                 sig do
                   params(
+                    checks:
+                      ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::OrHash,
                     content_hash: String,
                     diff: T.nilable(String),
                     previous_scrape_at: T.nilable(Time),
@@ -4642,6 +4826,8 @@ module ContextDev
                   ).returns(T.attached_class)
                 end
                 def self.new(
+                  # Each check on its own, whichever ones `changesParams.compareBy` used.
+                  checks:,
                   # Fingerprint of the page content. Two scrapes with the same value returned the
                   # same content.
                   content_hash:,
@@ -4652,8 +4838,8 @@ module ContextDev
                   # When you last scraped this page. `null` when `status` is `new`.
                   previous_scrape_at:,
                   # `new` when you have not scraped this page with these content options before,
-                  # `changed` when its content differs from your last scrape, `unchanged` when it is
-                  # the same.
+                  # `changed` when any check in `changesParams.compareBy` changed since your last
+                  # scrape, `unchanged` otherwise.
                   status:
                 )
                 end
@@ -4661,6 +4847,8 @@ module ContextDev
                 sig do
                   override.returns(
                     {
+                      checks:
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks,
                       content_hash: String,
                       diff: T.nilable(String),
                       previous_scrape_at: T.nilable(Time),
@@ -4672,9 +4860,153 @@ module ContextDev
                 def to_hash
                 end
 
+                class Checks < ContextDev::Internal::Type::BaseModel
+                  OrHash =
+                    T.type_alias do
+                      T.any(
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks,
+                        ContextDev::Internal::AnyHash
+                      )
+                    end
+
+                  # Whether the page content changed since your last scrape. `null` when `status` is
+                  # `new`.
+                  sig do
+                    returns(
+                      T.nilable(
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Content::TaggedSymbol
+                      )
+                    )
+                  end
+                  attr_accessor :content
+
+                  # Whether the page's `ETag` header changed since your last scrape. `null` when
+                  # this scrape or the last one had no `ETag`.
+                  sig do
+                    returns(
+                      T.nilable(
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag::TaggedSymbol
+                      )
+                    )
+                  end
+                  attr_accessor :etag
+
+                  # Each check on its own, whichever ones `changesParams.compareBy` used.
+                  sig do
+                    params(
+                      content:
+                        T.nilable(
+                          ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Content::OrSymbol
+                        ),
+                      etag:
+                        T.nilable(
+                          ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag::OrSymbol
+                        )
+                    ).returns(T.attached_class)
+                  end
+                  def self.new(
+                    # Whether the page content changed since your last scrape. `null` when `status` is
+                    # `new`.
+                    content:,
+                    # Whether the page's `ETag` header changed since your last scrape. `null` when
+                    # this scrape or the last one had no `ETag`.
+                    etag:
+                  )
+                  end
+
+                  sig do
+                    override.returns(
+                      {
+                        content:
+                          T.nilable(
+                            ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Content::TaggedSymbol
+                          ),
+                        etag:
+                          T.nilable(
+                            ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag::TaggedSymbol
+                          )
+                      }
+                    )
+                  end
+                  def to_hash
+                  end
+
+                  # Whether the page content changed since your last scrape. `null` when `status` is
+                  # `new`.
+                  module Content
+                    extend ContextDev::Internal::Type::Enum
+
+                    TaggedSymbol =
+                      T.type_alias do
+                        T.all(
+                          Symbol,
+                          ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Content
+                        )
+                      end
+                    OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                    CHANGED =
+                      T.let(
+                        :changed,
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Content::TaggedSymbol
+                      )
+                    UNCHANGED =
+                      T.let(
+                        :unchanged,
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Content::TaggedSymbol
+                      )
+
+                    sig do
+                      override.returns(
+                        T::Array[
+                          ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Content::TaggedSymbol
+                        ]
+                      )
+                    end
+                    def self.values
+                    end
+                  end
+
+                  # Whether the page's `ETag` header changed since your last scrape. `null` when
+                  # this scrape or the last one had no `ETag`.
+                  module Etag
+                    extend ContextDev::Internal::Type::Enum
+
+                    TaggedSymbol =
+                      T.type_alias do
+                        T.all(
+                          Symbol,
+                          ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag
+                        )
+                      end
+                    OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                    CHANGED =
+                      T.let(
+                        :changed,
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag::TaggedSymbol
+                      )
+                    UNCHANGED =
+                      T.let(
+                        :unchanged,
+                        ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag::TaggedSymbol
+                      )
+
+                    sig do
+                      override.returns(
+                        T::Array[
+                          ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag::TaggedSymbol
+                        ]
+                      )
+                    end
+                    def self.values
+                    end
+                  end
+                end
+
                 # `new` when you have not scraped this page with these content options before,
-                # `changed` when its content differs from your last scrape, `unchanged` when it is
-                # the same.
+                # `changed` when any check in `changesParams.compareBy` changed since your last
+                # scrape, `unchanged` otherwise.
                 module Status
                   extend ContextDev::Internal::Type::Enum
 

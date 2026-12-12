@@ -313,6 +313,30 @@ module ContextDev
             )
           end
 
+        # Checks that decide `changes.data.status`: `content` compares the page content,
+        # `etag` compares its `ETag` header. The page is `changed` when any listed check
+        # changed. An `etag` check falls back to `content` when the page has no `ETag`.
+        sig do
+          returns(
+            T.nilable(
+              T::Array[
+                ContextDev::WebScrapeParams::ChangesParams::CompareBy::OrSymbol
+              ]
+            )
+          )
+        end
+        attr_reader :compare_by
+
+        sig do
+          params(
+            compare_by:
+              T::Array[
+                ContextDev::WebScrapeParams::ChangesParams::CompareBy::OrSymbol
+              ]
+          ).void
+        end
+        attr_writer :compare_by
+
         # Also return the lines added and removed since your last scrape, as
         # `changes.data.diff`.
         sig { returns(T.nilable(T::Boolean)) }
@@ -331,9 +355,20 @@ module ContextDev
 
         # Options for the `changes` output. Requires `formats.changes: true`.
         sig do
-          params(diff: T::Boolean, stream_id: String).returns(T.attached_class)
+          params(
+            compare_by:
+              T::Array[
+                ContextDev::WebScrapeParams::ChangesParams::CompareBy::OrSymbol
+              ],
+            diff: T::Boolean,
+            stream_id: String
+          ).returns(T.attached_class)
         end
         def self.new(
+          # Checks that decide `changes.data.status`: `content` compares the page content,
+          # `etag` compares its `ETag` header. The page is `changed` when any listed check
+          # changed. An `etag` check falls back to `content` when the page has no `ETag`.
+          compare_by: nil,
           # Also return the lines added and removed since your last scrape, as
           # `changes.data.diff`.
           diff: nil,
@@ -343,8 +378,53 @@ module ContextDev
         )
         end
 
-        sig { override.returns({ diff: T::Boolean, stream_id: String }) }
+        sig do
+          override.returns(
+            {
+              compare_by:
+                T::Array[
+                  ContextDev::WebScrapeParams::ChangesParams::CompareBy::OrSymbol
+                ],
+              diff: T::Boolean,
+              stream_id: String
+            }
+          )
+        end
         def to_hash
+        end
+
+        module CompareBy
+          extend ContextDev::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                ContextDev::WebScrapeParams::ChangesParams::CompareBy
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          CONTENT =
+            T.let(
+              :content,
+              ContextDev::WebScrapeParams::ChangesParams::CompareBy::TaggedSymbol
+            )
+          ETAG =
+            T.let(
+              :etag,
+              ContextDev::WebScrapeParams::ChangesParams::CompareBy::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                ContextDev::WebScrapeParams::ChangesParams::CompareBy::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
       end
 

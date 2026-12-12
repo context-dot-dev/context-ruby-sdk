@@ -247,6 +247,7 @@ module ContextDev
 
         type data =
           {
+            checks: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks,
             content_hash: String,
             diff: String?,
             previous_scrape_at: Time?,
@@ -254,6 +255,8 @@ module ContextDev
           }
 
         class Data < ContextDev::Internal::Type::BaseModel
+          attr_accessor checks: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks
+
           attr_accessor content_hash: String
 
           attr_accessor diff: String?
@@ -263,6 +266,7 @@ module ContextDev
           attr_accessor status: ContextDev::Models::WebScrapeResponse::Changes::Data::status
 
           def initialize: (
+            checks: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks,
             content_hash: String,
             diff: String?,
             previous_scrape_at: Time?,
@@ -270,11 +274,56 @@ module ContextDev
           ) -> void
 
           def to_hash: -> {
+            checks: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks,
             content_hash: String,
             diff: String?,
             previous_scrape_at: Time?,
             status: ContextDev::Models::WebScrapeResponse::Changes::Data::status
           }
+
+          type checks =
+            {
+              content: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks::content?,
+              etag: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks::etag?
+            }
+
+          class Checks < ContextDev::Internal::Type::BaseModel
+            attr_accessor content: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks::content?
+
+            attr_accessor etag: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks::etag?
+
+            def initialize: (
+              content: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks::content?,
+              etag: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks::etag?
+            ) -> void
+
+            def to_hash: -> {
+              content: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks::content?,
+              etag: ContextDev::Models::WebScrapeResponse::Changes::Data::Checks::etag?
+            }
+
+            type content = :changed | :unchanged
+
+            module Content
+              extend ContextDev::Internal::Type::Enum
+
+              CHANGED: :changed
+              UNCHANGED: :unchanged
+
+              def self?.values: -> ::Array[ContextDev::Models::WebScrapeResponse::Changes::Data::Checks::content]
+            end
+
+            type etag = :changed | :unchanged
+
+            module Etag
+              extend ContextDev::Internal::Type::Enum
+
+              CHANGED: :changed
+              UNCHANGED: :unchanged
+
+              def self?.values: -> ::Array[ContextDev::Models::WebScrapeResponse::Changes::Data::Checks::etag]
+            end
+          end
 
           type status = :new | :changed | :unchanged
 
