@@ -40,8 +40,9 @@ module ContextDev
       optional :freshness, enum: -> { ContextDev::WebSearchParams::Freshness }
 
       # @!attribute highlights_options
-      #   Return passages from each result page that are relevant to the query. Pages are
-      #   read with the `markdownOptions` settings.
+      #   Return passages from each result page relevant to the top-level `query`; this
+      #   object only configures the output. Pages are read with the `markdownOptions`
+      #   settings.
       #
       #   @return [ContextDev::Models::WebSearchParams::HighlightsOptions, nil]
       optional :highlights_options,
@@ -119,7 +120,7 @@ module ContextDev
       #
       #   @param freshness [Symbol, ContextDev::Models::WebSearchParams::Freshness] Restrict results to content published within this window.
       #
-      #   @param highlights_options [ContextDev::Models::WebSearchParams::HighlightsOptions, nil] Return passages from each result page that are relevant to the query. Pages are
+      #   @param highlights_options [ContextDev::Models::WebSearchParams::HighlightsOptions, nil] Return passages from each result page relevant to the top-level `query`; this ob
       #
       #   @param include_domains [Array<String>] Only return results from these domains, such as `arxiv.org`.
       #
@@ -415,8 +416,9 @@ module ContextDev
         optional :max_characters, Integer, api_name: :maxCharacters
 
         # @!method initialize(enabled: nil, max_characters: nil)
-        #   Return passages from each result page that are relevant to the query. Pages are
-        #   read with the `markdownOptions` settings.
+        #   Return passages from each result page relevant to the top-level `query`; this
+        #   object only configures the output. Pages are read with the `markdownOptions`
+        #   settings.
         #
         #   @param enabled [Boolean] Return relevant passages for each result. Adds 1 credit per 10 results.
         #

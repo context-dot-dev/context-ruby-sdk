@@ -48,8 +48,9 @@ module ContextDev
       end
       attr_writer :freshness
 
-      # Return passages from each result page that are relevant to the query. Pages are
-      # read with the `markdownOptions` settings.
+      # Return passages from each result page relevant to the top-level `query`; this
+      # object only configures the output. Pages are read with the `markdownOptions`
+      # settings.
       sig { returns(T.nilable(ContextDev::WebSearchParams::HighlightsOptions)) }
       attr_reader :highlights_options
 
@@ -192,8 +193,9 @@ module ContextDev
         exclude_domains: nil,
         # Restrict results to content published within this window.
         freshness: nil,
-        # Return passages from each result page that are relevant to the query. Pages are
-        # read with the `markdownOptions` settings.
+        # Return passages from each result page relevant to the top-level `query`; this
+        # object only configures the output. Pages are read with the `markdownOptions`
+        # settings.
         highlights_options: nil,
         # Only return results from these domains, such as `arxiv.org`.
         include_domains: nil,
@@ -571,8 +573,9 @@ module ContextDev
         sig { params(max_characters: Integer).void }
         attr_writer :max_characters
 
-        # Return passages from each result page that are relevant to the query. Pages are
-        # read with the `markdownOptions` settings.
+        # Return passages from each result page relevant to the top-level `query`; this
+        # object only configures the output. Pages are read with the `markdownOptions`
+        # settings.
         sig do
           params(enabled: T::Boolean, max_characters: Integer).returns(
             T.attached_class

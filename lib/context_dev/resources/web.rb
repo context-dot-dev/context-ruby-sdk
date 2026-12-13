@@ -340,7 +340,7 @@ module ContextDev
       #
       # @param freshness [Symbol, ContextDev::Models::WebSearchParams::Freshness] Restrict results to content published within this window.
       #
-      # @param highlights_options [ContextDev::Models::WebSearchParams::HighlightsOptions, nil] Return passages from each result page that are relevant to the query. Pages are
+      # @param highlights_options [ContextDev::Models::WebSearchParams::HighlightsOptions, nil] Return passages from each result page relevant to the top-level `query`; this ob
       #
       # @param include_domains [Array<String>] Only return results from these domains, such as `arxiv.org`.
       #
