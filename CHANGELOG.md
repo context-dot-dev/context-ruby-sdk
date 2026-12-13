@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.44.2](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.44.1...v2.44.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **news:** reject probable epoch-second date filters ([#3912](https://github.com/context-dot-dev/context-ruby-sdk/issues/3912)) ([0227df4](https://github.com/context-dot-dev/context-ruby-sdk/commit/0227df4bacd36db0ba98f4a982972ac1444bda7f))
+
+
+### Documentation
+
+* **web-search:** clarify highlights use the search query ([#3925](https://github.com/context-dot-dev/context-ruby-sdk/issues/3925)) ([16faa78](https://github.com/context-dot-dev/context-ruby-sdk/commit/16faa78e91eedd6732a3ccc347993a5577ae696b))
+
 ## [2.44.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.44.0...v2.44.1) (2026-12-12)
 
 
