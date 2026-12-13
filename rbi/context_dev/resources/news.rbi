@@ -31,7 +31,8 @@ module ContextDev
         # Cursor from the previous page's `next_cursor`. Omit for the first page.
         cursor: nil,
         # Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-        # `articleLanguage`, or `articleType`, optionally combined with `date`.
+        # `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
+        # milliseconds).
         filter_by: nil,
         # Maximum number of articles to return per page.
         limit: nil,

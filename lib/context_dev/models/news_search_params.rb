@@ -22,7 +22,8 @@ module ContextDev
 
       # @!attribute filter_by
       #   Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-      #   `articleLanguage`, or `articleType`, optionally combined with `date`.
+      #   `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
+      #   milliseconds).
       #
       #   @return [ContextDev::Models::NewsSearchParams::FilterBy, nil]
       optional :filter_by, -> { ContextDev::NewsSearchParams::FilterBy }, api_name: :filterBy
@@ -399,7 +400,8 @@ module ContextDev
         #   {ContextDev::Models::NewsSearchParams::FilterBy} for more details.
         #
         #   Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-        #   `articleLanguage`, or `articleType`, optionally combined with `date`.
+        #   `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
+        #   milliseconds).
         #
         #   @param article_language [Array<Symbol, ContextDev::Models::NewsSearchParams::FilterBy::ArticleLanguage>] Only return articles in these languages, as ISO 639 codes such as `en`.
         #
