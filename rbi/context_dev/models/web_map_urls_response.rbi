@@ -11,6 +11,18 @@ module ContextDev
           )
         end
 
+      # Cache status of this response.
+      sig { returns(ContextDev::Models::WebMapURLsResponse::CacheMetadata) }
+      attr_reader :cache_metadata
+
+      sig do
+        params(
+          cache_metadata:
+            ContextDev::Models::WebMapURLsResponse::CacheMetadata::OrHash
+        ).void
+      end
+      attr_writer :cache_metadata
+
       # Normalized domain that was mapped.
       sig { returns(String) }
       attr_accessor :domain
@@ -54,6 +66,8 @@ module ContextDev
 
       sig do
         params(
+          cache_metadata:
+            ContextDev::Models::WebMapURLsResponse::CacheMetadata::OrHash,
           domain: String,
           request_id: String,
           success: ContextDev::Models::WebMapURLsResponse::Success::OrBoolean,
@@ -64,6 +78,8 @@ module ContextDev
         ).returns(T.attached_class)
       end
       def self.new(
+        # Cache status of this response.
+        cache_metadata:,
         # Normalized domain that was mapped.
         domain:,
         # Unique ID of this request, also in `X-Request-Id`. Include it when contacting
@@ -84,6 +100,8 @@ module ContextDev
       sig do
         override.returns(
           {
+            cache_metadata:
+              ContextDev::Models::WebMapURLsResponse::CacheMetadata,
             domain: String,
             request_id: String,
             success:
@@ -95,6 +113,99 @@ module ContextDev
         )
       end
       def to_hash
+      end
+
+      class CacheMetadata < ContextDev::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              ContextDev::Models::WebMapURLsResponse::CacheMetadata,
+              ContextDev::Internal::AnyHash
+            )
+          end
+
+        # Age of the cached data, in milliseconds. `0` for `miss` and `zdr`.
+        sig { returns(Integer) }
+        attr_accessor :age_ms
+
+        # `hit` when served from cache, `miss` when fetched fresh, `zdr` when zero data
+        # retention bypassed the cache.
+        sig do
+          returns(
+            ContextDev::Models::WebMapURLsResponse::CacheMetadata::Status::TaggedSymbol
+          )
+        end
+        attr_accessor :status
+
+        # Cache status of this response.
+        sig do
+          params(
+            age_ms: Integer,
+            status:
+              ContextDev::Models::WebMapURLsResponse::CacheMetadata::Status::OrSymbol
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # Age of the cached data, in milliseconds. `0` for `miss` and `zdr`.
+          age_ms:,
+          # `hit` when served from cache, `miss` when fetched fresh, `zdr` when zero data
+          # retention bypassed the cache.
+          status:
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              age_ms: Integer,
+              status:
+                ContextDev::Models::WebMapURLsResponse::CacheMetadata::Status::TaggedSymbol
+            }
+          )
+        end
+        def to_hash
+        end
+
+        # `hit` when served from cache, `miss` when fetched fresh, `zdr` when zero data
+        # retention bypassed the cache.
+        module Status
+          extend ContextDev::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                ContextDev::Models::WebMapURLsResponse::CacheMetadata::Status
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          HIT =
+            T.let(
+              :hit,
+              ContextDev::Models::WebMapURLsResponse::CacheMetadata::Status::TaggedSymbol
+            )
+          MISS =
+            T.let(
+              :miss,
+              ContextDev::Models::WebMapURLsResponse::CacheMetadata::Status::TaggedSymbol
+            )
+          ZDR =
+            T.let(
+              :zdr,
+              ContextDev::Models::WebMapURLsResponse::CacheMetadata::Status::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                ContextDev::Models::WebMapURLsResponse::CacheMetadata::Status::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
       end
 
       # Always `true` on success.

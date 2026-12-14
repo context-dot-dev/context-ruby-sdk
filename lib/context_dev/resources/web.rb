@@ -134,7 +134,7 @@ module ContextDev
       # language when available. Filter with regex patterns, or rank by topic with
       # `search` for 1 extra credit. Newly discovered URLs can lack metadata.
       #
-      # @overload map_urls(domain:, custom_proxy: nil, exclude_url_regex: nil, headers: nil, include_subdomains: nil, max_links: nil, policies: nil, search: nil, sitemap_url: nil, tags: nil, timeout_opts: nil, url_regex: nil, zdr: nil, request_options: {})
+      # @overload map_urls(domain:, custom_proxy: nil, exclude_url_regex: nil, headers: nil, include_subdomains: nil, max_age_ms: nil, max_links: nil, policies: nil, search: nil, sitemap_url: nil, tags: nil, timeout_opts: nil, url_regex: nil, zdr: nil, request_options: {})
       #
       # @param domain [String] Domain to map, such as `stripe.com`.
       #
@@ -142,9 +142,11 @@ module ContextDev
       #
       # @param exclude_url_regex [String] Leave out URLs matching this regex, even when they match `urlRegex`.
       #
-      # @param headers [Hash{Symbol=>String}] HTTP headers to send to the target site. Requests with headers skip the cache.
+      # @param headers [Hash{Symbol=>String}] HTTP headers to send to the target site. Headers that carry credentials, such as
       #
       # @param include_subdomains [Boolean] Include URLs on subdomains.
+      #
+      # @param max_age_ms [Integer, nil] Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
       #
       # @param max_links [Integer] Maximum number of URLs to return.
       #
@@ -177,6 +179,7 @@ module ContextDev
             custom_proxy: "customProxy",
             exclude_url_regex: "excludeUrlRegex",
             include_subdomains: "includeSubdomains",
+            max_age_ms: "maxAgeMs",
             max_links: "maxLinks",
             sitemap_url: "sitemapUrl",
             timeout_opts: "timeoutOpts",

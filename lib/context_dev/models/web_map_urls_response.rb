@@ -4,6 +4,12 @@ module ContextDev
   module Models
     # @see ContextDev::Resources::Web#map_urls
     class WebMapURLsResponse < ContextDev::Internal::Type::BaseModel
+      # @!attribute cache_metadata
+      #   Cache status of this response.
+      #
+      #   @return [ContextDev::Models::WebMapURLsResponse::CacheMetadata]
+      required :cache_metadata, -> { ContextDev::Models::WebMapURLsResponse::CacheMetadata }
+
       # @!attribute domain
       #   Normalized domain that was mapped.
       #
@@ -42,9 +48,11 @@ module ContextDev
       #   @return [Boolean, nil]
       optional :partial, ContextDev::Internal::Type::Boolean
 
-      # @!method initialize(domain:, request_id:, success:, urls:, key_metadata: nil, partial: nil)
+      # @!method initialize(cache_metadata:, domain:, request_id:, success:, urls:, key_metadata: nil, partial: nil)
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::WebMapURLsResponse} for more details.
+      #
+      #   @param cache_metadata [ContextDev::Models::WebMapURLsResponse::CacheMetadata] Cache status of this response.
       #
       #   @param domain [String] Normalized domain that was mapped.
       #
@@ -57,6 +65,47 @@ module ContextDev
       #   @param key_metadata [ContextDev::Models::WebMapURLsResponse::KeyMetadata] Credits this request used and your remaining balance.
       #
       #   @param partial [Boolean] `true` when the deadline passed with `timeoutOpts.behavior` set to `return-parti
+
+      # @see ContextDev::Models::WebMapURLsResponse#cache_metadata
+      class CacheMetadata < ContextDev::Internal::Type::BaseModel
+        # @!attribute age_ms
+        #   Age of the cached data, in milliseconds. `0` for `miss` and `zdr`.
+        #
+        #   @return [Integer]
+        required :age_ms, Integer
+
+        # @!attribute status
+        #   `hit` when served from cache, `miss` when fetched fresh, `zdr` when zero data
+        #   retention bypassed the cache.
+        #
+        #   @return [Symbol, ContextDev::Models::WebMapURLsResponse::CacheMetadata::Status]
+        required :status, enum: -> { ContextDev::Models::WebMapURLsResponse::CacheMetadata::Status }
+
+        # @!method initialize(age_ms:, status:)
+        #   Some parameter documentations has been truncated, see
+        #   {ContextDev::Models::WebMapURLsResponse::CacheMetadata} for more details.
+        #
+        #   Cache status of this response.
+        #
+        #   @param age_ms [Integer] Age of the cached data, in milliseconds. `0` for `miss` and `zdr`.
+        #
+        #   @param status [Symbol, ContextDev::Models::WebMapURLsResponse::CacheMetadata::Status] `hit` when served from cache, `miss` when fetched fresh, `zdr` when zero data re
+
+        # `hit` when served from cache, `miss` when fetched fresh, `zdr` when zero data
+        # retention bypassed the cache.
+        #
+        # @see ContextDev::Models::WebMapURLsResponse::CacheMetadata#status
+        module Status
+          extend ContextDev::Internal::Type::Enum
+
+          HIT = :hit
+          MISS = :miss
+          ZDR = :zdr
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+      end
 
       # Always `true` on success.
       #

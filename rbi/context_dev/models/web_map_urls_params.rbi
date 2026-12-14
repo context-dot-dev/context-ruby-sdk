@@ -33,7 +33,8 @@ module ContextDev
       sig { params(exclude_url_regex: String).void }
       attr_writer :exclude_url_regex
 
-      # HTTP headers to send to the target site. Requests with headers skip the cache.
+      # HTTP headers to send to the target site. Headers that carry credentials, such as
+      # `Cookie` or `Authorization`, skip the cache.
       sig { returns(T.nilable(T::Hash[Symbol, String])) }
       attr_reader :headers
 
@@ -46,6 +47,11 @@ module ContextDev
 
       sig { params(include_subdomains: T::Boolean).void }
       attr_writer :include_subdomains
+
+      # Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
+      # year (31536000000 ms). `0` fetches fresh.
+      sig { returns(T.nilable(Integer)) }
+      attr_accessor :max_age_ms
 
       # Maximum number of URLs to return.
       sig { returns(T.nilable(Integer)) }
@@ -119,6 +125,7 @@ module ContextDev
           exclude_url_regex: String,
           headers: T::Hash[Symbol, String],
           include_subdomains: T::Boolean,
+          max_age_ms: T.nilable(Integer),
           max_links: Integer,
           policies: T::Array[String],
           search: String,
@@ -137,10 +144,14 @@ module ContextDev
         custom_proxy: nil,
         # Leave out URLs matching this regex, even when they match `urlRegex`.
         exclude_url_regex: nil,
-        # HTTP headers to send to the target site. Requests with headers skip the cache.
+        # HTTP headers to send to the target site. Headers that carry credentials, such as
+        # `Cookie` or `Authorization`, skip the cache.
         headers: nil,
         # Include URLs on subdomains.
         include_subdomains: nil,
+        # Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
+        # year (31536000000 ms). `0` fetches fresh.
+        max_age_ms: nil,
         # Maximum number of URLs to return.
         max_links: nil,
         # Comma-separated access policy IDs to apply; each URL must pass all of them.
@@ -174,6 +185,7 @@ module ContextDev
             exclude_url_regex: String,
             headers: T::Hash[Symbol, String],
             include_subdomains: T::Boolean,
+            max_age_ms: T.nilable(Integer),
             max_links: Integer,
             policies: T::Array[String],
             search: String,

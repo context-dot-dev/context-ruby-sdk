@@ -79,6 +79,7 @@ class ContextDev::Test::Resources::WebTest < ContextDev::Test::ResourceTest
 
     assert_pattern do
       response => {
+        cache_metadata: ContextDev::Models::WebMapURLsResponse::CacheMetadata,
         domain: String,
         request_id: String,
         success: ContextDev::Models::WebMapURLsResponse::Success,

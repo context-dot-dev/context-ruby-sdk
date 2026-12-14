@@ -26,7 +26,8 @@ module ContextDev
       optional :exclude_url_regex, String
 
       # @!attribute headers
-      #   HTTP headers to send to the target site. Requests with headers skip the cache.
+      #   HTTP headers to send to the target site. Headers that carry credentials, such as
+      #   `Cookie` or `Authorization`, skip the cache.
       #
       #   @return [Hash{Symbol=>String}, nil]
       optional :headers, ContextDev::Internal::Type::HashOf[String]
@@ -36,6 +37,13 @@ module ContextDev
       #
       #   @return [Boolean, nil]
       optional :include_subdomains, ContextDev::Internal::Type::Boolean
+
+      # @!attribute max_age_ms
+      #   Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
+      #   year (31536000000 ms). `0` fetches fresh.
+      #
+      #   @return [Integer, nil]
+      optional :max_age_ms, Integer, nil?: true
 
       # @!attribute max_links
       #   Maximum number of URLs to return.
@@ -90,7 +98,7 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::WebMapURLsParams::Zdr, nil]
       optional :zdr, enum: -> { ContextDev::WebMapURLsParams::Zdr }
 
-      # @!method initialize(domain:, custom_proxy: nil, exclude_url_regex: nil, headers: nil, include_subdomains: nil, max_links: nil, policies: nil, search: nil, sitemap_url: nil, tags: nil, timeout_opts: nil, url_regex: nil, zdr: nil, request_options: {})
+      # @!method initialize(domain:, custom_proxy: nil, exclude_url_regex: nil, headers: nil, include_subdomains: nil, max_age_ms: nil, max_links: nil, policies: nil, search: nil, sitemap_url: nil, tags: nil, timeout_opts: nil, url_regex: nil, zdr: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::WebMapURLsParams} for more details.
       #
@@ -100,9 +108,11 @@ module ContextDev
       #
       #   @param exclude_url_regex [String] Leave out URLs matching this regex, even when they match `urlRegex`.
       #
-      #   @param headers [Hash{Symbol=>String}] HTTP headers to send to the target site. Requests with headers skip the cache.
+      #   @param headers [Hash{Symbol=>String}] HTTP headers to send to the target site. Headers that carry credentials, such as
       #
       #   @param include_subdomains [Boolean] Include URLs on subdomains.
+      #
+      #   @param max_age_ms [Integer, nil] Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
       #
       #   @param max_links [Integer] Maximum number of URLs to return.
       #
