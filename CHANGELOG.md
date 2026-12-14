@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.45.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.44.2...v2.45.0) (2026-12-14)
+
+
+### Features
+
+* **web-urls:** serve a site's URL list from a shared cache with maxAgeMs ([#3965](https://github.com/context-dot-dev/context-ruby-sdk/issues/3965)) ([0b23bab](https://github.com/context-dot-dev/context-ruby-sdk/commit/0b23bab67cfd9b91bb45e283c39f47ba577c1c92))
+
 ## [2.44.2](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.44.1...v2.44.2) (2026-12-13)
 
 
