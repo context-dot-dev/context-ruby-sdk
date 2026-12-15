@@ -128,6 +128,16 @@ module ContextDev
             :warc,
             ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
           )
+        TEXT =
+          T.let(
+            :text,
+            ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
+          )
+        MARKDOWN =
+          T.let(
+            :markdown,
+            ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
+          )
         HTML =
           T.let(
             :html,
@@ -138,21 +148,6 @@ module ContextDev
             :xml,
             ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
           )
-        JSON =
-          T.let(
-            :json,
-            ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
-          )
-        JSONL =
-          T.let(
-            :jsonl,
-            ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
-          )
-        TEXT =
-          T.let(
-            :text,
-            ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
-          )
         CSV =
           T.let(
             :csv,
@@ -161,11 +156,6 @@ module ContextDev
         TSV =
           T.let(
             :tsv,
-            ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
-          )
-        MARKDOWN =
-          T.let(
-            :markdown,
             ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
           )
         YAML =
@@ -186,6 +176,16 @@ module ContextDev
         JAVASCRIPT =
           T.let(
             :javascript,
+            ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
+          )
+        JSON =
+          T.let(
+            :json,
+            ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
+          )
+        JSONL =
+          T.let(
+            :jsonl,
             ContextDev::Models::ParseHandleResponse::Type::TaggedSymbol
           )
         PHP =

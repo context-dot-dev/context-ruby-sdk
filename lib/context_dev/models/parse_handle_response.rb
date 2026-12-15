@@ -68,18 +68,18 @@ module ContextDev
         extend ContextDev::Internal::Type::Enum
 
         WARC = :warc
+        TEXT = :text
+        MARKDOWN = :markdown
         HTML = :html
         XML = :xml
-        JSON = :json
-        JSONL = :jsonl
-        TEXT = :text
         CSV = :csv
         TSV = :tsv
-        MARKDOWN = :markdown
         YAML = :yaml
         PYTHON = :python
         JAVA = :java
         JAVASCRIPT = :javascript
+        JSON = :json
+        JSONL = :jsonl
         PHP = :php
         SHELL = :shell
         RUBY = :ruby
