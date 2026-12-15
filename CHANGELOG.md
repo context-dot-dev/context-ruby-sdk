@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.46.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.45.1...v2.46.0) (2026-12-15)
+
+
+### Features
+
+* **search:** add POST /search for web, news, scholar, people and companies ([#4024](https://github.com/context-dot-dev/context-ruby-sdk/issues/4024)) ([c8cd2c7](https://github.com/context-dot-dev/context-ruby-sdk/commit/c8cd2c7c6bcfecc260294b0a665ad3b72b374463))
+
 ## [2.45.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.45.0...v2.45.1) (2026-12-15)
 
 
