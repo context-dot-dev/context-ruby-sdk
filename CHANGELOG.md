@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.45.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.45.0...v2.45.1) (2026-12-15)
+
+
+### Refactors
+
+* **parse:** declare each parse format once and derive the extension, MIME and response-type tables from it ([#4007](https://github.com/context-dot-dev/context-ruby-sdk/issues/4007)) ([f575c1d](https://github.com/context-dot-dev/context-ruby-sdk/commit/f575c1d5ae37fdf4df9f003e3e6ef579aea0ef37))
+
 ## [2.45.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.44.2...v2.45.0) (2026-12-14)
 
 
