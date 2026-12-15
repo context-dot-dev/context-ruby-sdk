@@ -438,11 +438,11 @@ module ContextDev
         # @return [Hash{Symbol=>Object}]
         #
         # @example
-        #   # `parse_handle_response` is a `ContextDev::Models::ParseHandleResponse`
-        #   parse_handle_response => {
-        #     markdown: markdown,
+        #   # `search_response` is a `ContextDev::Models::SearchResponse`
+        #   search_response => {
+        #     next_cursor: next_cursor,
         #     request_id: request_id,
-        #     success: success
+        #     results: results
         #   }
         def deconstruct_keys(keys)
           (keys || self.class.known_fields.keys)

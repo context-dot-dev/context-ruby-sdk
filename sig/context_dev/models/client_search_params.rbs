@@ -1,0 +1,941 @@
+module ContextDev
+  module Models
+    type client_search_params =
+      {
+        query: String,
+        cursor: String,
+        index: ContextDev::Models::ClientSearchParams::index,
+        limit: Integer,
+        policies: ::Array[String],
+        tags: ::Array[String],
+        timeout_opts: ContextDev::ClientSearchParams::TimeoutOpts,
+        zdr: ContextDev::Models::ClientSearchParams::zdr
+      }
+      & ContextDev::Internal::Type::request_parameters
+
+    class ClientSearchParams < ContextDev::Internal::Type::BaseModel
+      extend ContextDev::Internal::Type::RequestParameters::Converter
+      include ContextDev::Internal::Type::RequestParameters
+
+      attr_accessor query: String
+
+      attr_reader cursor: String?
+
+      def cursor=: (String) -> String
+
+      attr_reader index: ContextDev::Models::ClientSearchParams::index?
+
+      def index=: (
+        ContextDev::Models::ClientSearchParams::index
+      ) -> ContextDev::Models::ClientSearchParams::index
+
+      attr_reader limit: Integer?
+
+      def limit=: (Integer) -> Integer
+
+      attr_reader policies: ::Array[String]?
+
+      def policies=: (::Array[String]) -> ::Array[String]
+
+      attr_reader tags: ::Array[String]?
+
+      def tags=: (::Array[String]) -> ::Array[String]
+
+      attr_reader timeout_opts: ContextDev::ClientSearchParams::TimeoutOpts?
+
+      def timeout_opts=: (
+        ContextDev::ClientSearchParams::TimeoutOpts
+      ) -> ContextDev::ClientSearchParams::TimeoutOpts
+
+      attr_reader zdr: ContextDev::Models::ClientSearchParams::zdr?
+
+      def zdr=: (
+        ContextDev::Models::ClientSearchParams::zdr
+      ) -> ContextDev::Models::ClientSearchParams::zdr
+
+      def initialize: (
+        query: String,
+        ?cursor: String,
+        ?index: ContextDev::Models::ClientSearchParams::index,
+        ?limit: Integer,
+        ?policies: ::Array[String],
+        ?tags: ::Array[String],
+        ?timeout_opts: ContextDev::ClientSearchParams::TimeoutOpts,
+        ?zdr: ContextDev::Models::ClientSearchParams::zdr,
+        ?request_options: ContextDev::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        query: String,
+        cursor: String,
+        index: ContextDev::Models::ClientSearchParams::index,
+        limit: Integer,
+        policies: ::Array[String],
+        tags: ::Array[String],
+        timeout_opts: ContextDev::ClientSearchParams::TimeoutOpts,
+        zdr: ContextDev::Models::ClientSearchParams::zdr,
+        request_options: ContextDev::RequestOptions
+      }
+
+      type index =
+        ContextDev::ClientSearchParams::Index::Web
+        | ContextDev::ClientSearchParams::Index::News
+        | ContextDev::ClientSearchParams::Index::Scholar
+        | ContextDev::ClientSearchParams::Index::People
+        | ContextDev::ClientSearchParams::Index::Companies
+
+      module Index
+        extend ContextDev::Internal::Type::Union
+
+        type web =
+          {
+            id: :web,
+            date: ContextDev::ClientSearchParams::Index::Web::Date,
+            exclude_domains: ::Array[String],
+            highlights: ContextDev::ClientSearchParams::Index::Web::Highlights,
+            include_domains: ::Array[String],
+            languages: ::Array[ContextDev::Models::ClientSearchParams::Index::Web::language]
+          }
+
+        class Web < ContextDev::Internal::Type::BaseModel
+          attr_accessor id: :web
+
+          attr_reader date: ContextDev::ClientSearchParams::Index::Web::Date?
+
+          def date=: (
+            ContextDev::ClientSearchParams::Index::Web::Date
+          ) -> ContextDev::ClientSearchParams::Index::Web::Date
+
+          attr_reader exclude_domains: ::Array[String]?
+
+          def exclude_domains=: (::Array[String]) -> ::Array[String]
+
+          attr_reader highlights: ContextDev::ClientSearchParams::Index::Web::Highlights?
+
+          def highlights=: (
+            ContextDev::ClientSearchParams::Index::Web::Highlights
+          ) -> ContextDev::ClientSearchParams::Index::Web::Highlights
+
+          attr_reader include_domains: ::Array[String]?
+
+          def include_domains=: (::Array[String]) -> ::Array[String]
+
+          attr_reader languages: ::Array[ContextDev::Models::ClientSearchParams::Index::Web::language]?
+
+          def languages=: (
+            ::Array[ContextDev::Models::ClientSearchParams::Index::Web::language]
+          ) -> ::Array[ContextDev::Models::ClientSearchParams::Index::Web::language]
+
+          def initialize: (
+            ?date: ContextDev::ClientSearchParams::Index::Web::Date,
+            ?exclude_domains: ::Array[String],
+            ?highlights: ContextDev::ClientSearchParams::Index::Web::Highlights,
+            ?include_domains: ::Array[String],
+            ?languages: ::Array[ContextDev::Models::ClientSearchParams::Index::Web::language],
+            ?id: :web
+          ) -> void
+
+          def to_hash: -> {
+            id: :web,
+            date: ContextDev::ClientSearchParams::Index::Web::Date,
+            exclude_domains: ::Array[String],
+            highlights: ContextDev::ClientSearchParams::Index::Web::Highlights,
+            include_domains: ::Array[String],
+            languages: ::Array[ContextDev::Models::ClientSearchParams::Index::Web::language]
+          }
+
+          type date =
+            {
+              from: ContextDev::Models::ClientSearchParams::Index::Web::Date::from,
+              to: ContextDev::Models::ClientSearchParams::Index::Web::Date::to
+            }
+
+          class Date < ContextDev::Internal::Type::BaseModel
+            attr_reader from: ContextDev::Models::ClientSearchParams::Index::Web::Date::from?
+
+            def from=: (
+              ContextDev::Models::ClientSearchParams::Index::Web::Date::from
+            ) -> ContextDev::Models::ClientSearchParams::Index::Web::Date::from
+
+            attr_reader to: ContextDev::Models::ClientSearchParams::Index::Web::Date::to?
+
+            def to=: (
+              ContextDev::Models::ClientSearchParams::Index::Web::Date::to
+            ) -> ContextDev::Models::ClientSearchParams::Index::Web::Date::to
+
+            def initialize: (
+              ?from: ContextDev::Models::ClientSearchParams::Index::Web::Date::from,
+              ?to: ContextDev::Models::ClientSearchParams::Index::Web::Date::to
+            ) -> void
+
+            def to_hash: -> {
+              from: ContextDev::Models::ClientSearchParams::Index::Web::Date::from,
+              to: ContextDev::Models::ClientSearchParams::Index::Web::Date::to
+            }
+
+            type from = Date | Time
+
+            module From
+              extend ContextDev::Internal::Type::Union
+
+              def self?.variants: -> ::Array[ContextDev::Models::ClientSearchParams::Index::Web::Date::from]
+            end
+
+            type to = Date | Time
+
+            module To
+              extend ContextDev::Internal::Type::Union
+
+              def self?.variants: -> ::Array[ContextDev::Models::ClientSearchParams::Index::Web::Date::to]
+            end
+          end
+
+          type highlights = { max_characters: Integer }
+
+          class Highlights < ContextDev::Internal::Type::BaseModel
+            attr_reader max_characters: Integer?
+
+            def max_characters=: (Integer) -> Integer
+
+            def initialize: (?max_characters: Integer) -> void
+
+            def to_hash: -> { max_characters: Integer }
+          end
+
+          type language =
+            :am
+            | :ar
+            | :az
+            | :be
+            | :bg
+            | :bn
+            | :ca
+            | :ceb
+            | :cs
+            | :cy
+            | :da
+            | :de
+            | :el
+            | :en
+            | :es
+            | :et
+            | :eu
+            | :fa
+            | :fi
+            | :fr
+            | :gu
+            | :ha
+            | :haw
+            | :he
+            | :hi
+            | :hr
+            | :hu
+            | :hy
+            | :id
+            | :is
+            | :it
+            | :ja
+            | :ka
+            | :kk
+            | :kn
+            | :ko
+            | :ku
+            | :ky
+            | :lo
+            | :lt
+            | :lv
+            | :mk
+            | :ml
+            | :mn
+            | :mr
+            | :ms
+            | :ne
+            | :nl
+            | :no
+            | :or
+            | :pa
+            | :pl
+            | :ps
+            | :pt
+            | :ro
+            | :ru
+            | :sk
+            | :sl
+            | :so
+            | :sq
+            | :sr
+            | :sv
+            | :sw
+            | :ta
+            | :te
+            | :th
+            | :tl
+            | :tr
+            | :uk
+            | :ur
+            | :uz
+            | :vi
+            | :yo
+            | :zh
+
+          module Language
+            extend ContextDev::Internal::Type::Enum
+
+            AM: :am
+            AR: :ar
+            AZ: :az
+            BE: :be
+            BG: :bg
+            BN: :bn
+            CA: :ca
+            CEB: :ceb
+            CS: :cs
+            CY: :cy
+            DA: :da
+            DE: :de
+            EL: :el
+            EN: :en
+            ES: :es
+            ET: :et
+            EU: :eu
+            FA: :fa
+            FI: :fi
+            FR: :fr
+            GU: :gu
+            HA: :ha
+            HAW: :haw
+            HE: :he
+            HI: :hi
+            HR: :hr
+            HU: :hu
+            HY: :hy
+            ID: :id
+            IS: :is
+            IT: :it
+            JA: :ja
+            KA: :ka
+            KK: :kk
+            KN: :kn
+            KO: :ko
+            KU: :ku
+            KY: :ky
+            LO: :lo
+            LT: :lt
+            LV: :lv
+            MK: :mk
+            ML: :ml
+            MN: :mn
+            MR: :mr
+            MS: :ms
+            NE: :ne
+            NL: :nl
+            NO: :no
+            OR: :or
+            PA: :pa
+            PL: :pl
+            PS: :ps
+            PT: :pt
+            RO: :ro
+            RU: :ru
+            SK: :sk
+            SL: :sl
+            SO: :so
+            SQ: :sq
+            SR: :sr
+            SV: :sv
+            SW: :sw
+            TA: :ta
+            TE: :te
+            TH: :th
+            TL: :tl
+            TR: :tr
+            UK: :uk
+            UR: :ur
+            UZ: :uz
+            VI: :vi
+            YO: :yo
+            ZH: :zh
+
+            def self?.values: -> ::Array[ContextDev::Models::ClientSearchParams::Index::Web::language]
+          end
+        end
+
+        type news =
+          {
+            id: :news,
+            countries: ::Array[ContextDev::Models::ClientSearchParams::Index::News::country],
+            date: ContextDev::ClientSearchParams::Index::News::Date,
+            highlights: ContextDev::ClientSearchParams::Index::News::Highlights,
+            include_domains: ::Array[String],
+            languages: ::Array[ContextDev::Models::ClientSearchParams::Index::News::language],
+            types: ::Array[ContextDev::Models::ClientSearchParams::Index::News::type_]
+          }
+
+        class News < ContextDev::Internal::Type::BaseModel
+          attr_accessor id: :news
+
+          attr_reader countries: ::Array[ContextDev::Models::ClientSearchParams::Index::News::country]?
+
+          def countries=: (
+            ::Array[ContextDev::Models::ClientSearchParams::Index::News::country]
+          ) -> ::Array[ContextDev::Models::ClientSearchParams::Index::News::country]
+
+          attr_reader date: ContextDev::ClientSearchParams::Index::News::Date?
+
+          def date=: (
+            ContextDev::ClientSearchParams::Index::News::Date
+          ) -> ContextDev::ClientSearchParams::Index::News::Date
+
+          attr_reader highlights: ContextDev::ClientSearchParams::Index::News::Highlights?
+
+          def highlights=: (
+            ContextDev::ClientSearchParams::Index::News::Highlights
+          ) -> ContextDev::ClientSearchParams::Index::News::Highlights
+
+          attr_reader include_domains: ::Array[String]?
+
+          def include_domains=: (::Array[String]) -> ::Array[String]
+
+          attr_reader languages: ::Array[ContextDev::Models::ClientSearchParams::Index::News::language]?
+
+          def languages=: (
+            ::Array[ContextDev::Models::ClientSearchParams::Index::News::language]
+          ) -> ::Array[ContextDev::Models::ClientSearchParams::Index::News::language]
+
+          attr_reader types: ::Array[ContextDev::Models::ClientSearchParams::Index::News::type_]?
+
+          def types=: (
+            ::Array[ContextDev::Models::ClientSearchParams::Index::News::type_]
+          ) -> ::Array[ContextDev::Models::ClientSearchParams::Index::News::type_]
+
+          def initialize: (
+            ?countries: ::Array[ContextDev::Models::ClientSearchParams::Index::News::country],
+            ?date: ContextDev::ClientSearchParams::Index::News::Date,
+            ?highlights: ContextDev::ClientSearchParams::Index::News::Highlights,
+            ?include_domains: ::Array[String],
+            ?languages: ::Array[ContextDev::Models::ClientSearchParams::Index::News::language],
+            ?types: ::Array[ContextDev::Models::ClientSearchParams::Index::News::type_],
+            ?id: :news
+          ) -> void
+
+          def to_hash: -> {
+            id: :news,
+            countries: ::Array[ContextDev::Models::ClientSearchParams::Index::News::country],
+            date: ContextDev::ClientSearchParams::Index::News::Date,
+            highlights: ContextDev::ClientSearchParams::Index::News::Highlights,
+            include_domains: ::Array[String],
+            languages: ::Array[ContextDev::Models::ClientSearchParams::Index::News::language],
+            types: ::Array[ContextDev::Models::ClientSearchParams::Index::News::type_]
+          }
+
+          type country =
+            :ae
+            | :ar
+            | :au
+            | :ca
+            | :cg
+            | :ch
+            | :cl
+            | :cz
+            | :de
+            | :fi
+            | :fr
+            | :gb
+            | :hk
+            | :il
+            | :in
+            | :jp
+            | :kr
+            | :mx
+            | :ng
+            | :nl
+            | :pk
+            | :qa
+            | :sa
+            | :se
+            | :sg
+            | :us
+            | :za
+
+          module Country
+            extend ContextDev::Internal::Type::Enum
+
+            AE: :ae
+            AR: :ar
+            AU: :au
+            CA: :ca
+            CG: :cg
+            CH: :ch
+            CL: :cl
+            CZ: :cz
+            DE: :de
+            FI: :fi
+            FR: :fr
+            GB: :gb
+            HK: :hk
+            IL: :il
+            IN: :in
+            JP: :jp
+            KR: :kr
+            MX: :mx
+            NG: :ng
+            NL: :nl
+            PK: :pk
+            QA: :qa
+            SA: :sa
+            SE: :se
+            SG: :sg
+            US: :us
+            ZA: :za
+
+            def self?.values: -> ::Array[ContextDev::Models::ClientSearchParams::Index::News::country]
+          end
+
+          type date =
+            {
+              from: ContextDev::Models::ClientSearchParams::Index::News::Date::from,
+              to: ContextDev::Models::ClientSearchParams::Index::News::Date::to
+            }
+
+          class Date < ContextDev::Internal::Type::BaseModel
+            attr_reader from: ContextDev::Models::ClientSearchParams::Index::News::Date::from?
+
+            def from=: (
+              ContextDev::Models::ClientSearchParams::Index::News::Date::from
+            ) -> ContextDev::Models::ClientSearchParams::Index::News::Date::from
+
+            attr_reader to: ContextDev::Models::ClientSearchParams::Index::News::Date::to?
+
+            def to=: (
+              ContextDev::Models::ClientSearchParams::Index::News::Date::to
+            ) -> ContextDev::Models::ClientSearchParams::Index::News::Date::to
+
+            def initialize: (
+              ?from: ContextDev::Models::ClientSearchParams::Index::News::Date::from,
+              ?to: ContextDev::Models::ClientSearchParams::Index::News::Date::to
+            ) -> void
+
+            def to_hash: -> {
+              from: ContextDev::Models::ClientSearchParams::Index::News::Date::from,
+              to: ContextDev::Models::ClientSearchParams::Index::News::Date::to
+            }
+
+            type from = Date | Time
+
+            module From
+              extend ContextDev::Internal::Type::Union
+
+              def self?.variants: -> ::Array[ContextDev::Models::ClientSearchParams::Index::News::Date::from]
+            end
+
+            type to = Date | Time
+
+            module To
+              extend ContextDev::Internal::Type::Union
+
+              def self?.variants: -> ::Array[ContextDev::Models::ClientSearchParams::Index::News::Date::to]
+            end
+          end
+
+          type highlights = { max_characters: Integer }
+
+          class Highlights < ContextDev::Internal::Type::BaseModel
+            attr_reader max_characters: Integer?
+
+            def max_characters=: (Integer) -> Integer
+
+            def initialize: (?max_characters: Integer) -> void
+
+            def to_hash: -> { max_characters: Integer }
+          end
+
+          type language =
+            :am
+            | :ar
+            | :az
+            | :be
+            | :bg
+            | :bn
+            | :ca
+            | :ceb
+            | :cs
+            | :cy
+            | :da
+            | :de
+            | :el
+            | :en
+            | :es
+            | :et
+            | :eu
+            | :fa
+            | :fi
+            | :fr
+            | :gu
+            | :ha
+            | :haw
+            | :he
+            | :hi
+            | :hr
+            | :hu
+            | :hy
+            | :id
+            | :is
+            | :it
+            | :ja
+            | :ka
+            | :kk
+            | :kn
+            | :ko
+            | :ku
+            | :ky
+            | :lo
+            | :lt
+            | :lv
+            | :mk
+            | :ml
+            | :mn
+            | :mr
+            | :ms
+            | :ne
+            | :nl
+            | :no
+            | :or
+            | :pa
+            | :pl
+            | :ps
+            | :pt
+            | :ro
+            | :ru
+            | :sk
+            | :sl
+            | :so
+            | :sq
+            | :sr
+            | :sv
+            | :sw
+            | :ta
+            | :te
+            | :th
+            | :tl
+            | :tr
+            | :uk
+            | :ur
+            | :uz
+            | :vi
+            | :yo
+            | :zh
+
+          module Language
+            extend ContextDev::Internal::Type::Enum
+
+            AM: :am
+            AR: :ar
+            AZ: :az
+            BE: :be
+            BG: :bg
+            BN: :bn
+            CA: :ca
+            CEB: :ceb
+            CS: :cs
+            CY: :cy
+            DA: :da
+            DE: :de
+            EL: :el
+            EN: :en
+            ES: :es
+            ET: :et
+            EU: :eu
+            FA: :fa
+            FI: :fi
+            FR: :fr
+            GU: :gu
+            HA: :ha
+            HAW: :haw
+            HE: :he
+            HI: :hi
+            HR: :hr
+            HU: :hu
+            HY: :hy
+            ID: :id
+            IS: :is
+            IT: :it
+            JA: :ja
+            KA: :ka
+            KK: :kk
+            KN: :kn
+            KO: :ko
+            KU: :ku
+            KY: :ky
+            LO: :lo
+            LT: :lt
+            LV: :lv
+            MK: :mk
+            ML: :ml
+            MN: :mn
+            MR: :mr
+            MS: :ms
+            NE: :ne
+            NL: :nl
+            NO: :no
+            OR: :or
+            PA: :pa
+            PL: :pl
+            PS: :ps
+            PT: :pt
+            RO: :ro
+            RU: :ru
+            SK: :sk
+            SL: :sl
+            SO: :so
+            SQ: :sq
+            SR: :sr
+            SV: :sv
+            SW: :sw
+            TA: :ta
+            TE: :te
+            TH: :th
+            TL: :tl
+            TR: :tr
+            UK: :uk
+            UR: :ur
+            UZ: :uz
+            VI: :vi
+            YO: :yo
+            ZH: :zh
+
+            def self?.values: -> ::Array[ContextDev::Models::ClientSearchParams::Index::News::language]
+          end
+
+          type type_ =
+            :editorial | :press_release | :regulatory_filing | :advisory
+
+          module Type
+            extend ContextDev::Internal::Type::Enum
+
+            EDITORIAL: :editorial
+            PRESS_RELEASE: :press_release
+            REGULATORY_FILING: :regulatory_filing
+            ADVISORY: :advisory
+
+            def self?.values: -> ::Array[ContextDev::Models::ClientSearchParams::Index::News::type_]
+          end
+        end
+
+        type scholar =
+          {
+            id: :scholar,
+            date: ContextDev::ClientSearchParams::Index::Scholar::Date,
+            sort: ContextDev::Models::ClientSearchParams::Index::Scholar::sort
+          }
+
+        class Scholar < ContextDev::Internal::Type::BaseModel
+          attr_accessor id: :scholar
+
+          attr_reader date: ContextDev::ClientSearchParams::Index::Scholar::Date?
+
+          def date=: (
+            ContextDev::ClientSearchParams::Index::Scholar::Date
+          ) -> ContextDev::ClientSearchParams::Index::Scholar::Date
+
+          attr_reader sort: ContextDev::Models::ClientSearchParams::Index::Scholar::sort?
+
+          def sort=: (
+            ContextDev::Models::ClientSearchParams::Index::Scholar::sort
+          ) -> ContextDev::Models::ClientSearchParams::Index::Scholar::sort
+
+          def initialize: (
+            ?date: ContextDev::ClientSearchParams::Index::Scholar::Date,
+            ?sort: ContextDev::Models::ClientSearchParams::Index::Scholar::sort,
+            ?id: :scholar
+          ) -> void
+
+          def to_hash: -> {
+            id: :scholar,
+            date: ContextDev::ClientSearchParams::Index::Scholar::Date,
+            sort: ContextDev::Models::ClientSearchParams::Index::Scholar::sort
+          }
+
+          type date =
+            {
+              from: ContextDev::Models::ClientSearchParams::Index::Scholar::Date::from,
+              to: ContextDev::Models::ClientSearchParams::Index::Scholar::Date::to
+            }
+
+          class Date < ContextDev::Internal::Type::BaseModel
+            attr_reader from: ContextDev::Models::ClientSearchParams::Index::Scholar::Date::from?
+
+            def from=: (
+              ContextDev::Models::ClientSearchParams::Index::Scholar::Date::from
+            ) -> ContextDev::Models::ClientSearchParams::Index::Scholar::Date::from
+
+            attr_reader to: ContextDev::Models::ClientSearchParams::Index::Scholar::Date::to?
+
+            def to=: (
+              ContextDev::Models::ClientSearchParams::Index::Scholar::Date::to
+            ) -> ContextDev::Models::ClientSearchParams::Index::Scholar::Date::to
+
+            def initialize: (
+              ?from: ContextDev::Models::ClientSearchParams::Index::Scholar::Date::from,
+              ?to: ContextDev::Models::ClientSearchParams::Index::Scholar::Date::to
+            ) -> void
+
+            def to_hash: -> {
+              from: ContextDev::Models::ClientSearchParams::Index::Scholar::Date::from,
+              to: ContextDev::Models::ClientSearchParams::Index::Scholar::Date::to
+            }
+
+            type from = Date | Time
+
+            module From
+              extend ContextDev::Internal::Type::Union
+
+              def self?.variants: -> ::Array[ContextDev::Models::ClientSearchParams::Index::Scholar::Date::from]
+            end
+
+            type to = Date | Time
+
+            module To
+              extend ContextDev::Internal::Type::Union
+
+              def self?.variants: -> ::Array[ContextDev::Models::ClientSearchParams::Index::Scholar::Date::to]
+            end
+          end
+
+          type sort = :relevance | :date_desc
+
+          module Sort
+            extend ContextDev::Internal::Type::Enum
+
+            RELEVANCE: :relevance
+            DATE_DESC: :date_desc
+
+            def self?.values: -> ::Array[ContextDev::Models::ClientSearchParams::Index::Scholar::sort]
+          end
+        end
+
+        type people =
+          {
+            id: :people,
+            mode: ContextDev::Models::ClientSearchParams::Index::People::mode
+          }
+
+        class People < ContextDev::Internal::Type::BaseModel
+          attr_accessor id: :people
+
+          attr_reader mode: ContextDev::Models::ClientSearchParams::Index::People::mode?
+
+          def mode=: (
+            ContextDev::Models::ClientSearchParams::Index::People::mode
+          ) -> ContextDev::Models::ClientSearchParams::Index::People::mode
+
+          def initialize: (
+            ?mode: ContextDev::Models::ClientSearchParams::Index::People::mode,
+            ?id: :people
+          ) -> void
+
+          def to_hash: -> {
+            id: :people,
+            mode: ContextDev::Models::ClientSearchParams::Index::People::mode
+          }
+
+          type mode = :fast | :ultra
+
+          module Mode
+            extend ContextDev::Internal::Type::Enum
+
+            FAST: :fast
+            ULTRA: :ultra
+
+            def self?.values: -> ::Array[ContextDev::Models::ClientSearchParams::Index::People::mode]
+          end
+        end
+
+        type companies =
+          {
+            id: :companies,
+            mode: ContextDev::Models::ClientSearchParams::Index::Companies::mode
+          }
+
+        class Companies < ContextDev::Internal::Type::BaseModel
+          attr_accessor id: :companies
+
+          attr_reader mode: ContextDev::Models::ClientSearchParams::Index::Companies::mode?
+
+          def mode=: (
+            ContextDev::Models::ClientSearchParams::Index::Companies::mode
+          ) -> ContextDev::Models::ClientSearchParams::Index::Companies::mode
+
+          def initialize: (
+            ?mode: ContextDev::Models::ClientSearchParams::Index::Companies::mode,
+            ?id: :companies
+          ) -> void
+
+          def to_hash: -> {
+            id: :companies,
+            mode: ContextDev::Models::ClientSearchParams::Index::Companies::mode
+          }
+
+          type mode = :fast | :ultra
+
+          module Mode
+            extend ContextDev::Internal::Type::Enum
+
+            FAST: :fast
+            ULTRA: :ultra
+
+            def self?.values: -> ::Array[ContextDev::Models::ClientSearchParams::Index::Companies::mode]
+          end
+        end
+
+        def self?.variants: -> ::Array[ContextDev::Models::ClientSearchParams::index]
+      end
+
+      type timeout_opts =
+        {
+          milliseconds: Integer,
+          behavior: ContextDev::Models::ClientSearchParams::TimeoutOpts::behavior
+        }
+
+      class TimeoutOpts < ContextDev::Internal::Type::BaseModel
+        attr_accessor milliseconds: Integer
+
+        attr_reader behavior: ContextDev::Models::ClientSearchParams::TimeoutOpts::behavior?
+
+        def behavior=: (
+          ContextDev::Models::ClientSearchParams::TimeoutOpts::behavior
+        ) -> ContextDev::Models::ClientSearchParams::TimeoutOpts::behavior
+
+        def initialize: (
+          milliseconds: Integer,
+          ?behavior: ContextDev::Models::ClientSearchParams::TimeoutOpts::behavior
+        ) -> void
+
+        def to_hash: -> {
+          milliseconds: Integer,
+          behavior: ContextDev::Models::ClientSearchParams::TimeoutOpts::behavior
+        }
+
+        type behavior = :fail
+
+        module Behavior
+          extend ContextDev::Internal::Type::Enum
+
+          FAIL: :fail
+
+          def self?.values: -> ::Array[ContextDev::Models::ClientSearchParams::TimeoutOpts::behavior]
+        end
+      end
+
+      type zdr = :enabled | :disabled
+
+      module Zdr
+        extend ContextDev::Internal::Type::Enum
+
+        ENABLED: :enabled
+        DISABLED: :disabled
+
+        def self?.values: -> ::Array[ContextDev::Models::ClientSearchParams::zdr]
+      end
+    end
+  end
+end

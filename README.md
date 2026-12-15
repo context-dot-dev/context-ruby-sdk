@@ -292,25 +292,25 @@ context_dev.web.scrape(**params)
 Since this library does not depend on `sorbet-runtime`, it cannot provide [`T::Enum`](https://sorbet.org/docs/tenum) instances. Instead, we provide "tagged symbols" instead, which is always a primitive at runtime:
 
 ```ruby
-# :warc
-puts(ContextDev::ParseHandleParams::Extension::WARC)
+# :enabled
+puts(ContextDev::ClientSearchParams::Zdr::ENABLED)
 
-# Revealed type: `T.all(ContextDev::ParseHandleParams::Extension, Symbol)`
-T.reveal_type(ContextDev::ParseHandleParams::Extension::WARC)
+# Revealed type: `T.all(ContextDev::ClientSearchParams::Zdr, Symbol)`
+T.reveal_type(ContextDev::ClientSearchParams::Zdr::ENABLED)
 ```
 
 Enum parameters have a "relaxed" type, so you can either pass in enum constants or their literal value:
 
 ```ruby
 # Using the enum constants preserves the tagged type information:
-context_dev.parse.handle(
-  extension: ContextDev::ParseHandleParams::Extension::WARC,
+context_dev.search(
+  zdr: ContextDev::ClientSearchParams::Zdr::ENABLED,
   # …
 )
 
 # Literal values are also permissible:
-context_dev.parse.handle(
-  extension: :warc,
+context_dev.search(
+  zdr: :enabled,
   # …
 )
 ```

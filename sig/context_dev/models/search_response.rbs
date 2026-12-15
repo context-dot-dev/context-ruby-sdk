@@ -1,0 +1,748 @@
+module ContextDev
+  module Models
+    type search_response =
+      {
+        next_cursor: String?,
+        request_id: String,
+        results: ::Array[ContextDev::Models::SearchResponse::Result],
+        key_metadata: ContextDev::Models::SearchResponse::KeyMetadata
+      }
+
+    class SearchResponse < ContextDev::Internal::Type::BaseModel
+      attr_accessor next_cursor: String?
+
+      attr_accessor request_id: String
+
+      attr_accessor results: ::Array[ContextDev::Models::SearchResponse::Result]
+
+      attr_reader key_metadata: ContextDev::Models::SearchResponse::KeyMetadata?
+
+      def key_metadata=: (
+        ContextDev::Models::SearchResponse::KeyMetadata
+      ) -> ContextDev::Models::SearchResponse::KeyMetadata
+
+      def initialize: (
+        next_cursor: String?,
+        request_id: String,
+        results: ::Array[ContextDev::Models::SearchResponse::Result],
+        ?key_metadata: ContextDev::Models::SearchResponse::KeyMetadata
+      ) -> void
+
+      def to_hash: -> {
+        next_cursor: String?,
+        request_id: String,
+        results: ::Array[ContextDev::Models::SearchResponse::Result],
+        key_metadata: ContextDev::Models::SearchResponse::KeyMetadata
+      }
+
+      type result =
+        {
+          description: String,
+          entities: ::Array[ContextDev::Models::SearchResponse::Result::entity],
+          published_at: Time?,
+          title: String,
+          url: String,
+          highlights: ::Array[String]
+        }
+
+      class Result < ContextDev::Internal::Type::BaseModel
+        attr_accessor description: String
+
+        attr_accessor entities: ::Array[ContextDev::Models::SearchResponse::Result::entity]
+
+        attr_accessor published_at: Time?
+
+        attr_accessor title: String
+
+        attr_accessor url: String
+
+        attr_reader highlights: ::Array[String]?
+
+        def highlights=: (::Array[String]) -> ::Array[String]
+
+        def initialize: (
+          description: String,
+          entities: ::Array[ContextDev::Models::SearchResponse::Result::entity],
+          published_at: Time?,
+          title: String,
+          url: String,
+          ?highlights: ::Array[String]
+        ) -> void
+
+        def to_hash: -> {
+          description: String,
+          entities: ::Array[ContextDev::Models::SearchResponse::Result::entity],
+          published_at: Time?,
+          title: String,
+          url: String,
+          highlights: ::Array[String]
+        }
+
+        type entity =
+          ContextDev::Models::SearchResponse::Result::Entity::Company
+          | ContextDev::Models::SearchResponse::Result::Entity::Person
+          | ContextDev::Models::SearchResponse::Result::Entity::Paper
+
+        module Entity
+          extend ContextDev::Internal::Type::Union
+
+          type company =
+            {
+              name: String,
+              relation: ContextDev::Models::SearchResponse::Result::Entity::Company::relation,
+              type: :company,
+              id: String,
+              description: String?,
+              domain: String,
+              employees: ContextDev::Models::SearchResponse::Result::Entity::Company::Employees,
+              founded_year: Integer?,
+              funding: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding,
+              headquarters: ContextDev::Models::SearchResponse::Result::Entity::Company::Headquarters,
+              industries: ::Array[String],
+              operating_status: String?,
+              organization_type: String?,
+              revenue: ContextDev::Models::SearchResponse::Result::Entity::Company::Revenue,
+              socials: ContextDev::Models::SearchResponse::Result::Entity::Company::Socials,
+              stock_symbols: ::Array[String]
+            }
+
+          class Company < ContextDev::Internal::Type::BaseModel
+            attr_accessor name: String
+
+            attr_accessor relation: ContextDev::Models::SearchResponse::Result::Entity::Company::relation
+
+            attr_accessor type: :company
+
+            attr_reader id: String?
+
+            def id=: (String) -> String
+
+            attr_accessor description: String?
+
+            attr_reader domain: String?
+
+            def domain=: (String) -> String
+
+            attr_reader employees: ContextDev::Models::SearchResponse::Result::Entity::Company::Employees?
+
+            def employees=: (
+              ContextDev::Models::SearchResponse::Result::Entity::Company::Employees
+            ) -> ContextDev::Models::SearchResponse::Result::Entity::Company::Employees
+
+            attr_accessor founded_year: Integer?
+
+            attr_reader funding: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding?
+
+            def funding=: (
+              ContextDev::Models::SearchResponse::Result::Entity::Company::Funding
+            ) -> ContextDev::Models::SearchResponse::Result::Entity::Company::Funding
+
+            attr_reader headquarters: ContextDev::Models::SearchResponse::Result::Entity::Company::Headquarters?
+
+            def headquarters=: (
+              ContextDev::Models::SearchResponse::Result::Entity::Company::Headquarters
+            ) -> ContextDev::Models::SearchResponse::Result::Entity::Company::Headquarters
+
+            attr_reader industries: ::Array[String]?
+
+            def industries=: (::Array[String]) -> ::Array[String]
+
+            attr_accessor operating_status: String?
+
+            attr_accessor organization_type: String?
+
+            attr_reader revenue: ContextDev::Models::SearchResponse::Result::Entity::Company::Revenue?
+
+            def revenue=: (
+              ContextDev::Models::SearchResponse::Result::Entity::Company::Revenue
+            ) -> ContextDev::Models::SearchResponse::Result::Entity::Company::Revenue
+
+            attr_reader socials: ContextDev::Models::SearchResponse::Result::Entity::Company::Socials?
+
+            def socials=: (
+              ContextDev::Models::SearchResponse::Result::Entity::Company::Socials
+            ) -> ContextDev::Models::SearchResponse::Result::Entity::Company::Socials
+
+            attr_reader stock_symbols: ::Array[String]?
+
+            def stock_symbols=: (::Array[String]) -> ::Array[String]
+
+            def initialize: (
+              name: String,
+              relation: ContextDev::Models::SearchResponse::Result::Entity::Company::relation,
+              ?id: String,
+              ?description: String?,
+              ?domain: String,
+              ?employees: ContextDev::Models::SearchResponse::Result::Entity::Company::Employees,
+              ?founded_year: Integer?,
+              ?funding: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding,
+              ?headquarters: ContextDev::Models::SearchResponse::Result::Entity::Company::Headquarters,
+              ?industries: ::Array[String],
+              ?operating_status: String?,
+              ?organization_type: String?,
+              ?revenue: ContextDev::Models::SearchResponse::Result::Entity::Company::Revenue,
+              ?socials: ContextDev::Models::SearchResponse::Result::Entity::Company::Socials,
+              ?stock_symbols: ::Array[String],
+              ?type: :company
+            ) -> void
+
+            def to_hash: -> {
+              name: String,
+              relation: ContextDev::Models::SearchResponse::Result::Entity::Company::relation,
+              type: :company,
+              id: String,
+              description: String?,
+              domain: String,
+              employees: ContextDev::Models::SearchResponse::Result::Entity::Company::Employees,
+              founded_year: Integer?,
+              funding: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding,
+              headquarters: ContextDev::Models::SearchResponse::Result::Entity::Company::Headquarters,
+              industries: ::Array[String],
+              operating_status: String?,
+              organization_type: String?,
+              revenue: ContextDev::Models::SearchResponse::Result::Entity::Company::Revenue,
+              socials: ContextDev::Models::SearchResponse::Result::Entity::Company::Socials,
+              stock_symbols: ::Array[String]
+            }
+
+            type relation = :self | :mention
+
+            module Relation
+              extend ContextDev::Internal::Type::Enum
+
+              SELF: :self
+              MENTION: :mention
+
+              def self?.values: -> ::Array[ContextDev::Models::SearchResponse::Result::Entity::Company::relation]
+            end
+
+            type employees = { count: Integer?, max: Integer?, min: Integer? }
+
+            class Employees < ContextDev::Internal::Type::BaseModel
+              attr_accessor count: Integer?
+
+              attr_accessor max: Integer?
+
+              attr_accessor min: Integer?
+
+              def initialize: (
+                ?count: Integer?,
+                ?max: Integer?,
+                ?min: Integer?
+              ) -> void
+
+              def to_hash: -> { count: Integer?, max: Integer?, min: Integer? }
+            end
+
+            type funding =
+              {
+                round_count: Integer,
+                rounds: ::Array[ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round],
+                latest_round: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::LatestRound?,
+                stage: String?,
+                total_usd: Integer?
+              }
+
+            class Funding < ContextDev::Internal::Type::BaseModel
+              attr_accessor round_count: Integer
+
+              attr_accessor rounds: ::Array[ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round]
+
+              attr_accessor latest_round: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::LatestRound?
+
+              attr_accessor stage: String?
+
+              attr_accessor total_usd: Integer?
+
+              def initialize: (
+                round_count: Integer,
+                rounds: ::Array[ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round],
+                ?latest_round: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::LatestRound?,
+                ?stage: String?,
+                ?total_usd: Integer?
+              ) -> void
+
+              def to_hash: -> {
+                round_count: Integer,
+                rounds: ::Array[ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round],
+                latest_round: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::LatestRound?,
+                stage: String?,
+                total_usd: Integer?
+              }
+
+              type round =
+                {
+                  date: String,
+                  type: String,
+                  amount_usd: Integer?,
+                  phase: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round::phase?
+                }
+
+              class Round < ContextDev::Internal::Type::BaseModel
+                attr_accessor date: String
+
+                attr_accessor type: String
+
+                attr_accessor amount_usd: Integer?
+
+                attr_accessor phase: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round::phase?
+
+                def initialize: (
+                  date: String,
+                  type: String,
+                  ?amount_usd: Integer?,
+                  ?phase: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round::phase?
+                ) -> void
+
+                def to_hash: -> {
+                  date: String,
+                  type: String,
+                  amount_usd: Integer?,
+                  phase: ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round::phase?
+                }
+
+                type phase = :initial | :extension
+
+                module Phase
+                  extend ContextDev::Internal::Type::Enum
+
+                  INITIAL: :initial
+                  EXTENSION: :extension
+
+                  def self?.values: -> ::Array[ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round::phase]
+                end
+              end
+
+              type latest_round =
+                { date: String, type: String, amount_usd: Integer? }
+
+              class LatestRound < ContextDev::Internal::Type::BaseModel
+                attr_accessor date: String
+
+                attr_accessor type: String
+
+                attr_accessor amount_usd: Integer?
+
+                def initialize: (
+                  date: String,
+                  type: String,
+                  ?amount_usd: Integer?
+                ) -> void
+
+                def to_hash: -> {
+                  date: String,
+                  type: String,
+                  amount_usd: Integer?
+                }
+              end
+            end
+
+            type headquarters =
+              {
+                city: String?,
+                country_code: String?,
+                postal_code: String?,
+                region: String?,
+                street_address: String?
+              }
+
+            class Headquarters < ContextDev::Internal::Type::BaseModel
+              attr_accessor city: String?
+
+              attr_accessor country_code: String?
+
+              attr_accessor postal_code: String?
+
+              attr_accessor region: String?
+
+              attr_accessor street_address: String?
+
+              def initialize: (
+                ?city: String?,
+                ?country_code: String?,
+                ?postal_code: String?,
+                ?region: String?,
+                ?street_address: String?
+              ) -> void
+
+              def to_hash: -> {
+                city: String?,
+                country_code: String?,
+                postal_code: String?,
+                region: String?,
+                street_address: String?
+              }
+            end
+
+            type revenue = { max_usd: Integer?, min_usd: Integer? }
+
+            class Revenue < ContextDev::Internal::Type::BaseModel
+              attr_accessor max_usd: Integer?
+
+              attr_accessor min_usd: Integer?
+
+              def initialize: (?max_usd: Integer?, ?min_usd: Integer?) -> void
+
+              def to_hash: -> { max_usd: Integer?, min_usd: Integer? }
+            end
+
+            type socials =
+              {
+                crunchbase: String?,
+                facebook: String?,
+                github: String?,
+                instagram: String?,
+                linkedin: String?,
+                wellfound: String?,
+                x: String?,
+                youtube: String?
+              }
+
+            class Socials < ContextDev::Internal::Type::BaseModel
+              attr_accessor crunchbase: String?
+
+              attr_accessor facebook: String?
+
+              attr_accessor github: String?
+
+              attr_accessor instagram: String?
+
+              attr_accessor linkedin: String?
+
+              attr_accessor wellfound: String?
+
+              attr_accessor x: String?
+
+              attr_accessor youtube: String?
+
+              def initialize: (
+                ?crunchbase: String?,
+                ?facebook: String?,
+                ?github: String?,
+                ?instagram: String?,
+                ?linkedin: String?,
+                ?wellfound: String?,
+                ?x: String?,
+                ?youtube: String?
+              ) -> void
+
+              def to_hash: -> {
+                crunchbase: String?,
+                facebook: String?,
+                github: String?,
+                instagram: String?,
+                linkedin: String?,
+                wellfound: String?,
+                x: String?,
+                youtube: String?
+              }
+            end
+          end
+
+          type person =
+            {
+              name: String,
+              relation: ContextDev::Models::SearchResponse::Result::Entity::Person::relation,
+              type: :person,
+              id: String,
+              description: String?,
+              is_founder: bool?,
+              location: ContextDev::Models::SearchResponse::Result::Entity::Person::Location,
+              match: ContextDev::Models::SearchResponse::Result::Entity::Person::Match,
+              profiles: ::Array[String],
+              role: ContextDev::Models::SearchResponse::Result::Entity::Person::Role,
+              schools: ::Array[String],
+              skills: ::Array[String],
+              years_of_experience: Integer?
+            }
+
+          class Person < ContextDev::Internal::Type::BaseModel
+            attr_accessor name: String
+
+            attr_accessor relation: ContextDev::Models::SearchResponse::Result::Entity::Person::relation
+
+            attr_accessor type: :person
+
+            attr_reader id: String?
+
+            def id=: (String) -> String
+
+            attr_accessor description: String?
+
+            attr_accessor is_founder: bool?
+
+            attr_reader location: ContextDev::Models::SearchResponse::Result::Entity::Person::Location?
+
+            def location=: (
+              ContextDev::Models::SearchResponse::Result::Entity::Person::Location
+            ) -> ContextDev::Models::SearchResponse::Result::Entity::Person::Location
+
+            attr_reader match: ContextDev::Models::SearchResponse::Result::Entity::Person::Match?
+
+            def match=: (
+              ContextDev::Models::SearchResponse::Result::Entity::Person::Match
+            ) -> ContextDev::Models::SearchResponse::Result::Entity::Person::Match
+
+            attr_reader profiles: ::Array[String]?
+
+            def profiles=: (::Array[String]) -> ::Array[String]
+
+            attr_reader role: ContextDev::Models::SearchResponse::Result::Entity::Person::Role?
+
+            def role=: (
+              ContextDev::Models::SearchResponse::Result::Entity::Person::Role
+            ) -> ContextDev::Models::SearchResponse::Result::Entity::Person::Role
+
+            attr_reader schools: ::Array[String]?
+
+            def schools=: (::Array[String]) -> ::Array[String]
+
+            attr_reader skills: ::Array[String]?
+
+            def skills=: (::Array[String]) -> ::Array[String]
+
+            attr_accessor years_of_experience: Integer?
+
+            def initialize: (
+              name: String,
+              relation: ContextDev::Models::SearchResponse::Result::Entity::Person::relation,
+              ?id: String,
+              ?description: String?,
+              ?is_founder: bool?,
+              ?location: ContextDev::Models::SearchResponse::Result::Entity::Person::Location,
+              ?match: ContextDev::Models::SearchResponse::Result::Entity::Person::Match,
+              ?profiles: ::Array[String],
+              ?role: ContextDev::Models::SearchResponse::Result::Entity::Person::Role,
+              ?schools: ::Array[String],
+              ?skills: ::Array[String],
+              ?years_of_experience: Integer?,
+              ?type: :person
+            ) -> void
+
+            def to_hash: -> {
+              name: String,
+              relation: ContextDev::Models::SearchResponse::Result::Entity::Person::relation,
+              type: :person,
+              id: String,
+              description: String?,
+              is_founder: bool?,
+              location: ContextDev::Models::SearchResponse::Result::Entity::Person::Location,
+              match: ContextDev::Models::SearchResponse::Result::Entity::Person::Match,
+              profiles: ::Array[String],
+              role: ContextDev::Models::SearchResponse::Result::Entity::Person::Role,
+              schools: ::Array[String],
+              skills: ::Array[String],
+              years_of_experience: Integer?
+            }
+
+            type relation = :self | :mention
+
+            module Relation
+              extend ContextDev::Internal::Type::Enum
+
+              SELF: :self
+              MENTION: :mention
+
+              def self?.values: -> ::Array[ContextDev::Models::SearchResponse::Result::Entity::Person::relation]
+            end
+
+            type location =
+              { city: String?, country_code: String?, region: String? }
+
+            class Location < ContextDev::Internal::Type::BaseModel
+              attr_accessor city: String?
+
+              attr_accessor country_code: String?
+
+              attr_accessor region: String?
+
+              def initialize: (
+                city: String?,
+                country_code: String?,
+                region: String?
+              ) -> void
+
+              def to_hash: -> {
+                city: String?,
+                country_code: String?,
+                region: String?
+              }
+            end
+
+            type match = { confidence: Float }
+
+            class Match < ContextDev::Internal::Type::BaseModel
+              attr_accessor confidence: Float
+
+              def initialize: (confidence: Float) -> void
+
+              def to_hash: -> { confidence: Float }
+            end
+
+            type role =
+              {
+                company: ContextDev::Models::SearchResponse::Result::Entity::Person::Role::Company?,
+                functions: ::Array[String],
+                seniority: String?,
+                started_on: String?,
+                title: String?
+              }
+
+            class Role < ContextDev::Internal::Type::BaseModel
+              attr_accessor company: ContextDev::Models::SearchResponse::Result::Entity::Person::Role::Company?
+
+              attr_accessor functions: ::Array[String]
+
+              attr_accessor seniority: String?
+
+              attr_accessor started_on: String?
+
+              attr_accessor title: String?
+
+              def initialize: (
+                company: ContextDev::Models::SearchResponse::Result::Entity::Person::Role::Company?,
+                functions: ::Array[String],
+                seniority: String?,
+                started_on: String?,
+                title: String?
+              ) -> void
+
+              def to_hash: -> {
+                company: ContextDev::Models::SearchResponse::Result::Entity::Person::Role::Company?,
+                functions: ::Array[String],
+                seniority: String?,
+                started_on: String?,
+                title: String?
+              }
+
+              type company = { domain: String?, name: String? }
+
+              class Company < ContextDev::Internal::Type::BaseModel
+                attr_accessor domain: String?
+
+                attr_accessor name: String?
+
+                def initialize: (domain: String?, name: String?) -> void
+
+                def to_hash: -> { domain: String?, name: String? }
+              end
+            end
+          end
+
+          type paper =
+            {
+              relation: ContextDev::Models::SearchResponse::Result::Entity::Paper::relation,
+              title: String,
+              type: :paper,
+              id: String,
+              full_text_format: ContextDev::Models::SearchResponse::Result::Entity::Paper::full_text_format,
+              full_text_url: String,
+              published_at: Time?,
+              snippet: String,
+              url: String
+            }
+
+          class Paper < ContextDev::Internal::Type::BaseModel
+            attr_accessor relation: ContextDev::Models::SearchResponse::Result::Entity::Paper::relation
+
+            attr_accessor title: String
+
+            attr_accessor type: :paper
+
+            attr_reader id: String?
+
+            def id=: (String) -> String
+
+            attr_reader full_text_format: ContextDev::Models::SearchResponse::Result::Entity::Paper::full_text_format?
+
+            def full_text_format=: (
+              ContextDev::Models::SearchResponse::Result::Entity::Paper::full_text_format
+            ) -> ContextDev::Models::SearchResponse::Result::Entity::Paper::full_text_format
+
+            attr_reader full_text_url: String?
+
+            def full_text_url=: (String) -> String
+
+            attr_accessor published_at: Time?
+
+            attr_reader snippet: String?
+
+            def snippet=: (String) -> String
+
+            attr_reader url: String?
+
+            def url=: (String) -> String
+
+            def initialize: (
+              relation: ContextDev::Models::SearchResponse::Result::Entity::Paper::relation,
+              title: String,
+              ?id: String,
+              ?full_text_format: ContextDev::Models::SearchResponse::Result::Entity::Paper::full_text_format,
+              ?full_text_url: String,
+              ?published_at: Time?,
+              ?snippet: String,
+              ?url: String,
+              ?type: :paper
+            ) -> void
+
+            def to_hash: -> {
+              relation: ContextDev::Models::SearchResponse::Result::Entity::Paper::relation,
+              title: String,
+              type: :paper,
+              id: String,
+              full_text_format: ContextDev::Models::SearchResponse::Result::Entity::Paper::full_text_format,
+              full_text_url: String,
+              published_at: Time?,
+              snippet: String,
+              url: String
+            }
+
+            type relation = :self | :mention
+
+            module Relation
+              extend ContextDev::Internal::Type::Enum
+
+              SELF: :self
+              MENTION: :mention
+
+              def self?.values: -> ::Array[ContextDev::Models::SearchResponse::Result::Entity::Paper::relation]
+            end
+
+            type full_text_format = :pdf | :html | :jats
+
+            module FullTextFormat
+              extend ContextDev::Internal::Type::Enum
+
+              PDF: :pdf
+              HTML: :html
+              JATS: :jats
+
+              def self?.values: -> ::Array[ContextDev::Models::SearchResponse::Result::Entity::Paper::full_text_format]
+            end
+          end
+
+          def self?.variants: -> ::Array[ContextDev::Models::SearchResponse::Result::entity]
+        end
+      end
+
+      type key_metadata =
+        { credits_consumed: Integer, credits_remaining: Integer }
+
+      class KeyMetadata < ContextDev::Internal::Type::BaseModel
+        attr_accessor credits_consumed: Integer
+
+        attr_accessor credits_remaining: Integer
+
+        def initialize: (
+          credits_consumed: Integer,
+          credits_remaining: Integer
+        ) -> void
+
+        def to_hash: -> {
+          credits_consumed: Integer,
+          credits_remaining: Integer
+        }
+      end
+    end
+  end
+end

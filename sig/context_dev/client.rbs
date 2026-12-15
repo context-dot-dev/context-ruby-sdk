@@ -38,6 +38,18 @@ module ContextDev
 
     attr_reader feedback: ContextDev::Resources::Feedback
 
+    def search: (
+      query: String,
+      ?cursor: String,
+      ?index: ContextDev::Models::ClientSearchParams::index,
+      ?limit: Integer,
+      ?policies: ::Array[String],
+      ?tags: ::Array[String],
+      ?timeout_opts: ContextDev::ClientSearchParams::TimeoutOpts,
+      ?zdr: ContextDev::Models::ClientSearchParams::zdr,
+      ?request_options: ContextDev::request_opts
+    ) -> ContextDev::Models::SearchResponse
+
     private def auth_headers: -> ::Hash[String, String]
 
     def initialize: (

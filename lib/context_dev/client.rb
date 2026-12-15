@@ -74,6 +74,59 @@ module ContextDev
     # @return [ContextDev::Resources::Feedback]
     attr_reader :feedback
 
+    # Some parameter documentations has been truncated, see
+    # {ContextDev::Models::ClientSearchParams} for more details.
+    #
+    # One endpoint for the web, news, research papers, people, and companies. Pick
+    # where to search with `index.id`, add that index's filters, and get ranked links
+    # back. Each result can include company, person, and paper records. A `self`
+    # record describes the result. A `mention` describes a person, company, or paper
+    # it references.
+    #
+    # Each 10 results cost 1 credit on `web`, `news`, and `scholar`, 10 on `people`
+    # (50 in `ultra` mode), and 2 on `companies` (10 in `ultra` mode). Highlights add
+    # 1 credit per 10 results.
+    #
+    # Page with `cursor` and `next_cursor` on every index but `web`, which returns up
+    # to 100 results in one page.
+    #
+    # Basic `web` searches, up to 10 results without highlights, also work without an
+    # API key, with rate limits. The other indexes and highlights need an API key.
+    #
+    # @overload search(query:, cursor: nil, index: nil, limit: nil, policies: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
+    #
+    # @param query [String] What to search for, in plain language.
+    #
+    # @param cursor [String] Send the previous page's `next_cursor` with the same `query`, `index`, and `limi
+    #
+    # @param index [ContextDev::Models::ClientSearchParams::Index::Web, ContextDev::Models::ClientSearchParams::Index::News, ContextDev::Models::ClientSearchParams::Index::Scholar, ContextDev::Models::ClientSearchParams::Index::People, ContextDev::Models::ClientSearchParams::Index::Companies] Where to search. `id` picks the index; the other fields are that index's filters
+    #
+    # @param limit [Integer] Results per page.
+    #
+    # @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+    #
+    # @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+    #
+    # @param timeout_opts [ContextDev::Models::ClientSearchParams::TimeoutOpts] Request deadline. The request fails with 408 when it passes.
+    #
+    # @param zdr [Symbol, ContextDev::Models::ClientSearchParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
+    #
+    # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
+    #
+    # @return [ContextDev::Models::SearchResponse]
+    #
+    # @see ContextDev::Models::ClientSearchParams
+    def search(params)
+      parsed, options = ContextDev::ClientSearchParams.dump_request(params)
+      request(
+        method: :post,
+        path: "search",
+        body: parsed,
+        model: ContextDev::Models::SearchResponse,
+        options: options
+      )
+    end
+
     # @api private
     #
     # @return [Hash{String=>String}]

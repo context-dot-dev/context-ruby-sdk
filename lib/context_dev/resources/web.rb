@@ -321,6 +321,8 @@ module ContextDev
         )
       end
 
+      # @deprecated Use client.search() instead.
+      #
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::WebSearchParams} for more details.
       #

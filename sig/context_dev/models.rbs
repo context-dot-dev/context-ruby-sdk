@@ -17,6 +17,8 @@ module ContextDev
 
   module Browser = ContextDev::Models::Browser
 
+  class ClientSearchParams = ContextDev::Models::ClientSearchParams
+
   class CrawlControls = ContextDev::Models::CrawlControls
 
   class Failure = ContextDev::Models::Failure
