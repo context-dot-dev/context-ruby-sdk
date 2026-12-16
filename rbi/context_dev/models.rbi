@@ -13,6 +13,8 @@ module ContextDev
 
   BatchSubmitParams = ContextDev::Models::BatchSubmitParams
 
+  BrandLookupParams = ContextDev::Models::BrandLookupParams
+
   BrandRetrieveParams = ContextDev::Models::BrandRetrieveParams
 
   BrandSearchParams = ContextDev::Models::BrandSearchParams
@@ -34,6 +36,8 @@ module ContextDev
   Intake = ContextDev::Models::Intake
 
   LogListParams = ContextDev::Models::LogListParams
+
+  LogoAsset = ContextDev::Models::LogoAsset
 
   LogRetrieveParams = ContextDev::Models::LogRetrieveParams
 

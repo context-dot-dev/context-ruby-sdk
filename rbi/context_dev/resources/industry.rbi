@@ -2,7 +2,7 @@
 
 module ContextDev
   module Resources
-    # Extract structured data, competitors, styleguides, and fonts from any website.
+    # Extract structured data, competitors, and fonts from any website.
     class Industry
       # Classify a company into NAICS industry codes.
       sig do

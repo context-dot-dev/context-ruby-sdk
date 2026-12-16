@@ -7,14 +7,14 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::UtilityPrefetchParams} for more details.
       #
-      # Start fetching a domain's brand or styleguide data in the background so a later
-      # lookup returns faster. Accepts a domain or a work email.
+      # Start fetching a domain's brand data in the background so a later lookup returns
+      # faster. Accepts a domain or a work email.
       #
       # @overload prefetch(identifier:, type:, policies: nil, tags: nil, timeout_opts: nil, request_options: {})
       #
       # @param identifier [ContextDev::Models::UtilityPrefetchParams::Identifier::UtilityPrefetchDomainIdentifier, ContextDev::Models::UtilityPrefetchParams::Identifier::UtilityPrefetchEmailIdentifier] Domain or work email to prefetch. Provide exactly one.
       #
-      # @param type [Symbol, ContextDev::Models::UtilityPrefetchParams::Type] Data to prefetch.
+      # @param type [Symbol, ContextDev::Models::UtilityPrefetchParams::Type] Data to prefetch. `brand` prepares everything `POST /brand` returns; `styleguide
       #
       # @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
       #

@@ -14,7 +14,8 @@ module ContextDev
       required :identifier, union: -> { ContextDev::UtilityPrefetchParams::Identifier }
 
       # @!attribute type
-      #   Data to prefetch.
+      #   Data to prefetch. `brand` prepares everything `POST /brand` returns;
+      #   `styleguide` prepares only the styleguide.
       #
       #   @return [Symbol, ContextDev::Models::UtilityPrefetchParams::Type]
       required :type, enum: -> { ContextDev::UtilityPrefetchParams::Type }
@@ -46,7 +47,7 @@ module ContextDev
       #
       #   @param identifier [ContextDev::Models::UtilityPrefetchParams::Identifier::UtilityPrefetchDomainIdentifier, ContextDev::Models::UtilityPrefetchParams::Identifier::UtilityPrefetchEmailIdentifier] Domain or work email to prefetch. Provide exactly one.
       #
-      #   @param type [Symbol, ContextDev::Models::UtilityPrefetchParams::Type] Data to prefetch.
+      #   @param type [Symbol, ContextDev::Models::UtilityPrefetchParams::Type] Data to prefetch. `brand` prepares everything `POST /brand` returns; `styleguide
       #
       #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
       #
@@ -101,7 +102,8 @@ module ContextDev
         #   @return [Array(ContextDev::Models::UtilityPrefetchParams::Identifier::UtilityPrefetchDomainIdentifier, ContextDev::Models::UtilityPrefetchParams::Identifier::UtilityPrefetchEmailIdentifier)]
       end
 
-      # Data to prefetch.
+      # Data to prefetch. `brand` prepares everything `POST /brand` returns;
+      # `styleguide` prepares only the styleguide.
       module Type
         extend ContextDev::Internal::Type::Enum
 

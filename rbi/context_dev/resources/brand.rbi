@@ -2,8 +2,8 @@
 
 module ContextDev
   module Resources
-    # Retrieve a brand's logos, colors, company details, and social links, or find
-    # brands by name or domain.
+    # Get a brand's logos, colors, styleguide, company details, and social links, or
+    # find brands by name or domain.
     class Brand
       # Look up a brand by domain, company name, work email, stock ticker, page URL, or
       # card transaction descriptor. Returns logos, colors, backdrops, description,
@@ -30,10 +30,36 @@ module ContextDev
       )
       end
 
+      # Look up a brand by domain, company name, work email, stock ticker, page URL, or
+      # card transaction descriptor. Returns logos, colors, fonts, backdrops,
+      # description, industries, address, stock listing, and social links, plus the
+      # website's styleguide: typography, spacing, shadows, and button and card styles.
+      # A `by_direct_url` lookup reads only that page.
+      sig do
+        params(
+          body:
+            T.any(
+              ContextDev::BrandLookupParams::Body::ByDomain::OrHash,
+              ContextDev::BrandLookupParams::Body::ByName::OrHash,
+              ContextDev::BrandLookupParams::Body::ByEmail::OrHash,
+              ContextDev::BrandLookupParams::Body::ByTicker::OrHash,
+              ContextDev::BrandLookupParams::Body::ByDirectURL::OrHash,
+              ContextDev::BrandLookupParams::Body::ByTransaction::OrHash
+            ),
+          request_options: ContextDev::RequestOptions::OrHash
+        ).returns(ContextDev::Models::BrandLookupResponse)
+      end
+      def lookup(
+        # Brand lookup. Set `type` to choose how to identify the brand.
+        body:,
+        request_options: {}
+      )
+      end
+
       # Autocomplete brand names and domains as a user types, with up to 10 brands
       # ranked by popularity and a ready-to-use logo URL for each. Filter by country and
-      # primary language. Pass a returned `domain` to `POST /brand/retrieve` for the
-      # full brand profile.
+      # primary language. Pass a returned `domain` to `POST /brand` for the full brand
+      # profile.
       sig do
         params(
           query: String,

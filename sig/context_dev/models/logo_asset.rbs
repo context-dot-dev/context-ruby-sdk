@@ -1,0 +1,80 @@
+module ContextDev
+  module Models
+    type logo_asset =
+      {
+        colors: ::Array[ContextDev::LogoAsset::Color],
+        height: Integer,
+        mode: ContextDev::Models::LogoAsset::mode,
+        type: ContextDev::Models::LogoAsset::type_,
+        url: String,
+        width: Integer
+      }
+
+    class LogoAsset < ContextDev::Internal::Type::BaseModel
+      attr_accessor colors: ::Array[ContextDev::LogoAsset::Color]
+
+      attr_accessor height: Integer
+
+      attr_accessor mode: ContextDev::Models::LogoAsset::mode
+
+      attr_accessor type: ContextDev::Models::LogoAsset::type_
+
+      attr_accessor url: String
+
+      attr_accessor width: Integer
+
+      def initialize: (
+        colors: ::Array[ContextDev::LogoAsset::Color],
+        height: Integer,
+        mode: ContextDev::Models::LogoAsset::mode,
+        type: ContextDev::Models::LogoAsset::type_,
+        url: String,
+        width: Integer
+      ) -> void
+
+      def to_hash: -> {
+        colors: ::Array[ContextDev::LogoAsset::Color],
+        height: Integer,
+        mode: ContextDev::Models::LogoAsset::mode,
+        type: ContextDev::Models::LogoAsset::type_,
+        url: String,
+        width: Integer
+      }
+
+      type color = { hex: String, name: String? }
+
+      class Color < ContextDev::Internal::Type::BaseModel
+        attr_accessor hex: String
+
+        attr_accessor name: String?
+
+        def initialize: (hex: String, name: String?) -> void
+
+        def to_hash: -> { hex: String, name: String? }
+      end
+
+      type mode = :light | :dark | :has_opaque_background
+
+      module Mode
+        extend ContextDev::Internal::Type::Enum
+
+        LIGHT: :light
+        DARK: :dark
+        HAS_OPAQUE_BACKGROUND: :has_opaque_background
+
+        def self?.values: -> ::Array[ContextDev::Models::LogoAsset::mode]
+      end
+
+      type type_ = :logo | :icon
+
+      module Type
+        extend ContextDev::Internal::Type::Enum
+
+        LOGO: :logo
+        ICON: :icon
+
+        def self?.values: -> ::Array[ContextDev::Models::LogoAsset::type_]
+      end
+    end
+  end
+end

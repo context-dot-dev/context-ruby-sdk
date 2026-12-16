@@ -80,6 +80,8 @@ module ContextDev
         )
       end
 
+      # @deprecated Use client.brand.lookup() instead.
+      #
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::WebExtractStyleguideParams} for more details.
       #

@@ -25,6 +25,26 @@ class ContextDev::Test::Resources::BrandTest < ContextDev::Test::ResourceTest
     end
   end
 
+  def test_lookup_required_params
+    skip("Mock server tests are disabled")
+
+    response = @context_dev.brand.lookup(body: {domain: "stripe.com", type: :by_domain})
+
+    assert_pattern do
+      response => ContextDev::Models::BrandLookupResponse
+    end
+
+    assert_pattern do
+      response => {
+        brand: ContextDev::Models::BrandLookupResponse::Brand,
+        cache_metadata: ContextDev::Models::BrandLookupResponse::CacheMetadata,
+        partial: ContextDev::Internal::Type::Boolean,
+        request_id: String,
+        key_metadata: ContextDev::Models::BrandLookupResponse::KeyMetadata | nil
+      }
+    end
+  end
+
   def test_search_required_params
     skip("Mock server tests are disabled")
 

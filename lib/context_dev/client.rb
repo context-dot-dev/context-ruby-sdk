@@ -25,12 +25,12 @@ module ContextDev
     # @return [ContextDev::Resources::Web]
     attr_reader :web
 
-    # Retrieve a brand's logos, colors, company details, and social links, or find
-    # brands by name or domain.
+    # Get a brand's logos, colors, styleguide, company details, and social links, or
+    # find brands by name or domain.
     # @return [ContextDev::Resources::Brand]
     attr_reader :brand
 
-    # Extract structured data, competitors, styleguides, and fonts from any website.
+    # Extract structured data, competitors, and fonts from any website.
     # @return [ContextDev::Resources::Industry]
     attr_reader :industry
 

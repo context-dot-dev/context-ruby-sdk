@@ -6,6 +6,11 @@ module ContextDev
         ?request_options: ContextDev::request_opts
       ) -> ContextDev::Models::BrandRetrieveResponse
 
+      def lookup: (
+        body: ContextDev::Models::BrandLookupParams::body,
+        ?request_options: ContextDev::request_opts
+      ) -> ContextDev::Models::BrandLookupResponse
+
       def search: (
         query: String,
         ?autocomplete: bool,

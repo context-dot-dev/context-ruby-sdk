@@ -25,7 +25,8 @@ module ContextDev
       end
       attr_accessor :identifier
 
-      # Data to prefetch.
+      # Data to prefetch. `brand` prepares everything `POST /brand` returns;
+      # `styleguide` prepares only the styleguide.
       sig { returns(ContextDev::UtilityPrefetchParams::Type::OrSymbol) }
       attr_accessor :type
 
@@ -74,7 +75,8 @@ module ContextDev
       def self.new(
         # Domain or work email to prefetch. Provide exactly one.
         identifier:,
-        # Data to prefetch.
+        # Data to prefetch. `brand` prepares everything `POST /brand` returns;
+        # `styleguide` prepares only the styleguide.
         type:,
         # Access policy IDs to apply; each URL must pass all of them. Requires access
         # policies enabled for your organization; otherwise returns
@@ -183,7 +185,8 @@ module ContextDev
         end
       end
 
-      # Data to prefetch.
+      # Data to prefetch. `brand` prepares everything `POST /brand` returns;
+      # `styleguide` prepares only the styleguide.
       module Type
         extend ContextDev::Internal::Type::Enum
 

@@ -4,8 +4,8 @@ module ContextDev
   module Resources
     # Prefetch brand and styleguide data so later lookups return sooner.
     class Utility
-      # Start fetching a domain's brand or styleguide data in the background so a later
-      # lookup returns faster. Accepts a domain or a work email.
+      # Start fetching a domain's brand data in the background so a later lookup returns
+      # faster. Accepts a domain or a work email.
       sig do
         params(
           identifier:
@@ -23,7 +23,8 @@ module ContextDev
       def prefetch(
         # Domain or work email to prefetch. Provide exactly one.
         identifier:,
-        # Data to prefetch.
+        # Data to prefetch. `brand` prepares everything `POST /brand` returns;
+        # `styleguide` prepares only the styleguide.
         type:,
         # Access policy IDs to apply; each URL must pass all of them. Requires access
         # policies enabled for your organization; otherwise returns

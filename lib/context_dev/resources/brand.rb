@@ -2,9 +2,11 @@
 
 module ContextDev
   module Resources
-    # Retrieve a brand's logos, colors, company details, and social links, or find
-    # brands by name or domain.
+    # Get a brand's logos, colors, styleguide, company details, and social links, or
+    # find brands by name or domain.
     class Brand
+      # @deprecated Use client.brand.lookup() instead.
+      #
       # Look up a brand by domain, company name, work email, stock ticker, page URL, or
       # card transaction descriptor. Returns logos, colors, backdrops, description,
       # industries, address, stock listing, and social links. A `by_direct_url` lookup
@@ -30,13 +32,39 @@ module ContextDev
         )
       end
 
+      # Look up a brand by domain, company name, work email, stock ticker, page URL, or
+      # card transaction descriptor. Returns logos, colors, fonts, backdrops,
+      # description, industries, address, stock listing, and social links, plus the
+      # website's styleguide: typography, spacing, shadows, and button and card styles.
+      # A `by_direct_url` lookup reads only that page.
+      #
+      # @overload lookup(body:, request_options: {})
+      #
+      # @param body [ContextDev::Models::BrandLookupParams::Body::ByDomain, ContextDev::Models::BrandLookupParams::Body::ByName, ContextDev::Models::BrandLookupParams::Body::ByEmail, ContextDev::Models::BrandLookupParams::Body::ByTicker, ContextDev::Models::BrandLookupParams::Body::ByDirectURL, ContextDev::Models::BrandLookupParams::Body::ByTransaction] Brand lookup. Set `type` to choose how to identify the brand.
+      #
+      # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [ContextDev::Models::BrandLookupResponse]
+      #
+      # @see ContextDev::Models::BrandLookupParams
+      def lookup(params)
+        parsed, options = ContextDev::BrandLookupParams.dump_request(params)
+        @client.request(
+          method: :post,
+          path: "brand",
+          body: parsed[:body],
+          model: ContextDev::Models::BrandLookupResponse,
+          options: options
+        )
+      end
+
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::BrandSearchParams} for more details.
       #
       # Autocomplete brand names and domains as a user types, with up to 10 brands
       # ranked by popularity and a ready-to-use logo URL for each. Filter by country and
-      # primary language. Pass a returned `domain` to `POST /brand/retrieve` for the
-      # full brand profile.
+      # primary language. Pass a returned `domain` to `POST /brand` for the full brand
+      # profile.
       #
       # @overload search(query:, autocomplete: nil, country: nil, language: nil, query_by: nil, tags: nil, typo_tolerance: nil, request_options: {})
       #
