@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.47.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.46.0...v2.47.0) (2026-12-16)
+
+
+### Features
+
+* **brand:** add POST /brand returning a brand with its styleguide ([#4038](https://github.com/context-dot-dev/context-ruby-sdk/issues/4038)) ([3db65ad](https://github.com/context-dot-dev/context-ruby-sdk/commit/3db65ad693f8797e04d0fcc92c7f591ac23cd129))
+
 ## [2.46.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.45.1...v2.46.0) (2026-12-15)
 
 
