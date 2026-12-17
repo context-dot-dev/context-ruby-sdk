@@ -18,7 +18,9 @@ module ContextDev
 
       # @!attribute changes
       #   Whether the page's content changed since your last scrape with the same content
-      #   options.
+      #   options. If the page appears incomplete, `changes` can fail with
+      #   `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+      #   preserved. Retry the scrape.
       #
       #   @return [ContextDev::Models::WebScrapeResponse::Changes]
       required :changes, -> { ContextDev::Models::WebScrapeResponse::Changes }
@@ -319,7 +321,9 @@ module ContextDev
         #   {ContextDev::Models::WebScrapeResponse::Changes} for more details.
         #
         #   Whether the page's content changed since your last scrape with the same content
-        #   options.
+        #   options. If the page appears incomplete, `changes` can fail with
+        #   `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+        #   preserved. Retry the scrape.
         #
         #   @param data [ContextDev::Models::WebScrapeResponse::Changes::Data, nil] How the page compares with your last scrape of it.
         #

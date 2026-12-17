@@ -141,7 +141,9 @@ module ContextDev
 
             # @!attribute changes
             #   Whether the page's content changed since your last scrape with the same content
-            #   options.
+            #   options. If the page appears incomplete, `changes` can fail with
+            #   `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+            #   preserved. Retry the scrape.
             #
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes]
             required :changes, -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes }
@@ -457,7 +459,9 @@ module ContextDev
               #   more details.
               #
               #   Whether the page's content changed since your last scrape with the same content
-              #   options.
+              #   options. If the page appears incomplete, `changes` can fail with
+              #   `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+              #   preserved. Retry the scrape.
               #
               #   @param data [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data, nil] How the page compares with your last scrape of it.
               #
@@ -2044,7 +2048,9 @@ module ContextDev
 
             # @!attribute changes
             #   Whether the page's content changed since your last scrape with the same content
-            #   options.
+            #   options. If the page appears incomplete, `changes` can fail with
+            #   `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+            #   preserved. Retry the scrape.
             #
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes]
             required :changes, -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes }
@@ -2361,7 +2367,9 @@ module ContextDev
               #   more details.
               #
               #   Whether the page's content changed since your last scrape with the same content
-              #   options.
+              #   options. If the page appears incomplete, `changes` can fail with
+              #   `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+              #   preserved. Retry the scrape.
               #
               #   @param data [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data, nil] How the page compares with your last scrape of it.
               #

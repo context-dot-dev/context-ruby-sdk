@@ -33,7 +33,9 @@ module ContextDev
       attr_writer :cache_metadata
 
       # Whether the page's content changed since your last scrape with the same content
-      # options.
+      # options. If the page appears incomplete, `changes` can fail with
+      # `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+      # preserved. Retry the scrape.
       sig { returns(ContextDev::Models::WebScrapeResponse::Changes) }
       attr_reader :changes
 
@@ -266,7 +268,9 @@ module ContextDev
         # Cache status of this response.
         cache_metadata:,
         # Whether the page's content changed since your last scrape with the same content
-        # options.
+        # options. If the page appears incomplete, `changes` can fail with
+        # `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+        # preserved. Retry the scrape.
         changes:,
         # Excerpts that best match your query, in page order. `[Heading]` adds context;
         # `…` marks skipped text.
@@ -611,7 +615,9 @@ module ContextDev
         attr_writer :message
 
         # Whether the page's content changed since your last scrape with the same content
-        # options.
+        # options. If the page appears incomplete, `changes` can fail with
+        # `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is
+        # preserved. Retry the scrape.
         sig do
           params(
             data:
