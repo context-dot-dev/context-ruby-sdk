@@ -799,6 +799,47 @@ module ContextDev
           #     `subratings`, `photo_urls`, `owner_response` (`text`, `published_at`,
           #     `author_name`), and `author` (`id`, `username`, `name`, `url`,
           #     `contribution_count`). An unknown location returns no reviews.
+          #   - `amazon-search`: Amazon.com search URLs (`amazon.com/s?k={query}`); `page`
+          #     sets the results page and the optional `zip` localizes prices, availability,
+          #     and ads to a US delivery ZIP. Returns ranked results in `data.organic` and
+          #     sponsored product ads in `data.paid`, each with `pos`, `asin`, `title`, `url`,
+          #     `price`, `currency`, `rating`, `reviews_count`, `is_prime`, and `url_image`,
+          #     plus `delivery_zip` and `ads_rendered` (`false` when Amazon served its
+          #     reduced-ads layout).
+          #   - `amazon-product`: Amazon.com product URLs (`amazon.com/dp/{ASIN}`); the
+          #     optional `zip` localizes price, availability, and delivery to a US delivery
+          #     ZIP. Returns `asin`, `title`, `brand`, `price`, `price_regular`, `currency`,
+          #     `availability`, `in_stock`, `rating`, `reviews_count`, `seller`, `ships_from`,
+          #     `delivery` (each with `date`, `price`, and `condition`), `delivery_zip`,
+          #     `category`, `bullet_points`, `images`, and the desktop product page as `html`.
+          #   - `amazon-pricing`: every seller offer for an Amazon.com product URL
+          #     (`amazon.com/dp/{ASIN}`), read from Amazon's all-offers panel; the optional
+          #     `zip` localizes the Buy Box winner and delivery to a US delivery ZIP. Returns
+          #     `asin`, `title`, `rating`, `reviews_count`, `url_image`, and `offers`, each
+          #     with `buybox`, `price`, `currency`, `condition`, `seller`, `seller_id`,
+          #     `fulfilled_by_amazon`, `ships_from`, `seller_rating`, `seller_ratings_count`,
+          #     `seller_positive_percent`, and `delivery` (each with `date` and `price`).
+          #   - `amazon-bestsellers`: Amazon.com Best Sellers and New Releases category URLs
+          #     (`amazon.com/gp/bestsellers/{category}`,
+          #     `amazon.com/gp/new-releases/{category}`, or `.../zgbs/{category}/{node}`);
+          #     `?pg=2` reads ranks 51 to 100, and the optional `zip` localizes prices to a US
+          #     delivery ZIP. Returns `category`, `page`, and the page's 50 ranked `results`,
+          #     each with `pos`, `asin`, `title`, `url`, `price`, `currency`, `rating`,
+          #     `reviews_count`, and `url_image`.
+          #   - `amazon-seller`: Amazon.com seller profile URLs
+          #     (`amazon.com/sp?seller={seller ID}`, or the `/gp/aag/main?seller=` links
+          #     offers point to). Returns `seller_id`, `name`, `logo`, `storefront_url`,
+          #     `rating`, `positive_percent`, `ratings_count` (last 12 months),
+          #     `ratings_breakdown` (rating counts by star for `last_30_days`, `last_90_days`,
+          #     `last_12_months`, and `lifetime`), `about`, `business_name`,
+          #     `business_address`, `phone`, and `recent_feedback`, each with `rating`,
+          #     `text`, `author`, and `date`.
+          #   - `amazon-reviews`: Amazon.com product URLs (`amazon.com/dp/{ASIN}`). Returns
+          #     `asin`, `url`, `rating`, `reviews_count`, `rating_distribution` (percent of
+          #     ratings for `five_star` through `one_star`), `summary` (the "Customers say"
+          #     overview), and `aspects`, each with `name`, `sentiment`, `summary`,
+          #     `mentions`, `sentiment_mentions`, and `excerpts` (review quotes with
+          #     `review_id` and `text`).
           #   - `emails`: Any page. Returns its email addresses in `data.emails`
           #     (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
           #     and visible text.
@@ -833,7 +874,16 @@ module ContextDev
           #   @return [Symbol, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser::Sort, nil]
           optional :sort, enum: -> { ContextDev::WebScrapeParams::ParseParams::PrebuiltParser::Sort }
 
-          # @!method initialize(parser:, limit: nil, sort: nil, type: :prebuilt)
+          # @!attribute zip
+          #   US delivery ZIP code that `amazon-search`, `amazon-product`, `amazon-pricing`,
+          #   and `amazon-bestsellers` localize prices, availability, delivery, offers, and
+          #   ads to. Without it, Amazon picks a location from the exit IP. Only these parsers
+          #   accept it.
+          #
+          #   @return [String, nil]
+          optional :zip, String
+
+          # @!method initialize(parser:, limit: nil, sort: nil, zip: nil, type: :prebuilt)
           #   Some parameter documentations has been truncated, see
           #   {ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser} for more
           #   details.
@@ -843,6 +893,8 @@ module ContextDev
           #   @param limit [Integer] Maximum number of reviews, comments, or posts to return. Defaults to 100. Works
           #
           #   @param sort [Symbol, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser::Sort] Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`, `relev
+          #
+          #   @param zip [String] US delivery ZIP code that `amazon-search`, `amazon-product`, `amazon-pricing`, a
           #
           #   @param type [Symbol, :prebuilt] Use a prebuilt parser instead of custom rules.
 
@@ -1010,6 +1062,47 @@ module ContextDev
           #   `subratings`, `photo_urls`, `owner_response` (`text`, `published_at`,
           #   `author_name`), and `author` (`id`, `username`, `name`, `url`,
           #   `contribution_count`). An unknown location returns no reviews.
+          # - `amazon-search`: Amazon.com search URLs (`amazon.com/s?k={query}`); `page`
+          #   sets the results page and the optional `zip` localizes prices, availability,
+          #   and ads to a US delivery ZIP. Returns ranked results in `data.organic` and
+          #   sponsored product ads in `data.paid`, each with `pos`, `asin`, `title`, `url`,
+          #   `price`, `currency`, `rating`, `reviews_count`, `is_prime`, and `url_image`,
+          #   plus `delivery_zip` and `ads_rendered` (`false` when Amazon served its
+          #   reduced-ads layout).
+          # - `amazon-product`: Amazon.com product URLs (`amazon.com/dp/{ASIN}`); the
+          #   optional `zip` localizes price, availability, and delivery to a US delivery
+          #   ZIP. Returns `asin`, `title`, `brand`, `price`, `price_regular`, `currency`,
+          #   `availability`, `in_stock`, `rating`, `reviews_count`, `seller`, `ships_from`,
+          #   `delivery` (each with `date`, `price`, and `condition`), `delivery_zip`,
+          #   `category`, `bullet_points`, `images`, and the desktop product page as `html`.
+          # - `amazon-pricing`: every seller offer for an Amazon.com product URL
+          #   (`amazon.com/dp/{ASIN}`), read from Amazon's all-offers panel; the optional
+          #   `zip` localizes the Buy Box winner and delivery to a US delivery ZIP. Returns
+          #   `asin`, `title`, `rating`, `reviews_count`, `url_image`, and `offers`, each
+          #   with `buybox`, `price`, `currency`, `condition`, `seller`, `seller_id`,
+          #   `fulfilled_by_amazon`, `ships_from`, `seller_rating`, `seller_ratings_count`,
+          #   `seller_positive_percent`, and `delivery` (each with `date` and `price`).
+          # - `amazon-bestsellers`: Amazon.com Best Sellers and New Releases category URLs
+          #   (`amazon.com/gp/bestsellers/{category}`,
+          #   `amazon.com/gp/new-releases/{category}`, or `.../zgbs/{category}/{node}`);
+          #   `?pg=2` reads ranks 51 to 100, and the optional `zip` localizes prices to a US
+          #   delivery ZIP. Returns `category`, `page`, and the page's 50 ranked `results`,
+          #   each with `pos`, `asin`, `title`, `url`, `price`, `currency`, `rating`,
+          #   `reviews_count`, and `url_image`.
+          # - `amazon-seller`: Amazon.com seller profile URLs
+          #   (`amazon.com/sp?seller={seller ID}`, or the `/gp/aag/main?seller=` links
+          #   offers point to). Returns `seller_id`, `name`, `logo`, `storefront_url`,
+          #   `rating`, `positive_percent`, `ratings_count` (last 12 months),
+          #   `ratings_breakdown` (rating counts by star for `last_30_days`, `last_90_days`,
+          #   `last_12_months`, and `lifetime`), `about`, `business_name`,
+          #   `business_address`, `phone`, and `recent_feedback`, each with `rating`,
+          #   `text`, `author`, and `date`.
+          # - `amazon-reviews`: Amazon.com product URLs (`amazon.com/dp/{ASIN}`). Returns
+          #   `asin`, `url`, `rating`, `reviews_count`, `rating_distribution` (percent of
+          #   ratings for `five_star` through `one_star`), `summary` (the "Customers say"
+          #   overview), and `aspects`, each with `name`, `sentiment`, `summary`,
+          #   `mentions`, `sentiment_mentions`, and `excerpts` (review quotes with
+          #   `review_id` and `text`).
           # - `emails`: Any page. Returns its email addresses in `data.emails`
           #   (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
           #   and visible text.
@@ -1049,6 +1142,12 @@ module ContextDev
             YELP_SEARCH = :"yelp-search"
             YELP_REVIEWS = :"yelp-reviews"
             TRIPADVISOR_REVIEWS = :"tripadvisor-reviews"
+            AMAZON_SEARCH = :"amazon-search"
+            AMAZON_PRODUCT = :"amazon-product"
+            AMAZON_PRICING = :"amazon-pricing"
+            AMAZON_BESTSELLERS = :"amazon-bestsellers"
+            AMAZON_SELLER = :"amazon-seller"
+            AMAZON_REVIEWS = :"amazon-reviews"
             EMAILS = :emails
             PHONE_NUMBERS = :"phone-numbers"
             LINKS = :links

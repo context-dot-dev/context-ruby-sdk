@@ -1440,6 +1440,12 @@ module ContextDev
                 YELP_SEARCH = :"yelp-search"
                 YELP_REVIEWS = :"yelp-reviews"
                 TRIPADVISOR_REVIEWS = :"tripadvisor-reviews"
+                AMAZON_SEARCH = :"amazon-search"
+                AMAZON_PRODUCT = :"amazon-product"
+                AMAZON_PRICING = :"amazon-pricing"
+                AMAZON_BESTSELLERS = :"amazon-bestsellers"
+                AMAZON_SELLER = :"amazon-seller"
+                AMAZON_REVIEWS = :"amazon-reviews"
                 EMAILS = :emails
                 PHONE_NUMBERS = :"phone-numbers"
                 LINKS = :links
@@ -3339,6 +3345,12 @@ module ContextDev
                 YELP_SEARCH = :"yelp-search"
                 YELP_REVIEWS = :"yelp-reviews"
                 TRIPADVISOR_REVIEWS = :"tripadvisor-reviews"
+                AMAZON_SEARCH = :"amazon-search"
+                AMAZON_PRODUCT = :"amazon-product"
+                AMAZON_PRICING = :"amazon-pricing"
+                AMAZON_BESTSELLERS = :"amazon-bestsellers"
+                AMAZON_SELLER = :"amazon-seller"
+                AMAZON_REVIEWS = :"amazon-reviews"
                 EMAILS = :emails
                 PHONE_NUMBERS = :"phone-numbers"
                 LINKS = :links

@@ -676,7 +676,8 @@ module ContextDev
                     parser: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::parser,
                     type: :prebuilt,
                     limit: Integer,
-                    sort: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::sort
+                    sort: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::sort,
+                    zip: String
                   }
 
                 class PrebuiltParser < ContextDev::Internal::Type::BaseModel
@@ -694,10 +695,15 @@ module ContextDev
                     ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::sort
                   ) -> ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::sort
 
+                  attr_reader zip: String?
+
+                  def zip=: (String) -> String
+
                   def initialize: (
                     parser: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::parser,
                     ?limit: Integer,
                     ?sort: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::sort,
+                    ?zip: String,
                     ?type: :prebuilt
                   ) -> void
 
@@ -705,7 +711,8 @@ module ContextDev
                     parser: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::parser,
                     type: :prebuilt,
                     limit: Integer,
-                    sort: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::sort
+                    sort: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::sort,
+                    zip: String
                   }
 
                   type parser =
@@ -733,6 +740,12 @@ module ContextDev
                     | :"yelp-search"
                     | :"yelp-reviews"
                     | :"tripadvisor-reviews"
+                    | :"amazon-search"
+                    | :"amazon-product"
+                    | :"amazon-pricing"
+                    | :"amazon-bestsellers"
+                    | :"amazon-seller"
+                    | :"amazon-reviews"
                     | :emails
                     | :"phone-numbers"
                     | :links
@@ -764,6 +777,12 @@ module ContextDev
                     YELP_SEARCH: :"yelp-search"
                     YELP_REVIEWS: :"yelp-reviews"
                     TRIPADVISOR_REVIEWS: :"tripadvisor-reviews"
+                    AMAZON_SEARCH: :"amazon-search"
+                    AMAZON_PRODUCT: :"amazon-product"
+                    AMAZON_PRICING: :"amazon-pricing"
+                    AMAZON_BESTSELLERS: :"amazon-bestsellers"
+                    AMAZON_SELLER: :"amazon-seller"
+                    AMAZON_REVIEWS: :"amazon-reviews"
                     EMAILS: :emails
                     PHONE_NUMBERS: :"phone-numbers"
                     LINKS: :links
@@ -3787,7 +3806,8 @@ module ContextDev
                     parser: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::parser,
                     type: :prebuilt,
                     limit: Integer,
-                    sort: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::sort
+                    sort: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::sort,
+                    zip: String
                   }
 
                 class PrebuiltParser < ContextDev::Internal::Type::BaseModel
@@ -3805,10 +3825,15 @@ module ContextDev
                     ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::sort
                   ) -> ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::sort
 
+                  attr_reader zip: String?
+
+                  def zip=: (String) -> String
+
                   def initialize: (
                     parser: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::parser,
                     ?limit: Integer,
                     ?sort: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::sort,
+                    ?zip: String,
                     ?type: :prebuilt
                   ) -> void
 
@@ -3816,7 +3841,8 @@ module ContextDev
                     parser: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::parser,
                     type: :prebuilt,
                     limit: Integer,
-                    sort: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::sort
+                    sort: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::sort,
+                    zip: String
                   }
 
                   type parser =
@@ -3844,6 +3870,12 @@ module ContextDev
                     | :"yelp-search"
                     | :"yelp-reviews"
                     | :"tripadvisor-reviews"
+                    | :"amazon-search"
+                    | :"amazon-product"
+                    | :"amazon-pricing"
+                    | :"amazon-bestsellers"
+                    | :"amazon-seller"
+                    | :"amazon-reviews"
                     | :emails
                     | :"phone-numbers"
                     | :links
@@ -3875,6 +3907,12 @@ module ContextDev
                     YELP_SEARCH: :"yelp-search"
                     YELP_REVIEWS: :"yelp-reviews"
                     TRIPADVISOR_REVIEWS: :"tripadvisor-reviews"
+                    AMAZON_SEARCH: :"amazon-search"
+                    AMAZON_PRODUCT: :"amazon-product"
+                    AMAZON_PRICING: :"amazon-pricing"
+                    AMAZON_BESTSELLERS: :"amazon-bestsellers"
+                    AMAZON_SELLER: :"amazon-seller"
+                    AMAZON_REVIEWS: :"amazon-reviews"
                     EMAILS: :emails
                     PHONE_NUMBERS: :"phone-numbers"
                     LINKS: :links

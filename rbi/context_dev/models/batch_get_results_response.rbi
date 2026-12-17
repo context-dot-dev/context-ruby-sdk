@@ -2922,6 +2922,36 @@ module ContextDev
                     :"tripadvisor-reviews",
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
                   )
+                AMAZON_SEARCH =
+                  T.let(
+                    :"amazon-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                AMAZON_PRODUCT =
+                  T.let(
+                    :"amazon-product",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                AMAZON_PRICING =
+                  T.let(
+                    :"amazon-pricing",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                AMAZON_BESTSELLERS =
+                  T.let(
+                    :"amazon-bestsellers",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                AMAZON_SELLER =
+                  T.let(
+                    :"amazon-seller",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                AMAZON_REVIEWS =
+                  T.let(
+                    :"amazon-reviews",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
                 EMAILS =
                   T.let(
                     :emails,
@@ -6631,6 +6661,36 @@ module ContextDev
                 TRIPADVISOR_REVIEWS =
                   T.let(
                     :"tripadvisor-reviews",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                AMAZON_SEARCH =
+                  T.let(
+                    :"amazon-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                AMAZON_PRODUCT =
+                  T.let(
+                    :"amazon-product",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                AMAZON_PRICING =
+                  T.let(
+                    :"amazon-pricing",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                AMAZON_BESTSELLERS =
+                  T.let(
+                    :"amazon-bestsellers",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                AMAZON_SELLER =
+                  T.let(
+                    :"amazon-seller",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                AMAZON_REVIEWS =
+                  T.let(
+                    :"amazon-reviews",
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
                   )
                 EMAILS =

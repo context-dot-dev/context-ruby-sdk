@@ -2535,6 +2535,36 @@ module ContextDev
               :"tripadvisor-reviews",
               ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
             )
+          AMAZON_SEARCH =
+            T.let(
+              :"amazon-search",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          AMAZON_PRODUCT =
+            T.let(
+              :"amazon-product",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          AMAZON_PRICING =
+            T.let(
+              :"amazon-pricing",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          AMAZON_BESTSELLERS =
+            T.let(
+              :"amazon-bestsellers",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          AMAZON_SELLER =
+            T.let(
+              :"amazon-seller",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          AMAZON_REVIEWS =
+            T.let(
+              :"amazon-reviews",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
           EMAILS =
             T.let(
               :emails,
