@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.49.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.49.0...v2.49.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **scrape:** compare short Doxygen pages beside large menus ([#4126](https://github.com/context-dot-dev/context-ruby-sdk/issues/4126)) ([79c0138](https://github.com/context-dot-dev/context-ruby-sdk/commit/79c0138a100439ff4215bba680018da3b15e3302))
+
 ## [2.49.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.48.0...v2.49.0) (2026-12-17)
 
 
