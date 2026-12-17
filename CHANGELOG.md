@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.48.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.47.0...v2.48.0) (2026-12-17)
+
+
+### Features
+
+* **brand:** return the site's favicon from POST /v1/brand ([#4088](https://github.com/context-dot-dev/context-ruby-sdk/issues/4088)) ([038dddc](https://github.com/context-dot-dev/context-ruby-sdk/commit/038dddceb74544c3ce75166e00863cc7286ada8e))
+
+
+### Documentation
+
+* **openapi:** rewrite public API descriptions for customers ([#4092](https://github.com/context-dot-dev/context-ruby-sdk/issues/4092)) ([bb4c3dc](https://github.com/context-dot-dev/context-ruby-sdk/commit/bb4c3dc11772371aa7bb9d9ac6037e7963e8570d))
+
 ## [2.47.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.46.0...v2.47.0) (2026-12-16)
 
 
