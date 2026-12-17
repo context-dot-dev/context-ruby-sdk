@@ -587,18 +587,23 @@ module ContextDev
           :ae
           | :ar
           | :au
+          | :bg
+          | :br
           | :ca
           | :cg
           | :ch
           | :cl
+          | :cn
           | :cz
           | :de
           | :fi
           | :fr
           | :gb
           | :hk
+          | :ie
           | :il
           | :in
+          | :it
           | :jp
           | :kr
           | :mx
@@ -609,6 +614,8 @@ module ContextDev
           | :sa
           | :se
           | :sg
+          | :tr
+          | :ua
           | :us
           | :za
 
@@ -618,18 +625,23 @@ module ContextDev
           AE: :ae
           AR: :ar
           AU: :au
+          BG: :bg
+          BR: :br
           CA: :ca
           CG: :cg
           CH: :ch
           CL: :cl
+          CN: :cn
           CZ: :cz
           DE: :de
           FI: :fi
           FR: :fr
           GB: :gb
           HK: :hk
+          IE: :ie
           IL: :il
           IN: :in
+          IT: :it
           JP: :jp
           KR: :kr
           MX: :mx
@@ -640,6 +652,8 @@ module ContextDev
           SA: :sa
           SE: :se
           SG: :sg
+          TR: :tr
+          UA: :ua
           US: :us
           ZA: :za
 

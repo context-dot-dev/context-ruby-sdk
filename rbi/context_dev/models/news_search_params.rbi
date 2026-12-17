@@ -1482,6 +1482,16 @@ module ContextDev
               :au,
               ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
             )
+          BG =
+            T.let(
+              :bg,
+              ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
+            )
+          BR =
+            T.let(
+              :br,
+              ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
+            )
           CA =
             T.let(
               :ca,
@@ -1500,6 +1510,11 @@ module ContextDev
           CL =
             T.let(
               :cl,
+              ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
+            )
+          CN =
+            T.let(
+              :cn,
               ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
             )
           CZ =
@@ -1532,6 +1547,11 @@ module ContextDev
               :hk,
               ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
             )
+          IE =
+            T.let(
+              :ie,
+              ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
+            )
           IL =
             T.let(
               :il,
@@ -1540,6 +1560,11 @@ module ContextDev
           IN =
             T.let(
               :in,
+              ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
+            )
+          IT =
+            T.let(
+              :it,
               ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
             )
           JP =
@@ -1590,6 +1615,16 @@ module ContextDev
           SG =
             T.let(
               :sg,
+              ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
+            )
+          TR =
+            T.let(
+              :tr,
+              ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
+            )
+          UA =
+            T.let(
+              :ua,
               ContextDev::NewsSearchParams::FilterBy::SourceCountry::TaggedSymbol
             )
           US =

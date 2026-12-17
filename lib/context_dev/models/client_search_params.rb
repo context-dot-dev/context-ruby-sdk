@@ -387,18 +387,23 @@ module ContextDev
             AE = :ae
             AR = :ar
             AU = :au
+            BG = :bg
+            BR = :br
             CA = :ca
             CG = :cg
             CH = :ch
             CL = :cl
+            CN = :cn
             CZ = :cz
             DE = :de
             FI = :fi
             FR = :fr
             GB = :gb
             HK = :hk
+            IE = :ie
             IL = :il
             IN = :in
+            IT = :it
             JP = :jp
             KR = :kr
             MX = :mx
@@ -409,6 +414,8 @@ module ContextDev
             SA = :sa
             SE = :se
             SG = :sg
+            TR = :tr
+            UA = :ua
             US = :us
             ZA = :za
 

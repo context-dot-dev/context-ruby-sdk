@@ -1072,6 +1072,16 @@ module ContextDev
                 :au,
                 ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
               )
+            BG =
+              T.let(
+                :bg,
+                ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
+              )
+            BR =
+              T.let(
+                :br,
+                ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
+              )
             CA =
               T.let(
                 :ca,
@@ -1090,6 +1100,11 @@ module ContextDev
             CL =
               T.let(
                 :cl,
+                ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
+              )
+            CN =
+              T.let(
+                :cn,
                 ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
               )
             CZ =
@@ -1122,6 +1137,11 @@ module ContextDev
                 :hk,
                 ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
               )
+            IE =
+              T.let(
+                :ie,
+                ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
+              )
             IL =
               T.let(
                 :il,
@@ -1130,6 +1150,11 @@ module ContextDev
             IN =
               T.let(
                 :in,
+                ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
+              )
+            IT =
+              T.let(
+                :it,
                 ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
               )
             JP =
@@ -1180,6 +1205,16 @@ module ContextDev
             SG =
               T.let(
                 :sg,
+                ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
+              )
+            TR =
+              T.let(
+                :tr,
+                ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
+              )
+            UA =
+              T.let(
+                :ua,
                 ContextDev::ClientSearchParams::Index::News::Country::TaggedSymbol
               )
             US =
