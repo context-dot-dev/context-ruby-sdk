@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.50.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.49.1...v2.50.0) (2026-12-17)
+
+
+### Features
+
+* **news:** allow seven more publisher countries in search ([#4134](https://github.com/context-dot-dev/context-ruby-sdk/issues/4134)) ([8fd939b](https://github.com/context-dot-dev/context-ruby-sdk/commit/8fd939ba255e5ab82c807e423c13c6cd79085996))
+
+
+### Chores
+
+* **ml:** merge main and use shared TEI authentication for Modal ingestion ([8fd939b](https://github.com/context-dot-dev/context-ruby-sdk/commit/8fd939ba255e5ab82c807e423c13c6cd79085996))
+
+
+### Refactors
+
+* **scholar:** keep the ingestion deployment separate in the shared Modal script ([8fd939b](https://github.com/context-dot-dev/context-ruby-sdk/commit/8fd939ba255e5ab82c807e423c13c6cd79085996))
+
 ## [2.49.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.49.0...v2.49.1) (2026-12-17)
 
 
