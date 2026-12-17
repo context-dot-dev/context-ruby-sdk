@@ -50,8 +50,8 @@ module ContextDev
       sig { params(q: String).void }
       attr_writer :q
 
-      # Comma-separated fields to search with `q`. Defaults to all fields. For search
-      # targets, `url` matches the target's `query`.
+      # Comma-separated fields to search with `q`. Defaults to all. For search monitors,
+      # `url` matches the query.
       sig do
         returns(
           T.nilable(T::Array[ContextDev::MonitorListParams::SearchBy::OrSymbol])
@@ -59,8 +59,8 @@ module ContextDev
       end
       attr_accessor :search_by
 
-      # How `q` matches. `prefix` matches the start of words and tolerates one typo, for
-      # search as you type; `exact` matches whole words only. Defaults to `prefix`.
+      # How `q` matches. `prefix` (default) matches the start of words and allows one
+      # typo. `exact` matches whole words.
       sig do
         returns(T.nilable(ContextDev::MonitorListParams::SearchType::OrSymbol))
       end
@@ -128,11 +128,11 @@ module ContextDev
         limit: nil,
         # Text to search for in the fields listed in `search_by`.
         q: nil,
-        # Comma-separated fields to search with `q`. Defaults to all fields. For search
-        # targets, `url` matches the target's `query`.
+        # Comma-separated fields to search with `q`. Defaults to all. For search monitors,
+        # `url` matches the query.
         search_by: nil,
-        # How `q` matches. `prefix` matches the start of words and tolerates one typo, for
-        # search as you type; `exact` matches whole words only. Defaults to `prefix`.
+        # How `q` matches. `prefix` (default) matches the start of words and allows one
+        # typo. `exact` matches whole words.
         search_type: nil,
         # Filter by monitor status.
         status: nil,
@@ -228,8 +228,8 @@ module ContextDev
         end
       end
 
-      # How `q` matches. `prefix` matches the start of words and tolerates one typo, for
-      # search as you type; `exact` matches whole words only. Defaults to `prefix`.
+      # How `q` matches. `prefix` (default) matches the start of words and allows one
+      # typo. `exact` matches whole words.
       module SearchType
         extend ContextDev::Internal::Type::Enum
 

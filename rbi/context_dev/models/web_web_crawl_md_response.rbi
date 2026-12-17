@@ -59,9 +59,8 @@ module ContextDev
       end
       attr_writer :key_metadata
 
-      # `true` when the deadline passed with `timeoutOpts.behavior` set to
-      # `return-partial`. Only results finished in time are included. Partial results
-      # are not cached.
+      # `true` when time ran out with `return-partial`, so only the pages that finished
+      # are included. Partial results are not cached.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :partial
 
@@ -91,9 +90,8 @@ module ContextDev
         results:,
         # Credits this request used and your remaining balance.
         key_metadata: nil,
-        # `true` when the deadline passed with `timeoutOpts.behavior` set to
-        # `return-partial`. Only results finished in time are included. Partial results
-        # are not cached.
+        # `true` when time ran out with `return-partial`, so only the pages that finished
+        # are included. Partial results are not cached.
         partial: nil
       )
       end
@@ -226,8 +224,7 @@ module ContextDev
         sig { returns(Integer) }
         attr_accessor :num_failed
 
-        # Number of URLs skipped: PDFs when `pdf.shouldParse` is `false`, URLs that do not
-        # match `urlRegex`, and URLs that match `excludeUrlRegex`.
+        # Number of URLs skipped by your PDF and regex settings.
         sig { returns(Integer) }
         attr_accessor :num_skipped
 
@@ -253,8 +250,7 @@ module ContextDev
           max_crawl_depth:,
           # Number of pages that failed.
           num_failed:,
-          # Number of URLs skipped: PDFs when `pdf.shouldParse` is `false`, URLs that do not
-          # match `urlRegex`, and URLs that match `excludeUrlRegex`.
+          # Number of URLs skipped by your PDF and regex settings.
           num_skipped:,
           # Number of pages crawled successfully.
           num_succeeded:,
@@ -367,7 +363,7 @@ module ContextDev
           sig { returns(String) }
           attr_accessor :url
 
-          # Other non-social meta tags that don't have their own field.
+          # Other meta tags that don't have their own field.
           sig do
             returns(
               T.nilable(
@@ -427,17 +423,16 @@ module ContextDev
           sig { params(canonical_url: String).void }
           attr_writer :canonical_url
 
-          # Best available description, from standard, Open Graph, or Twitter meta tags.
+          # Best description found on the page.
           sig { returns(T.nilable(String)) }
           attr_reader :description
 
           sig { params(description: String).void }
           attr_writer :description
 
-          # Why the page failed. Present only when `success` is `false`: `WEBSITE_BLOCKED`
-          # (the site served an anti-bot challenge or access wall), `WEBSITE_ACCESS_ERROR`
-          # (the page could not be retrieved or had no usable content), `NOT_FOUND`,
-          # `UNSUPPORTED_CONTENT`, `NO_PUBLISHED_MARKDOWN`, or `INTERNAL_ERROR`.
+          # Why the page failed, such as `WEBSITE_BLOCKED` (an anti-bot or access wall),
+          # `WEBSITE_ACCESS_ERROR` (the page couldn't be read), or `NOT_FOUND`. Present only
+          # when `success` is `false`.
           sig { returns(T.nilable(String)) }
           attr_reader :error_code
 
@@ -451,8 +446,7 @@ module ContextDev
           sig { params(favicon: String).void }
           attr_writer :favicon
 
-          # Headings (`h1` to `h6`) in document order, from the full page before any
-          # filtering. Up to 500. Omitted when the page has none.
+          # Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
           sig do
             returns(
               T.nilable(
@@ -474,7 +468,7 @@ module ContextDev
           end
           attr_writer :headings
 
-          # Main preview image URL, from Open Graph, Twitter, or image meta tags.
+          # Main preview image URL.
           sig { returns(T.nilable(String)) }
           attr_reader :image
 
@@ -502,7 +496,7 @@ module ContextDev
           sig { params(language: String).void }
           attr_writer :language
 
-          # Last-modified date or timestamp from page metadata, when present.
+          # When the page was last modified, when present.
           sig { returns(T.nilable(String)) }
           attr_reader :modified_time
 
@@ -533,7 +527,7 @@ module ContextDev
           end
           attr_writer :open_graph
 
-          # Publish date or timestamp from page metadata, when present.
+          # When the page was published, when present.
           sig { returns(T.nilable(String)) }
           attr_reader :published_time
 
@@ -547,7 +541,7 @@ module ContextDev
           sig { params(robots: String).void }
           attr_writer :robots
 
-          # Site or app name from page metadata.
+          # Name of the site or app.
           sig { returns(T.nilable(String)) }
           attr_reader :site_name
 
@@ -640,7 +634,7 @@ module ContextDev
             title:,
             # URL fetched for this page.
             url:,
-            # Other non-social meta tags that don't have their own field.
+            # Other meta tags that don't have their own field.
             additional_meta: nil,
             # Alternate links from `link rel="alternate"` tags, as absolute URLs.
             alternates: nil,
@@ -648,19 +642,17 @@ module ContextDev
             author: nil,
             # Absolute canonical URL, when present.
             canonical_url: nil,
-            # Best available description, from standard, Open Graph, or Twitter meta tags.
+            # Best description found on the page.
             description: nil,
-            # Why the page failed. Present only when `success` is `false`: `WEBSITE_BLOCKED`
-            # (the site served an anti-bot challenge or access wall), `WEBSITE_ACCESS_ERROR`
-            # (the page could not be retrieved or had no usable content), `NOT_FOUND`,
-            # `UNSUPPORTED_CONTENT`, `NO_PUBLISHED_MARKDOWN`, or `INTERNAL_ERROR`.
+            # Why the page failed, such as `WEBSITE_BLOCKED` (an anti-bot or access wall),
+            # `WEBSITE_ACCESS_ERROR` (the page couldn't be read), or `NOT_FOUND`. Present only
+            # when `success` is `false`.
             error_code: nil,
             # Absolute favicon URL, when present.
             favicon: nil,
-            # Headings (`h1` to `h6`) in document order, from the full page before any
-            # filtering. Up to 500. Omitted when the page has none.
+            # Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
             headings: nil,
-            # Main preview image URL, from Open Graph, Twitter, or image meta tags.
+            # Main preview image URL.
             image: nil,
             # JSON-LD structured data blocks parsed from the page.
             json_ld: nil,
@@ -668,15 +660,15 @@ module ContextDev
             keywords: nil,
             # Page language, from the `html` `lang` attribute or language meta tags.
             language: nil,
-            # Last-modified date or timestamp from page metadata, when present.
+            # When the page was last modified, when present.
             modified_time: nil,
             # Open Graph tags, with the `og:` prefix removed and keys in camelCase.
             open_graph: nil,
-            # Publish date or timestamp from page metadata, when present.
+            # When the page was published, when present.
             published_time: nil,
             # `robots` meta directive, when present.
             robots: nil,
-            # Site or app name from page metadata.
+            # Name of the site or app.
             site_name: nil,
             # Twitter card tags, with the `twitter:` prefix removed and keys in camelCase.
             twitter: nil

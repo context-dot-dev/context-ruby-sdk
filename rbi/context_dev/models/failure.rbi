@@ -16,8 +16,7 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :message
 
-      # Why the batch as a whole failed. Individual page failures are counted in
-      # `page_errors`.
+      # Why the whole batch failed. Single page failures are counted in `page_errors`.
       sig { params(code: String, message: String).returns(T.attached_class) }
       def self.new(
         # Machine-readable failure code, such as `stalled` or `USAGE_EXCEEDED`.

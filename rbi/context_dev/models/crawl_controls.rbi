@@ -42,8 +42,8 @@ module ContextDev
       sig { returns(T.nilable(Integer)) }
       attr_accessor :max_depth
 
-      # The `maxUrls` submitted with the crawl. A sitemap crawl scrapes only the URLs
-      # its sitemap lists, up to this many, so `input.reserved` can be lower.
+      # Page limit submitted with the crawl (`maxUrls`). A sitemap crawl can reserve
+      # fewer pages.
       sig { returns(Integer) }
       attr_accessor :max_pages
 
@@ -131,8 +131,8 @@ module ContextDev
         # Maximum link depth. Always `0` for a sitemap crawl; `null` when a `start_url`
         # crawl set no limit.
         max_depth:,
-        # The `maxUrls` submitted with the crawl. A sitemap crawl scrapes only the URLs
-        # its sitemap lists, up to this many, so `input.reserved` can be lower.
+        # Page limit submitted with the crawl (`maxUrls`). A sitemap crawl can reserve
+        # fewer pages.
         max_pages:,
         # Matchers for the pages the crawl returned. `null` when it returned every fetched
         # page.
@@ -308,7 +308,7 @@ module ContextDev
           sig { returns(Symbol) }
           attr_accessor :kind
 
-          # Further pages of a paginated list, such as page 2 of a catalog.
+          # More pages of a paginated list, such as page 2 of a catalog.
           sig { params(kind: Symbol).returns(T.attached_class) }
           def self.new(
             # Match the further pages of a paginated list.

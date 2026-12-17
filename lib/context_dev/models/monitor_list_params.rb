@@ -32,8 +32,8 @@ module ContextDev
       optional :q, String
 
       # @!attribute search_by
-      #   Comma-separated fields to search with `q`. Defaults to all fields. For search
-      #   targets, `url` matches the target's `query`.
+      #   Comma-separated fields to search with `q`. Defaults to all. For search monitors,
+      #   `url` matches the query.
       #
       #   @return [Array<Symbol, ContextDev::Models::MonitorListParams::SearchBy>, nil]
       optional :search_by,
@@ -41,8 +41,8 @@ module ContextDev
                nil?: true
 
       # @!attribute search_type
-      #   How `q` matches. `prefix` matches the start of words and tolerates one typo, for
-      #   search as you type; `exact` matches whole words only. Defaults to `prefix`.
+      #   How `q` matches. `prefix` (default) matches the start of words and allows one
+      #   typo. `exact` matches whole words.
       #
       #   @return [Symbol, ContextDev::Models::MonitorListParams::SearchType, nil]
       optional :search_type, enum: -> { ContextDev::MonitorListParams::SearchType }
@@ -77,9 +77,9 @@ module ContextDev
       #
       #   @param q [String] Text to search for in the fields listed in `search_by`.
       #
-      #   @param search_by [Array<Symbol, ContextDev::Models::MonitorListParams::SearchBy>, nil] Comma-separated fields to search with `q`. Defaults to all fields. For search ta
+      #   @param search_by [Array<Symbol, ContextDev::Models::MonitorListParams::SearchBy>, nil] Comma-separated fields to search with `q`. Defaults to all. For search monitors,
       #
-      #   @param search_type [Symbol, ContextDev::Models::MonitorListParams::SearchType] How `q` matches. `prefix` matches the start of words and tolerates one typo, for
+      #   @param search_type [Symbol, ContextDev::Models::MonitorListParams::SearchType] How `q` matches. `prefix` (default) matches the start of words and allows one ty
       #
       #   @param status [Symbol, ContextDev::Models::MonitorListParams::Status] Filter by monitor status.
       #
@@ -112,8 +112,8 @@ module ContextDev
         #   @return [Array<Symbol>]
       end
 
-      # How `q` matches. `prefix` matches the start of words and tolerates one typo, for
-      # search as you type; `exact` matches whole words only. Defaults to `prefix`.
+      # How `q` matches. `prefix` (default) matches the start of words and allows one
+      # typo. `exact` matches whole words.
       module SearchType
         extend ContextDev::Internal::Type::Enum
 

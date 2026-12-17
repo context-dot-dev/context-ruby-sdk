@@ -11,8 +11,8 @@ module ContextDev
           )
         end
 
-      # `true` when feedback for this `request_id` was already recorded. `feedback_id`
-      # is then the original ID.
+      # `true` when you already reported this `request_id`. `feedback_id` is then the
+      # original ID.
       sig { returns(T::Boolean) }
       attr_accessor :already_submitted
 
@@ -51,8 +51,8 @@ module ContextDev
         ).returns(T.attached_class)
       end
       def self.new(
-        # `true` when feedback for this `request_id` was already recorded. `feedback_id`
-        # is then the original ID.
+        # `true` when you already reported this `request_id`. `feedback_id` is then the
+        # original ID.
         already_submitted:,
         # Unique ID of the feedback.
         feedback_id:,

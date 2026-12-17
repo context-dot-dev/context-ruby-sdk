@@ -26,16 +26,15 @@ module ContextDev
         sig { params(force: T::Boolean).void }
         attr_writer :force
 
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         sig { returns(T.nilable(T::Array[String])) }
         attr_reader :tags
 
         sig { params(tags: T::Array[String]).void }
         attr_writer :tags
 
-        # Unique key for this retry. Repeating the request with the same key does not send
-        # the payload again.
+        # Unique key for this retry. Sending the same key again never resends the payload.
         sig { returns(T.nilable(String)) }
         attr_reader :idempotency_key
 
@@ -56,11 +55,10 @@ module ContextDev
           delivery_id:,
           # Resend even if the delivery already succeeded.
           force: nil,
-          # Labels for this request. Filter usage and request logs by them in the dashboard
-          # or with `GET /org/logs`.
+          # Labels for this request. Filter usage and logs by them in the dashboard or with
+          # `GET /org/logs`.
           tags: nil,
-          # Unique key for this retry. Repeating the request with the same key does not send
-          # the payload again.
+          # Unique key for this retry. Sending the same key again never resends the payload.
           idempotency_key: nil,
           request_options: {}
         )

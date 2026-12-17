@@ -8,8 +8,7 @@ module ContextDev
       include ContextDev::Internal::Type::RequestParameters
 
       # @!attribute search_by
-      #   What to search for: news about a specific company, or a natural-language query
-      #   across all news.
+      #   Search for news about one company, or search all news in plain language.
       #
       #   @return [ContextDev::Models::NewsSearchParams::SearchBy::NaturalLanguage, ContextDev::Models::NewsSearchParams::SearchBy::Entity]
       required :search_by, union: -> { ContextDev::NewsSearchParams::SearchBy }, api_name: :searchBy
@@ -21,9 +20,8 @@ module ContextDev
       optional :cursor, String, nil?: true
 
       # @!attribute filter_by
-      #   Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-      #   `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
-      #   milliseconds).
+      #   Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
+      #   `articleType`, plus an optional `date`.
       #
       #   @return [ContextDev::Models::NewsSearchParams::FilterBy, nil]
       optional :filter_by, -> { ContextDev::NewsSearchParams::FilterBy }, api_name: :filterBy
@@ -35,23 +33,22 @@ module ContextDev
       optional :limit, Integer
 
       # @!attribute policies
-      #   Access policy IDs to apply; each URL must pass all of them. Requires access
-      #   policies enabled for your organization; otherwise returns
-      #   `ACCESS_POLICIES_NOT_ENABLED`.
+      #   IDs of access policies to apply. A URL must pass all of them. Access policies
+      #   must be enabled for your organization.
       #
       #   @return [Array<String>, nil]
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute sort_by
-      #   How to order results. Company searches default to `newest`; natural-language
+      #   How to order results. Company searches default to `newest`; plain-language
       #   searches always use `relevance`.
       #
       #   @return [ContextDev::Models::NewsSearchParams::SortBy, nil]
       optional :sort_by, -> { ContextDev::NewsSearchParams::SortBy }, api_name: :sortBy
 
       # @!attribute tags
-      #   Labels for this request. Filter usage and request logs by them in the dashboard
-      #   or with `GET /org/logs`.
+      #   Labels for this request. Filter usage and logs by them in the dashboard or with
+      #   `GET /org/logs`.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
@@ -60,30 +57,29 @@ module ContextDev
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::NewsSearchParams} for more details.
       #
-      #   @param search_by [ContextDev::Models::NewsSearchParams::SearchBy::NaturalLanguage, ContextDev::Models::NewsSearchParams::SearchBy::Entity] What to search for: news about a specific company, or a natural-language query a
+      #   @param search_by [ContextDev::Models::NewsSearchParams::SearchBy::NaturalLanguage, ContextDev::Models::NewsSearchParams::SearchBy::Entity] Search for news about one company, or search all news in plain language.
       #
       #   @param cursor [String, nil] Cursor from the previous page's `next_cursor`. Omit for the first page.
       #
-      #   @param filter_by [ContextDev::Models::NewsSearchParams::FilterBy] Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`, `ar
+      #   @param filter_by [ContextDev::Models::NewsSearchParams::FilterBy] Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
       #
       #   @param limit [Integer] Maximum number of articles to return per page.
       #
-      #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+      #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
       #
-      #   @param sort_by [ContextDev::Models::NewsSearchParams::SortBy] How to order results. Company searches default to `newest`; natural-language sea
+      #   @param sort_by [ContextDev::Models::NewsSearchParams::SortBy] How to order results. Company searches default to `newest`; plain-language searc
       #
-      #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 
-      # What to search for: news about a specific company, or a natural-language query
-      # across all news.
+      # Search for news about one company, or search all news in plain language.
       module SearchBy
         extend ContextDev::Internal::Type::Union
 
         discriminator :type
 
-        # Search all news with a plain-language query. Returns up to 100 matches, ordered by relevance.
+        # Search all news in plain language. Returns up to 100 matches, most relevant first.
         variant :natural_language, -> { ContextDev::NewsSearchParams::SearchBy::NaturalLanguage }
 
         # Find news about a specific company.
@@ -98,7 +94,7 @@ module ContextDev
           required :query, String
 
           # @!attribute type
-          #   Set to `natural_language` to search all news with a plain-language query.
+          #   Set to `natural_language` to search all news in plain language.
           #
           #   @return [Symbol, :natural_language]
           required :type, const: :natural_language
@@ -108,17 +104,17 @@ module ContextDev
           #   {ContextDev::Models::NewsSearchParams::SearchBy::NaturalLanguage} for more
           #   details.
           #
-          #   Search all news with a plain-language query. Returns up to 100 matches, ordered
-          #   by relevance.
+          #   Search all news in plain language. Returns up to 100 matches, most relevant
+          #   first.
           #
           #   @param query [String] What to search for, in plain language, such as `chip export restrictions to Chin
           #
-          #   @param type [Symbol, :natural_language] Set to `natural_language` to search all news with a plain-language query.
+          #   @param type [Symbol, :natural_language] Set to `natural_language` to search all news in plain language.
         end
 
         class Entity < ContextDev::Internal::Type::BaseModel
           # @!attribute entity
-          #   The company to search news for, identified by name, domain, ticker, or ISIN.
+          #   Company to search for, by name, domain, ticker, or ISIN.
           #
           #   @return [ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Name, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Domain, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Ticker, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Isin]
           required :entity, union: -> { ContextDev::NewsSearchParams::SearchBy::Entity::Entity }
@@ -132,11 +128,11 @@ module ContextDev
           # @!method initialize(entity:, type: :entity)
           #   Find news about a specific company.
           #
-          #   @param entity [ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Name, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Domain, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Ticker, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Isin] The company to search news for, identified by name, domain, ticker, or ISIN.
+          #   @param entity [ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Name, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Domain, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Ticker, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Isin] Company to search for, by name, domain, ticker, or ISIN.
           #
           #   @param type [Symbol, :entity] Set to `entity` to find news about a specific company.
 
-          # The company to search news for, identified by name, domain, ticker, or ISIN.
+          # Company to search for, by name, domain, ticker, or ISIN.
           #
           # @see ContextDev::Models::NewsSearchParams::SearchBy::Entity#entity
           module Entity
@@ -212,27 +208,21 @@ module ContextDev
               required :type, const: :ticker
 
               # @!attribute exchange
-              #   Exchange the ticker trades on. Use it when the same ticker is listed on more
-              #   than one exchange.
+              #   Exchange the ticker trades on. Use it when a ticker is listed on more than one.
               #
               #   @return [Symbol, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Ticker::Exchange, nil]
               optional :exchange, enum: -> { ContextDev::NewsSearchParams::SearchBy::Entity::Entity::Ticker::Exchange }
 
               # @!method initialize(ticker:, exchange: nil, type: :ticker)
-              #   Some parameter documentations has been truncated, see
-              #   {ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Ticker} for
-              #   more details.
-              #
               #   Identify the company by stock ticker, optionally on a specific exchange.
               #
               #   @param ticker [String] Stock ticker symbol, such as `AAPL`.
               #
-              #   @param exchange [Symbol, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Ticker::Exchange] Exchange the ticker trades on. Use it when the same ticker is listed on more tha
+              #   @param exchange [Symbol, ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Ticker::Exchange] Exchange the ticker trades on. Use it when a ticker is listed on more than one.
               #
               #   @param type [Symbol, :ticker] Set to `ticker` to identify a publicly traded company.
 
-              # Exchange the ticker trades on. Use it when the same ticker is listed on more
-              # than one exchange.
+              # Exchange the ticker trades on. Use it when a ticker is listed on more than one.
               #
               # @see ContextDev::Models::NewsSearchParams::SearchBy::Entity::Entity::Ticker#exchange
               module Exchange
@@ -399,9 +389,8 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::NewsSearchParams::FilterBy} for more details.
         #
-        #   Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-        #   `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
-        #   milliseconds).
+        #   Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
+        #   `articleType`, plus an optional `date`.
         #
         #   @param article_language [Array<Symbol, ContextDev::Models::NewsSearchParams::FilterBy::ArticleLanguage>] Only return articles in these languages, as ISO 639 codes such as `en`.
         #
@@ -577,7 +566,7 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::NewsSearchParams::SortBy} for more details.
         #
-        #   How to order results. Company searches default to `newest`; natural-language
+        #   How to order results. Company searches default to `newest`; plain-language
         #   searches always use `relevance`.
         #
         #   @param type [Symbol, ContextDev::Models::NewsSearchParams::SortBy::Type] `newest` puts the most recently published articles first; `relevance` puts the c

@@ -3,18 +3,20 @@
 module ContextDev
   module Resources
     class Webhooks
-      # Inspect and retry batch and monitor webhook deliveries.
+      # See every webhook delivery for your batches and monitors, and resend the ones
+      # you missed.
       class Deliveries
         # Some parameter documentations has been truncated, see
         # {ContextDev::Models::Webhooks::DeliveryRetrieveParams} for more details.
         #
-        # Retrieve a webhook delivery's status, retry settings, and most recent attempt.
+        # Find out whether a webhook arrived, what happened on the last attempt, and when
+        # the next retry is due.
         #
         # @overload retrieve(delivery_id, tags: nil, request_options: {})
         #
         # @param delivery_id [String] ID of the delivery.
         #
-        # @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+        # @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
         #
         # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -33,8 +35,8 @@ module ContextDev
           )
         end
 
-        # List webhook deliveries for your batches or monitors from the last 30 days,
-        # newest first. Filter by source, status, or creation time.
+        # See every webhook sent for your batches or monitors in the last 30 days, newest
+        # first. Filter by source, status, or time.
         #
         # @overload list(body:, request_options: {})
         #
@@ -58,7 +60,8 @@ module ContextDev
         # Some parameter documentations has been truncated, see
         # {ContextDev::Models::Webhooks::DeliveryListAttemptsParams} for more details.
         #
-        # List a webhook delivery's attempts, newest first.
+        # See every attempt to deliver a webhook, newest first, with the status code or
+        # error from your endpoint.
         #
         # @overload list_attempts(delivery_id, cursor: nil, limit: nil, tags: nil, request_options: {})
         #
@@ -68,7 +71,7 @@ module ContextDev
         #
         # @param limit [Integer] Maximum number of attempts to return per page.
         #
-        # @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+        # @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
         #
         # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -90,8 +93,8 @@ module ContextDev
         # Some parameter documentations has been truncated, see
         # {ContextDev::Models::Webhooks::DeliveryRetryParams} for more details.
         #
-        # Resend a delivery's original payload to the source's current webhook URL, signed
-        # with its current secret. Available for 7 days after the event.
+        # Missed a webhook? Resend the original payload to your current URL, signed with
+        # your current secret. Available for 7 days after the event.
         #
         # @overload retry_(delivery_id, force: nil, tags: nil, idempotency_key: nil, request_options: {})
         #
@@ -99,9 +102,9 @@ module ContextDev
         #
         # @param force [Boolean] Body param: Resend even if the delivery already succeeded.
         #
-        # @param tags [Array<String>] Body param: Labels for this request. Filter usage and request logs by them in th
+        # @param tags [Array<String>] Body param: Labels for this request. Filter usage and logs by them in the dashbo
         #
-        # @param idempotency_key [String] Header param: Unique key for this retry. Repeating the request with the same key
+        # @param idempotency_key [String] Header param: Unique key for this retry. Sending the same key again never resend
         #
         # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
         #

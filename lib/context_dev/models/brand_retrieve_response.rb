@@ -42,8 +42,7 @@ module ContextDev
       optional :key_metadata, -> { ContextDev::Models::BrandRetrieveResponse::KeyMetadata }
 
       # @!attribute partial
-      #   `true` when the `timeoutOpts` deadline ended processing early. The response
-      #   holds the data completed so far; unfinished fields are omitted.
+      #   `true` when time ran out, so only the fields that finished are included.
       #
       #   @return [Boolean, nil]
       optional :partial, ContextDev::Internal::Type::Boolean
@@ -64,7 +63,7 @@ module ContextDev
       #
       #   @param key_metadata [ContextDev::Models::BrandRetrieveResponse::KeyMetadata] Credits this request used and your remaining balance.
       #
-      #   @param partial [Boolean] `true` when the `timeoutOpts` deadline ended processing early. The response hold
+      #   @param partial [Boolean] `true` when time ran out, so only the fields that finished are included.
 
       # @see ContextDev::Models::BrandRetrieveResponse#brand
       class Brand < ContextDev::Internal::Type::BaseModel

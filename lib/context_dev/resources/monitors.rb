@@ -2,14 +2,17 @@
 
 module ContextDev
   module Resources
-    # Watch websites on a schedule for exact or meaningful changes.
+    # Watch pages, sitemaps, searches, and site data, and get alerted when something
+    # changes.
     class Monitors
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::MonitorCreateParams} for more details.
       #
-      # Watch a web page, a sitemap, data extracted from a site, or web search results
-      # on a schedule, and get a webhook when something changes. Creating a monitor
-      # queues its baseline run right away.
+      # Get alerted when a page, a sitemap, search results, or data on a site changes.
+      # Check as often as every 10 minutes and get a webhook for every change.
+      #
+      # Pass `webhook` to get notified. The first run starts right away and records a
+      # baseline.
       #
       # @overload create(name:, target:, change_detection: nil, mode: nil, policies: nil, schedule: nil, tags: nil, webhook: nil, request_options: {})
       #
@@ -17,13 +20,13 @@ module ContextDev
       #
       # @param target [ContextDev::Models::MonitorCreateParams::Target::Page, ContextDev::Models::MonitorCreateParams::Target::Sitemap, ContextDev::Models::MonitorCreateParams::Target::Extract, ContextDev::Models::MonitorCreateParams::Target::Search] What to watch: a page, a sitemap, data extracted from a site, or web search resu
       #
-      # @param change_detection [ContextDev::Models::MonitorCreateParams::ChangeDetection::Exact, ContextDev::Models::MonitorCreateParams::ChangeDetection::Semantic] How changes are judged. Defaults to `semantic` for extract and search targets an
+      # @param change_detection [ContextDev::Models::MonitorCreateParams::ChangeDetection::Exact, ContextDev::Models::MonitorCreateParams::ChangeDetection::Semantic] How changes are judged. Defaults to `semantic` for extract targets, search targe
       #
       # @param mode [Symbol, ContextDev::Models::MonitorCreateParams::Mode] Monitor category. Always `web`.
       #
-      # @param policies [Array<String>] Access policy IDs to apply to every run. Requires access policies enabled for yo
+      # @param policies [Array<String>] IDs of access policies to apply to every run. Access policies must be enabled fo
       #
-      # @param schedule [ContextDev::Models::MonitorCreateParams::Schedule] Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
+      # @param schedule [ContextDev::Models::MonitorCreateParams::Schedule] Run at a fixed interval, anywhere from every 10 minutes to once a year.
       #
       # @param tags [Array<String>] Labels for grouping monitors. Filter monitors, changes, and credit usage by tag.
       #
@@ -45,7 +48,8 @@ module ContextDev
         )
       end
 
-      # Retrieve a monitor's configuration, status, and current baseline.
+      # See what a monitor is watching, whether it's healthy, and the baseline it
+      # compares against.
       #
       # @overload retrieve(monitor_id, request_options: {})
       #
@@ -68,22 +72,25 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::MonitorUpdateParams} for more details.
       #
-      # Change a monitor's settings, or pause and resume it. Changing the target or
-      # change detection replaces the baseline and queues a new baseline run.
+      # Change what you watch, how often, or who gets alerted. Pause and resume any
+      # time.
+      #
+      # Changing the target or change detection replaces the baseline and queues a new
+      # baseline run.
       #
       # @overload update(monitor_id, change_detection: nil, name: nil, policies: nil, schedule: nil, status: nil, tags: nil, target: nil, webhook: nil, request_options: {})
       #
       # @param monitor_id [String] ID of the monitor.
       #
-      # @param change_detection [ContextDev::Models::MonitorUpdateParams::ChangeDetection::Exact, ContextDev::Models::MonitorUpdateParams::ChangeDetection::Semantic] How changes are judged. Defaults to `semantic` for extract and search targets an
+      # @param change_detection [ContextDev::Models::MonitorUpdateParams::ChangeDetection::Exact, ContextDev::Models::MonitorUpdateParams::ChangeDetection::Semantic] How changes are judged. Defaults to `semantic` for extract targets, search targe
       #
       # @param name [String] Display name for the monitor.
       #
-      # @param policies [Array<String>] Access policy IDs to apply to every run, or an empty list to remove them. Requir
+      # @param policies [Array<String>] IDs of access policies to apply to every run. Send an empty list to remove them.
       #
-      # @param schedule [ContextDev::Models::MonitorUpdateParams::Schedule] Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
+      # @param schedule [ContextDev::Models::MonitorUpdateParams::Schedule] Run at a fixed interval, anywhere from every 10 minutes to once a year.
       #
-      # @param status [Symbol, ContextDev::Models::MonitorUpdateParams::Status] Set `paused` to stop scheduled runs or `active` to resume them. A resumed monito
+      # @param status [Symbol, ContextDev::Models::MonitorUpdateParams::Status] `paused` stops scheduled runs. `active` resumes them and runs the monitor prompt
       #
       # @param tags [Array<String>] Labels for grouping monitors. Filter monitors, changes, and credit usage by tag.
       #
@@ -110,8 +117,8 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::MonitorListParams} for more details.
       #
-      # List your monitors, newest first. Search by name, URL, or instructions, and
-      # filter by status, target type, detection type, or tags.
+      # See everything you're watching, newest first. Search by name, URL, or
+      # instructions, and filter by status, type, or tag.
       #
       # @overload list(change_detection_type: nil, cursor: nil, limit: nil, q: nil, search_by: nil, search_type: nil, status: nil, tags: nil, target_type: nil, request_options: {})
       #
@@ -123,9 +130,9 @@ module ContextDev
       #
       # @param q [String] Text to search for in the fields listed in `search_by`.
       #
-      # @param search_by [Array<Symbol, ContextDev::Models::MonitorListParams::SearchBy>, nil] Comma-separated fields to search with `q`. Defaults to all fields. For search ta
+      # @param search_by [Array<Symbol, ContextDev::Models::MonitorListParams::SearchBy>, nil] Comma-separated fields to search with `q`. Defaults to all. For search monitors,
       #
-      # @param search_type [Symbol, ContextDev::Models::MonitorListParams::SearchType] How `q` matches. `prefix` matches the start of words and tolerates one typo, for
+      # @param search_type [Symbol, ContextDev::Models::MonitorListParams::SearchType] How `q` matches. `prefix` (default) matches the start of words and allows one ty
       #
       # @param status [Symbol, ContextDev::Models::MonitorListParams::Status] Filter by monitor status.
       #
@@ -174,15 +181,16 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::MonitorGetCreditUsageParams} for more details.
       #
-      # List credits charged per monitor, highest first, from up to the 10,000 most
-      # recent runs in the time window. Pass `tag` to report on one group of monitors,
-      # such as a single customer's.
+      # See which monitors use the most credits. Filter by tag to split costs by
+      # customer, team, or project.
+      #
+      # Covers up to the 10,000 most recent runs in the time window.
       #
       # @overload get_credit_usage(since: nil, tag: nil, until_: nil, request_options: {})
       #
       # @param since [Time] Count only runs created at or after this time.
       #
-      # @param tag [String] Return usage only for monitors that currently have this tag. Deleted monitors ar
+      # @param tag [String] Only include monitors that currently have this tag. Deleted monitors are left ou
       #
       # @param until_ [Time] Count only runs created at or before this time.
       #
@@ -203,7 +211,7 @@ module ContextDev
         )
       end
 
-      # Retrieve how many monitors your organization has and how many your plan allows.
+      # See how many monitors you have and how many your plan allows.
       #
       # @overload get_limits(request_options: {})
       #
@@ -221,8 +229,8 @@ module ContextDev
         )
       end
 
-      # List detected changes across all your monitors, newest first. Filter by monitor,
-      # target type, detection type, tag, or time range.
+      # See every change across all your monitors in one feed, newest first. Filter by
+      # monitor, type, tag, or time.
       #
       # @overload list_account_changes(change_detection_type: nil, cursor: nil, limit: nil, monitor_id: nil, since: nil, tag: nil, target_type: nil, until_: nil, request_options: {})
       #
@@ -259,7 +267,7 @@ module ContextDev
         )
       end
 
-      # List runs across all your monitors, newest first.
+      # See every run across all your monitors in one feed, newest first.
       #
       # @overload list_account_runs(cursor: nil, limit: nil, status: nil, request_options: {})
       #
@@ -286,8 +294,8 @@ module ContextDev
         )
       end
 
-      # List a monitor's detected changes, newest first. Each change includes its full
-      # diff and evidence.
+      # See every change a monitor has caught, newest first, with the full diff and
+      # evidence.
       #
       # @overload list_changes(monitor_id, cursor: nil, limit: nil, since: nil, tag: nil, until_: nil, request_options: {})
       #
@@ -320,7 +328,8 @@ module ContextDev
         )
       end
 
-      # List a monitor's runs, newest first.
+      # See every check a monitor has run, newest first, with its status, timing, and
+      # credits.
       #
       # @overload list_runs(monitor_id, cursor: nil, limit: nil, status: nil, request_options: {})
       #
@@ -349,7 +358,8 @@ module ContextDev
         )
       end
 
-      # Retrieve a detected change with its summary, diff, URLs, and evidence.
+      # See exactly what changed: a plain-language summary, the diff, the URLs, and the
+      # evidence behind it.
       #
       # @overload retrieve_change(change_id, request_options: {})
       #
@@ -369,8 +379,8 @@ module ContextDev
         )
       end
 
-      # Retrieve a run's status, timing, credit charge, and webhook deliveries. If the
-      # run found a change, `change_id` points to it.
+      # See how a run went: status, timing, credits, webhook deliveries, and the change
+      # it found, if any.
       #
       # @overload retrieve_run(run_id, monitor_id:, request_options: {})
       #
@@ -397,8 +407,8 @@ module ContextDev
         )
       end
 
-      # Replace the monitor's webhook signing secret. The new secret signs every
-      # delivery attempt from now on, including retries.
+      # Replace a monitor's webhook signing secret. The new one signs every delivery
+      # from now on, including retries.
       #
       # @overload rotate_webhook_secret(monitor_id, request_options: {})
       #
@@ -418,8 +428,10 @@ module ContextDev
         )
       end
 
-      # Queue a run now without changing the monitor's schedule. Returns the run ID to
-      # poll. Paused monitors return `409`.
+      # Check for changes right now, without touching the schedule. Returns a run ID to
+      # poll.
+      #
+      # Paused monitors return `409`.
       #
       # @overload run(monitor_id, request_options: {})
       #

@@ -11,9 +11,9 @@ module ContextDev
       required :id, String
 
       # @!attribute change_detection
-      #   How changes are judged. Defaults to `semantic` for extract and search targets
-      #   and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-      #   support only `exact`, and extract targets only `semantic`.
+      #   How changes are judged. Defaults to `semantic` for extract targets, search
+      #   targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+      #   `exact`, and extract targets only `semantic`.
       #
       #   @return [ContextDev::Models::MonitorRotateWebhookSecretResponse::ChangeDetection::Exact, ContextDev::Models::MonitorRotateWebhookSecretResponse::ChangeDetection::Semantic]
       required :change_detection,
@@ -45,10 +45,9 @@ module ContextDev
       required :request_id, String
 
       # @!attribute status
-      #   `active` monitors run on schedule. `failed` monitors keep running after a failed
-      #   run and return to `active` on the next success. `paused` monitors don't run
-      #   until you set `status` to `active`; Context.dev also pauses monitors after
-      #   repeated failures or credit shortfalls.
+      #   `active` runs on schedule. `failed` keeps running and returns to `active` on the
+      #   next success. `paused` waits until you set it to `active`; repeated failures or
+      #   low credits also pause a monitor.
       #
       #   @return [Symbol, ContextDev::Models::MonitorRotateWebhookSecretResponse::Status]
       required :status, enum: -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Status }
@@ -68,8 +67,8 @@ module ContextDev
 
       # @!attribute baseline
       #   What the next run compares against. Returned only by
-      #   `GET /monitors/{monitor_id}`; `null` until the first capture finishes or after
-      #   the target changes.
+      #   `GET /monitors/{monitor_id}`. `null` until the first capture, or after the
+      #   target changes.
       #
       #   @return [ContextDev::Models::MonitorRotateWebhookSecretResponse::Baseline::MonitorsPageBaseline, ContextDev::Models::MonitorRotateWebhookSecretResponse::Baseline::MonitorsSitemapBaseline, ContextDev::Models::MonitorRotateWebhookSecretResponse::Baseline::MonitorsExtractBaseline, ContextDev::Models::MonitorRotateWebhookSecretResponse::Baseline::MonitorsSearchBaseline, nil]
       optional :baseline,
@@ -113,8 +112,7 @@ module ContextDev
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute schedule
-      #   Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-      #   interval must be between 10 minutes and 1 year.
+      #   Run at a fixed interval, anywhere from every 10 minutes to once a year.
       #
       #   @return [ContextDev::Models::MonitorRotateWebhookSecretResponse::Schedule, nil]
       optional :schedule, -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Schedule }
@@ -132,9 +130,8 @@ module ContextDev
       optional :webhook, -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Webhook }, nil?: true
 
       # @!attribute webhook_failure
-      #   Details of failing webhook deliveries. `null` when deliveries succeed or no
-      #   webhook is configured; cleared by the next successful delivery or a new webhook
-      #   URL.
+      #   Details when webhook deliveries are failing. `null` when they succeed or no
+      #   webhook is set.
       #
       #   @return [ContextDev::Models::MonitorRotateWebhookSecretResponse::WebhookFailure, nil]
       optional :webhook_failure,
@@ -147,7 +144,7 @@ module ContextDev
       #
       #   @param id [String] Unique ID of the monitor.
       #
-      #   @param change_detection [ContextDev::Models::MonitorRotateWebhookSecretResponse::ChangeDetection::Exact, ContextDev::Models::MonitorRotateWebhookSecretResponse::ChangeDetection::Semantic] How changes are judged. Defaults to `semantic` for extract and search targets an
+      #   @param change_detection [ContextDev::Models::MonitorRotateWebhookSecretResponse::ChangeDetection::Exact, ContextDev::Models::MonitorRotateWebhookSecretResponse::ChangeDetection::Semantic] How changes are judged. Defaults to `semantic` for extract targets, search targe
       #
       #   @param created_at [Time] When the monitor was created.
       #
@@ -157,7 +154,7 @@ module ContextDev
       #
       #   @param request_id [String] Unique ID of this request, also in `X-Request-Id`. Include it when contacting su
       #
-      #   @param status [Symbol, ContextDev::Models::MonitorRotateWebhookSecretResponse::Status] `active` monitors run on schedule. `failed` monitors keep running after a failed
+      #   @param status [Symbol, ContextDev::Models::MonitorRotateWebhookSecretResponse::Status] `active` runs on schedule. `failed` keeps running and returns to `active` on the
       #
       #   @param target [ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page, ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Sitemap, ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Extract, ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Search] What to watch: a page, a sitemap, data extracted from a site, or web search resu
       #
@@ -177,17 +174,17 @@ module ContextDev
       #
       #   @param policies [Array<String>] Access policy IDs applied to every run.
       #
-      #   @param schedule [ContextDev::Models::MonitorRotateWebhookSecretResponse::Schedule] Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
+      #   @param schedule [ContextDev::Models::MonitorRotateWebhookSecretResponse::Schedule] Run at a fixed interval, anywhere from every 10 minutes to once a year.
       #
       #   @param tags [Array<String>] Labels for grouping monitors. Filter monitors, changes, and credit usage by tag.
       #
       #   @param webhook [ContextDev::Models::MonitorRotateWebhookSecretResponse::Webhook, nil] Webhook that receives monitor events. `null` when no webhook is configured.
       #
-      #   @param webhook_failure [ContextDev::Models::MonitorRotateWebhookSecretResponse::WebhookFailure, nil] Details of failing webhook deliveries. `null` when deliveries succeed or no webh
+      #   @param webhook_failure [ContextDev::Models::MonitorRotateWebhookSecretResponse::WebhookFailure, nil] Details when webhook deliveries are failing. `null` when they succeed or no webh
 
-      # How changes are judged. Defaults to `semantic` for extract and search targets
-      # and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-      # support only `exact`, and extract targets only `semantic`.
+      # How changes are judged. Defaults to `semantic` for extract targets, search
+      # targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+      # `exact`, and extract targets only `semantic`.
       #
       # @see ContextDev::Models::MonitorRotateWebhookSecretResponse#change_detection
       module ChangeDetection
@@ -195,10 +192,10 @@ module ContextDev
 
         discriminator :type
 
-        # Report every change: visible-text diffs for pages, added or removed URLs for sitemaps, and every new result for searches.
+        # Report every change: text on pages, URLs in sitemaps, and new results for searches.
         variant :exact, -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::ChangeDetection::Exact }
 
-        # Report only changes that matter, judged against the target's `instructions` and, for extract targets, its `schema`.
+        # Report only the changes that matter, judged against your `instructions` and `schema`.
         variant :semantic,
                 -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::ChangeDetection::Semantic }
 
@@ -210,8 +207,8 @@ module ContextDev
           required :type, const: :exact
 
           # @!method initialize(type: :exact)
-          #   Report every change: visible-text diffs for pages, added or removed URLs for
-          #   sitemaps, and every new result for searches.
+          #   Report every change: text on pages, URLs in sitemaps, and new results for
+          #   searches.
           #
           #   @param type [Symbol, :exact] Use `exact` to compare visible text, sitemap URLs, or search results.
         end
@@ -224,7 +221,7 @@ module ContextDev
           required :type, const: :semantic
 
           # @!attribute confidence_threshold
-          #   Minimum confidence a change needs to be reported. Higher values mean fewer, more
+          #   Minimum confidence a change needs to be reported. Raise it for fewer, more
           #   certain alerts.
           #
           #   @return [Float, nil]
@@ -235,10 +232,10 @@ module ContextDev
           #   {ContextDev::Models::MonitorRotateWebhookSecretResponse::ChangeDetection::Semantic}
           #   for more details.
           #
-          #   Report only changes that matter, judged against the target's `instructions` and,
-          #   for extract targets, its `schema`.
+          #   Report only the changes that matter, judged against your `instructions` and
+          #   `schema`.
           #
-          #   @param confidence_threshold [Float] Minimum confidence a change needs to be reported. Higher values mean fewer, more
+          #   @param confidence_threshold [Float] Minimum confidence a change needs to be reported. Raise it for fewer, more certa
           #
           #   @param type [Symbol, :semantic] Use `semantic` to report only changes that match the target's `instructions`.
         end
@@ -259,10 +256,9 @@ module ContextDev
         #   @return [Array<Symbol>]
       end
 
-      # `active` monitors run on schedule. `failed` monitors keep running after a failed
-      # run and return to `active` on the next success. `paused` monitors don't run
-      # until you set `status` to `active`; Context.dev also pauses monitors after
-      # repeated failures or credit shortfalls.
+      # `active` runs on schedule. `failed` keeps running and returns to `active` on the
+      # next success. `paused` waits until you set it to `active`; repeated failures or
+      # low credits also pause a monitor.
       #
       # @see ContextDev::Models::MonitorRotateWebhookSecretResponse#status
       module Status
@@ -285,16 +281,16 @@ module ContextDev
 
         discriminator :type
 
-        # Watch one web page. `exact` detection reports any change to the visible text; `semantic` detection reports only confirmed changes that match `instructions`.
+        # Watch one web page. `exact` reports any text change; `semantic` reports only changes that match your `instructions`.
         variant :page, -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page }
 
         # Watch a sitemap and report URLs that are added or removed.
         variant :sitemap, -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Sitemap }
 
-        # Extract structured data from the most relevant pages of a site and report meaningful changes. Pages are chosen from `schema` and `instructions`, and the page set is refreshed periodically.
+        # Watch structured data across a site and get alerted to meaningful changes. Pages are picked from your `schema` and `instructions` and refreshed over time.
         variant :extract, -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Extract }
 
-        # Search the web on every run and report results not seen before, listed in the change's `matched_urls` and `evidence`. `semantic` detection reports only results about a new development that matches `instructions`; `exact` detection reports every new result.
+        # Search the web on every run and report new results. `semantic` reports only new developments that match your `instructions`; `exact` reports every new result.
         variant :search, -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Search }
 
         class Page < ContextDev::Internal::Type::BaseModel
@@ -311,8 +307,8 @@ module ContextDev
           required :url, String
 
           # @!attribute actions
-          #   Browser actions to run in order after the page loads and before each capture.
-          #   Requires a paid plan. Changing it resets the baseline.
+          #   Browser actions to run, in order, before each check. Requires a paid plan.
+          #   Changing it resets the baseline.
           #
           #   @return [Array<ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Wait, ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Perform, ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Scroll>, nil]
           optional :actions,
@@ -320,29 +316,28 @@ module ContextDev
                    nil?: true
 
           # @!attribute exclude_selectors
-          #   CSS selectors for regions to ignore, applied after `include_selectors`. Changing
-          #   it resets the baseline.
+          #   CSS selectors for the parts of the page to ignore. Changing it resets the
+          #   baseline.
           #
           #   @return [Array<String>, nil]
           optional :exclude_selectors, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute include_selectors
-          #   CSS selectors for the regions to watch. Omit or leave empty to watch the main
-          #   content. Changing it resets the baseline.
+          #   CSS selectors for the parts of the page to watch. Defaults to the main content.
+          #   Changing it resets the baseline.
           #
           #   @return [Array<String>, nil]
           optional :include_selectors, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute instructions
-          #   Plain-language description of the changes that matter. Requires `semantic`
-          #   detection, which is selected when `change_detection` is omitted.
+          #   Describe the changes you care about, in plain language. Uses `semantic`
+          #   detection.
           #
           #   @return [String, nil]
           optional :instructions, String
 
           # @!attribute normalize_whitespace
-          #   Collapse whitespace before comparing text, so spacing-only edits are not
-          #   reported.
+          #   Ignore edits that only change spacing.
           #
           #   @return [Boolean, nil]
           optional :normalize_whitespace, ContextDev::Internal::Type::Boolean
@@ -352,20 +347,20 @@ module ContextDev
           #   {ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page} for more
           #   details.
           #
-          #   Watch one web page. `exact` detection reports any change to the visible text;
-          #   `semantic` detection reports only confirmed changes that match `instructions`.
+          #   Watch one web page. `exact` reports any text change; `semantic` reports only
+          #   changes that match your `instructions`.
           #
           #   @param url [String] Public HTTP(S) URL of the page to watch.
           #
-          #   @param actions [Array<ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Wait, ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Perform, ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Scroll>, nil] Browser actions to run in order after the page loads and before each capture. Re
+          #   @param actions [Array<ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Wait, ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Perform, ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Scroll>, nil] Browser actions to run, in order, before each check. Requires a paid plan. Chang
           #
-          #   @param exclude_selectors [Array<String>] CSS selectors for regions to ignore, applied after `include_selectors`. Changing
+          #   @param exclude_selectors [Array<String>] CSS selectors for the parts of the page to ignore. Changing it resets the baseli
           #
-          #   @param include_selectors [Array<String>] CSS selectors for the regions to watch. Omit or leave empty to watch the main co
+          #   @param include_selectors [Array<String>] CSS selectors for the parts of the page to watch. Defaults to the main content.
           #
-          #   @param instructions [String] Plain-language description of the changes that matter. Requires `semantic` detec
+          #   @param instructions [String] Describe the changes you care about, in plain language. Uses `semantic` detectio
           #
-          #   @param normalize_whitespace [Boolean] Collapse whitespace before comparing text, so spacing-only edits are not reporte
+          #   @param normalize_whitespace [Boolean] Ignore edits that only change spacing.
           #
           #   @param type [Symbol, :page] Use `page` to watch one web page.
 
@@ -382,7 +377,7 @@ module ContextDev
             variant :perform,
                     -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Perform }
 
-            # Scroll the page or a scrollable container. Waits for new content to settle after each scroll.
+            # Scroll the page or a container, waiting for new content after each scroll.
             variant :scroll,
                     -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Scroll }
 
@@ -462,8 +457,7 @@ module ContextDev
               optional :max_scrolls, Integer, api_name: :maxScrolls
 
               # @!method initialize(amount: nil, container: nil, direction: nil, max_scrolls: nil, do_: :scroll)
-              #   Scroll the page or a scrollable container. Waits for new content to settle after
-              #   each scroll.
+              #   Scroll the page or a container, waiting for new content after each scroll.
               #
               #   @param amount [Integer, Symbol, ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Page::Action::Scroll::Amount] Distance per scroll: pixels, one `viewport`, or `max` to reach the end.
               #
@@ -575,8 +569,7 @@ module ContextDev
 
         class Extract < ContextDev::Internal::Type::BaseModel
           # @!attribute instructions
-          #   Plain-language description of the pages and facts to track and the changes to
-          #   report.
+          #   Describe the facts to track and the changes to report, in plain language.
           #
           #   @return [String]
           required :instructions, String
@@ -588,7 +581,7 @@ module ContextDev
           required :type, const: :extract
 
           # @!attribute url
-          #   Public HTTP(S) URL where page discovery starts, usually the site home page.
+          #   Public HTTP(S) URL where page discovery starts, usually the home page.
           #
           #   @return [String]
           required :url, String
@@ -612,8 +605,8 @@ module ContextDev
           optional :max_pages, Integer
 
           # @!attribute schema
-          #   JSON Schema for the data to extract, up to 20,000 characters; it also guides
-          #   which pages are tracked. Defaults to a `summary` string and a `key_points` list.
+          #   JSON Schema for the data to extract, up to 20,000 characters. Also guides which
+          #   pages are tracked. Defaults to a `summary` and a `key_points` list.
           #
           #   @return [Hash{Symbol=>Object}, nil]
           optional :schema, ContextDev::Internal::Type::HashOf[ContextDev::Internal::Type::Unknown]
@@ -623,13 +616,12 @@ module ContextDev
           #   {ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Extract} for
           #   more details.
           #
-          #   Extract structured data from the most relevant pages of a site and report
-          #   meaningful changes. Pages are chosen from `schema` and `instructions`, and the
-          #   page set is refreshed periodically.
+          #   Watch structured data across a site and get alerted to meaningful changes. Pages
+          #   are picked from your `schema` and `instructions` and refreshed over time.
           #
-          #   @param instructions [String] Plain-language description of the pages and facts to track and the changes to re
+          #   @param instructions [String] Describe the facts to track and the changes to report, in plain language.
           #
-          #   @param url [String] Public HTTP(S) URL where page discovery starts, usually the site home page.
+          #   @param url [String] Public HTTP(S) URL where page discovery starts, usually the home page.
           #
           #   @param follow_subdomains [Boolean] Also discover pages on subdomains of the site.
           #
@@ -637,7 +629,7 @@ module ContextDev
           #
           #   @param max_pages [Integer] Maximum number of pages to track.
           #
-          #   @param schema [Hash{Symbol=>Object}] JSON Schema for the data to extract, up to 20,000 characters; it also guides whi
+          #   @param schema [Hash{Symbol=>Object}] JSON Schema for the data to extract, up to 20,000 characters. Also guides which
           #
           #   @param type [Symbol, :extract] Use `extract` to watch structured data across selected pages.
         end
@@ -657,8 +649,8 @@ module ContextDev
           required :type, const: :search
 
           # @!attribute instructions
-          #   Plain-language description of the new results that matter. Defaults to `query`.
-          #   Not allowed with `exact` detection.
+          #   Describe the new results that matter, in plain language. Defaults to `query`.
+          #   Can't be used with `exact` detection.
           #
           #   @return [String, nil]
           optional :instructions, String
@@ -668,14 +660,12 @@ module ContextDev
           #   {ContextDev::Models::MonitorRotateWebhookSecretResponse::Target::Search} for
           #   more details.
           #
-          #   Search the web on every run and report results not seen before, listed in the
-          #   change's `matched_urls` and `evidence`. `semantic` detection reports only
-          #   results about a new development that matches `instructions`; `exact` detection
-          #   reports every new result.
+          #   Search the web on every run and report new results. `semantic` reports only new
+          #   developments that match your `instructions`; `exact` reports every new result.
           #
           #   @param query [String] Web search query to run on every check. Supports `site:`, `-site:`, and quoted p
           #
-          #   @param instructions [String] Plain-language description of the new results that matter. Defaults to `query`.
+          #   @param instructions [String] Describe the new results that matter, in plain language. Defaults to `query`. Ca
           #
           #   @param type [Symbol, :search] Use `search` to watch the web for new results about a topic.
         end
@@ -685,23 +675,23 @@ module ContextDev
       end
 
       # What the next run compares against. Returned only by
-      # `GET /monitors/{monitor_id}`; `null` until the first capture finishes or after
-      # the target changes.
+      # `GET /monitors/{monitor_id}`. `null` until the first capture, or after the
+      # target changes.
       #
       # @see ContextDev::Models::MonitorRotateWebhookSecretResponse#baseline
       module Baseline
         extend ContextDev::Internal::Type::Union
 
-        # Baseline for a `page` target: the page's visible text from the last capture.
+        # The page's visible text from the last capture.
         variant -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Baseline::MonitorsPageBaseline }
 
-        # Baseline for a `sitemap` target: the normalized set of URLs from the last capture.
+        # The sitemap's URLs from the last capture.
         variant -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Baseline::MonitorsSitemapBaseline }
 
-        # Baseline for an `extract` target: the tracked pages and the data last extracted from them.
+        # The pages being tracked and the data last extracted from them.
         variant -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Baseline::MonitorsExtractBaseline }
 
-        # Baseline for a `search` target: the results from the last capture.
+        # The search results from the last capture.
         variant -> { ContextDev::Models::MonitorRotateWebhookSecretResponse::Baseline::MonitorsSearchBaseline }
 
         class MonitorsPageBaseline < ContextDev::Internal::Type::BaseModel
@@ -718,7 +708,7 @@ module ContextDev
           required :text, String
 
           # @!method initialize(captured_at:, text:)
-          #   Baseline for a `page` target: the page's visible text from the last capture.
+          #   The page's visible text from the last capture.
           #
           #   @param captured_at [Time] When the baseline was last captured or updated.
           #
@@ -745,8 +735,7 @@ module ContextDev
           required :urls, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!method initialize(captured_at:, url_count:, urls:)
-          #   Baseline for a `sitemap` target: the normalized set of URLs from the last
-          #   capture.
+          #   The sitemap's URLs from the last capture.
           #
           #   @param captured_at [Time] When the baseline was last captured or updated.
           #
@@ -763,8 +752,8 @@ module ContextDev
           required :captured_at, Time
 
           # @!attribute data
-          #   Latest extracted data, matching the target's `schema`. Refreshed at most once a
-          #   day; `null` before the first capture.
+          #   Latest extracted data, in the shape of your `schema`. Refreshed at most once a
+          #   day. `null` before the first capture.
           #
           #   @return [Object]
           required :data, ContextDev::Internal::Type::Unknown
@@ -780,12 +769,11 @@ module ContextDev
           #   {ContextDev::Models::MonitorRotateWebhookSecretResponse::Baseline::MonitorsExtractBaseline}
           #   for more details.
           #
-          #   Baseline for an `extract` target: the tracked pages and the data last extracted
-          #   from them.
+          #   The pages being tracked and the data last extracted from them.
           #
           #   @param captured_at [Time] When `data` was last extracted.
           #
-          #   @param data [Object] Latest extracted data, matching the target's `schema`. Refreshed at most once a
+          #   @param data [Object] Latest extracted data, in the shape of your `schema`. Refreshed at most once a d
           #
           #   @param urls_analyzed [Array<String>] Pages the monitor tracks for changes.
         end
@@ -805,7 +793,7 @@ module ContextDev
                    -> { ContextDev::Internal::Type::ArrayOf[ContextDev::Models::MonitorRotateWebhookSecretResponse::Baseline::MonitorsSearchBaseline::Result] }
 
           # @!method initialize(captured_at:, results:)
-          #   Baseline for a `search` target: the results from the last capture.
+          #   The search results from the last capture.
           #
           #   @param captured_at [Time] When the baseline was last captured or updated.
           #
@@ -898,8 +886,8 @@ module ContextDev
       # @see ContextDev::Models::MonitorRotateWebhookSecretResponse#schedule
       class Schedule < ContextDev::Internal::Type::BaseModel
         # @!attribute frequency
-        #   Number of `unit` periods between runs. The interval must be between 10 minutes
-        #   and 1 year, so at least `10` with `minutes` and at most `365` with `days`.
+        #   Number of `unit`s between runs, such as `6` with `hours`. The total must be
+        #   between 10 minutes and 1 year.
         #
         #   @return [Integer]
         required :frequency, Integer
@@ -921,10 +909,9 @@ module ContextDev
         #   {ContextDev::Models::MonitorRotateWebhookSecretResponse::Schedule} for more
         #   details.
         #
-        #   Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-        #   interval must be between 10 minutes and 1 year.
+        #   Run at a fixed interval, anywhere from every 10 minutes to once a year.
         #
-        #   @param frequency [Integer] Number of `unit` periods between runs. The interval must be between 10 minutes a
+        #   @param frequency [Integer] Number of `unit`s between runs, such as `6` with `hours`. The total must be betw
         #
         #   @param type [Symbol, ContextDev::Models::MonitorRotateWebhookSecretResponse::Schedule::Type] Use `interval` to run on a repeating schedule.
         #
@@ -967,8 +954,8 @@ module ContextDev
         required :url, String
 
         # @!attribute events
-        #   Events to send. Defaults to `change.detected`. Add `run.completed` to get a
-        #   delivery after every completed run, including runs with no change.
+        #   Events to send. Defaults to `change.detected`. Add `run.completed` to hear about
+        #   every completed run, even when nothing changed.
         #
         #   @return [Array<Symbol, ContextDev::Models::MonitorRotateWebhookSecretResponse::Webhook::Event>, nil]
         optional :events,
@@ -982,8 +969,8 @@ module ContextDev
 
         response_only do
           # @!attribute secret
-          #   Signing secret for verifying deliveries, generated by Context.dev. Returned only
-          #   to API keys with full access or the `monitors:write` permission.
+          #   Secret for verifying deliveries. Returned only to API keys with full access or
+          #   the `monitors:write` permission.
           #
           #   @return [String, nil]
           optional :secret, String
@@ -998,11 +985,11 @@ module ContextDev
         #
         #   @param url [String] Public HTTP(S) URL that receives events. Slack and GovSlack webhook URLs get for
         #
-        #   @param events [Array<Symbol, ContextDev::Models::MonitorRotateWebhookSecretResponse::Webhook::Event>] Events to send. Defaults to `change.detected`. Add `run.completed` to get a deli
+        #   @param events [Array<Symbol, ContextDev::Models::MonitorRotateWebhookSecretResponse::Webhook::Event>] Events to send. Defaults to `change.detected`. Add `run.completed` to hear about
         #
         #   @param retry_ [ContextDev::Models::RetryConfig] Automatic retry settings. Pass `{}` for the default schedule.
         #
-        #   @param secret [String] Signing secret for verifying deliveries, generated by Context.dev. Returned only
+        #   @param secret [String] Secret for verifying deliveries. Returned only to API keys with full access or t
 
         module Event
           extend ContextDev::Internal::Type::Enum
@@ -1036,9 +1023,8 @@ module ContextDev
         required :last_message, String
 
         # @!attribute last_status
-        #   Outcome of the most recent failed delivery: `rejected` (non-2xx response),
-        #   `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public
-        #   endpoint).
+        #   How the last failed delivery ended: `rejected` (non-2xx response), `failed` (no
+        #   response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
         #
         #   @return [Symbol, ContextDev::Models::MonitorRotateWebhookSecretResponse::WebhookFailure::LastStatus]
         required :last_status,
@@ -1049,9 +1035,8 @@ module ContextDev
         #   {ContextDev::Models::MonitorRotateWebhookSecretResponse::WebhookFailure} for
         #   more details.
         #
-        #   Details of failing webhook deliveries. `null` when deliveries succeed or no
-        #   webhook is configured; cleared by the next successful delivery or a new webhook
-        #   URL.
+        #   Details when webhook deliveries are failing. `null` when they succeed or no
+        #   webhook is set.
         #
         #   @param consecutive_failures [Integer] Number of failed delivery attempts in a row.
         #
@@ -1059,11 +1044,10 @@ module ContextDev
         #
         #   @param last_message [String] Human-readable explanation of the most recent failure.
         #
-        #   @param last_status [Symbol, ContextDev::Models::MonitorRotateWebhookSecretResponse::WebhookFailure::LastStatus] Outcome of the most recent failed delivery: `rejected` (non-2xx response), `fail
+        #   @param last_status [Symbol, ContextDev::Models::MonitorRotateWebhookSecretResponse::WebhookFailure::LastStatus] How the last failed delivery ended: `rejected` (non-2xx response), `failed` (no
 
-        # Outcome of the most recent failed delivery: `rejected` (non-2xx response),
-        # `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public
-        # endpoint).
+        # How the last failed delivery ended: `rejected` (non-2xx response), `failed` (no
+        # response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
         #
         # @see ContextDev::Models::MonitorRotateWebhookSecretResponse::WebhookFailure#last_status
         module LastStatus

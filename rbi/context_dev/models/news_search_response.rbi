@@ -103,8 +103,8 @@ module ContextDev
             )
           end
 
-        # Unique ID of the article. It stays the same across requests, so you can use it
-        # to deduplicate.
+        # Unique ID of the article. Stays the same across requests, so you can deduplicate
+        # with it.
         sig { returns(String) }
         attr_accessor :id
 
@@ -112,8 +112,8 @@ module ContextDev
         sig { returns(T::Array[String]) }
         attr_accessor :authors
 
-        # Summary or excerpt of the article. For natural-language searches, it includes
-        # the matching passages, up to 2,000 characters.
+        # Summary or excerpt of the article. Plain-language searches include the matching
+        # passages, up to 2,000 characters.
         sig { returns(T.nilable(String)) }
         attr_accessor :description
 
@@ -126,7 +126,7 @@ module ContextDev
         attr_accessor :language
 
         # How the article relates to the company you searched for. `null` for
-        # natural-language searches.
+        # plain-language searches.
         sig do
           returns(
             T.nilable(ContextDev::Models::NewsSearchResponse::Data::Match)
@@ -161,7 +161,7 @@ module ContextDev
         attr_writer :source
 
         # ID shared by articles that cover the same story on the same day. Use it to group
-        # syndicated copies of one announcement across outlets.
+        # syndicated copies.
         sig { returns(String) }
         attr_accessor :story_id
 
@@ -169,8 +169,8 @@ module ContextDev
         sig { returns(String) }
         attr_accessor :title
 
-        # Type of coverage. Use it to separate independent reporting (`editorial`) from
-        # company-issued content (`press_release`, `regulatory_filing`, `advisory`).
+        # Type of coverage. `editorial` is independent reporting; `press_release`,
+        # `regulatory_filing`, and `advisory` are issued by companies.
         sig do
           returns(
             ContextDev::Models::NewsSearchResponse::Data::Type::TaggedSymbol
@@ -203,20 +203,20 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Unique ID of the article. It stays the same across requests, so you can use it
-          # to deduplicate.
+          # Unique ID of the article. Stays the same across requests, so you can deduplicate
+          # with it.
           id:,
           # Authors named in the byline. Empty when there is no byline.
           authors:,
-          # Summary or excerpt of the article. For natural-language searches, it includes
-          # the matching passages, up to 2,000 characters.
+          # Summary or excerpt of the article. Plain-language searches include the matching
+          # passages, up to 2,000 characters.
           description:,
           # URL of the article's lead image. `null` when there is none.
           image_url:,
           # Language of the article, as an ISO 639-1 code such as `en`. `null` when unknown.
           language:,
           # How the article relates to the company you searched for. `null` for
-          # natural-language searches.
+          # plain-language searches.
           match:,
           # When the article was published. `null` when the publisher does not give a
           # reliable date.
@@ -224,12 +224,12 @@ module ContextDev
           # Publication that published the article.
           source:,
           # ID shared by articles that cover the same story on the same day. Use it to group
-          # syndicated copies of one announcement across outlets.
+          # syndicated copies.
           story_id:,
           # Headline of the article.
           title:,
-          # Type of coverage. Use it to separate independent reporting (`editorial`) from
-          # company-issued content (`press_release`, `regulatory_filing`, `advisory`).
+          # Type of coverage. `editorial` is independent reporting; `press_release`,
+          # `regulatory_filing`, and `advisory` are issued by companies.
           type:,
           # URL of the article on the publisher's site.
           url:
@@ -272,8 +272,8 @@ module ContextDev
           sig { returns(T.nilable(Float)) }
           attr_accessor :confidence
 
-          # `primary` when the article is mainly about the company; `secondary` when the
-          # company is mentioned but is not the main subject.
+          # `primary` when the article is mainly about the company, `secondary` when it only
+          # mentions it.
           sig do
             returns(
               ContextDev::Models::NewsSearchResponse::Data::Match::Level::TaggedSymbol
@@ -282,7 +282,7 @@ module ContextDev
           attr_accessor :level
 
           # How the article relates to the company you searched for. `null` for
-          # natural-language searches.
+          # plain-language searches.
           sig do
             params(
               confidence: T.nilable(Float),
@@ -293,8 +293,8 @@ module ContextDev
           def self.new(
             # Confidence in the match, from 0 to 1. `null` when no score is available.
             confidence:,
-            # `primary` when the article is mainly about the company; `secondary` when the
-            # company is mentioned but is not the main subject.
+            # `primary` when the article is mainly about the company, `secondary` when it only
+            # mentions it.
             level:
           )
           end
@@ -311,8 +311,8 @@ module ContextDev
           def to_hash
           end
 
-          # `primary` when the article is mainly about the company; `secondary` when the
-          # company is mentioned but is not the main subject.
+          # `primary` when the article is mainly about the company, `secondary` when it only
+          # mentions it.
           module Level
             extend ContextDev::Internal::Type::Enum
 
@@ -357,8 +357,8 @@ module ContextDev
               )
             end
 
-          # Whether the article came directly from the publisher's own feed rather than
-          # through an aggregator.
+          # Whether the article came straight from the publisher's own feed instead of an
+          # aggregator.
           sig { returns(T::Boolean) }
           attr_accessor :direct
 
@@ -377,8 +377,8 @@ module ContextDev
             )
           end
           def self.new(
-            # Whether the article came directly from the publisher's own feed rather than
-            # through an aggregator.
+            # Whether the article came straight from the publisher's own feed instead of an
+            # aggregator.
             direct:,
             # Website domain of the publication, such as `reuters.com`.
             domain:,
@@ -396,8 +396,8 @@ module ContextDev
           end
         end
 
-        # Type of coverage. Use it to separate independent reporting (`editorial`) from
-        # company-issued content (`press_release`, `regulatory_filing`, `advisory`).
+        # Type of coverage. `editorial` is independent reporting; `press_release`,
+        # `regulatory_filing`, and `advisory` are issued by companies.
         module Type
           extend ContextDev::Internal::Type::Enum
 

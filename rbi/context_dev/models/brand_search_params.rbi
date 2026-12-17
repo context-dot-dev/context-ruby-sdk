@@ -11,13 +11,12 @@ module ContextDev
           T.any(ContextDev::BrandSearchParams, ContextDev::Internal::AnyHash)
         end
 
-      # Search term, matched against the fields in `queryBy`, such as `nike`,
-      # `nike.com`, or `nik`.
+      # Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`.
       sig { returns(String) }
       attr_accessor :query
 
-      # Match the search term as a prefix, so `nik` matches Nike while the user is still
-      # typing. Set to `false` to match whole words only.
+      # Match as the user types, so `stri` finds Stripe. Set to `false` to match whole
+      # words only.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :autocomplete
 
@@ -47,8 +46,7 @@ module ContextDev
       end
       attr_writer :language
 
-      # Fields to match the search term against: `name`, `domain`, or both. Send a
-      # comma-separated list or repeat the parameter.
+      # Fields to search: `name`, `domain`, or both, as a comma-separated list.
       sig do
         returns(
           T.nilable(T::Array[ContextDev::BrandSearchParams::QueryBy::OrSymbol])
@@ -63,15 +61,15 @@ module ContextDev
       end
       attr_writer :query_by
 
-      # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-      # usage and request logs by them.
+      # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+      # by them.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # Maximum number of typos to tolerate when matching. `0` requires exact spelling.
+      # How many typos to allow. `0` requires exact spelling.
       sig { returns(T.nilable(Integer)) }
       attr_reader :typo_tolerance
 
@@ -91,24 +89,22 @@ module ContextDev
         ).returns(T.attached_class)
       end
       def self.new(
-        # Search term, matched against the fields in `queryBy`, such as `nike`,
-        # `nike.com`, or `nik`.
+        # Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`.
         query:,
-        # Match the search term as a prefix, so `nik` matches Nike while the user is still
-        # typing. Set to `false` to match whole words only.
+        # Match as the user types, so `stri` finds Stripe. Set to `false` to match whole
+        # words only.
         autocomplete: nil,
         # Only return brands in this country, as an uppercase ISO 3166-1 alpha-2 code such
         # as `US` or `GB`.
         country: nil,
         # Only return brands with this primary language, such as `english` or `french`.
         language: nil,
-        # Fields to match the search term against: `name`, `domain`, or both. Send a
-        # comma-separated list or repeat the parameter.
+        # Fields to search: `name`, `domain`, or both, as a comma-separated list.
         query_by: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Maximum number of typos to tolerate when matching. `0` requires exact spelling.
+        # How many typos to allow. `0` requires exact spelling.
         typo_tolerance: nil,
         request_options: {}
       )

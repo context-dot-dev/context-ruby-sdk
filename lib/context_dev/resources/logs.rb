@@ -2,11 +2,13 @@
 
 module ContextDev
   module Resources
-    # Inspect your organization's API requests, including retained inputs and
-    # responses.
+    # See what your organization sent, what came back, and what it cost.
     class Logs
-      # Retrieve a request's metadata, retained input, and response. A request that just
-      # finished can return 404 `NOT_FOUND` for a few seconds, so retry shortly.
+      # Open any request to see what you sent, what came back, how long it took, and
+      # what it cost.
+      #
+      # New requests take a few seconds to appear. If you get a 404 `NOT_FOUND` right
+      # after a request, retry shortly.
       #
       # @overload retrieve(request_id, request_options: {})
       #
@@ -29,8 +31,8 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::LogListParams} for more details.
       #
-      # List your organization's API requests, newest first. Filter by time, endpoint,
-      # API key, status, error code, tags, or text. Includes batch settlements and
+      # See your organization's API requests in one searchable feed, newest first.
+      # Filter by endpoint, key, status, error, tag, or text. Includes batches and
       # monitor runs.
       #
       # @overload list(error_code: nil, errors_only: nil, from: nil, key_id: nil, limit: nil, page: nil, path: nil, search: nil, status_code: nil, tags: nil, to: nil, request_options: {})
@@ -49,11 +51,11 @@ module ContextDev
       #
       # @param path [String] Filter by endpoint path, with or without the `/v1` prefix.
       #
-      # @param search [String] Case-insensitive text to find in the request query or body, such as a domain.
+      # @param search [String] Text to find in the request query or body, such as a domain. Not case-sensitive.
       #
       # @param status_code [Integer] Filter by exact HTTP status code.
       #
-      # @param tags [String] Comma-separated tags. Returns log entries that have any of them. Up to 20 tags o
+      # @param tags [String] Comma-separated tags. Returns requests that have any of them. Up to 20.
       #
       # @param to [Time] Return requests at or before this time. Defaults to now.
       #

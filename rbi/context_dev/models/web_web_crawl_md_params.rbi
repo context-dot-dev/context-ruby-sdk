@@ -26,8 +26,8 @@ module ContextDev
       end
       attr_writer :country
 
-      # Your own HTTP proxy. Pages are fetched only through it and skip the cache.
-      # Cannot be combined with `country`.
+      # Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be
+      # combined with `country`.
       sig { returns(T.nilable(ContextDev::WebWebCrawlMdParams::CustomProxy)) }
       attr_reader :custom_proxy
 
@@ -42,26 +42,24 @@ module ContextDev
       sig { returns(T.nilable(T::Array[String])) }
       attr_accessor :exclude_selectors
 
-      # Never follow or scrape URLs matching this regex, even when they match
-      # `urlRegex`. The start URL is always scraped.
+      # Skip URLs matching this regex, even when they match `urlRegex`. The start URL is
+      # always scraped.
       sig { returns(T.nilable(String)) }
       attr_reader :exclude_url_regex
 
       sig { params(exclude_url_regex: String).void }
       attr_writer :exclude_url_regex
 
-      # Follow links to subdomains of the start URL's domain, such as `docs.example.com`
-      # from `example.com`. `www` and the apex domain always count as the same site.
+      # Follow links to subdomains, such as `docs.example.com` from `example.com`.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :follow_subdomains
 
       sig { params(follow_subdomains: T::Boolean).void }
       attr_writer :follow_subdomains
 
-      # Which iframe contents to include in each page's Markdown. `auto` inlines only
-      # iframes that hold page content, such as same-site documents, framesets, job
-      # boards, forms, and embedded documents, and skips ads and widgets. `true` inlines
-      # every iframe; `false` inlines none.
+      # Which iframes to include in each page's Markdown. `auto` includes the ones that
+      # hold page content and skips ads and widgets. `true` includes every iframe;
+      # `false` includes none.
       sig do
         returns(
           T.nilable(
@@ -104,7 +102,7 @@ module ContextDev
       attr_accessor :include_selectors
 
       # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-      # Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+      # Defaults to 1 day.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :max_age_ms
 
@@ -130,17 +128,15 @@ module ContextDev
       sig { params(pdf: ContextDev::WebWebCrawlMdParams::Pdf::OrHash).void }
       attr_writer :pdf
 
-      # Access policy IDs to apply; each URL must pass all of them. Requires access
-      # policies enabled for your organization; otherwise returns
-      # `ACCESS_POLICIES_NOT_ENABLED`.
+      # IDs of access policies to apply. A URL must pass all of them. Access policies
+      # must be enabled for your organization.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :policies
 
       sig { params(policies: T::Array[String]).void }
       attr_writer :policies
 
-      # Wait briefly for CSS animations and transitions to settle before reading each
-      # page.
+      # Let CSS animations and transitions settle before reading each page.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :settle_animations
 
@@ -154,8 +150,8 @@ module ContextDev
       sig { params(shorten_base64_images: T::Boolean).void }
       attr_writer :shorten_base64_images
 
-      # Markdown sources in order of preference: `html-conversion` converts the page
-      # HTML, `markdown-direct` uses Markdown the site publishes.
+      # Where to get the Markdown, in order of preference. `html-conversion` converts
+      # the page; `markdown-direct` uses Markdown the site publishes.
       sig do
         returns(
           T.nilable(
@@ -177,23 +173,23 @@ module ContextDev
       end
       attr_writer :source_preference
 
-      # Soft time budget for the crawl, in milliseconds. When it runs out, the crawl
-      # returns the pages collected so far. Larger values are capped at 110 seconds.
+      # Time budget for the crawl, in milliseconds. When it runs out, you get the pages
+      # collected so far.
       sig { returns(T.nilable(Integer)) }
       attr_reader :stop_after_ms
 
       sig { params(stop_after_ms: Integer).void }
       attr_writer :stop_after_ms
 
-      # Labels for this request. Filter usage and request logs by them in the dashboard
-      # or with `GET /org/logs`.
+      # Labels for this request. Filter usage and logs by them in the dashboard or with
+      # `GET /org/logs`.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # Request deadline and what to return when it passes.
+      # How long to wait, and what to return when time runs out.
       sig { returns(T.nilable(ContextDev::WebWebCrawlMdParams::TimeoutOpts)) }
       attr_reader :timeout_opts
 
@@ -204,8 +200,7 @@ module ContextDev
       end
       attr_writer :timeout_opts
 
-      # Only follow and scrape URLs matching this regex. A prefix pattern of the form
-      # `^<start URL>` also follows a redirect of the start page.
+      # Only crawl URLs matching this regex.
       sig { returns(T.nilable(String)) }
       attr_reader :url_regex
 
@@ -219,9 +214,9 @@ module ContextDev
       sig { params(use_main_content_only: T::Boolean).void }
       attr_writer :use_main_content_only
 
-      # Time to wait after each page loads before reading it, in milliseconds. `0` waits
-      # 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-      # or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+      # Time to wait after each page loads, in milliseconds. `timeoutOpts.milliseconds`
+      # must be at least 10000 ms longer, or the request fails with
+      # `TIMEOUT_TOO_SHORT_FOR_WAIT`.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :wait_for_ms
 
@@ -275,21 +270,19 @@ module ContextDev
         url:,
         # Country to fetch from, as an ISO 3166-1 alpha-2 code.
         country: nil,
-        # Your own HTTP proxy. Pages are fetched only through it and skip the cache.
-        # Cannot be combined with `country`.
+        # Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be
+        # combined with `country`.
         custom_proxy: nil,
         # Remove elements matching these CSS selectors. Overrides `includeSelectors`.
         exclude_selectors: nil,
-        # Never follow or scrape URLs matching this regex, even when they match
-        # `urlRegex`. The start URL is always scraped.
+        # Skip URLs matching this regex, even when they match `urlRegex`. The start URL is
+        # always scraped.
         exclude_url_regex: nil,
-        # Follow links to subdomains of the start URL's domain, such as `docs.example.com`
-        # from `example.com`. `www` and the apex domain always count as the same site.
+        # Follow links to subdomains, such as `docs.example.com` from `example.com`.
         follow_subdomains: nil,
-        # Which iframe contents to include in each page's Markdown. `auto` inlines only
-        # iframes that hold page content, such as same-site documents, framesets, job
-        # boards, forms, and embedded documents, and skips ads and widgets. `true` inlines
-        # every iframe; `false` inlines none.
+        # Which iframes to include in each page's Markdown. `auto` includes the ones that
+        # hold page content and skips ads and widgets. `true` includes every iframe;
+        # `false` includes none.
         include_frames: nil,
         # Include image references in the Markdown (`html-conversion` only).
         include_images: nil,
@@ -298,7 +291,7 @@ module ContextDev
         # Keep only elements matching these CSS selectors.
         include_selectors: nil,
         # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-        # Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+        # Defaults to 1 day.
         max_age_ms: nil,
         # Maximum link depth from the start URL. `0` crawls only the start URL. Omit for
         # no depth limit.
@@ -307,34 +300,31 @@ module ContextDev
         max_pages: nil,
         # Whether to parse PDFs and which pages to read.
         pdf: nil,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # Wait briefly for CSS animations and transitions to settle before reading each
-        # page.
+        # Let CSS animations and transitions settle before reading each page.
         settle_animations: nil,
         # Shorten inline base64 image data (`html-conversion` only).
         shorten_base64_images: nil,
-        # Markdown sources in order of preference: `html-conversion` converts the page
-        # HTML, `markdown-direct` uses Markdown the site publishes.
+        # Where to get the Markdown, in order of preference. `html-conversion` converts
+        # the page; `markdown-direct` uses Markdown the site publishes.
         source_preference: nil,
-        # Soft time budget for the crawl, in milliseconds. When it runs out, the crawl
-        # returns the pages collected so far. Larger values are capped at 110 seconds.
+        # Time budget for the crawl, in milliseconds. When it runs out, you get the pages
+        # collected so far.
         stop_after_ms: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
-        # Only follow and scrape URLs matching this regex. A prefix pattern of the form
-        # `^<start URL>` also follows a redirect of the start page.
+        # Only crawl URLs matching this regex.
         url_regex: nil,
         # Keep only the main content, without navigation, headers, footers, or sidebars.
         use_main_content_only: nil,
-        # Time to wait after each page loads before reading it, in milliseconds. `0` waits
-        # 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-        # or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+        # Time to wait after each page loads, in milliseconds. `timeoutOpts.milliseconds`
+        # must be at least 10000 ms longer, or the request fails with
+        # `TIMEOUT_TOO_SHORT_FOR_WAIT`.
         wait_for_ms: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -640,8 +630,8 @@ module ContextDev
         sig { params(username: String).void }
         attr_writer :username
 
-        # Your own HTTP proxy. Pages are fetched only through it and skip the cache.
-        # Cannot be combined with `country`.
+        # Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be
+        # combined with `country`.
         sig do
           params(
             host: String,
@@ -671,10 +661,9 @@ module ContextDev
         end
       end
 
-      # Which iframe contents to include in each page's Markdown. `auto` inlines only
-      # iframes that hold page content, such as same-site documents, framesets, job
-      # boards, forms, and embedded documents, and skips ads and widgets. `true` inlines
-      # every iframe; `false` inlines none.
+      # Which iframes to include in each page's Markdown. `auto` includes the ones that
+      # hold page content and skips ads and widgets. `true` includes every iframe;
+      # `false` includes none.
       module IncludeFrames
         extend ContextDev::Internal::Type::Union
 
@@ -716,7 +705,7 @@ module ContextDev
             )
           end
 
-        # Last page to parse. Defaults to the last page. Must be at least `start`.
+        # Last page to parse. Defaults to the end of the document.
         sig { returns(T.nilable(Integer)) }
         attr_reader :end_
 
@@ -730,8 +719,8 @@ module ContextDev
         sig { params(ocr: T::Boolean).void }
         attr_writer :ocr
 
-        # Parse PDF pages. When `false`, PDFs are left out of the results and not counted
-        # as failures.
+        # Parse PDFs. When `false`, PDFs are left out of the results and don't count as
+        # failures.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :should_parse
 
@@ -755,12 +744,12 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Last page to parse. Defaults to the last page. Must be at least `start`.
+          # Last page to parse. Defaults to the end of the document.
           end_: nil,
           # Read scanned PDF pages with OCR. Pages that already have text are kept as is.
           ocr: nil,
-          # Parse PDF pages. When `false`, PDFs are left out of the results and not counted
-          # as failures.
+          # Parse PDFs. When `false`, PDFs are left out of the results and don't count as
+          # failures.
           should_parse: nil,
           # First page to parse, starting at 1.
           start: nil
@@ -821,12 +810,12 @@ module ContextDev
             )
           end
 
-        # Deadline in milliseconds.
+        # Time limit in milliseconds.
         sig { returns(Integer) }
         attr_accessor :milliseconds
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         sig do
           returns(
             T.nilable(
@@ -844,7 +833,7 @@ module ContextDev
         end
         attr_writer :behavior
 
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         sig do
           params(
             milliseconds: Integer,
@@ -853,10 +842,10 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Deadline in milliseconds.
+          # Time limit in milliseconds.
           milliseconds:,
-          # `fail` returns 408 at the deadline. `return-partial` returns the results
-          # collected so far and marks the response as partial.
+          # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          # in time.
           behavior: nil
         )
         end
@@ -873,8 +862,8 @@ module ContextDev
         def to_hash
         end
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         module Behavior
           extend ContextDev::Internal::Type::Enum
 

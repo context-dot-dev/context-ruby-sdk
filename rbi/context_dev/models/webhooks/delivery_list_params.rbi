@@ -123,8 +123,8 @@ module ContextDev
             end
             attr_writer :status
 
-            # Labels for this request. Filter usage and request logs by them in the dashboard
-            # or with `GET /org/logs`.
+            # Labels for this request. Filter usage and logs by them in the dashboard or with
+            # `GET /org/logs`.
             sig { returns(T.nilable(T::Array[String])) }
             attr_reader :tags
 
@@ -154,8 +154,8 @@ module ContextDev
               limit: nil,
               # Filter by delivery status.
               status: nil,
-              # Labels for this request. Filter usage and request logs by them in the dashboard
-              # or with `GET /org/logs`.
+              # Labels for this request. Filter usage and logs by them in the dashboard or with
+              # `GET /org/logs`.
               tags: nil,
               # List batch webhook deliveries.
               type: :batch
@@ -301,8 +301,8 @@ module ContextDev
             end
             attr_writer :status
 
-            # Labels for this request. Filter usage and request logs by them in the dashboard
-            # or with `GET /org/logs`.
+            # Labels for this request. Filter usage and logs by them in the dashboard or with
+            # `GET /org/logs`.
             sig { returns(T.nilable(T::Array[String])) }
             attr_reader :tags
 
@@ -335,8 +335,8 @@ module ContextDev
               run_id: nil,
               # Filter by delivery status.
               status: nil,
-              # Labels for this request. Filter usage and request logs by them in the dashboard
-              # or with `GET /org/logs`.
+              # Labels for this request. Filter usage and logs by them in the dashboard or with
+              # `GET /org/logs`.
               tags: nil,
               # List monitor webhook deliveries.
               type: :monitor

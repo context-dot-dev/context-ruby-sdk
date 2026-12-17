@@ -8,21 +8,22 @@ module ContextDev
       include ContextDev::Internal::Type::RequestParameters
 
       # @!attribute query
-      #   What to search for, in plain language.
+      #   What to search for, in plain language. Up to 500 characters, or 5000 in `ultra`
+      #   mode.
       #
       #   @return [String]
       required :query, String
 
       # @!attribute cursor
-      #   Send the previous page's `next_cursor` with the same `query`, `index`, and
-      #   `limit` to fetch the next page.
+      #   `next_cursor` from the previous page. Keep the same `query`, `index`, and
+      #   `limit`. Not available on `web`, which returns every result in one page.
       #
       #   @return [String, nil]
       optional :cursor, String
 
       # @!attribute index
-      #   Where to search. `id` picks the index; the other fields are that index's
-      #   filters. Defaults to `{ "id": "web" }`.
+      #   What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with
+      #   its own filters. Defaults to `web`.
       #
       #   @return [ContextDev::Models::ClientSearchParams::Index::Web, ContextDev::Models::ClientSearchParams::Index::News, ContextDev::Models::ClientSearchParams::Index::Scholar, ContextDev::Models::ClientSearchParams::Index::People, ContextDev::Models::ClientSearchParams::Index::Companies, nil]
       optional :index, union: -> { ContextDev::ClientSearchParams::Index }
@@ -34,22 +35,21 @@ module ContextDev
       optional :limit, Integer
 
       # @!attribute policies
-      #   Access policy IDs to apply; each URL must pass all of them. Requires access
-      #   policies enabled for your organization; otherwise returns
-      #   `ACCESS_POLICIES_NOT_ENABLED`.
+      #   IDs of access policies to apply. A URL must pass all of them. Access policies
+      #   must be enabled for your organization.
       #
       #   @return [Array<String>, nil]
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute tags
-      #   Labels for this request. Filter usage and request logs by them in the dashboard
-      #   or with `GET /org/logs`.
+      #   Labels for this request. Filter usage and logs by them in the dashboard or with
+      #   `GET /org/logs`.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute timeout_opts
-      #   Request deadline. The request fails with 408 when it passes.
+      #   Time limit for the request. It fails with 408 when time runs out.
       #
       #   @return [ContextDev::Models::ClientSearchParams::TimeoutOpts, nil]
       optional :timeout_opts, -> { ContextDev::ClientSearchParams::TimeoutOpts }, api_name: :timeoutOpts
@@ -65,26 +65,26 @@ module ContextDev
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::ClientSearchParams} for more details.
       #
-      #   @param query [String] What to search for, in plain language.
+      #   @param query [String] What to search for, in plain language. Up to 500 characters, or 5000 in `ultra`
       #
-      #   @param cursor [String] Send the previous page's `next_cursor` with the same `query`, `index`, and `limi
+      #   @param cursor [String] `next_cursor` from the previous page. Keep the same `query`, `index`, and `limit
       #
-      #   @param index [ContextDev::Models::ClientSearchParams::Index::Web, ContextDev::Models::ClientSearchParams::Index::News, ContextDev::Models::ClientSearchParams::Index::Scholar, ContextDev::Models::ClientSearchParams::Index::People, ContextDev::Models::ClientSearchParams::Index::Companies] Where to search. `id` picks the index; the other fields are that index's filters
+      #   @param index [ContextDev::Models::ClientSearchParams::Index::Web, ContextDev::Models::ClientSearchParams::Index::News, ContextDev::Models::ClientSearchParams::Index::Scholar, ContextDev::Models::ClientSearchParams::Index::People, ContextDev::Models::ClientSearchParams::Index::Companies] What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with it
       #
       #   @param limit [Integer] Results per page.
       #
-      #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+      #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
       #
-      #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      #   @param timeout_opts [ContextDev::Models::ClientSearchParams::TimeoutOpts] Request deadline. The request fails with 408 when it passes.
+      #   @param timeout_opts [ContextDev::Models::ClientSearchParams::TimeoutOpts] Time limit for the request. It fails with 408 when time runs out.
       #
       #   @param zdr [Symbol, ContextDev::Models::ClientSearchParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 
-      # Where to search. `id` picks the index; the other fields are that index's
-      # filters. Defaults to `{ "id": "web" }`.
+      # What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with
+      # its own filters. Defaults to `web`.
       module Index
         extend ContextDev::Internal::Type::Union
 
@@ -92,7 +92,7 @@ module ContextDev
 
         variant :web, -> { ContextDev::ClientSearchParams::Index::Web }
 
-        # Use at most one of `includeDomains`, `countries`, `languages`, or `types`, optionally with `date`.
+        # Filter by one of `includeDomains`, `countries`, `languages`, or `types`, plus an optional `date`.
         variant :news, -> { ContextDev::ClientSearchParams::Index::News }
 
         variant :scholar, -> { ContextDev::ClientSearchParams::Index::Scholar }
@@ -103,7 +103,7 @@ module ContextDev
 
         class Web < ContextDev::Internal::Type::BaseModel
           # @!attribute id
-          #   The open web: pages, articles, papers, and docs. Queries up to 500 characters.
+          #   The entire internet: pages, articles, papers, and docs. 1 credit per 10 results.
           #
           #   @return [Symbol, :web]
           required :id, const: :web
@@ -121,8 +121,8 @@ module ContextDev
           optional :exclude_domains, ContextDev::Internal::Type::ArrayOf[String], api_name: :excludeDomains
 
           # @!attribute highlights
-          #   Also return the passages of each result that best match your query. Send `{}`
-          #   for the defaults.
+          #   Also return the passages that best match your query. Send `{}` for the defaults.
+          #   Adds 1 credit per 10 results.
           #
           #   @return [ContextDev::Models::ClientSearchParams::Index::Web::Highlights, nil]
           optional :highlights, -> { ContextDev::ClientSearchParams::Index::Web::Highlights }
@@ -148,26 +148,26 @@ module ContextDev
           #
           #   @param exclude_domains [Array<String>] Leave out results from these domains, such as `pinterest.com`.
           #
-          #   @param highlights [ContextDev::Models::ClientSearchParams::Index::Web::Highlights] Also return the passages of each result that best match your query. Send `{}` fo
+          #   @param highlights [ContextDev::Models::ClientSearchParams::Index::Web::Highlights] Also return the passages that best match your query. Send `{}` for the defaults.
           #
           #   @param include_domains [Array<String>] Only return results from these domains, such as `arxiv.org`.
           #
           #   @param languages [Array<Symbol, ContextDev::Models::ClientSearchParams::Index::Web::Language>] Only return results in these languages, as codes such as `en` or `de`.
           #
-          #   @param id [Symbol, :web] The open web: pages, articles, papers, and docs. Queries up to 500 characters.
+          #   @param id [Symbol, :web] The entire internet: pages, articles, papers, and docs. 1 credit per 10 results.
 
           # @see ContextDev::Models::ClientSearchParams::Index::Web#date
           class Date < ContextDev::Internal::Type::BaseModel
             # @!attribute from
-            #   Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            #   `2026-11-01`.
+            #   Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            #   date-time.
             #
             #   @return [Date, Time, nil]
             optional :from, union: -> { ContextDev::ClientSearchParams::Index::Web::Date::From }
 
             # @!attribute to
-            #   Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            #   includes that whole day (UTC).
+            #   Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            #   (UTC).
             #
             #   @return [Date, Time, nil]
             optional :to, union: -> { ContextDev::ClientSearchParams::Index::Web::Date::To }
@@ -178,12 +178,12 @@ module ContextDev
             #
             #   Publish date range. Pages with no known publish date are left out.
             #
-            #   @param from [Date, Time] Earliest publish date, inclusive, as an ISO 8601 date or date-time such as `2026
+            #   @param from [Date, Time] Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or date-ti
             #
-            #   @param to [Date, Time] Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone i
+            #   @param to [Date, Time] Latest publish date, such as `2026-11-30`. A date alone includes that whole day
 
-            # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            # `2026-11-01`.
+            # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            # date-time.
             #
             # @see ContextDev::Models::ClientSearchParams::Index::Web::Date#from
             module From
@@ -197,8 +197,8 @@ module ContextDev
               #   @return [Array(Date, Time)]
             end
 
-            # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            # includes that whole day (UTC).
+            # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            # (UTC).
             #
             # @see ContextDev::Models::ClientSearchParams::Index::Web::Date#to
             module To
@@ -222,8 +222,8 @@ module ContextDev
             optional :max_characters, Integer, api_name: :maxCharacters
 
             # @!method initialize(max_characters: nil)
-            #   Also return the passages of each result that best match your query. Send `{}`
-            #   for the defaults.
+            #   Also return the passages that best match your query. Send `{}` for the defaults.
+            #   Adds 1 credit per 10 results.
             #
             #   @param max_characters [Integer] Maximum combined length of the passages per result, in characters.
           end
@@ -313,7 +313,7 @@ module ContextDev
 
         class News < ContextDev::Internal::Type::BaseModel
           # @!attribute id
-          #   News articles from publishers worldwide. Queries up to 500 characters.
+          #   News articles from publishers worldwide. 1 credit per 10 results.
           #
           #   @return [Symbol, :news]
           required :id, const: :news
@@ -333,8 +333,8 @@ module ContextDev
           optional :date, -> { ContextDev::ClientSearchParams::Index::News::Date }
 
           # @!attribute highlights
-          #   Also return the passages of each result that best match your query. Send `{}`
-          #   for the defaults.
+          #   Also return the passages that best match your query. Send `{}` for the defaults.
+          #   Adds 1 credit per 10 results.
           #
           #   @return [ContextDev::Models::ClientSearchParams::Index::News::Highlights, nil]
           optional :highlights, -> { ContextDev::ClientSearchParams::Index::News::Highlights }
@@ -364,14 +364,14 @@ module ContextDev
           #   Some parameter documentations has been truncated, see
           #   {ContextDev::Models::ClientSearchParams::Index::News} for more details.
           #
-          #   Use at most one of `includeDomains`, `countries`, `languages`, or `types`,
-          #   optionally with `date`.
+          #   Filter by one of `includeDomains`, `countries`, `languages`, or `types`, plus an
+          #   optional `date`.
           #
           #   @param countries [Array<Symbol, ContextDev::Models::ClientSearchParams::Index::News::Country>] Only return articles from publishers in these countries (up to 3), as ISO 3166-1
           #
           #   @param date [ContextDev::Models::ClientSearchParams::Index::News::Date] Publish date range.
           #
-          #   @param highlights [ContextDev::Models::ClientSearchParams::Index::News::Highlights] Also return the passages of each result that best match your query. Send `{}` fo
+          #   @param highlights [ContextDev::Models::ClientSearchParams::Index::News::Highlights] Also return the passages that best match your query. Send `{}` for the defaults.
           #
           #   @param include_domains [Array<String>] Only return articles from these publisher domains (up to 3), such as `reuters.co
           #
@@ -379,7 +379,7 @@ module ContextDev
           #
           #   @param types [Array<Symbol, ContextDev::Models::ClientSearchParams::Index::News::Type>] Only return these types of coverage (up to 3), such as `press_release`.
           #
-          #   @param id [Symbol, :news] News articles from publishers worldwide. Queries up to 500 characters.
+          #   @param id [Symbol, :news] News articles from publishers worldwide. 1 credit per 10 results.
 
           module Country
             extend ContextDev::Internal::Type::Enum
@@ -419,15 +419,15 @@ module ContextDev
           # @see ContextDev::Models::ClientSearchParams::Index::News#date
           class Date < ContextDev::Internal::Type::BaseModel
             # @!attribute from
-            #   Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            #   `2026-11-01`.
+            #   Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            #   date-time.
             #
             #   @return [Date, Time, nil]
             optional :from, union: -> { ContextDev::ClientSearchParams::Index::News::Date::From }
 
             # @!attribute to
-            #   Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            #   includes that whole day (UTC).
+            #   Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            #   (UTC).
             #
             #   @return [Date, Time, nil]
             optional :to, union: -> { ContextDev::ClientSearchParams::Index::News::Date::To }
@@ -438,12 +438,12 @@ module ContextDev
             #
             #   Publish date range.
             #
-            #   @param from [Date, Time] Earliest publish date, inclusive, as an ISO 8601 date or date-time such as `2026
+            #   @param from [Date, Time] Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or date-ti
             #
-            #   @param to [Date, Time] Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone i
+            #   @param to [Date, Time] Latest publish date, such as `2026-11-30`. A date alone includes that whole day
 
-            # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            # `2026-11-01`.
+            # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            # date-time.
             #
             # @see ContextDev::Models::ClientSearchParams::Index::News::Date#from
             module From
@@ -457,8 +457,8 @@ module ContextDev
               #   @return [Array(Date, Time)]
             end
 
-            # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            # includes that whole day (UTC).
+            # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            # (UTC).
             #
             # @see ContextDev::Models::ClientSearchParams::Index::News::Date#to
             module To
@@ -482,8 +482,8 @@ module ContextDev
             optional :max_characters, Integer, api_name: :maxCharacters
 
             # @!method initialize(max_characters: nil)
-            #   Also return the passages of each result that best match your query. Send `{}`
-            #   for the defaults.
+            #   Also return the passages that best match your query. Send `{}` for the defaults.
+            #   Adds 1 credit per 10 results.
             #
             #   @param max_characters [Integer] Maximum combined length of the passages per result, in characters.
           end
@@ -585,7 +585,7 @@ module ContextDev
 
         class Scholar < ContextDev::Internal::Type::BaseModel
           # @!attribute id
-          #   Research papers. Queries up to 500 characters.
+          #   Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
           #
           #   @return [Symbol, :scholar]
           required :id, const: :scholar
@@ -597,8 +597,8 @@ module ContextDev
           optional :date, -> { ContextDev::ClientSearchParams::Index::Scholar::Date }
 
           # @!attribute sort
-          #   `relevance` puts the closest matches first; `date_desc` puts the newest papers
-          #   first, with undated papers last. Both orders apply to the top 250 matches.
+          #   `relevance` puts the closest matches first. `date_desc` puts the newest first
+          #   and undated papers last. Both cover the top 250 matches.
           #
           #   @return [Symbol, ContextDev::Models::ClientSearchParams::Index::Scholar::Sort, nil]
           optional :sort, enum: -> { ContextDev::ClientSearchParams::Index::Scholar::Sort }
@@ -609,22 +609,22 @@ module ContextDev
           #
           #   @param date [ContextDev::Models::ClientSearchParams::Index::Scholar::Date] Publication date range. Undated papers are left out.
           #
-          #   @param sort [Symbol, ContextDev::Models::ClientSearchParams::Index::Scholar::Sort] `relevance` puts the closest matches first; `date_desc` puts the newest papers f
+          #   @param sort [Symbol, ContextDev::Models::ClientSearchParams::Index::Scholar::Sort] `relevance` puts the closest matches first. `date_desc` puts the newest first an
           #
-          #   @param id [Symbol, :scholar] Research papers. Queries up to 500 characters.
+          #   @param id [Symbol, :scholar] Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
 
           # @see ContextDev::Models::ClientSearchParams::Index::Scholar#date
           class Date < ContextDev::Internal::Type::BaseModel
             # @!attribute from
-            #   Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            #   `2026-11-01`.
+            #   Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            #   date-time.
             #
             #   @return [Date, Time, nil]
             optional :from, union: -> { ContextDev::ClientSearchParams::Index::Scholar::Date::From }
 
             # @!attribute to
-            #   Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            #   includes that whole day (UTC).
+            #   Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            #   (UTC).
             #
             #   @return [Date, Time, nil]
             optional :to, union: -> { ContextDev::ClientSearchParams::Index::Scholar::Date::To }
@@ -635,12 +635,12 @@ module ContextDev
             #
             #   Publication date range. Undated papers are left out.
             #
-            #   @param from [Date, Time] Earliest publish date, inclusive, as an ISO 8601 date or date-time such as `2026
+            #   @param from [Date, Time] Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or date-ti
             #
-            #   @param to [Date, Time] Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone i
+            #   @param to [Date, Time] Latest publish date, such as `2026-11-30`. A date alone includes that whole day
 
-            # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            # `2026-11-01`.
+            # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            # date-time.
             #
             # @see ContextDev::Models::ClientSearchParams::Index::Scholar::Date#from
             module From
@@ -654,8 +654,8 @@ module ContextDev
               #   @return [Array(Date, Time)]
             end
 
-            # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            # includes that whole day (UTC).
+            # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            # (UTC).
             #
             # @see ContextDev::Models::ClientSearchParams::Index::Scholar::Date#to
             module To
@@ -670,8 +670,8 @@ module ContextDev
             end
           end
 
-          # `relevance` puts the closest matches first; `date_desc` puts the newest papers
-          # first, with undated papers last. Both orders apply to the top 250 matches.
+          # `relevance` puts the closest matches first. `date_desc` puts the newest first
+          # and undated papers last. Both cover the top 250 matches.
           #
           # @see ContextDev::Models::ClientSearchParams::Index::Scholar#sort
           module Sort
@@ -687,16 +687,16 @@ module ContextDev
 
         class People < ContextDev::Internal::Type::BaseModel
           # @!attribute id
-          #   Professional profiles, matched on role, company, and background.
+          #   1 billion professional profiles. 10 credits per 10 results, or 50 in `ultra`
+          #   mode.
           #
           #   @return [Symbol, :people]
           required :id, const: :people
 
           # @!attribute mode
-          #   `fast` matches on role, location, and background in seconds, with queries up to
-          #   500 characters. `ultra` checks every person against each part of your query,
-          #   adds a `match` score, and takes queries up to 5000 characters; it can take up to
-          #   30 seconds.
+          #   `fast` matches role, location, and background in seconds. `ultra` checks every
+          #   person against each part of your query and adds a `match` score; it can take up
+          #   to 30 seconds.
           #
           #   @return [Symbol, ContextDev::Models::ClientSearchParams::Index::People::Mode, nil]
           optional :mode, enum: -> { ContextDev::ClientSearchParams::Index::People::Mode }
@@ -705,14 +705,13 @@ module ContextDev
           #   Some parameter documentations has been truncated, see
           #   {ContextDev::Models::ClientSearchParams::Index::People} for more details.
           #
-          #   @param mode [Symbol, ContextDev::Models::ClientSearchParams::Index::People::Mode] `fast` matches on role, location, and background in seconds, with queries up to
+          #   @param mode [Symbol, ContextDev::Models::ClientSearchParams::Index::People::Mode] `fast` matches role, location, and background in seconds. `ultra` checks every p
           #
-          #   @param id [Symbol, :people] Professional profiles, matched on role, company, and background.
+          #   @param id [Symbol, :people] 1 billion professional profiles. 10 credits per 10 results, or 50 in `ultra` mod
 
-          # `fast` matches on role, location, and background in seconds, with queries up to
-          # 500 characters. `ultra` checks every person against each part of your query,
-          # adds a `match` score, and takes queries up to 5000 characters; it can take up to
-          # 30 seconds.
+          # `fast` matches role, location, and background in seconds. `ultra` checks every
+          # person against each part of your query and adds a `match` score; it can take up
+          # to 30 seconds.
           #
           # @see ContextDev::Models::ClientSearchParams::Index::People#mode
           module Mode
@@ -728,15 +727,14 @@ module ContextDev
 
         class Companies < ContextDev::Internal::Type::BaseModel
           # @!attribute id
-          #   Company profiles with industry, size, and location.
+          #   100 million company profiles. 2 credits per 10 results, or 10 in `ultra` mode.
           #
           #   @return [Symbol, :companies]
           required :id, const: :companies
 
           # @!attribute mode
-          #   `fast` returns in about 2 seconds, with queries up to 500 characters. `ultra`
-          #   checks every company against each part of your query and takes queries up to
-          #   5000 characters; it can take up to 20 seconds.
+          #   `fast` returns in about 2 seconds. `ultra` checks every company against each
+          #   part of your query; it can take up to 20 seconds.
           #
           #   @return [Symbol, ContextDev::Models::ClientSearchParams::Index::Companies::Mode, nil]
           optional :mode, enum: -> { ContextDev::ClientSearchParams::Index::Companies::Mode }
@@ -745,13 +743,12 @@ module ContextDev
           #   Some parameter documentations has been truncated, see
           #   {ContextDev::Models::ClientSearchParams::Index::Companies} for more details.
           #
-          #   @param mode [Symbol, ContextDev::Models::ClientSearchParams::Index::Companies::Mode] `fast` returns in about 2 seconds, with queries up to 500 characters. `ultra` ch
+          #   @param mode [Symbol, ContextDev::Models::ClientSearchParams::Index::Companies::Mode] `fast` returns in about 2 seconds. `ultra` checks every company against each par
           #
-          #   @param id [Symbol, :companies] Company profiles with industry, size, and location.
+          #   @param id [Symbol, :companies] 100 million company profiles. 2 credits per 10 results, or 10 in `ultra` mode.
 
-          # `fast` returns in about 2 seconds, with queries up to 500 characters. `ultra`
-          # checks every company against each part of your query and takes queries up to
-          # 5000 characters; it can take up to 20 seconds.
+          # `fast` returns in about 2 seconds. `ultra` checks every company against each
+          # part of your query; it can take up to 20 seconds.
           #
           # @see ContextDev::Models::ClientSearchParams::Index::Companies#mode
           module Mode
@@ -771,7 +768,7 @@ module ContextDev
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel
         # @!attribute milliseconds
-        #   Deadline in milliseconds.
+        #   Time limit in milliseconds.
         #
         #   @return [Integer]
         required :milliseconds, Integer
@@ -783,9 +780,9 @@ module ContextDev
         optional :behavior, enum: -> { ContextDev::ClientSearchParams::TimeoutOpts::Behavior }
 
         # @!method initialize(milliseconds:, behavior: nil)
-        #   Request deadline. The request fails with 408 when it passes.
+        #   Time limit for the request. It fails with 408 when time runs out.
         #
-        #   @param milliseconds [Integer] Deadline in milliseconds.
+        #   @param milliseconds [Integer] Time limit in milliseconds.
         #
         #   @param behavior [Symbol, ContextDev::Models::ClientSearchParams::TimeoutOpts::Behavior] Only `fail` is supported: the request returns 408 at the deadline.
 

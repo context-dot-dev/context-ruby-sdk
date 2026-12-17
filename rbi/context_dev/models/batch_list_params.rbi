@@ -25,16 +25,15 @@ module ContextDev
       sig { params(limit: Integer).void }
       attr_writer :limit
 
-      # Search term matched against batch IDs, crawl sources (start URL or sitemap
-      # domain), and tags.
+      # Text to search for in batch IDs, start URLs, sitemap domains, and tags.
       sig { returns(T.nilable(String)) }
       attr_reader :q
 
       sig { params(q: String).void }
       attr_writer :q
 
-      # How `q` matches: `prefix` matches the start of a term, for search-as-you-type,
-      # and `exact` matches whole terms. Defaults to `prefix`.
+      # How `q` matches. `prefix` (default) matches the start of a term, for search as
+      # you type. `exact` matches whole terms.
       sig do
         returns(T.nilable(ContextDev::BatchListParams::SearchType::OrSymbol))
       end
@@ -54,8 +53,7 @@ module ContextDev
       sig { params(status: ContextDev::BatchListParams::Status::OrSymbol).void }
       attr_writer :status
 
-      # Comma-separated tags. Returns batches that have any of them. You can also repeat
-      # the `tags` parameter.
+      # Comma-separated tags. Returns batches that have any of them.
       sig { returns(T.nilable(ContextDev::BatchListParams::Tags::Variants)) }
       attr_reader :tags
 
@@ -78,16 +76,14 @@ module ContextDev
         cursor: nil,
         # Maximum number of batches to return per page.
         limit: nil,
-        # Search term matched against batch IDs, crawl sources (start URL or sitemap
-        # domain), and tags.
+        # Text to search for in batch IDs, start URLs, sitemap domains, and tags.
         q: nil,
-        # How `q` matches: `prefix` matches the start of a term, for search-as-you-type,
-        # and `exact` matches whole terms. Defaults to `prefix`.
+        # How `q` matches. `prefix` (default) matches the start of a term, for search as
+        # you type. `exact` matches whole terms.
         search_type: nil,
         # Filter by batch status.
         status: nil,
-        # Comma-separated tags. Returns batches that have any of them. You can also repeat
-        # the `tags` parameter.
+        # Comma-separated tags. Returns batches that have any of them.
         tags: nil,
         request_options: {}
       )
@@ -109,8 +105,8 @@ module ContextDev
       def to_hash
       end
 
-      # How `q` matches: `prefix` matches the start of a term, for search-as-you-type,
-      # and `exact` matches whole terms. Defaults to `prefix`.
+      # How `q` matches. `prefix` (default) matches the start of a term, for search as
+      # you type. `exact` matches whole terms.
       module SearchType
         extend ContextDev::Internal::Type::Enum
 
@@ -166,8 +162,7 @@ module ContextDev
         end
       end
 
-      # Comma-separated tags. Returns batches that have any of them. You can also repeat
-      # the `tags` parameter.
+      # Comma-separated tags. Returns batches that have any of them.
       module Tags
         extend ContextDev::Internal::Type::Union
 

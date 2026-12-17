@@ -33,8 +33,8 @@ module ContextDev
         sig { params(limit: Integer).void }
         attr_writer :limit
 
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         sig { returns(T.nilable(T::Array[String])) }
         attr_reader :tags
 
@@ -57,8 +57,8 @@ module ContextDev
           cursor: nil,
           # Maximum number of attempts to return per page.
           limit: nil,
-          # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-          # usage and request logs by them.
+          # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+          # by them.
           tags: nil,
           request_options: {}
         )

@@ -64,8 +64,8 @@ module ContextDev
             optional :status, enum: -> { ContextDev::Webhooks::DeliveryListParams::Body::Batch::Status }
 
             # @!attribute tags
-            #   Labels for this request. Filter usage and request logs by them in the dashboard
-            #   or with `GET /org/logs`.
+            #   Labels for this request. Filter usage and logs by them in the dashboard or with
+            #   `GET /org/logs`.
             #
             #   @return [Array<String>, nil]
             optional :tags, ContextDev::Internal::Type::ArrayOf[String]
@@ -85,7 +85,7 @@ module ContextDev
             #
             #   @param status [Symbol, ContextDev::Models::Webhooks::DeliveryListParams::Body::Batch::Status] Filter by delivery status.
             #
-            #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+            #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
             #
             #   @param type [Symbol, :batch] List batch webhook deliveries.
 
@@ -151,8 +151,8 @@ module ContextDev
             optional :status, enum: -> { ContextDev::Webhooks::DeliveryListParams::Body::Monitor::Status }
 
             # @!attribute tags
-            #   Labels for this request. Filter usage and request logs by them in the dashboard
-            #   or with `GET /org/logs`.
+            #   Labels for this request. Filter usage and logs by them in the dashboard or with
+            #   `GET /org/logs`.
             #
             #   @return [Array<String>, nil]
             optional :tags, ContextDev::Internal::Type::ArrayOf[String]
@@ -174,7 +174,7 @@ module ContextDev
             #
             #   @param status [Symbol, ContextDev::Models::Webhooks::DeliveryListParams::Body::Monitor::Status] Filter by delivery status.
             #
-            #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+            #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
             #
             #   @param type [Symbol, :monitor] List monitor webhook deliveries.
 

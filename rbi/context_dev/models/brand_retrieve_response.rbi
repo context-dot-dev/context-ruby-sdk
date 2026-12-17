@@ -63,8 +63,7 @@ module ContextDev
       end
       attr_writer :key_metadata
 
-      # `true` when the `timeoutOpts` deadline ended processing early. The response
-      # holds the data completed so far; unfinished fields are omitted.
+      # `true` when time ran out, so only the fields that finished are included.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :partial
 
@@ -98,8 +97,7 @@ module ContextDev
         status:,
         # Credits this request used and your remaining balance.
         key_metadata: nil,
-        # `true` when the `timeoutOpts` deadline ended processing early. The response
-        # holds the data completed so far; unfinished fields are omitted.
+        # `true` when time ran out, so only the fields that finished are included.
         partial: nil
       )
       end

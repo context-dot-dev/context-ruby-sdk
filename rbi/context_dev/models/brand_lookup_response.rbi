@@ -11,8 +11,8 @@ module ContextDev
           )
         end
 
-      # The brand's identity, visual assets, website styles, and company details. Every
-      # field is always present: unknown values are `null` and empty lists are `[]`.
+      # The brand's identity, visuals, website styles, and company details. Unknown
+      # values are `null`; empty lists are `[]`.
       sig { returns(ContextDev::Models::BrandLookupResponse::Brand) }
       attr_reader :brand
 
@@ -35,8 +35,7 @@ module ContextDev
       end
       attr_writer :cache_metadata
 
-      # `true` when the `timeoutOpts` deadline ended processing early. Unfinished fields
-      # are `null` or empty.
+      # `true` when time ran out. Unfinished fields are `null` or empty.
       sig { returns(T::Boolean) }
       attr_accessor :partial
 
@@ -71,13 +70,12 @@ module ContextDev
         ).returns(T.attached_class)
       end
       def self.new(
-        # The brand's identity, visual assets, website styles, and company details. Every
-        # field is always present: unknown values are `null` and empty lists are `[]`.
+        # The brand's identity, visuals, website styles, and company details. Unknown
+        # values are `null`; empty lists are `[]`.
         brand:,
         # Cache status of this response.
         cache_metadata:,
-        # `true` when the `timeoutOpts` deadline ended processing early. Unfinished fields
-        # are `null` or empty.
+        # `true` when time ran out. Unfinished fields are `null` or empty.
         partial:,
         # Unique ID of this request, also in `X-Request-Id`. Include it when contacting
         # support.
@@ -297,8 +295,8 @@ module ContextDev
         end
         attr_writer :stock
 
-        # Styles measured on the website. A style the website does not use is `null`, and
-        # so is the whole styleguide when the website could not be read.
+        # Styles measured on the live website. `null` when the website couldn't be read,
+        # or for any style it doesn't use.
         sig do
           returns(
             T.nilable(
@@ -318,8 +316,8 @@ module ContextDev
         end
         attr_writer :styleguide
 
-        # The brand's identity, visual assets, website styles, and company details. Every
-        # field is always present: unknown values are `null` and empty lists are `[]`.
+        # The brand's identity, visuals, website styles, and company details. Unknown
+        # values are `null`; empty lists are `[]`.
         sig do
           params(
             address:
@@ -415,8 +413,8 @@ module ContextDev
           socials:,
           # Stock listing. `null` when the company is not publicly traded.
           stock:,
-          # Styles measured on the website. A style the website does not use is `null`, and
-          # so is the whole styleguide when the website could not be read.
+          # Styles measured on the live website. `null` when the website couldn't be read,
+          # or for any style it doesn't use.
           styleguide:
         )
         end
@@ -952,8 +950,8 @@ module ContextDev
           sig { returns(String) }
           attr_accessor :family
 
-          # `google` for Google Fonts, `custom` for any other font file. `null` when the
-          # font has no file, such as a system font.
+          # `google` for Google Fonts, `custom` for other font files. `null` when there is
+          # no file, such as for a system font.
           sig do
             returns(
               T.nilable(
@@ -995,8 +993,8 @@ module ContextDev
             faces:,
             # Font family name, as it appears in `font_family`.
             family:,
-            # `google` for Google Fonts, `custom` for any other font file. `null` when the
-            # font has no file, such as a system font.
+            # `google` for Google Fonts, `custom` for other font files. `null` when there is
+            # no file, such as for a system font.
             source:,
             # Where the website uses the font.
             used_for:
@@ -1092,8 +1090,8 @@ module ContextDev
             end
           end
 
-          # `google` for Google Fonts, `custom` for any other font file. `null` when the
-          # font has no file, such as a system font.
+          # `google` for Google Fonts, `custom` for other font files. `null` when there is
+          # no file, such as for a system font.
           module Source
             extend ContextDev::Internal::Type::Enum
 
@@ -3362,8 +3360,8 @@ module ContextDev
           end
           attr_writer :typography
 
-          # Styles measured on the website. A style the website does not use is `null`, and
-          # so is the whole styleguide when the website could not be read.
+          # Styles measured on the live website. `null` when the website couldn't be read,
+          # or for any style it doesn't use.
           sig do
             params(
               components:

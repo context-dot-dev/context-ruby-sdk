@@ -14,9 +14,8 @@ module ContextDev
       required :input, union: -> { ContextDev::BatchSubmitParams::Input }
 
       # @!attribute policies
-      #   Access policy IDs to apply to every page; each URL must pass all of them.
-      #   Requires access policies enabled for your organization; otherwise returns
-      #   `ACCESS_POLICIES_NOT_ENABLED`.
+      #   IDs of access policies to apply to every page. A URL must pass all of them.
+      #   Access policies must be enabled for your organization.
       #
       #   @return [Array<String>, nil]
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
@@ -28,15 +27,15 @@ module ContextDev
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute webhook
-      #   Webhook to notify when the batch finishes. Omit `retry` for a single attempt, or
-      #   pass `retry: {}` for the default retry schedule.
+      #   Webhook to notify when the batch finishes. Pass `retry: {}` for automatic
+      #   retries, or omit `retry` for a single attempt.
       #
       #   @return [ContextDev::Models::BatchSubmitParams::Webhook, nil]
       optional :webhook, -> { ContextDev::BatchSubmitParams::Webhook }
 
       # @!attribute idempotency_key
       #   Unique key for this submission. Retrying with the same key and body returns the
-      #   original batch instead of creating another; a different body returns `409`.
+      #   original batch instead of a new one.
       #
       #   @return [String, nil]
       optional :idempotency_key, String
@@ -47,11 +46,11 @@ module ContextDev
       #
       #   @param input [ContextDev::Models::BatchSubmitParams::Input::Scrape, ContextDev::Models::BatchSubmitParams::Input::Crawl] What to scrape: a list of URLs (`scrape`) or a site crawl (`crawl`).
       #
-      #   @param policies [Array<String>] Access policy IDs to apply to every page; each URL must pass all of them. Requir
+      #   @param policies [Array<String>] IDs of access policies to apply to every page. A URL must pass all of them. Acce
       #
       #   @param tags [Array<String>] Tags to store on the batch. Filter `GET /batch/list` by them later.
       #
-      #   @param webhook [ContextDev::Models::BatchSubmitParams::Webhook] Webhook to notify when the batch finishes. Omit `retry` for a single attempt, or
+      #   @param webhook [ContextDev::Models::BatchSubmitParams::Webhook] Webhook to notify when the batch finishes. Pass `retry: {}` for automatic retrie
       #
       #   @param idempotency_key [String] Unique key for this submission. Retrying with the same key and body returns the
       #
@@ -106,7 +105,7 @@ module ContextDev
 
             class BatchUnifiedScrapeData < ContextDev::Internal::Type::BaseModel
               # @!attribute formats
-              #   Outputs to return. Set at least one to `true`.
+              #   Outputs to return. Turn on as many as you need in one request.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Formats]
               required :formats,
@@ -120,7 +119,7 @@ module ContextDev
                        -> { ContextDev::Internal::Type::ArrayOf[ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::URL] }
 
               # @!attribute changes_params
-              #   Options for the `changes` output. Requires `formats.changes: true`.
+              #   Options for the `changes` output. Use with `formats.changes: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams, nil]
               optional :changes_params,
@@ -130,8 +129,7 @@ module ContextDev
                        api_name: :changesParams
 
               # @!attribute highlights_params
-              #   Query for the `highlights` output. Required when `formats.highlights` is `true`,
-              #   and allowed only then.
+              #   Query for the `highlights` output. Required with `formats.highlights: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::HighlightsParams, nil]
               optional :highlights_params,
@@ -141,7 +139,7 @@ module ContextDev
                        api_name: :highlightsParams
 
               # @!attribute image_params
-              #   Options for the `images` output. Requires `formats.images: true`.
+              #   Options for the `images` output. Use with `formats.images: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams, nil]
               optional :image_params,
@@ -151,8 +149,8 @@ module ContextDev
                        api_name: :imageParams
 
               # @!attribute json_params
-              #   Schema and instructions for the `json` output. Required when `formats.json` is
-              #   `true`, and allowed only then.
+              #   Schema and instructions for the `json` output. Required with
+              #   `formats.json: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::JsonParams, nil]
               optional :json_params,
@@ -162,7 +160,7 @@ module ContextDev
                        api_name: :jsonParams
 
               # @!attribute markdown_params
-              #   Options for the `markdown` output. Requires `formats.markdown: true`.
+              #   Options for the `markdown` output. Use with `formats.markdown: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams, nil]
               optional :markdown_params,
@@ -173,14 +171,13 @@ module ContextDev
 
               # @!attribute max_age_ms
               #   Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-              #   Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+              #   Defaults to 3 days.
               #
               #   @return [Integer, nil]
               optional :max_age_ms, Integer, api_name: :maxAgeMs
 
               # @!attribute network_params
-              #   URL patterns for the `network` output. Required when `formats.network` is
-              #   `true`, and allowed only then.
+              #   URL patterns for the `network` output. Required with `formats.network: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams, nil]
               optional :network_params,
@@ -190,8 +187,8 @@ module ContextDev
                        api_name: :networkParams
 
               # @!attribute parse_params
-              #   Custom rules or a prebuilt parser for the `parsed` output. Required when
-              #   `formats.parse` is `true`, and allowed only then.
+              #   Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+              #   `formats.parse: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::CustomParser, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser, nil]
               optional :parse_params,
@@ -201,7 +198,7 @@ module ContextDev
                        api_name: :parseParams
 
               # @!attribute product_params
-              #   Options for the `product` output. Requires `formats.product: true`.
+              #   Options for the `product` output. Use with `formats.product: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ProductParams, nil]
               optional :product_params,
@@ -211,7 +208,7 @@ module ContextDev
                        api_name: :productParams
 
               # @!attribute screenshot_params
-              #   Options for the `screenshot` output. Requires `formats.screenshot: true`.
+              #   Options for the `screenshot` output. Use with `formats.screenshot: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ScreenshotParams, nil]
               optional :screenshot_params,
@@ -221,7 +218,7 @@ module ContextDev
                        api_name: :screenshotParams
 
               # @!attribute shared_params
-              #   Browser and content settings shared by all outputs.
+              #   Browser and content settings for every output.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams, nil]
               optional :shared_params,
@@ -231,8 +228,8 @@ module ContextDev
                        api_name: :sharedParams
 
               # @!attribute tags
-              #   Labels for this request. Filter usage and request logs by them in the dashboard
-              #   or with `GET /org/logs`.
+              #   Labels for this request. Filter usage and logs by them in the dashboard or with
+              #   `GET /org/logs`.
               #
               #   @return [Array<String>, nil]
               optional :tags, ContextDev::Internal::Type::ArrayOf[String]
@@ -249,8 +246,8 @@ module ContextDev
                        api_name: :timeoutOpts
 
               # @!attribute zdr
-              #   Zero data retention is not available for batches, because batches store their
-              #   results. Sending `enabled` returns `ZDR_NOT_SUPPORTED`.
+              #   Not available for batches, because batches store their results. `enabled`
+              #   returns `ZDR_NOT_SUPPORTED`.
               #
               #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Zdr, nil]
               optional :zdr,
@@ -264,50 +261,49 @@ module ContextDev
               #   The same formats and options as `POST /web/scrape`, with `urls` in place of
               #   `url`. Options apply to every page.
               #
-              #   @param formats [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Formats] Outputs to return. Set at least one to `true`.
+              #   @param formats [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Formats] Outputs to return. Turn on as many as you need in one request.
               #
               #   @param urls [Array<ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::URL>] Pages to scrape, up to 100,000.
               #
-              #   @param changes_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams] Options for the `changes` output. Requires `formats.changes: true`.
+              #   @param changes_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams] Options for the `changes` output. Use with `formats.changes: true`.
               #
-              #   @param highlights_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::HighlightsParams] Query for the `highlights` output. Required when `formats.highlights` is `true`,
+              #   @param highlights_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::HighlightsParams] Query for the `highlights` output. Required with `formats.highlights: true`.
               #
-              #   @param image_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams] Options for the `images` output. Requires `formats.images: true`.
+              #   @param image_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams] Options for the `images` output. Use with `formats.images: true`.
               #
-              #   @param json_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::JsonParams] Schema and instructions for the `json` output. Required when `formats.json` is `
+              #   @param json_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::JsonParams] Schema and instructions for the `json` output. Required with `formats.json: true
               #
-              #   @param markdown_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams] Options for the `markdown` output. Requires `formats.markdown: true`.
+              #   @param markdown_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams] Options for the `markdown` output. Use with `formats.markdown: true`.
               #
               #   @param max_age_ms [Integer] Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defau
               #
-              #   @param network_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams] URL patterns for the `network` output. Required when `formats.network` is `true`
+              #   @param network_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::NetworkParams] URL patterns for the `network` output. Required with `formats.network: true`.
               #
-              #   @param parse_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::CustomParser, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser] Custom rules or a prebuilt parser for the `parsed` output. Required when `format
+              #   @param parse_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::CustomParser, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser] Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
               #
-              #   @param product_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ProductParams] Options for the `product` output. Requires `formats.product: true`.
+              #   @param product_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ProductParams] Options for the `product` output. Use with `formats.product: true`.
               #
-              #   @param screenshot_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ScreenshotParams] Options for the `screenshot` output. Requires `formats.screenshot: true`.
+              #   @param screenshot_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ScreenshotParams] Options for the `screenshot` output. Use with `formats.screenshot: true`.
               #
-              #   @param shared_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams] Browser and content settings shared by all outputs.
+              #   @param shared_params [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams] Browser and content settings for every output.
               #
-              #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+              #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
               #
               #   @param timeout_opts [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::TimeoutOpts] Time limit for each page, with the same behavior and defaults as in `POST /web/s
               #
-              #   @param zdr [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Zdr] Zero data retention is not available for batches, because batches store their re
+              #   @param zdr [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Zdr] Not available for batches, because batches store their results. `enabled` return
 
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#formats
               class Formats < ContextDev::Internal::Type::BaseModel
                 # @!attribute bytes
-                #   Return the original HTTP response body.
+                #   Return the original file or response body, untouched.
                 #
                 #   @return [Boolean, nil]
                 optional :bytes, ContextDev::Internal::Type::Boolean
 
                 # @!attribute changes
-                #   Report whether the page changed since your last scrape of this URL with the same
-                #   content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-                #   available with ZDR.
+                #   Report whether the page changed since your last scrape. Always reads the live
+                #   page, so `maxAgeMs` is ignored. Not available with ZDR.
                 #
                 #   @return [Boolean, nil]
                 optional :changes, ContextDev::Internal::Type::Boolean
@@ -331,29 +327,27 @@ module ContextDev
                 optional :images, ContextDev::Internal::Type::Boolean
 
                 # @!attribute json
-                #   Return an object matching `jsonParams.schema`, extracted from the page text and
-                #   embedded data such as JSON-LD, meta tags, and framework state.
+                #   Return structured data that matches your own schema (`jsonParams.schema`).
                 #
                 #   @return [Boolean, nil]
                 optional :json, ContextDev::Internal::Type::Boolean
 
                 # @!attribute markdown
-                #   Return the page content, or a video transcript, as Markdown.
+                #   Return clean Markdown of the page, or a video's transcript.
                 #
                 #   @return [Boolean, nil]
                 optional :markdown, ContextDev::Internal::Type::Boolean
 
                 # @!attribute network
-                #   Return the responses from URLs matching `networkParams.urls` that finished
-                #   loading before the page was captured, such as the JSON behind prices. Raise
-                #   `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-                #   the cache.
+                #   Return the API responses a page loads, such as the JSON behind prices, from URLs
+                #   matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+                #   1 credit and skips the cache.
                 #
                 #   @return [Boolean, nil]
                 optional :network, ContextDev::Internal::Type::Boolean
 
                 # @!attribute parse
-                #   Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+                #   Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
                 #
                 #   @return [Boolean, nil]
                 optional :parse, ContextDev::Internal::Type::Boolean
@@ -375,11 +369,11 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::Formats}
                 #   for more details.
                 #
-                #   Outputs to return. Set at least one to `true`.
+                #   Outputs to return. Turn on as many as you need in one request.
                 #
-                #   @param bytes [Boolean] Return the original HTTP response body.
+                #   @param bytes [Boolean] Return the original file or response body, untouched.
                 #
-                #   @param changes [Boolean] Report whether the page changed since your last scrape of this URL with the same
+                #   @param changes [Boolean] Report whether the page changed since your last scrape. Always reads the live pa
                 #
                 #   @param highlights [Boolean] Return Markdown excerpts relevant to `highlightsParams.query`.
                 #
@@ -387,13 +381,13 @@ module ContextDev
                 #
                 #   @param images [Boolean] Return the images found on the page.
                 #
-                #   @param json [Boolean] Return an object matching `jsonParams.schema`, extracted from the page text and
+                #   @param json [Boolean] Return structured data that matches your own schema (`jsonParams.schema`).
                 #
-                #   @param markdown [Boolean] Return the page content, or a video transcript, as Markdown.
+                #   @param markdown [Boolean] Return clean Markdown of the page, or a video's transcript.
                 #
-                #   @param network [Boolean] Return the responses from URLs matching `networkParams.urls` that finished loadi
+                #   @param network [Boolean] Return the API responses a page loads, such as the JSON behind prices, from URLs
                 #
-                #   @param parse [Boolean] Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+                #   @param parse [Boolean] Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
                 #
                 #   @param product [Boolean] Return product details such as name, price, and availability.
                 #
@@ -437,9 +431,9 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#changes_params
               class ChangesParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute compare_by
-                #   Checks that decide `changes.data.status`: `content` compares the page content,
-                #   `etag` compares its `ETag` header. The page is `changed` when any listed check
-                #   changed. An `etag` check falls back to `content` when the page has no `ETag`.
+                #   What counts as a change: `content` compares the page content, `etag` compares
+                #   its `ETag` header. Any one can trigger it. `etag` falls back to `content` when
+                #   the page has none.
                 #
                 #   @return [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::CompareBy>, nil]
                 optional :compare_by,
@@ -456,8 +450,8 @@ module ContextDev
                 optional :diff, ContextDev::Internal::Type::Boolean
 
                 # @!attribute stream_id
-                #   Keeps a separate change history for this URL. A scrape is compared only with
-                #   your last scrape that used the same `streamId`.
+                #   Name for a separate change history. Scrapes are compared only with others that
+                #   use the same `streamId`.
                 #
                 #   @return [String, nil]
                 optional :stream_id, String, api_name: :streamId
@@ -467,13 +461,13 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams}
                 #   for more details.
                 #
-                #   Options for the `changes` output. Requires `formats.changes: true`.
+                #   Options for the `changes` output. Use with `formats.changes: true`.
                 #
-                #   @param compare_by [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::CompareBy>] Checks that decide `changes.data.status`: `content` compares the page content, `
+                #   @param compare_by [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ChangesParams::CompareBy>] What counts as a change: `content` compares the page content, `etag` compares it
                 #
                 #   @param diff [Boolean] Also return the lines added and removed since your last scrape, as `changes.data
                 #
-                #   @param stream_id [String] Keeps a separate change history for this URL. A scrape is compared only with you
+                #   @param stream_id [String] Name for a separate change history. Scrapes are compared only with others that u
 
                 module CompareBy
                   extend ContextDev::Internal::Type::Enum
@@ -501,8 +495,7 @@ module ContextDev
                 optional :max_characters, Integer, api_name: :maxCharacters
 
                 # @!method initialize(query:, max_characters: nil)
-                #   Query for the `highlights` output. Required when `formats.highlights` is `true`,
-                #   and allowed only then.
+                #   Query for the `highlights` output. Required with `formats.highlights: true`.
                 #
                 #   @param query [String] Question or topic to find relevant passages for.
                 #
@@ -512,15 +505,15 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#image_params
               class ImageParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute dedupe
-                #   Set to `visual` to drop visually duplicate images, keeping the largest copy.
+                #   `visual` drops duplicate images and keeps the largest copy.
                 #
                 #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams::Dedupe, nil]
                 optional :dedupe,
                          enum: -> { ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams::Dedupe }
 
                 # @!attribute enrich
-                #   Extra data to add to each image: `dimensions` adds `width` and `height`,
-                #   `classification` adds `classification`, and `file` adds a hosted `fileUrl`.
+                #   Extra details for each image: `dimensions` adds `width` and `height`,
+                #   `classification` says what it shows, and `file` adds a hosted `fileUrl`.
                 #
                 #   @return [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams::Enrich>, nil]
                 optional :enrich,
@@ -531,13 +524,13 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams}
                 #   for more details.
                 #
-                #   Options for the `images` output. Requires `formats.images: true`.
+                #   Options for the `images` output. Use with `formats.images: true`.
                 #
-                #   @param dedupe [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams::Dedupe] Set to `visual` to drop visually duplicate images, keeping the largest copy.
+                #   @param dedupe [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams::Dedupe] `visual` drops duplicate images and keeps the largest copy.
                 #
-                #   @param enrich [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams::Enrich>] Extra data to add to each image: `dimensions` adds `width` and `height`, `classi
+                #   @param enrich [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams::Enrich>] Extra details for each image: `dimensions` adds `width` and `height`, `classific
 
-                # Set to `visual` to drop visually duplicate images, keeping the largest copy.
+                # `visual` drops duplicate images and keeps the largest copy.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ImageParams#dedupe
                 module Dedupe
@@ -565,15 +558,15 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#json_params
               class JsonParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute schema
-                #   JSON Schema for the object to extract, not an example object. Must describe a
-                #   top-level object, up to 50 KB. Make fields optional or nullable when the page
-                #   may not state them.
+                #   JSON Schema for the object you want back, not an example. Must describe a
+                #   top-level object, up to 50 KB. Make fields nullable when a page may not state
+                #   them.
                 #
                 #   @return [Hash{Symbol=>Object}]
                 required :schema, ContextDev::Internal::Type::HashOf[ContextDev::Internal::Type::Unknown]
 
                 # @!attribute instructions
-                #   Extra guidance, such as which facts to prefer or how to read a field.
+                #   Extra guidance, such as which facts to prefer.
                 #
                 #   @return [String, nil]
                 optional :instructions, String
@@ -583,12 +576,12 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::JsonParams}
                 #   for more details.
                 #
-                #   Schema and instructions for the `json` output. Required when `formats.json` is
-                #   `true`, and allowed only then.
+                #   Schema and instructions for the `json` output. Required with
+                #   `formats.json: true`.
                 #
-                #   @param schema [Hash{Symbol=>Object}] JSON Schema for the object to extract, not an example object. Must describe a to
+                #   @param schema [Hash{Symbol=>Object}] JSON Schema for the object you want back, not an example. Must describe a top-le
                 #
-                #   @param instructions [String] Extra guidance, such as which facts to prefer or how to read a field.
+                #   @param instructions [String] Extra guidance, such as which facts to prefer.
               end
 
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#markdown_params
@@ -606,8 +599,8 @@ module ContextDev
                 optional :include_links, ContextDev::Internal::Type::Boolean, api_name: :includeLinks
 
                 # @!attribute inline_images
-                #   How to write base64 images when `includeImages` is `true`: `placeholder`
-                #   shortens the data, `preserve` keeps it in full (`html-conversion` only).
+                #   How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+                #   in full. Needs `includeImages` (`html-conversion` only).
                 #
                 #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams::InlineImages, nil]
                 optional :inline_images,
@@ -617,8 +610,8 @@ module ContextDev
                          api_name: :inlineImages
 
                 # @!attribute source_preference
-                #   Markdown sources in order of preference: `html-conversion` converts the page
-                #   HTML, `markdown-direct` uses Markdown the site publishes.
+                #   Where to get the Markdown, in order of preference. `html-conversion` converts
+                #   the page; `markdown-direct` uses Markdown the site publishes.
                 #
                 #   @return [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams::SourcePreference>, nil]
                 optional :source_preference,
@@ -634,18 +627,18 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams}
                 #   for more details.
                 #
-                #   Options for the `markdown` output. Requires `formats.markdown: true`.
+                #   Options for the `markdown` output. Use with `formats.markdown: true`.
                 #
                 #   @param include_images [Boolean] Include image references in the Markdown (`html-conversion` only).
                 #
                 #   @param include_links [Boolean] Keep link URLs in the Markdown (`html-conversion` only).
                 #
-                #   @param inline_images [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams::InlineImages] How to write base64 images when `includeImages` is `true`: `placeholder` shorten
+                #   @param inline_images [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams::InlineImages] How to write base64 images: `placeholder` shortens them, `preserve` keeps them i
                 #
-                #   @param source_preference [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams::SourcePreference>] Markdown sources in order of preference: `html-conversion` converts the page HTM
+                #   @param source_preference [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams::SourcePreference>] Where to get the Markdown, in order of preference. `html-conversion` converts th
 
-                # How to write base64 images when `includeImages` is `true`: `placeholder`
-                # shortens the data, `preserve` keeps it in full (`html-conversion` only).
+                # How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+                # in full. Needs `includeImages` (`html-conversion` only).
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::MarkdownParams#inline_images
                 module InlineImages
@@ -678,14 +671,13 @@ module ContextDev
                 required :urls, ContextDev::Internal::Type::ArrayOf[String]
 
                 # @!method initialize(urls:)
-                #   URL patterns for the `network` output. Required when `formats.network` is
-                #   `true`, and allowed only then.
+                #   URL patterns for the `network` output. Required with `formats.network: true`.
                 #
                 #   @param urls [Array<String>] Full-URL patterns where `*` matches any characters.
               end
 
-              # Custom rules or a prebuilt parser for the `parsed` output. Required when
-              # `formats.parse` is `true`, and allowed only then.
+              # Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+              # `formats.parse: true`.
               #
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#parse_params
               module ParseParams
@@ -697,7 +689,7 @@ module ContextDev
 
                 class CustomParser < ContextDev::Internal::Type::BaseModel
                   # @!attribute rules
-                  #   Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule
+                  #   Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule
                   #   object. Up to 100 fields, nested up to 5 levels.
                   #
                   #   @return [Hash{Symbol=>String, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::CustomParser::Rule::UnionMember1}]
@@ -720,7 +712,7 @@ module ContextDev
                   #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::CustomParser}
                   #   for more details.
                   #
-                  #   @param rules [Hash{Symbol=>String, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::CustomParser::Rule::UnionMember1}] Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule
+                  #   @param rules [Hash{Symbol=>String, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::CustomParser::Rule::UnionMember1}] Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule
                   #
                   #   @param type [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::CustomParser::Type] Extract fields with custom CSS rules. The default when `type` is omitted.
 
@@ -1019,17 +1011,15 @@ module ContextDev
                   required :type, const: :prebuilt
 
                   # @!attribute limit
-                  #   Maximum number of reviews (`google-maps-reviews`, default 100), comments
-                  #   (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`,
-                  #   and `reddit-user`, default 100) to return. Only these parsers accept it.
+                  #   Maximum number of reviews, comments, or posts to return. Defaults to 100. Works
+                  #   with `google-maps-reviews` and the Reddit parsers.
                   #
                   #   @return [Integer, nil]
                   optional :limit, Integer
 
                   # @!attribute sort
-                  #   Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
-                  #   `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
-                  #   returns the earliest reviews first. Only this parser accepts it.
+                  #   Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+                  #   `relevant`, `highest`, or `lowest`. Only this parser accepts it.
                   #
                   #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::Sort, nil]
                   optional :sort,
@@ -1042,9 +1032,9 @@ module ContextDev
                   #
                   #   @param parser [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::Parser] Prebuilt parser to run. Each one accepts specific URLs and returns its result in
                   #
-                  #   @param limit [Integer] Maximum number of reviews (`google-maps-reviews`, default 100), comments (`reddi
+                  #   @param limit [Integer] Maximum number of reviews, comments, or posts to return. Defaults to 100. Works
                   #
-                  #   @param sort [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::Sort] Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`, `
+                  #   @param sort [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::Sort] Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`, `relev
                   #
                   #   @param type [Symbol, :prebuilt] Use a prebuilt parser instead of custom rules.
 
@@ -1259,9 +1249,8 @@ module ContextDev
                     #   @return [Array<Symbol>]
                   end
 
-                  # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
-                  # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
-                  # returns the earliest reviews first. Only this parser accepts it.
+                  # Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+                  # `relevant`, `highest`, or `lowest`. Only this parser accepts it.
                   #
                   # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser#sort
                   module Sort
@@ -1285,7 +1274,7 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#product_params
               class ProductParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute dedupe_images
-                #   Drop visually duplicate product images, keeping the largest copy.
+                #   Drop duplicate product images and keep the largest copy.
                 #
                 #   @return [Boolean, nil]
                 optional :dedupe_images, ContextDev::Internal::Type::Boolean, api_name: :dedupeImages
@@ -1299,9 +1288,9 @@ module ContextDev
                 optional :use_ai_fallback, ContextDev::Internal::Type::Boolean, api_name: :useAIFallback
 
                 # @!method initialize(dedupe_images: nil, use_ai_fallback: nil)
-                #   Options for the `product` output. Requires `formats.product: true`.
+                #   Options for the `product` output. Use with `formats.product: true`.
                 #
-                #   @param dedupe_images [Boolean] Drop visually duplicate product images, keeping the largest copy.
+                #   @param dedupe_images [Boolean] Drop duplicate product images and keep the largest copy.
                 #
                 #   @param use_ai_fallback [Boolean] Ignored. The AI fallback runs automatically.
               end
@@ -1331,7 +1320,7 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ScreenshotParams}
                 #   for more details.
                 #
-                #   Options for the `screenshot` output. Requires `formats.screenshot: true`.
+                #   Options for the `screenshot` output. Use with `formats.screenshot: true`.
                 #
                 #   @param area [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ScreenshotParams::Area::Page, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ScreenshotParams::Area::Element, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ScreenshotParams::Area::Rectangle] What to capture: `viewport`, `fullPage`, one element, or a rectangle. Up to 40 m
                 #
@@ -1431,7 +1420,7 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#shared_params
               class SharedParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute actions
-                #   Browser steps to run in order before capture. Requires a paid plan. Skips the
+                #   Browser steps to run, in order, before capture. Requires a paid plan. Skips the
                 #   cache.
                 #
                 #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::WaitFor>, nil]
@@ -1439,16 +1428,15 @@ module ContextDev
                          -> { ContextDev::Internal::Type::ArrayOf[union: ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action] }
 
                 # @!attribute country
-                #   Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`.
-                #   Case-insensitive.
+                #   Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
                 #
                 #   @return [String, nil]
                 optional :country, String
 
                 # @!attribute custom_proxy
-                #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
-                #   Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
-                #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                #   Your own HTTP proxy. The page is fetched only through it, uncached. Can't be
+                #   combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt
+                #   parsers other than `emails`, `phone-numbers`, and `links`.
                 #
                 #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::CustomProxy, nil]
                 optional :custom_proxy,
@@ -1478,16 +1466,15 @@ module ContextDev
                          api_name: :excludeSelectors
 
                 # @!attribute headers
-                #   HTTP headers to send to the target site. Requests with headers skip the cache.
+                #   HTTP headers to send to the site. Skips the cache.
                 #
                 #   @return [Hash{Symbol=>String}, nil]
                 optional :headers, ContextDev::Internal::Type::HashOf[String]
 
                 # @!attribute include_frames
-                #   Which iframes to inline in HTML and text outputs. Screenshots always show
-                #   visible frames. `auto` inlines only iframes that hold page content, such as
-                #   same-site documents, framesets, job boards, forms, and embedded documents, and
-                #   skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+                #   Which iframes to include in HTML and text outputs. `auto` includes the ones that
+                #   hold page content and skips ads and widgets. `true` includes every iframe;
+                #   `false` includes none.
                 #
                 #   @return [Boolean, Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::IncludeFrames, nil]
                 optional :include_frames,
@@ -1521,38 +1508,36 @@ module ContextDev
                 # @!attribute profile
                 #   Scrape as a signed-in user. Create a profile with `type: "new"` and your
                 #   credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                #   HTTPS URL. Profiles keep their session between requests, skip the cache, and
-                #   cannot be combined with ZDR, custom headers, `formats.bytes`, or prebuilt
-                #   parsers other than `emails`, `phone-numbers`, and `links`.
+                #   HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
+                #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
                 #
                 #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Profile::Existing, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Profile::New, nil]
                 optional :profile,
                          union: -> { ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Profile }
 
                 # @!attribute settle_animations
-                #   Wait for CSS animations to finish before capture. Defaults to `true` when
-                #   `formats.screenshot` is `true`.
+                #   Let CSS animations finish before capture. Defaults to `true` for screenshots.
                 #
                 #   @return [Boolean, nil]
                 optional :settle_animations, ContextDev::Internal::Type::Boolean, api_name: :settleAnimations
 
                 # @!attribute theme
-                #   Emulate a light or dark color scheme.
+                #   View the page in light or dark mode.
                 #
                 #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Theme, nil]
                 optional :theme,
                          enum: -> { ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Theme }
 
                 # @!attribute viewport
-                #   Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a
-                #   missing `width` defaults to 1440 and a missing `height` to 900.
+                #   Browser window size in pixels. Defaults to 1920 × 1080. If you set only one
+                #   side, `width` defaults to 1440 and `height` to 900.
                 #
                 #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Viewport, nil]
                 optional :viewport,
                          -> { ContextDev::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Viewport }
 
                 # @!attribute wait_for
-                #   Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+                #   Time to wait before capture, in milliseconds, or a CSS selector to wait for.
                 #   Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
                 #   `.xml`.
                 #
@@ -1568,13 +1553,13 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams}
                 #   for more details.
                 #
-                #   Browser and content settings shared by all outputs.
+                #   Browser and content settings for every output.
                 #
-                #   @param actions [Array<ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::WaitFor>] Browser steps to run in order before capture. Requires a paid plan. Skips the ca
+                #   @param actions [Array<ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::WaitFor>] Browser steps to run, in order, before capture. Requires a paid plan. Skips the
                 #
-                #   @param country [String] Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`. Case-insensit
+                #   @param country [String] Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
                 #
-                #   @param custom_proxy [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::CustomProxy] Your own HTTP proxy. The page is fetched only through it and skips the cache. Ca
+                #   @param custom_proxy [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::CustomProxy] Your own HTTP proxy. The page is fetched only through it, uncached. Can't be com
                 #
                 #   @param dismiss_cookies [Boolean] Accept cookie banners before actions and capture.
                 #
@@ -1582,9 +1567,9 @@ module ContextDev
                 #
                 #   @param exclude_selectors [Array<String>] Remove elements matching these CSS selectors. Overrides `includeSelectors`.
                 #
-                #   @param headers [Hash{Symbol=>String}] HTTP headers to send to the target site. Requests with headers skip the cache.
+                #   @param headers [Hash{Symbol=>String}] HTTP headers to send to the site. Skips the cache.
                 #
-                #   @param include_frames [Boolean, Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::IncludeFrames] Which iframes to inline in HTML and text outputs. Screenshots always show visibl
+                #   @param include_frames [Boolean, Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::IncludeFrames] Which iframes to include in HTML and text outputs. `auto` includes the ones that
                 #
                 #   @param include_selectors [Array<String>] Keep only elements matching these CSS selectors.
                 #
@@ -1594,13 +1579,13 @@ module ContextDev
                 #
                 #   @param profile [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Profile::Existing, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Profile::New] Scrape as a signed-in user. Create a profile with `type: "new"` and your credent
                 #
-                #   @param settle_animations [Boolean] Wait for CSS animations to finish before capture. Defaults to `true` when `forma
+                #   @param settle_animations [Boolean] Let CSS animations finish before capture. Defaults to `true` for screenshots.
                 #
-                #   @param theme [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Theme] Emulate a light or dark color scheme.
+                #   @param theme [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Theme] View the page in light or dark mode.
                 #
-                #   @param viewport [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Viewport] Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a m
+                #   @param viewport [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Viewport] Browser window size in pixels. Defaults to 1920 × 1080. If you set only one side
                 #
-                #   @param wait_for [Integer, String] Time to wait after actions, in milliseconds, or a CSS selector to wait for. Defa
+                #   @param wait_for [Integer, String] Time to wait before capture, in milliseconds, or a CSS selector to wait for. Def
 
                 module Action
                   extend ContextDev::Internal::Type::Union
@@ -1805,9 +1790,9 @@ module ContextDev
                   optional :username, String
 
                   # @!method initialize(host:, port:, password: nil, username: nil)
-                  #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
-                  #   Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
-                  #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                  #   Your own HTTP proxy. The page is fetched only through it, uncached. Can't be
+                  #   combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt
+                  #   parsers other than `emails`, `phone-numbers`, and `links`.
                   #
                   #   @param host [String] Public hostname or IPv4 address of the proxy, without protocol or port.
                   #
@@ -1818,10 +1803,9 @@ module ContextDev
                   #   @param username [String] Username for proxy authentication, if it needs one.
                 end
 
-                # Which iframes to inline in HTML and text outputs. Screenshots always show
-                # visible frames. `auto` inlines only iframes that hold page content, such as
-                # same-site documents, framesets, job boards, forms, and embedded documents, and
-                # skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+                # Which iframes to include in HTML and text outputs. `auto` includes the ones that
+                # hold page content and skips ads and widgets. `true` includes every iframe;
+                # `false` includes none.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams#include_frames
                 module IncludeFrames
@@ -1867,14 +1851,14 @@ module ContextDev
                   # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Parsers#pdf
                   class Pdf < ContextDev::Internal::Type::BaseModel
                     # @!attribute end_page
-                    #   Last page to parse. Defaults to the last page. Must be at least `startPage`.
+                    #   Last page to parse. Defaults to the end of the document.
                     #
                     #   @return [Integer, nil]
                     optional :end_page, Integer, api_name: :endPage
 
                     # @!attribute include_numbered_pages
-                    #   Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-                    #   the original 1-based page number. These responses are never served from cache.
+                    #   Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+                    #   page number. Skips the cache.
                     #
                     #   @return [Boolean, nil]
                     optional :include_numbered_pages,
@@ -1882,7 +1866,7 @@ module ContextDev
                              api_name: :includeNumberedPages
 
                     # @!attribute ocr
-                    #   Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+                    #   `auto` reads scanned pages with OCR. Adds 1 credit per page read.
                     #
                     #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Parsers::Pdf::Ocr, nil]
                     optional :ocr,
@@ -1901,15 +1885,15 @@ module ContextDev
                     #
                     #   Page range, OCR, and page markers for PDFs.
                     #
-                    #   @param end_page [Integer] Last page to parse. Defaults to the last page. Must be at least `startPage`.
+                    #   @param end_page [Integer] Last page to parse. Defaults to the end of the document.
                     #
-                    #   @param include_numbered_pages [Boolean] Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
+                    #   @param include_numbered_pages [Boolean] Start each PDF page with a `<!-- page N -->` marker, where `N` is the original p
                     #
-                    #   @param ocr [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Parsers::Pdf::Ocr] Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+                    #   @param ocr [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Parsers::Pdf::Ocr] `auto` reads scanned pages with OCR. Adds 1 credit per page read.
                     #
                     #   @param start_page [Integer] First page to parse, starting at 1.
 
-                    # Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+                    # `auto` reads scanned pages with OCR. Adds 1 credit per page read.
                     #
                     # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Parsers::Pdf#ocr
                     module Ocr
@@ -1926,9 +1910,8 @@ module ContextDev
 
                 # Scrape as a signed-in user. Create a profile with `type: "new"` and your
                 # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                # HTTPS URL. Profiles keep their session between requests, skip the cache, and
-                # cannot be combined with ZDR, custom headers, `formats.bytes`, or prebuilt
-                # parsers other than `emails`, `phone-numbers`, and `links`.
+                # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
+                # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams#profile
                 module Profile
@@ -2002,7 +1985,7 @@ module ContextDev
                   #   @return [Array(ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Profile::Existing, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Profile::New)]
                 end
 
-                # Emulate a light or dark color scheme.
+                # View the page in light or dark mode.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams#theme
                 module Theme
@@ -2030,15 +2013,15 @@ module ContextDev
                   optional :width, Integer
 
                   # @!method initialize(height: nil, width: nil)
-                  #   Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a
-                  #   missing `width` defaults to 1440 and a missing `height` to 900.
+                  #   Browser window size in pixels. Defaults to 1920 × 1080. If you set only one
+                  #   side, `width` defaults to 1440 and `height` to 900.
                   #
                   #   @param height [Integer] Browser viewport height in pixels.
                   #
                   #   @param width [Integer] Browser viewport width in pixels.
                 end
 
-                # Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+                # Time to wait before capture, in milliseconds, or a CSS selector to wait for.
                 # Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
                 # `.xml`.
                 #
@@ -2058,17 +2041,16 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#timeout_opts
               class TimeoutOpts < ContextDev::Internal::Type::BaseModel
                 # @!attribute milliseconds
-                #   Deadline in milliseconds.
+                #   Time limit in milliseconds.
                 #
                 #   @return [Integer]
                 required :milliseconds, Integer
 
                 # @!attribute behavior
-                #   `fail` returns 408 at the deadline. `return-partial` returns the results
-                #   collected so far and marks the response as partial. `return-partial` requires at
-                #   least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-                #   with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-                #   the whole request could not respond by the deadline.
+                #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+                #   in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+                #   single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+                #   way.
                 #
                 #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::TimeoutOpts::Behavior, nil]
                 optional :behavior,
@@ -2082,15 +2064,14 @@ module ContextDev
                 #   Time limit for each page, with the same behavior and defaults as in
                 #   `POST /web/scrape`.
                 #
-                #   @param milliseconds [Integer] Deadline in milliseconds.
+                #   @param milliseconds [Integer] Time limit in milliseconds.
                 #
-                #   @param behavior [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+                #   @param behavior [Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-                # `fail` returns 408 at the deadline. `return-partial` returns the results
-                # collected so far and marks the response as partial. `return-partial` requires at
-                # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-                # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-                # the whole request could not respond by the deadline.
+                # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+                # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+                # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+                # way.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::TimeoutOpts#behavior
                 module Behavior
@@ -2104,8 +2085,8 @@ module ContextDev
                 end
               end
 
-              # Zero data retention is not available for batches, because batches store their
-              # results. Sending `enabled` returns `ZDR_NOT_SUPPORTED`.
+              # Not available for batches, because batches store their results. `enabled`
+              # returns `ZDR_NOT_SUPPORTED`.
               #
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#zdr
               module Zdr
@@ -2271,8 +2252,8 @@ module ContextDev
                          api_name: :shortenBase64Images
 
                 # @!attribute source_preference
-                #   Markdown sources in order of preference: `html-conversion` converts the page
-                #   HTML, `markdown-direct` uses Markdown the site publishes.
+                #   Where to get the Markdown, in order of preference. `html-conversion` converts
+                #   the page; `markdown-direct` uses Markdown the site publishes.
                 #
                 #   @return [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::Markdown::Options::SourcePreference>, nil]
                 optional :source_preference,
@@ -2322,7 +2303,7 @@ module ContextDev
                 #
                 #   @param shorten_base64_images [Boolean] Shorten inline base64 image data (`html-conversion` only).
                 #
-                #   @param source_preference [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::Markdown::Options::SourcePreference>] Markdown sources in order of preference: `html-conversion` converts the page HTM
+                #   @param source_preference [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::Markdown::Options::SourcePreference>] Where to get the Markdown, in order of preference. `html-conversion` converts th
                 #
                 #   @param use_main_content_only [Boolean] Return the main content without navigation or footers.
                 #
@@ -2546,7 +2527,7 @@ module ContextDev
                 # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::Markdown::Options#pdf
                 class Pdf < ContextDev::Internal::Type::BaseModel
                   # @!attribute end_
-                  #   Last page to parse. Defaults to the last page. Must be at least `start`.
+                  #   Last page to parse. Defaults to the end of the document.
                   #
                   #   @return [Integer, nil]
                   optional :end_, Integer, api_name: :end
@@ -2572,7 +2553,7 @@ module ContextDev
                   # @!method initialize(end_: nil, ocr: nil, should_parse: nil, start: nil)
                   #   Whether to parse PDFs and which pages to read.
                   #
-                  #   @param end_ [Integer] Last page to parse. Defaults to the last page. Must be at least `start`.
+                  #   @param end_ [Integer] Last page to parse. Defaults to the end of the document.
                   #
                   #   @param ocr [Boolean] Read scanned PDF pages with OCR. Pages that already have text are kept as is.
                   #
@@ -2973,7 +2954,7 @@ module ContextDev
                 # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::HTML::Options#pdf
                 class Pdf < ContextDev::Internal::Type::BaseModel
                   # @!attribute end_
-                  #   Last page to parse. Defaults to the last page. Must be at least `start`.
+                  #   Last page to parse. Defaults to the end of the document.
                   #
                   #   @return [Integer, nil]
                   optional :end_, Integer, api_name: :end
@@ -2999,7 +2980,7 @@ module ContextDev
                   # @!method initialize(end_: nil, ocr: nil, should_parse: nil, start: nil)
                   #   Whether to parse PDFs and which pages to read.
                   #
-                  #   @param end_ [Integer] Last page to parse. Defaults to the last page. Must be at least `start`.
+                  #   @param end_ [Integer] Last page to parse. Defaults to the end of the document.
                   #
                   #   @param ocr [Boolean] Read scanned PDF pages with OCR. Pages that already have text are kept as is.
                   #
@@ -3052,7 +3033,7 @@ module ContextDev
 
             class BatchUnifiedCrawlData < ContextDev::Internal::Type::BaseModel
               # @!attribute formats
-              #   Outputs to return. Set at least one to `true`.
+              #   Outputs to return. Turn on as many as you need in one request.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Formats]
               required :formats,
@@ -3066,7 +3047,7 @@ module ContextDev
                        union: -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source }
 
               # @!attribute changes_params
-              #   Options for the `changes` output. Requires `formats.changes: true`.
+              #   Options for the `changes` output. Use with `formats.changes: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams, nil]
               optional :changes_params,
@@ -3076,8 +3057,7 @@ module ContextDev
                        api_name: :changesParams
 
               # @!attribute highlights_params
-              #   Query for the `highlights` output. Required when `formats.highlights` is `true`,
-              #   and allowed only then.
+              #   Query for the `highlights` output. Required with `formats.highlights: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::HighlightsParams, nil]
               optional :highlights_params,
@@ -3087,7 +3067,7 @@ module ContextDev
                        api_name: :highlightsParams
 
               # @!attribute image_params
-              #   Options for the `images` output. Requires `formats.images: true`.
+              #   Options for the `images` output. Use with `formats.images: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams, nil]
               optional :image_params,
@@ -3097,8 +3077,8 @@ module ContextDev
                        api_name: :imageParams
 
               # @!attribute json_params
-              #   Schema and instructions for the `json` output. Required when `formats.json` is
-              #   `true`, and allowed only then.
+              #   Schema and instructions for the `json` output. Required with
+              #   `formats.json: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::JsonParams, nil]
               optional :json_params,
@@ -3108,7 +3088,7 @@ module ContextDev
                        api_name: :jsonParams
 
               # @!attribute markdown_params
-              #   Options for the `markdown` output. Requires `formats.markdown: true`.
+              #   Options for the `markdown` output. Use with `formats.markdown: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams, nil]
               optional :markdown_params,
@@ -3119,14 +3099,13 @@ module ContextDev
 
               # @!attribute max_age_ms
               #   Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-              #   Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+              #   Defaults to 3 days.
               #
               #   @return [Integer, nil]
               optional :max_age_ms, Integer, api_name: :maxAgeMs
 
               # @!attribute network_params
-              #   URL patterns for the `network` output. Required when `formats.network` is
-              #   `true`, and allowed only then.
+              #   URL patterns for the `network` output. Required with `formats.network: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams, nil]
               optional :network_params,
@@ -3136,8 +3115,8 @@ module ContextDev
                        api_name: :networkParams
 
               # @!attribute parse_params
-              #   Custom rules or a prebuilt parser for the `parsed` output. Required when
-              #   `formats.parse` is `true`, and allowed only then.
+              #   Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+              #   `formats.parse: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::CustomParser, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser, nil]
               optional :parse_params,
@@ -3147,7 +3126,7 @@ module ContextDev
                        api_name: :parseParams
 
               # @!attribute product_params
-              #   Options for the `product` output. Requires `formats.product: true`.
+              #   Options for the `product` output. Use with `formats.product: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ProductParams, nil]
               optional :product_params,
@@ -3157,7 +3136,7 @@ module ContextDev
                        api_name: :productParams
 
               # @!attribute screenshot_params
-              #   Options for the `screenshot` output. Requires `formats.screenshot: true`.
+              #   Options for the `screenshot` output. Use with `formats.screenshot: true`.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ScreenshotParams, nil]
               optional :screenshot_params,
@@ -3167,7 +3146,7 @@ module ContextDev
                        api_name: :screenshotParams
 
               # @!attribute shared_params
-              #   Browser and content settings shared by all outputs.
+              #   Browser and content settings for every output.
               #
               #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams, nil]
               optional :shared_params,
@@ -3177,8 +3156,8 @@ module ContextDev
                        api_name: :sharedParams
 
               # @!attribute tags
-              #   Labels for this request. Filter usage and request logs by them in the dashboard
-              #   or with `GET /org/logs`.
+              #   Labels for this request. Filter usage and logs by them in the dashboard or with
+              #   `GET /org/logs`.
               #
               #   @return [Array<String>, nil]
               optional :tags, ContextDev::Internal::Type::ArrayOf[String]
@@ -3195,8 +3174,8 @@ module ContextDev
                        api_name: :timeoutOpts
 
               # @!attribute zdr
-              #   Zero data retention is not available for batches, because batches store their
-              #   results. Sending `enabled` returns `ZDR_NOT_SUPPORTED`.
+              #   Not available for batches, because batches store their results. `enabled`
+              #   returns `ZDR_NOT_SUPPORTED`.
               #
               #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Zdr, nil]
               optional :zdr, enum: -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Zdr }
@@ -3209,50 +3188,49 @@ module ContextDev
               #   The same formats and options as `POST /web/scrape`, with `source` in place of
               #   `url`. Options apply to every page.
               #
-              #   @param formats [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Formats] Outputs to return. Set at least one to `true`.
+              #   @param formats [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Formats] Outputs to return. Turn on as many as you need in one request.
               #
               #   @param source [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap] How to find pages to crawl.
               #
-              #   @param changes_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams] Options for the `changes` output. Requires `formats.changes: true`.
+              #   @param changes_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams] Options for the `changes` output. Use with `formats.changes: true`.
               #
-              #   @param highlights_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::HighlightsParams] Query for the `highlights` output. Required when `formats.highlights` is `true`,
+              #   @param highlights_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::HighlightsParams] Query for the `highlights` output. Required with `formats.highlights: true`.
               #
-              #   @param image_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams] Options for the `images` output. Requires `formats.images: true`.
+              #   @param image_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams] Options for the `images` output. Use with `formats.images: true`.
               #
-              #   @param json_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::JsonParams] Schema and instructions for the `json` output. Required when `formats.json` is `
+              #   @param json_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::JsonParams] Schema and instructions for the `json` output. Required with `formats.json: true
               #
-              #   @param markdown_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams] Options for the `markdown` output. Requires `formats.markdown: true`.
+              #   @param markdown_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams] Options for the `markdown` output. Use with `formats.markdown: true`.
               #
               #   @param max_age_ms [Integer] Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defau
               #
-              #   @param network_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams] URL patterns for the `network` output. Required when `formats.network` is `true`
+              #   @param network_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::NetworkParams] URL patterns for the `network` output. Required with `formats.network: true`.
               #
-              #   @param parse_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::CustomParser, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser] Custom rules or a prebuilt parser for the `parsed` output. Required when `format
+              #   @param parse_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::CustomParser, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser] Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
               #
-              #   @param product_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ProductParams] Options for the `product` output. Requires `formats.product: true`.
+              #   @param product_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ProductParams] Options for the `product` output. Use with `formats.product: true`.
               #
-              #   @param screenshot_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ScreenshotParams] Options for the `screenshot` output. Requires `formats.screenshot: true`.
+              #   @param screenshot_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ScreenshotParams] Options for the `screenshot` output. Use with `formats.screenshot: true`.
               #
-              #   @param shared_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams] Browser and content settings shared by all outputs.
+              #   @param shared_params [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams] Browser and content settings for every output.
               #
-              #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+              #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
               #
               #   @param timeout_opts [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::TimeoutOpts] Time limit for each page, with the same behavior and defaults as in `POST /web/s
               #
-              #   @param zdr [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Zdr] Zero data retention is not available for batches, because batches store their re
+              #   @param zdr [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Zdr] Not available for batches, because batches store their results. `enabled` return
 
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#formats
               class Formats < ContextDev::Internal::Type::BaseModel
                 # @!attribute bytes
-                #   Return the original HTTP response body.
+                #   Return the original file or response body, untouched.
                 #
                 #   @return [Boolean, nil]
                 optional :bytes, ContextDev::Internal::Type::Boolean
 
                 # @!attribute changes
-                #   Report whether the page changed since your last scrape of this URL with the same
-                #   content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-                #   available with ZDR.
+                #   Report whether the page changed since your last scrape. Always reads the live
+                #   page, so `maxAgeMs` is ignored. Not available with ZDR.
                 #
                 #   @return [Boolean, nil]
                 optional :changes, ContextDev::Internal::Type::Boolean
@@ -3276,29 +3254,27 @@ module ContextDev
                 optional :images, ContextDev::Internal::Type::Boolean
 
                 # @!attribute json
-                #   Return an object matching `jsonParams.schema`, extracted from the page text and
-                #   embedded data such as JSON-LD, meta tags, and framework state.
+                #   Return structured data that matches your own schema (`jsonParams.schema`).
                 #
                 #   @return [Boolean, nil]
                 optional :json, ContextDev::Internal::Type::Boolean
 
                 # @!attribute markdown
-                #   Return the page content, or a video transcript, as Markdown.
+                #   Return clean Markdown of the page, or a video's transcript.
                 #
                 #   @return [Boolean, nil]
                 optional :markdown, ContextDev::Internal::Type::Boolean
 
                 # @!attribute network
-                #   Return the responses from URLs matching `networkParams.urls` that finished
-                #   loading before the page was captured, such as the JSON behind prices. Raise
-                #   `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-                #   the cache.
+                #   Return the API responses a page loads, such as the JSON behind prices, from URLs
+                #   matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+                #   1 credit and skips the cache.
                 #
                 #   @return [Boolean, nil]
                 optional :network, ContextDev::Internal::Type::Boolean
 
                 # @!attribute parse
-                #   Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+                #   Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
                 #
                 #   @return [Boolean, nil]
                 optional :parse, ContextDev::Internal::Type::Boolean
@@ -3320,11 +3296,11 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Formats}
                 #   for more details.
                 #
-                #   Outputs to return. Set at least one to `true`.
+                #   Outputs to return. Turn on as many as you need in one request.
                 #
-                #   @param bytes [Boolean] Return the original HTTP response body.
+                #   @param bytes [Boolean] Return the original file or response body, untouched.
                 #
-                #   @param changes [Boolean] Report whether the page changed since your last scrape of this URL with the same
+                #   @param changes [Boolean] Report whether the page changed since your last scrape. Always reads the live pa
                 #
                 #   @param highlights [Boolean] Return Markdown excerpts relevant to `highlightsParams.query`.
                 #
@@ -3332,13 +3308,13 @@ module ContextDev
                 #
                 #   @param images [Boolean] Return the images found on the page.
                 #
-                #   @param json [Boolean] Return an object matching `jsonParams.schema`, extracted from the page text and
+                #   @param json [Boolean] Return structured data that matches your own schema (`jsonParams.schema`).
                 #
-                #   @param markdown [Boolean] Return the page content, or a video transcript, as Markdown.
+                #   @param markdown [Boolean] Return clean Markdown of the page, or a video's transcript.
                 #
-                #   @param network [Boolean] Return the responses from URLs matching `networkParams.urls` that finished loadi
+                #   @param network [Boolean] Return the API responses a page loads, such as the JSON behind prices, from URLs
                 #
-                #   @param parse [Boolean] Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+                #   @param parse [Boolean] Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
                 #
                 #   @param product [Boolean] Return product details such as name, price, and availability.
                 #
@@ -3357,7 +3333,7 @@ module ContextDev
                 variant :start_url,
                         -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL }
 
-                # Scrape the pages listed in a domain's sitemap. Links on those pages are not followed.
+                # Scrape every page in a domain's sitemap. Links on those pages are not followed.
                 variant :sitemap,
                         -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap }
 
@@ -3404,8 +3380,7 @@ module ContextDev
                              end
 
                     # @!attribute follow
-                    #   Links to follow from each page; every followed page is checked for links again.
-                    #   Follows all links when omitted.
+                    #   Links to follow from each page. Follows all links when omitted.
                     #
                     #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Product>, nil]
                     optional :follow,
@@ -3424,8 +3399,8 @@ module ContextDev
                              api_name: :followSubdomains
 
                     # @!attribute languages
-                    #   Only follow pages in these languages, or pass `same_as_start_url` to match the
-                    #   start page. Follows all languages when omitted.
+                    #   Only follow pages in these languages, or `same_as_start_url` to match the start
+                    #   page. Follows all when omitted.
                     #
                     #   @return [Symbol, Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Languages::UnionMember1>, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Languages, nil]
                     optional :languages,
@@ -3439,13 +3414,13 @@ module ContextDev
 
                     # @!attribute max_urls
                     #   Maximum number of pages to fetch, up to 100,000. Credits are reserved for this
-                    #   many pages and the unused part is refunded.
+                    #   many pages, and unused ones are refunded.
                     #
                     #   @return [Integer, nil]
                     optional :max_urls, Integer, api_name: :maxUrls
 
                     # @!attribute scrape
-                    #   Pages to return in the results. Returns every fetched page when omitted.
+                    #   Pages to return in the results. Returns every page when omitted.
                     #
                     #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Scrape::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Scrape::Product>, nil]
                     optional :scrape,
@@ -3464,17 +3439,17 @@ module ContextDev
                     #
                     #   @param exclude [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Exclude::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Exclude::Product>] Pages to skip entirely, even when they match `follow` or `scrape`.
                     #
-                    #   @param follow [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Product>] Links to follow from each page; every followed page is checked for links again.
+                    #   @param follow [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Product>] Links to follow from each page. Follows all links when omitted.
                     #
                     #   @param follow_subdomains [Boolean] Follow links to subdomains.
                     #
-                    #   @param languages [Symbol, Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Languages::UnionMember1>, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Languages] Only follow pages in these languages, or pass `same_as_start_url` to match the s
+                    #   @param languages [Symbol, Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Languages::UnionMember1>, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Languages] Only follow pages in these languages, or `same_as_start_url` to match the start
                     #
                     #   @param max_depth [Integer] Maximum link depth, where the start page is depth `0`. No limit when omitted.
                     #
                     #   @param max_urls [Integer] Maximum number of pages to fetch, up to 100,000. Credits are reserved for this m
                     #
-                    #   @param scrape [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Scrape::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Scrape::Product>] Pages to return in the results. Returns every fetched page when omitted.
+                    #   @param scrape [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Scrape::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Scrape::Product>] Pages to return in the results. Returns every page when omitted.
 
                     # Selects pages by URL pattern or by kind of page.
                     module Exclude
@@ -3538,7 +3513,7 @@ module ContextDev
                       variant :regex,
                               -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Regex }
 
-                      # Further pages of a paginated list, such as page 2 of a catalog.
+                      # More pages of a paginated list, such as page 2 of a catalog.
                       variant :pagination,
                               -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Pagination }
 
@@ -3575,7 +3550,7 @@ module ContextDev
                         required :kind, const: :pagination
 
                         # @!method initialize(kind: :pagination)
-                        #   Further pages of a paginated list, such as page 2 of a catalog.
+                        #   More pages of a paginated list, such as page 2 of a catalog.
                         #
                         #   @param kind [Symbol, :pagination] Match the further pages of a paginated list.
                       end
@@ -3597,8 +3572,8 @@ module ContextDev
                       #   @return [Array(ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls::Follow::Product)]
                     end
 
-                    # Only follow pages in these languages, or pass `same_as_start_url` to match the
-                    # start page. Follows all languages when omitted.
+                    # Only follow pages in these languages, or `same_as_start_url` to match the start
+                    # page. Follows all when omitted.
                     #
                     # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::StartURL::Controls#languages
                     module Languages
@@ -3786,8 +3761,7 @@ module ContextDev
                   required :type, const: :sitemap
 
                   # @!attribute controls
-                  #   Limits and filters for the sitemap URLs. Links on sitemap pages are never
-                  #   followed.
+                  #   Limits and filters for the sitemap URLs.
                   #
                   #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap::Controls, nil]
                   optional :controls,
@@ -3798,12 +3772,11 @@ module ContextDev
                   #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap}
                   #   for more details.
                   #
-                  #   Scrape the pages listed in a domain's sitemap. Links on those pages are not
-                  #   followed.
+                  #   Scrape every page in a domain's sitemap. Links on those pages are not followed.
                   #
                   #   @param domain [String] Domain whose sitemap lists the pages to scrape. A full URL is reduced to its dom
                   #
-                  #   @param controls [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap::Controls] Limits and filters for the sitemap URLs. Links on sitemap pages are never follow
+                  #   @param controls [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap::Controls] Limits and filters for the sitemap URLs.
                   #
                   #   @param type [Symbol, :sitemap] Scrape the URLs in the domain's sitemap.
 
@@ -3821,8 +3794,8 @@ module ContextDev
                              end
 
                     # @!attribute exclude_paths
-                    #   Path fragments that exclude a sitemap URL. Applies in addition to `scrape` and
-                    #   `exclude`; pass `[]` to keep every listed URL.
+                    #   Skip sitemap URLs that contain these path fragments, on top of `scrape` and
+                    #   `exclude`. `[]` keeps every URL.
                     #
                     #   @return [Array<String>, nil]
                     optional :exclude_paths,
@@ -3831,7 +3804,7 @@ module ContextDev
 
                     # @!attribute max_urls
                     #   Maximum number of pages to fetch, up to 100,000. Credits are reserved for this
-                    #   many pages and the unused part is refunded.
+                    #   many pages, and unused ones are refunded.
                     #
                     #   @return [Integer, nil]
                     optional :max_urls, Integer, api_name: :maxUrls
@@ -3852,12 +3825,11 @@ module ContextDev
                     #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap::Controls}
                     #   for more details.
                     #
-                    #   Limits and filters for the sitemap URLs. Links on sitemap pages are never
-                    #   followed.
+                    #   Limits and filters for the sitemap URLs.
                     #
                     #   @param exclude [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap::Controls::Exclude::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::Source::Sitemap::Controls::Exclude::Product>] Sitemap pages to skip, even when they match `scrape`.
                     #
-                    #   @param exclude_paths [Array<String>] Path fragments that exclude a sitemap URL. Applies in addition to `scrape` and `
+                    #   @param exclude_paths [Array<String>] Skip sitemap URLs that contain these path fragments, on top of `scrape` and `exc
                     #
                     #   @param max_urls [Integer] Maximum number of pages to fetch, up to 100,000. Credits are reserved for this m
                     #
@@ -3976,9 +3948,9 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#changes_params
               class ChangesParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute compare_by
-                #   Checks that decide `changes.data.status`: `content` compares the page content,
-                #   `etag` compares its `ETag` header. The page is `changed` when any listed check
-                #   changed. An `etag` check falls back to `content` when the page has no `ETag`.
+                #   What counts as a change: `content` compares the page content, `etag` compares
+                #   its `ETag` header. Any one can trigger it. `etag` falls back to `content` when
+                #   the page has none.
                 #
                 #   @return [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::CompareBy>, nil]
                 optional :compare_by,
@@ -3995,8 +3967,8 @@ module ContextDev
                 optional :diff, ContextDev::Internal::Type::Boolean
 
                 # @!attribute stream_id
-                #   Keeps a separate change history for this URL. A scrape is compared only with
-                #   your last scrape that used the same `streamId`.
+                #   Name for a separate change history. Scrapes are compared only with others that
+                #   use the same `streamId`.
                 #
                 #   @return [String, nil]
                 optional :stream_id, String, api_name: :streamId
@@ -4006,13 +3978,13 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams}
                 #   for more details.
                 #
-                #   Options for the `changes` output. Requires `formats.changes: true`.
+                #   Options for the `changes` output. Use with `formats.changes: true`.
                 #
-                #   @param compare_by [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::CompareBy>] Checks that decide `changes.data.status`: `content` compares the page content, `
+                #   @param compare_by [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ChangesParams::CompareBy>] What counts as a change: `content` compares the page content, `etag` compares it
                 #
                 #   @param diff [Boolean] Also return the lines added and removed since your last scrape, as `changes.data
                 #
-                #   @param stream_id [String] Keeps a separate change history for this URL. A scrape is compared only with you
+                #   @param stream_id [String] Name for a separate change history. Scrapes are compared only with others that u
 
                 module CompareBy
                   extend ContextDev::Internal::Type::Enum
@@ -4040,8 +4012,7 @@ module ContextDev
                 optional :max_characters, Integer, api_name: :maxCharacters
 
                 # @!method initialize(query:, max_characters: nil)
-                #   Query for the `highlights` output. Required when `formats.highlights` is `true`,
-                #   and allowed only then.
+                #   Query for the `highlights` output. Required with `formats.highlights: true`.
                 #
                 #   @param query [String] Question or topic to find relevant passages for.
                 #
@@ -4051,15 +4022,15 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#image_params
               class ImageParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute dedupe
-                #   Set to `visual` to drop visually duplicate images, keeping the largest copy.
+                #   `visual` drops duplicate images and keeps the largest copy.
                 #
                 #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams::Dedupe, nil]
                 optional :dedupe,
                          enum: -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams::Dedupe }
 
                 # @!attribute enrich
-                #   Extra data to add to each image: `dimensions` adds `width` and `height`,
-                #   `classification` adds `classification`, and `file` adds a hosted `fileUrl`.
+                #   Extra details for each image: `dimensions` adds `width` and `height`,
+                #   `classification` says what it shows, and `file` adds a hosted `fileUrl`.
                 #
                 #   @return [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams::Enrich>, nil]
                 optional :enrich,
@@ -4070,13 +4041,13 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams}
                 #   for more details.
                 #
-                #   Options for the `images` output. Requires `formats.images: true`.
+                #   Options for the `images` output. Use with `formats.images: true`.
                 #
-                #   @param dedupe [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams::Dedupe] Set to `visual` to drop visually duplicate images, keeping the largest copy.
+                #   @param dedupe [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams::Dedupe] `visual` drops duplicate images and keeps the largest copy.
                 #
-                #   @param enrich [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams::Enrich>] Extra data to add to each image: `dimensions` adds `width` and `height`, `classi
+                #   @param enrich [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams::Enrich>] Extra details for each image: `dimensions` adds `width` and `height`, `classific
 
-                # Set to `visual` to drop visually duplicate images, keeping the largest copy.
+                # `visual` drops duplicate images and keeps the largest copy.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ImageParams#dedupe
                 module Dedupe
@@ -4104,15 +4075,15 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#json_params
               class JsonParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute schema
-                #   JSON Schema for the object to extract, not an example object. Must describe a
-                #   top-level object, up to 50 KB. Make fields optional or nullable when the page
-                #   may not state them.
+                #   JSON Schema for the object you want back, not an example. Must describe a
+                #   top-level object, up to 50 KB. Make fields nullable when a page may not state
+                #   them.
                 #
                 #   @return [Hash{Symbol=>Object}]
                 required :schema, ContextDev::Internal::Type::HashOf[ContextDev::Internal::Type::Unknown]
 
                 # @!attribute instructions
-                #   Extra guidance, such as which facts to prefer or how to read a field.
+                #   Extra guidance, such as which facts to prefer.
                 #
                 #   @return [String, nil]
                 optional :instructions, String
@@ -4122,12 +4093,12 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::JsonParams}
                 #   for more details.
                 #
-                #   Schema and instructions for the `json` output. Required when `formats.json` is
-                #   `true`, and allowed only then.
+                #   Schema and instructions for the `json` output. Required with
+                #   `formats.json: true`.
                 #
-                #   @param schema [Hash{Symbol=>Object}] JSON Schema for the object to extract, not an example object. Must describe a to
+                #   @param schema [Hash{Symbol=>Object}] JSON Schema for the object you want back, not an example. Must describe a top-le
                 #
-                #   @param instructions [String] Extra guidance, such as which facts to prefer or how to read a field.
+                #   @param instructions [String] Extra guidance, such as which facts to prefer.
               end
 
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#markdown_params
@@ -4145,8 +4116,8 @@ module ContextDev
                 optional :include_links, ContextDev::Internal::Type::Boolean, api_name: :includeLinks
 
                 # @!attribute inline_images
-                #   How to write base64 images when `includeImages` is `true`: `placeholder`
-                #   shortens the data, `preserve` keeps it in full (`html-conversion` only).
+                #   How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+                #   in full. Needs `includeImages` (`html-conversion` only).
                 #
                 #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams::InlineImages, nil]
                 optional :inline_images,
@@ -4156,8 +4127,8 @@ module ContextDev
                          api_name: :inlineImages
 
                 # @!attribute source_preference
-                #   Markdown sources in order of preference: `html-conversion` converts the page
-                #   HTML, `markdown-direct` uses Markdown the site publishes.
+                #   Where to get the Markdown, in order of preference. `html-conversion` converts
+                #   the page; `markdown-direct` uses Markdown the site publishes.
                 #
                 #   @return [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams::SourcePreference>, nil]
                 optional :source_preference,
@@ -4173,18 +4144,18 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams}
                 #   for more details.
                 #
-                #   Options for the `markdown` output. Requires `formats.markdown: true`.
+                #   Options for the `markdown` output. Use with `formats.markdown: true`.
                 #
                 #   @param include_images [Boolean] Include image references in the Markdown (`html-conversion` only).
                 #
                 #   @param include_links [Boolean] Keep link URLs in the Markdown (`html-conversion` only).
                 #
-                #   @param inline_images [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams::InlineImages] How to write base64 images when `includeImages` is `true`: `placeholder` shorten
+                #   @param inline_images [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams::InlineImages] How to write base64 images: `placeholder` shortens them, `preserve` keeps them i
                 #
-                #   @param source_preference [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams::SourcePreference>] Markdown sources in order of preference: `html-conversion` converts the page HTM
+                #   @param source_preference [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams::SourcePreference>] Where to get the Markdown, in order of preference. `html-conversion` converts th
 
-                # How to write base64 images when `includeImages` is `true`: `placeholder`
-                # shortens the data, `preserve` keeps it in full (`html-conversion` only).
+                # How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+                # in full. Needs `includeImages` (`html-conversion` only).
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::MarkdownParams#inline_images
                 module InlineImages
@@ -4217,14 +4188,13 @@ module ContextDev
                 required :urls, ContextDev::Internal::Type::ArrayOf[String]
 
                 # @!method initialize(urls:)
-                #   URL patterns for the `network` output. Required when `formats.network` is
-                #   `true`, and allowed only then.
+                #   URL patterns for the `network` output. Required with `formats.network: true`.
                 #
                 #   @param urls [Array<String>] Full-URL patterns where `*` matches any characters.
               end
 
-              # Custom rules or a prebuilt parser for the `parsed` output. Required when
-              # `formats.parse` is `true`, and allowed only then.
+              # Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+              # `formats.parse: true`.
               #
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#parse_params
               module ParseParams
@@ -4236,7 +4206,7 @@ module ContextDev
 
                 class CustomParser < ContextDev::Internal::Type::BaseModel
                   # @!attribute rules
-                  #   Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule
+                  #   Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule
                   #   object. Up to 100 fields, nested up to 5 levels.
                   #
                   #   @return [Hash{Symbol=>String, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::CustomParser::Rule::UnionMember1}]
@@ -4259,7 +4229,7 @@ module ContextDev
                   #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::CustomParser}
                   #   for more details.
                   #
-                  #   @param rules [Hash{Symbol=>String, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::CustomParser::Rule::UnionMember1}] Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule
+                  #   @param rules [Hash{Symbol=>String, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::CustomParser::Rule::UnionMember1}] Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule
                   #
                   #   @param type [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::CustomParser::Type] Extract fields with custom CSS rules. The default when `type` is omitted.
 
@@ -4558,17 +4528,15 @@ module ContextDev
                   required :type, const: :prebuilt
 
                   # @!attribute limit
-                  #   Maximum number of reviews (`google-maps-reviews`, default 100), comments
-                  #   (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`,
-                  #   and `reddit-user`, default 100) to return. Only these parsers accept it.
+                  #   Maximum number of reviews, comments, or posts to return. Defaults to 100. Works
+                  #   with `google-maps-reviews` and the Reddit parsers.
                   #
                   #   @return [Integer, nil]
                   optional :limit, Integer
 
                   # @!attribute sort
-                  #   Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
-                  #   `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
-                  #   returns the earliest reviews first. Only this parser accepts it.
+                  #   Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+                  #   `relevant`, `highest`, or `lowest`. Only this parser accepts it.
                   #
                   #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::Sort, nil]
                   optional :sort,
@@ -4581,9 +4549,9 @@ module ContextDev
                   #
                   #   @param parser [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::Parser] Prebuilt parser to run. Each one accepts specific URLs and returns its result in
                   #
-                  #   @param limit [Integer] Maximum number of reviews (`google-maps-reviews`, default 100), comments (`reddi
+                  #   @param limit [Integer] Maximum number of reviews, comments, or posts to return. Defaults to 100. Works
                   #
-                  #   @param sort [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::Sort] Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`, `
+                  #   @param sort [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::Sort] Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`, `relev
                   #
                   #   @param type [Symbol, :prebuilt] Use a prebuilt parser instead of custom rules.
 
@@ -4798,9 +4766,8 @@ module ContextDev
                     #   @return [Array<Symbol>]
                   end
 
-                  # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
-                  # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
-                  # returns the earliest reviews first. Only this parser accepts it.
+                  # Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+                  # `relevant`, `highest`, or `lowest`. Only this parser accepts it.
                   #
                   # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser#sort
                   module Sort
@@ -4824,7 +4791,7 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#product_params
               class ProductParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute dedupe_images
-                #   Drop visually duplicate product images, keeping the largest copy.
+                #   Drop duplicate product images and keep the largest copy.
                 #
                 #   @return [Boolean, nil]
                 optional :dedupe_images, ContextDev::Internal::Type::Boolean, api_name: :dedupeImages
@@ -4838,9 +4805,9 @@ module ContextDev
                 optional :use_ai_fallback, ContextDev::Internal::Type::Boolean, api_name: :useAIFallback
 
                 # @!method initialize(dedupe_images: nil, use_ai_fallback: nil)
-                #   Options for the `product` output. Requires `formats.product: true`.
+                #   Options for the `product` output. Use with `formats.product: true`.
                 #
-                #   @param dedupe_images [Boolean] Drop visually duplicate product images, keeping the largest copy.
+                #   @param dedupe_images [Boolean] Drop duplicate product images and keep the largest copy.
                 #
                 #   @param use_ai_fallback [Boolean] Ignored. The AI fallback runs automatically.
               end
@@ -4870,7 +4837,7 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ScreenshotParams}
                 #   for more details.
                 #
-                #   Options for the `screenshot` output. Requires `formats.screenshot: true`.
+                #   Options for the `screenshot` output. Use with `formats.screenshot: true`.
                 #
                 #   @param area [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ScreenshotParams::Area::Page, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ScreenshotParams::Area::Element, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ScreenshotParams::Area::Rectangle] What to capture: `viewport`, `fullPage`, one element, or a rectangle. Up to 40 m
                 #
@@ -4970,7 +4937,7 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#shared_params
               class SharedParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute actions
-                #   Browser steps to run in order before capture. Requires a paid plan. Skips the
+                #   Browser steps to run, in order, before capture. Requires a paid plan. Skips the
                 #   cache.
                 #
                 #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::WaitFor>, nil]
@@ -4978,16 +4945,15 @@ module ContextDev
                          -> { ContextDev::Internal::Type::ArrayOf[union: ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action] }
 
                 # @!attribute country
-                #   Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`.
-                #   Case-insensitive.
+                #   Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
                 #
                 #   @return [String, nil]
                 optional :country, String
 
                 # @!attribute custom_proxy
-                #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
-                #   Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
-                #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                #   Your own HTTP proxy. The page is fetched only through it, uncached. Can't be
+                #   combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt
+                #   parsers other than `emails`, `phone-numbers`, and `links`.
                 #
                 #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::CustomProxy, nil]
                 optional :custom_proxy,
@@ -5017,16 +4983,15 @@ module ContextDev
                          api_name: :excludeSelectors
 
                 # @!attribute headers
-                #   HTTP headers to send to the target site. Requests with headers skip the cache.
+                #   HTTP headers to send to the site. Skips the cache.
                 #
                 #   @return [Hash{Symbol=>String}, nil]
                 optional :headers, ContextDev::Internal::Type::HashOf[String]
 
                 # @!attribute include_frames
-                #   Which iframes to inline in HTML and text outputs. Screenshots always show
-                #   visible frames. `auto` inlines only iframes that hold page content, such as
-                #   same-site documents, framesets, job boards, forms, and embedded documents, and
-                #   skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+                #   Which iframes to include in HTML and text outputs. `auto` includes the ones that
+                #   hold page content and skips ads and widgets. `true` includes every iframe;
+                #   `false` includes none.
                 #
                 #   @return [Boolean, Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::IncludeFrames, nil]
                 optional :include_frames,
@@ -5060,38 +5025,36 @@ module ContextDev
                 # @!attribute profile
                 #   Scrape as a signed-in user. Create a profile with `type: "new"` and your
                 #   credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                #   HTTPS URL. Profiles keep their session between requests, skip the cache, and
-                #   cannot be combined with ZDR, custom headers, `formats.bytes`, or prebuilt
-                #   parsers other than `emails`, `phone-numbers`, and `links`.
+                #   HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
+                #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
                 #
                 #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Profile::Existing, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Profile::New, nil]
                 optional :profile,
                          union: -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Profile }
 
                 # @!attribute settle_animations
-                #   Wait for CSS animations to finish before capture. Defaults to `true` when
-                #   `formats.screenshot` is `true`.
+                #   Let CSS animations finish before capture. Defaults to `true` for screenshots.
                 #
                 #   @return [Boolean, nil]
                 optional :settle_animations, ContextDev::Internal::Type::Boolean, api_name: :settleAnimations
 
                 # @!attribute theme
-                #   Emulate a light or dark color scheme.
+                #   View the page in light or dark mode.
                 #
                 #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Theme, nil]
                 optional :theme,
                          enum: -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Theme }
 
                 # @!attribute viewport
-                #   Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a
-                #   missing `width` defaults to 1440 and a missing `height` to 900.
+                #   Browser window size in pixels. Defaults to 1920 × 1080. If you set only one
+                #   side, `width` defaults to 1440 and `height` to 900.
                 #
                 #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Viewport, nil]
                 optional :viewport,
                          -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Viewport }
 
                 # @!attribute wait_for
-                #   Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+                #   Time to wait before capture, in milliseconds, or a CSS selector to wait for.
                 #   Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
                 #   `.xml`.
                 #
@@ -5107,13 +5070,13 @@ module ContextDev
                 #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams}
                 #   for more details.
                 #
-                #   Browser and content settings shared by all outputs.
+                #   Browser and content settings for every output.
                 #
-                #   @param actions [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::WaitFor>] Browser steps to run in order before capture. Requires a paid plan. Skips the ca
+                #   @param actions [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::WaitFor>] Browser steps to run, in order, before capture. Requires a paid plan. Skips the
                 #
-                #   @param country [String] Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`. Case-insensit
+                #   @param country [String] Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
                 #
-                #   @param custom_proxy [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::CustomProxy] Your own HTTP proxy. The page is fetched only through it and skips the cache. Ca
+                #   @param custom_proxy [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::CustomProxy] Your own HTTP proxy. The page is fetched only through it, uncached. Can't be com
                 #
                 #   @param dismiss_cookies [Boolean] Accept cookie banners before actions and capture.
                 #
@@ -5121,9 +5084,9 @@ module ContextDev
                 #
                 #   @param exclude_selectors [Array<String>] Remove elements matching these CSS selectors. Overrides `includeSelectors`.
                 #
-                #   @param headers [Hash{Symbol=>String}] HTTP headers to send to the target site. Requests with headers skip the cache.
+                #   @param headers [Hash{Symbol=>String}] HTTP headers to send to the site. Skips the cache.
                 #
-                #   @param include_frames [Boolean, Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::IncludeFrames] Which iframes to inline in HTML and text outputs. Screenshots always show visibl
+                #   @param include_frames [Boolean, Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::IncludeFrames] Which iframes to include in HTML and text outputs. `auto` includes the ones that
                 #
                 #   @param include_selectors [Array<String>] Keep only elements matching these CSS selectors.
                 #
@@ -5133,13 +5096,13 @@ module ContextDev
                 #
                 #   @param profile [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Profile::Existing, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Profile::New] Scrape as a signed-in user. Create a profile with `type: "new"` and your credent
                 #
-                #   @param settle_animations [Boolean] Wait for CSS animations to finish before capture. Defaults to `true` when `forma
+                #   @param settle_animations [Boolean] Let CSS animations finish before capture. Defaults to `true` for screenshots.
                 #
-                #   @param theme [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Theme] Emulate a light or dark color scheme.
+                #   @param theme [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Theme] View the page in light or dark mode.
                 #
-                #   @param viewport [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Viewport] Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a m
+                #   @param viewport [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Viewport] Browser window size in pixels. Defaults to 1920 × 1080. If you set only one side
                 #
-                #   @param wait_for [Integer, String] Time to wait after actions, in milliseconds, or a CSS selector to wait for. Defa
+                #   @param wait_for [Integer, String] Time to wait before capture, in milliseconds, or a CSS selector to wait for. Def
 
                 module Action
                   extend ContextDev::Internal::Type::Union
@@ -5344,9 +5307,9 @@ module ContextDev
                   optional :username, String
 
                   # @!method initialize(host:, port:, password: nil, username: nil)
-                  #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
-                  #   Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
-                  #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                  #   Your own HTTP proxy. The page is fetched only through it, uncached. Can't be
+                  #   combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt
+                  #   parsers other than `emails`, `phone-numbers`, and `links`.
                   #
                   #   @param host [String] Public hostname or IPv4 address of the proxy, without protocol or port.
                   #
@@ -5357,10 +5320,9 @@ module ContextDev
                   #   @param username [String] Username for proxy authentication, if it needs one.
                 end
 
-                # Which iframes to inline in HTML and text outputs. Screenshots always show
-                # visible frames. `auto` inlines only iframes that hold page content, such as
-                # same-site documents, framesets, job boards, forms, and embedded documents, and
-                # skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+                # Which iframes to include in HTML and text outputs. `auto` includes the ones that
+                # hold page content and skips ads and widgets. `true` includes every iframe;
+                # `false` includes none.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams#include_frames
                 module IncludeFrames
@@ -5406,14 +5368,14 @@ module ContextDev
                   # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Parsers#pdf
                   class Pdf < ContextDev::Internal::Type::BaseModel
                     # @!attribute end_page
-                    #   Last page to parse. Defaults to the last page. Must be at least `startPage`.
+                    #   Last page to parse. Defaults to the end of the document.
                     #
                     #   @return [Integer, nil]
                     optional :end_page, Integer, api_name: :endPage
 
                     # @!attribute include_numbered_pages
-                    #   Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-                    #   the original 1-based page number. These responses are never served from cache.
+                    #   Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+                    #   page number. Skips the cache.
                     #
                     #   @return [Boolean, nil]
                     optional :include_numbered_pages,
@@ -5421,7 +5383,7 @@ module ContextDev
                              api_name: :includeNumberedPages
 
                     # @!attribute ocr
-                    #   Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+                    #   `auto` reads scanned pages with OCR. Adds 1 credit per page read.
                     #
                     #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Parsers::Pdf::Ocr, nil]
                     optional :ocr,
@@ -5440,15 +5402,15 @@ module ContextDev
                     #
                     #   Page range, OCR, and page markers for PDFs.
                     #
-                    #   @param end_page [Integer] Last page to parse. Defaults to the last page. Must be at least `startPage`.
+                    #   @param end_page [Integer] Last page to parse. Defaults to the end of the document.
                     #
-                    #   @param include_numbered_pages [Boolean] Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
+                    #   @param include_numbered_pages [Boolean] Start each PDF page with a `<!-- page N -->` marker, where `N` is the original p
                     #
-                    #   @param ocr [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Parsers::Pdf::Ocr] Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+                    #   @param ocr [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Parsers::Pdf::Ocr] `auto` reads scanned pages with OCR. Adds 1 credit per page read.
                     #
                     #   @param start_page [Integer] First page to parse, starting at 1.
 
-                    # Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+                    # `auto` reads scanned pages with OCR. Adds 1 credit per page read.
                     #
                     # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Parsers::Pdf#ocr
                     module Ocr
@@ -5465,9 +5427,8 @@ module ContextDev
 
                 # Scrape as a signed-in user. Create a profile with `type: "new"` and your
                 # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                # HTTPS URL. Profiles keep their session between requests, skip the cache, and
-                # cannot be combined with ZDR, custom headers, `formats.bytes`, or prebuilt
-                # parsers other than `emails`, `phone-numbers`, and `links`.
+                # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
+                # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams#profile
                 module Profile
@@ -5541,7 +5502,7 @@ module ContextDev
                   #   @return [Array(ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Profile::Existing, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Profile::New)]
                 end
 
-                # Emulate a light or dark color scheme.
+                # View the page in light or dark mode.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams#theme
                 module Theme
@@ -5569,15 +5530,15 @@ module ContextDev
                   optional :width, Integer
 
                   # @!method initialize(height: nil, width: nil)
-                  #   Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a
-                  #   missing `width` defaults to 1440 and a missing `height` to 900.
+                  #   Browser window size in pixels. Defaults to 1920 × 1080. If you set only one
+                  #   side, `width` defaults to 1440 and `height` to 900.
                   #
                   #   @param height [Integer] Browser viewport height in pixels.
                   #
                   #   @param width [Integer] Browser viewport width in pixels.
                 end
 
-                # Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+                # Time to wait before capture, in milliseconds, or a CSS selector to wait for.
                 # Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
                 # `.xml`.
                 #
@@ -5597,17 +5558,16 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#timeout_opts
               class TimeoutOpts < ContextDev::Internal::Type::BaseModel
                 # @!attribute milliseconds
-                #   Deadline in milliseconds.
+                #   Time limit in milliseconds.
                 #
                 #   @return [Integer]
                 required :milliseconds, Integer
 
                 # @!attribute behavior
-                #   `fail` returns 408 at the deadline. `return-partial` returns the results
-                #   collected so far and marks the response as partial. `return-partial` requires at
-                #   least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-                #   with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-                #   the whole request could not respond by the deadline.
+                #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+                #   in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+                #   single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+                #   way.
                 #
                 #   @return [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::TimeoutOpts::Behavior, nil]
                 optional :behavior,
@@ -5621,15 +5581,14 @@ module ContextDev
                 #   Time limit for each page, with the same behavior and defaults as in
                 #   `POST /web/scrape`.
                 #
-                #   @param milliseconds [Integer] Deadline in milliseconds.
+                #   @param milliseconds [Integer] Time limit in milliseconds.
                 #
-                #   @param behavior [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+                #   @param behavior [Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-                # `fail` returns 408 at the deadline. `return-partial` returns the results
-                # collected so far and marks the response as partial. `return-partial` requires at
-                # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-                # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-                # the whole request could not respond by the deadline.
+                # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+                # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+                # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+                # way.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::TimeoutOpts#behavior
                 module Behavior
@@ -5643,8 +5602,8 @@ module ContextDev
                 end
               end
 
-              # Zero data retention is not available for batches, because batches store their
-              # results. Sending `enabled` returns `ZDR_NOT_SUPPORTED`.
+              # Not available for batches, because batches store their results. `enabled`
+              # returns `ZDR_NOT_SUPPORTED`.
               #
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#zdr
               module Zdr
@@ -5711,7 +5670,7 @@ module ContextDev
                 # Discover pages by following links from one URL.
                 variant :start_url, -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL }
 
-                # Scrape the pages listed in a domain's sitemap. Links on those pages are not followed.
+                # Scrape every page in a domain's sitemap. Links on those pages are not followed.
                 variant :sitemap, -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::Sitemap }
 
                 class StartURL < ContextDev::Internal::Type::BaseModel
@@ -5753,8 +5712,7 @@ module ContextDev
                              -> { ContextDev::Internal::Type::ArrayOf[union: ContextDev::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Exclude] }
 
                     # @!attribute follow
-                    #   Links to follow from each page; every followed page is checked for links again.
-                    #   Follows all links when omitted.
+                    #   Links to follow from each page. Follows all links when omitted.
                     #
                     #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Product>, nil]
                     optional :follow,
@@ -5769,8 +5727,8 @@ module ContextDev
                              api_name: :followSubdomains
 
                     # @!attribute languages
-                    #   Only follow pages in these languages, or pass `same_as_start_url` to match the
-                    #   start page. Follows all languages when omitted.
+                    #   Only follow pages in these languages, or `same_as_start_url` to match the start
+                    #   page. Follows all when omitted.
                     #
                     #   @return [Symbol, Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Languages::UnionMember1>, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Languages, nil]
                     optional :languages,
@@ -5784,13 +5742,13 @@ module ContextDev
 
                     # @!attribute max_urls
                     #   Maximum number of pages to fetch, up to 100,000. Credits are reserved for this
-                    #   many pages and the unused part is refunded.
+                    #   many pages, and unused ones are refunded.
                     #
                     #   @return [Integer, nil]
                     optional :max_urls, Integer, api_name: :maxUrls
 
                     # @!attribute scrape
-                    #   Pages to return in the results. Returns every fetched page when omitted.
+                    #   Pages to return in the results. Returns every page when omitted.
                     #
                     #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Scrape::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Scrape::Product>, nil]
                     optional :scrape,
@@ -5805,17 +5763,17 @@ module ContextDev
                     #
                     #   @param exclude [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Exclude::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Exclude::Product>] Pages to skip entirely, even when they match `follow` or `scrape`.
                     #
-                    #   @param follow [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Product>] Links to follow from each page; every followed page is checked for links again.
+                    #   @param follow [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Product>] Links to follow from each page. Follows all links when omitted.
                     #
                     #   @param follow_subdomains [Boolean] Follow links to subdomains.
                     #
-                    #   @param languages [Symbol, Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Languages::UnionMember1>, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Languages] Only follow pages in these languages, or pass `same_as_start_url` to match the s
+                    #   @param languages [Symbol, Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Languages::UnionMember1>, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Languages] Only follow pages in these languages, or `same_as_start_url` to match the start
                     #
                     #   @param max_depth [Integer] Maximum link depth, where the start page is depth `0`. No limit when omitted.
                     #
                     #   @param max_urls [Integer] Maximum number of pages to fetch, up to 100,000. Credits are reserved for this m
                     #
-                    #   @param scrape [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Scrape::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Scrape::Product>] Pages to return in the results. Returns every fetched page when omitted.
+                    #   @param scrape [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Scrape::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Scrape::Product>] Pages to return in the results. Returns every page when omitted.
 
                     # Selects pages by URL pattern or by kind of page.
                     module Exclude
@@ -5879,7 +5837,7 @@ module ContextDev
                       variant :regex,
                               -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Regex }
 
-                      # Further pages of a paginated list, such as page 2 of a catalog.
+                      # More pages of a paginated list, such as page 2 of a catalog.
                       variant :pagination,
                               -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Pagination }
 
@@ -5916,7 +5874,7 @@ module ContextDev
                         required :kind, const: :pagination
 
                         # @!method initialize(kind: :pagination)
-                        #   Further pages of a paginated list, such as page 2 of a catalog.
+                        #   More pages of a paginated list, such as page 2 of a catalog.
                         #
                         #   @param kind [Symbol, :pagination] Match the further pages of a paginated list.
                       end
@@ -5938,8 +5896,8 @@ module ContextDev
                       #   @return [Array(ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls::Follow::Product)]
                     end
 
-                    # Only follow pages in these languages, or pass `same_as_start_url` to match the
-                    # start page. Follows all languages when omitted.
+                    # Only follow pages in these languages, or `same_as_start_url` to match the start
+                    # page. Follows all when omitted.
                     #
                     # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::StartURL::Controls#languages
                     module Languages
@@ -6127,8 +6085,7 @@ module ContextDev
                   required :type, const: :sitemap
 
                   # @!attribute controls
-                  #   Limits and filters for the sitemap URLs. Links on sitemap pages are never
-                  #   followed.
+                  #   Limits and filters for the sitemap URLs.
                   #
                   #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::Sitemap::Controls, nil]
                   optional :controls,
@@ -6139,12 +6096,11 @@ module ContextDev
                   #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::Sitemap}
                   #   for more details.
                   #
-                  #   Scrape the pages listed in a domain's sitemap. Links on those pages are not
-                  #   followed.
+                  #   Scrape every page in a domain's sitemap. Links on those pages are not followed.
                   #
                   #   @param domain [String] Domain whose sitemap lists the pages to scrape. A full URL is reduced to its dom
                   #
-                  #   @param controls [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::Sitemap::Controls] Limits and filters for the sitemap URLs. Links on sitemap pages are never follow
+                  #   @param controls [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::Sitemap::Controls] Limits and filters for the sitemap URLs.
                   #
                   #   @param type [Symbol, :sitemap] Scrape the URLs in the domain's sitemap.
 
@@ -6158,8 +6114,8 @@ module ContextDev
                              -> { ContextDev::Internal::Type::ArrayOf[union: ContextDev::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::Sitemap::Controls::Exclude] }
 
                     # @!attribute exclude_paths
-                    #   Path fragments that exclude a sitemap URL. Applies in addition to `scrape` and
-                    #   `exclude`; pass `[]` to keep every listed URL.
+                    #   Skip sitemap URLs that contain these path fragments, on top of `scrape` and
+                    #   `exclude`. `[]` keeps every URL.
                     #
                     #   @return [Array<String>, nil]
                     optional :exclude_paths,
@@ -6168,7 +6124,7 @@ module ContextDev
 
                     # @!attribute max_urls
                     #   Maximum number of pages to fetch, up to 100,000. Credits are reserved for this
-                    #   many pages and the unused part is refunded.
+                    #   many pages, and unused ones are refunded.
                     #
                     #   @return [Integer, nil]
                     optional :max_urls, Integer, api_name: :maxUrls
@@ -6185,12 +6141,11 @@ module ContextDev
                     #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::Sitemap::Controls}
                     #   for more details.
                     #
-                    #   Limits and filters for the sitemap URLs. Links on sitemap pages are never
-                    #   followed.
+                    #   Limits and filters for the sitemap URLs.
                     #
                     #   @param exclude [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::Sitemap::Controls::Exclude::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Source::Sitemap::Controls::Exclude::Product>] Sitemap pages to skip, even when they match `scrape`.
                     #
-                    #   @param exclude_paths [Array<String>] Path fragments that exclude a sitemap URL. Applies in addition to `scrape` and `
+                    #   @param exclude_paths [Array<String>] Skip sitemap URLs that contain these path fragments, on top of `scrape` and `exc
                     #
                     #   @param max_urls [Integer] Maximum number of pages to fetch, up to 100,000. Credits are reserved for this m
                     #
@@ -6381,8 +6336,8 @@ module ContextDev
                          api_name: :shortenBase64Images
 
                 # @!attribute source_preference
-                #   Markdown sources in order of preference: `html-conversion` converts the page
-                #   HTML, `markdown-direct` uses Markdown the site publishes.
+                #   Where to get the Markdown, in order of preference. `html-conversion` converts
+                #   the page; `markdown-direct` uses Markdown the site publishes.
                 #
                 #   @return [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Options::SourcePreference>, nil]
                 optional :source_preference,
@@ -6432,7 +6387,7 @@ module ContextDev
                 #
                 #   @param shorten_base64_images [Boolean] Shorten inline base64 image data (`html-conversion` only).
                 #
-                #   @param source_preference [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Options::SourcePreference>] Markdown sources in order of preference: `html-conversion` converts the page HTM
+                #   @param source_preference [Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Options::SourcePreference>] Where to get the Markdown, in order of preference. `html-conversion` converts th
                 #
                 #   @param use_main_content_only [Boolean] Return the main content without navigation or footers.
                 #
@@ -6656,7 +6611,7 @@ module ContextDev
                 # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::Markdown::Options#pdf
                 class Pdf < ContextDev::Internal::Type::BaseModel
                   # @!attribute end_
-                  #   Last page to parse. Defaults to the last page. Must be at least `start`.
+                  #   Last page to parse. Defaults to the end of the document.
                   #
                   #   @return [Integer, nil]
                   optional :end_, Integer, api_name: :end
@@ -6682,7 +6637,7 @@ module ContextDev
                   # @!method initialize(end_: nil, ocr: nil, should_parse: nil, start: nil)
                   #   Whether to parse PDFs and which pages to read.
                   #
-                  #   @param end_ [Integer] Last page to parse. Defaults to the last page. Must be at least `start`.
+                  #   @param end_ [Integer] Last page to parse. Defaults to the end of the document.
                   #
                   #   @param ocr [Boolean] Read scanned PDF pages with OCR. Pages that already have text are kept as is.
                   #
@@ -6757,7 +6712,7 @@ module ContextDev
                 # Discover pages by following links from one URL.
                 variant :start_url, -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL }
 
-                # Scrape the pages listed in a domain's sitemap. Links on those pages are not followed.
+                # Scrape every page in a domain's sitemap. Links on those pages are not followed.
                 variant :sitemap, -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::HTML::Source::Sitemap }
 
                 class StartURL < ContextDev::Internal::Type::BaseModel
@@ -6799,8 +6754,7 @@ module ContextDev
                              -> { ContextDev::Internal::Type::ArrayOf[union: ContextDev::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Exclude] }
 
                     # @!attribute follow
-                    #   Links to follow from each page; every followed page is checked for links again.
-                    #   Follows all links when omitted.
+                    #   Links to follow from each page. Follows all links when omitted.
                     #
                     #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Product>, nil]
                     optional :follow,
@@ -6815,8 +6769,8 @@ module ContextDev
                              api_name: :followSubdomains
 
                     # @!attribute languages
-                    #   Only follow pages in these languages, or pass `same_as_start_url` to match the
-                    #   start page. Follows all languages when omitted.
+                    #   Only follow pages in these languages, or `same_as_start_url` to match the start
+                    #   page. Follows all when omitted.
                     #
                     #   @return [Symbol, Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Languages::UnionMember1>, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Languages, nil]
                     optional :languages,
@@ -6830,13 +6784,13 @@ module ContextDev
 
                     # @!attribute max_urls
                     #   Maximum number of pages to fetch, up to 100,000. Credits are reserved for this
-                    #   many pages and the unused part is refunded.
+                    #   many pages, and unused ones are refunded.
                     #
                     #   @return [Integer, nil]
                     optional :max_urls, Integer, api_name: :maxUrls
 
                     # @!attribute scrape
-                    #   Pages to return in the results. Returns every fetched page when omitted.
+                    #   Pages to return in the results. Returns every page when omitted.
                     #
                     #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Scrape::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Scrape::Product>, nil]
                     optional :scrape,
@@ -6851,17 +6805,17 @@ module ContextDev
                     #
                     #   @param exclude [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Exclude::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Exclude::Product>] Pages to skip entirely, even when they match `follow` or `scrape`.
                     #
-                    #   @param follow [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Product>] Links to follow from each page; every followed page is checked for links again.
+                    #   @param follow [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Product>] Links to follow from each page. Follows all links when omitted.
                     #
                     #   @param follow_subdomains [Boolean] Follow links to subdomains.
                     #
-                    #   @param languages [Symbol, Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Languages::UnionMember1>, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Languages] Only follow pages in these languages, or pass `same_as_start_url` to match the s
+                    #   @param languages [Symbol, Array<Symbol, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Languages::UnionMember1>, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Languages] Only follow pages in these languages, or `same_as_start_url` to match the start
                     #
                     #   @param max_depth [Integer] Maximum link depth, where the start page is depth `0`. No limit when omitted.
                     #
                     #   @param max_urls [Integer] Maximum number of pages to fetch, up to 100,000. Credits are reserved for this m
                     #
-                    #   @param scrape [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Scrape::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Scrape::Product>] Pages to return in the results. Returns every fetched page when omitted.
+                    #   @param scrape [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Scrape::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Scrape::Product>] Pages to return in the results. Returns every page when omitted.
 
                     # Selects pages by URL pattern or by kind of page.
                     module Exclude
@@ -6925,7 +6879,7 @@ module ContextDev
                       variant :regex,
                               -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Regex }
 
-                      # Further pages of a paginated list, such as page 2 of a catalog.
+                      # More pages of a paginated list, such as page 2 of a catalog.
                       variant :pagination,
                               -> { ContextDev::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Pagination }
 
@@ -6962,7 +6916,7 @@ module ContextDev
                         required :kind, const: :pagination
 
                         # @!method initialize(kind: :pagination)
-                        #   Further pages of a paginated list, such as page 2 of a catalog.
+                        #   More pages of a paginated list, such as page 2 of a catalog.
                         #
                         #   @param kind [Symbol, :pagination] Match the further pages of a paginated list.
                       end
@@ -6984,8 +6938,8 @@ module ContextDev
                       #   @return [Array(ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Pagination, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls::Follow::Product)]
                     end
 
-                    # Only follow pages in these languages, or pass `same_as_start_url` to match the
-                    # start page. Follows all languages when omitted.
+                    # Only follow pages in these languages, or `same_as_start_url` to match the start
+                    # page. Follows all when omitted.
                     #
                     # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::StartURL::Controls#languages
                     module Languages
@@ -7173,8 +7127,7 @@ module ContextDev
                   required :type, const: :sitemap
 
                   # @!attribute controls
-                  #   Limits and filters for the sitemap URLs. Links on sitemap pages are never
-                  #   followed.
+                  #   Limits and filters for the sitemap URLs.
                   #
                   #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::Sitemap::Controls, nil]
                   optional :controls,
@@ -7185,12 +7138,11 @@ module ContextDev
                   #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::Sitemap}
                   #   for more details.
                   #
-                  #   Scrape the pages listed in a domain's sitemap. Links on those pages are not
-                  #   followed.
+                  #   Scrape every page in a domain's sitemap. Links on those pages are not followed.
                   #
                   #   @param domain [String] Domain whose sitemap lists the pages to scrape. A full URL is reduced to its dom
                   #
-                  #   @param controls [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::Sitemap::Controls] Limits and filters for the sitemap URLs. Links on sitemap pages are never follow
+                  #   @param controls [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::Sitemap::Controls] Limits and filters for the sitemap URLs.
                   #
                   #   @param type [Symbol, :sitemap] Scrape the URLs in the domain's sitemap.
 
@@ -7204,8 +7156,8 @@ module ContextDev
                              -> { ContextDev::Internal::Type::ArrayOf[union: ContextDev::BatchSubmitParams::Input::Crawl::Data::HTML::Source::Sitemap::Controls::Exclude] }
 
                     # @!attribute exclude_paths
-                    #   Path fragments that exclude a sitemap URL. Applies in addition to `scrape` and
-                    #   `exclude`; pass `[]` to keep every listed URL.
+                    #   Skip sitemap URLs that contain these path fragments, on top of `scrape` and
+                    #   `exclude`. `[]` keeps every URL.
                     #
                     #   @return [Array<String>, nil]
                     optional :exclude_paths,
@@ -7214,7 +7166,7 @@ module ContextDev
 
                     # @!attribute max_urls
                     #   Maximum number of pages to fetch, up to 100,000. Credits are reserved for this
-                    #   many pages and the unused part is refunded.
+                    #   many pages, and unused ones are refunded.
                     #
                     #   @return [Integer, nil]
                     optional :max_urls, Integer, api_name: :maxUrls
@@ -7231,12 +7183,11 @@ module ContextDev
                     #   {ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::Sitemap::Controls}
                     #   for more details.
                     #
-                    #   Limits and filters for the sitemap URLs. Links on sitemap pages are never
-                    #   followed.
+                    #   Limits and filters for the sitemap URLs.
                     #
                     #   @param exclude [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::Sitemap::Controls::Exclude::Regex, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Source::Sitemap::Controls::Exclude::Product>] Sitemap pages to skip, even when they match `scrape`.
                     #
-                    #   @param exclude_paths [Array<String>] Path fragments that exclude a sitemap URL. Applies in addition to `scrape` and `
+                    #   @param exclude_paths [Array<String>] Skip sitemap URLs that contain these path fragments, on top of `scrape` and `exc
                     #
                     #   @param max_urls [Integer] Maximum number of pages to fetch, up to 100,000. Credits are reserved for this m
                     #
@@ -7654,7 +7605,7 @@ module ContextDev
                 # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::HTML::Options#pdf
                 class Pdf < ContextDev::Internal::Type::BaseModel
                   # @!attribute end_
-                  #   Last page to parse. Defaults to the last page. Must be at least `start`.
+                  #   Last page to parse. Defaults to the end of the document.
                   #
                   #   @return [Integer, nil]
                   optional :end_, Integer, api_name: :end
@@ -7680,7 +7631,7 @@ module ContextDev
                   # @!method initialize(end_: nil, ocr: nil, should_parse: nil, start: nil)
                   #   Whether to parse PDFs and which pages to read.
                   #
-                  #   @param end_ [Integer] Last page to parse. Defaults to the last page. Must be at least `start`.
+                  #   @param end_ [Integer] Last page to parse. Defaults to the end of the document.
                   #
                   #   @param ocr [Boolean] Read scanned PDF pages with OCR. Pages that already have text are kept as is.
                   #
@@ -7718,8 +7669,8 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::BatchSubmitParams::Webhook} for more details.
         #
-        #   Webhook to notify when the batch finishes. Omit `retry` for a single attempt, or
-        #   pass `retry: {}` for the default retry schedule.
+        #   Webhook to notify when the batch finishes. Pass `retry: {}` for automatic
+        #   retries, or omit `retry` for a single attempt.
         #
         #   @param url [String] Public HTTP or HTTPS URL that receives the `batch.completed`, `batch.failed`, or
         #

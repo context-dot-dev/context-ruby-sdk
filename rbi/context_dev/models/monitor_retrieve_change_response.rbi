@@ -79,7 +79,7 @@ module ContextDev
       sig { params(added_url_count: Integer).void }
       attr_writer :added_url_count
 
-      # URLs added to the sitemap, up to 500. `added_url_count` has the full count.
+      # URLs added to the sitemap. Up to 500; `added_url_count` has the full count.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :added_urls
 
@@ -108,8 +108,7 @@ module ContextDev
       sig { params(confidence: Float).void }
       attr_writer :confidence
 
-      # Text diff of the change, for page and extract targets. Extract diffs have one
-      # section per changed page.
+      # Text diff of the change, for page and extract targets.
       sig { returns(T.nilable(String)) }
       attr_reader :diff
 
@@ -181,9 +180,8 @@ module ContextDev
       sig { params(matched_url_count: Integer).void }
       attr_writer :matched_url_count
 
-      # URLs where the change was found: the changed pages for page and extract targets,
-      # or the new results for search targets. Up to 500; `matched_url_count` has the
-      # full count.
+      # Pages where the change was found, or the new search results. Up to 500;
+      # `matched_url_count` has the full count.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :matched_urls
 
@@ -197,8 +195,8 @@ module ContextDev
       sig { params(removed_url_count: Integer).void }
       attr_writer :removed_url_count
 
-      # URLs removed from the sitemap, or pages no longer found for extract targets, up
-      # to 500. `removed_url_count` has the full count.
+      # URLs removed from the sitemap, or extract pages no longer found. Up to 500;
+      # `removed_url_count` has the full count.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :removed_urls
 
@@ -270,7 +268,7 @@ module ContextDev
         url:,
         # Total number of URLs added.
         added_url_count: nil,
-        # URLs added to the sitemap, up to 500. `added_url_count` has the full count.
+        # URLs added to the sitemap. Up to 500; `added_url_count` has the full count.
         added_urls: nil,
         # Excerpt of the page text after the change. Page targets only.
         after_text_excerpt: nil,
@@ -279,8 +277,7 @@ module ContextDev
         # Confidence that the change matters, from 0 to 1. Set by `semantic` detection
         # only.
         confidence: nil,
-        # Text diff of the change, for page and extract targets. Extract diffs have one
-        # section per changed page.
+        # Text diff of the change, for page and extract targets.
         diff: nil,
         # Before and after excerpts that support the change.
         evidence: nil,
@@ -290,14 +287,13 @@ module ContextDev
         key_metadata: nil,
         # Total number of matched URLs.
         matched_url_count: nil,
-        # URLs where the change was found: the changed pages for page and extract targets,
-        # or the new results for search targets. Up to 500; `matched_url_count` has the
-        # full count.
+        # Pages where the change was found, or the new search results. Up to 500;
+        # `matched_url_count` has the full count.
         matched_urls: nil,
         # Total number of URLs removed.
         removed_url_count: nil,
-        # URLs removed from the sitemap, or pages no longer found for extract targets, up
-        # to 500. `removed_url_count` has the full count.
+        # URLs removed from the sitemap, or extract pages no longer found. Up to 500;
+        # `removed_url_count` has the full count.
         removed_urls: nil
       )
       end

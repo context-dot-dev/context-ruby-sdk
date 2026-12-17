@@ -12,8 +12,8 @@ module ContextDev
       required :request_id, String
 
       # @!attribute results
-      #   Up to 10 matching brands: name matches first, then domain matches, each group
-      #   ordered by popularity. Empty when nothing matches.
+      #   Up to 10 matching brands: name matches first, then domain matches, most popular
+      #   first. Empty when nothing matches.
       #
       #   @return [Array<ContextDev::Models::BrandSearchResponse::Result>]
       required :results,
@@ -31,7 +31,7 @@ module ContextDev
       #
       #   @param request_id [String] Unique ID of this request, also in `X-Request-Id`. Include it when contacting su
       #
-      #   @param results [Array<ContextDev::Models::BrandSearchResponse::Result>] Up to 10 matching brands: name matches first, then domain matches, each group or
+      #   @param results [Array<ContextDev::Models::BrandSearchResponse::Result>] Up to 10 matching brands: name matches first, then domain matches, most popular
       #
       #   @param key_metadata [ContextDev::Models::BrandSearchResponse::KeyMetadata] Credits this request used and your remaining balance.
 
@@ -43,8 +43,8 @@ module ContextDev
         required :domain, String
 
         # @!attribute logo
-        #   Logo Link URL that serves the brand's logo with your organization's client ID.
-        #   Use it directly as an image source.
+        #   Ready-to-use logo URL, tied to your organization. Use it directly as an image
+        #   source.
         #
         #   @return [String]
         required :logo, String
@@ -80,7 +80,7 @@ module ContextDev
         #
         #   @param domain [String] Domain of the brand.
         #
-        #   @param logo [String] Logo Link URL that serves the brand's logo with your organization's client ID. U
+        #   @param logo [String] Ready-to-use logo URL, tied to your organization. Use it directly as an image so
         #
         #   @param name [String] Name of the brand. Empty string when unknown.
         #

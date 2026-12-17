@@ -5,8 +5,8 @@ module ContextDev
     # @see ContextDev::Resources::Brand#lookup
     class BrandLookupResponse < ContextDev::Internal::Type::BaseModel
       # @!attribute brand
-      #   The brand's identity, visual assets, website styles, and company details. Every
-      #   field is always present: unknown values are `null` and empty lists are `[]`.
+      #   The brand's identity, visuals, website styles, and company details. Unknown
+      #   values are `null`; empty lists are `[]`.
       #
       #   @return [ContextDev::Models::BrandLookupResponse::Brand]
       required :brand, -> { ContextDev::Models::BrandLookupResponse::Brand }
@@ -18,8 +18,7 @@ module ContextDev
       required :cache_metadata, -> { ContextDev::Models::BrandLookupResponse::CacheMetadata }
 
       # @!attribute partial
-      #   `true` when the `timeoutOpts` deadline ended processing early. Unfinished fields
-      #   are `null` or empty.
+      #   `true` when time ran out. Unfinished fields are `null` or empty.
       #
       #   @return [Boolean]
       required :partial, ContextDev::Internal::Type::Boolean
@@ -41,11 +40,11 @@ module ContextDev
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::BrandLookupResponse} for more details.
       #
-      #   @param brand [ContextDev::Models::BrandLookupResponse::Brand] The brand's identity, visual assets, website styles, and company details. Every
+      #   @param brand [ContextDev::Models::BrandLookupResponse::Brand] The brand's identity, visuals, website styles, and company details. Unknown valu
       #
       #   @param cache_metadata [ContextDev::Models::BrandLookupResponse::CacheMetadata] Cache status of this response.
       #
-      #   @param partial [Boolean] `true` when the `timeoutOpts` deadline ended processing early. Unfinished fields
+      #   @param partial [Boolean] `true` when time ran out. Unfinished fields are `null` or empty.
       #
       #   @param request_id [String] Unique ID of this request, also in `X-Request-Id`. Include it when contacting su
       #
@@ -184,8 +183,8 @@ module ContextDev
         required :stock, -> { ContextDev::Models::BrandLookupResponse::Brand::Stock }, nil?: true
 
         # @!attribute styleguide
-        #   Styles measured on the website. A style the website does not use is `null`, and
-        #   so is the whole styleguide when the website could not be read.
+        #   Styles measured on the live website. `null` when the website couldn't be read,
+        #   or for any style it doesn't use.
         #
         #   @return [ContextDev::Models::BrandLookupResponse::Brand::Styleguide, nil]
         required :styleguide, -> { ContextDev::Models::BrandLookupResponse::Brand::Styleguide }, nil?: true
@@ -194,8 +193,8 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::BrandLookupResponse::Brand} for more details.
         #
-        #   The brand's identity, visual assets, website styles, and company details. Every
-        #   field is always present: unknown values are `null` and empty lists are `[]`.
+        #   The brand's identity, visuals, website styles, and company details. Unknown
+        #   values are `null`; empty lists are `[]`.
         #
         #   @param address [ContextDev::Models::BrandLookupResponse::Brand::Address, nil] Physical address of the brand.
         #
@@ -239,7 +238,7 @@ module ContextDev
         #
         #   @param stock [ContextDev::Models::BrandLookupResponse::Brand::Stock, nil] Stock listing. `null` when the company is not publicly traded.
         #
-        #   @param styleguide [ContextDev::Models::BrandLookupResponse::Brand::Styleguide, nil] Styles measured on the website. A style the website does not use is `null`, and
+        #   @param styleguide [ContextDev::Models::BrandLookupResponse::Brand::Styleguide, nil] Styles measured on the live website. `null` when the website couldn't be read, o
 
         # @see ContextDev::Models::BrandLookupResponse::Brand#address
         class Address < ContextDev::Internal::Type::BaseModel
@@ -515,8 +514,8 @@ module ContextDev
           required :family, String
 
           # @!attribute source
-          #   `google` for Google Fonts, `custom` for any other font file. `null` when the
-          #   font has no file, such as a system font.
+          #   `google` for Google Fonts, `custom` for other font files. `null` when there is
+          #   no file, such as for a system font.
           #
           #   @return [Symbol, ContextDev::Models::BrandLookupResponse::Brand::Font::Source, nil]
           required :source, enum: -> { ContextDev::Models::BrandLookupResponse::Brand::Font::Source }, nil?: true
@@ -536,7 +535,7 @@ module ContextDev
           #
           #   @param family [String] Font family name, as it appears in `font_family`.
           #
-          #   @param source [Symbol, ContextDev::Models::BrandLookupResponse::Brand::Font::Source, nil] `google` for Google Fonts, `custom` for any other font file. `null` when the fon
+          #   @param source [Symbol, ContextDev::Models::BrandLookupResponse::Brand::Font::Source, nil] `google` for Google Fonts, `custom` for other font files. `null` when there is n
           #
           #   @param used_for [Array<Symbol, ContextDev::Models::BrandLookupResponse::Brand::Font::UsedFor>] Where the website uses the font.
 
@@ -583,8 +582,8 @@ module ContextDev
             #   @param width [String, nil] CSS `font-stretch`, when the font sets one.
           end
 
-          # `google` for Google Fonts, `custom` for any other font file. `null` when the
-          # font has no file, such as a system font.
+          # `google` for Google Fonts, `custom` for other font files. `null` when there is
+          # no file, such as for a system font.
           #
           # @see ContextDev::Models::BrandLookupResponse::Brand::Font#source
           module Source
@@ -1363,8 +1362,8 @@ module ContextDev
           required :typography, -> { ContextDev::Models::BrandLookupResponse::Brand::Styleguide::Typography }
 
           # @!method initialize(components:, mode:, shadows:, spacing:, typography:)
-          #   Styles measured on the website. A style the website does not use is `null`, and
-          #   so is the whole styleguide when the website could not be read.
+          #   Styles measured on the live website. `null` when the website couldn't be read,
+          #   or for any style it doesn't use.
           #
           #   @param components [ContextDev::Models::BrandLookupResponse::Brand::Styleguide::Components] Component styles.
           #

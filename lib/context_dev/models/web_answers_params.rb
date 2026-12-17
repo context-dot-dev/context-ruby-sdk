@@ -8,51 +8,49 @@ module ContextDev
       include ContextDev::Internal::Type::RequestParameters
 
       # @!attribute task
-      #   What to research, in plain language, up to 2000 characters. Include domains or
-      #   URLs to focus the research.
+      #   What to research, in plain language, up to 2000 characters. Add domains or URLs
+      #   to focus the research.
       #
       #   @return [String]
       required :task, String
 
       # @!attribute controls
-      #   Limit which sites the research can search, read, and cite.
+      #   Choose which sites the research can use.
       #
       #   @return [ContextDev::Models::WebAnswersParams::Controls, nil]
       optional :controls, -> { ContextDev::WebAnswersParams::Controls }
 
       # @!attribute json_format
-      #   Example of the answer object to return, not a JSON Schema. Up to 8 levels deep,
-      #   500 values, and 16,000 characters. Values that cannot be found come back as
-      #   `null`. Defaults to `{ "result": "" }`.
+      #   Example of the answer you want back, not a JSON Schema. Values that can't be
+      #   found come back as `null`. Up to 8 levels deep, 500 values, and 16,000
+      #   characters. Defaults to `{ "result": "" }`.
       #
       #   @return [Hash{Symbol=>Object}, nil]
       optional :json_format, ContextDev::Internal::Type::HashOf[ContextDev::Internal::Type::Unknown]
 
       # @!attribute mode
-      #   `fast` prioritizes speed and adds extra verification for people and companies;
-      #   `ultra` searches and reads more sources for deeper research. Defaults to
-      #   `ultra`.
+      #   `fast` (10 credits) answers quickly, in up to 30 seconds. `ultra` (100 credits,
+      #   the default) reads more sources for deeper research, in up to 50 seconds.
       #
       #   @return [Symbol, ContextDev::Models::WebAnswersParams::Mode, nil]
       optional :mode, enum: -> { ContextDev::WebAnswersParams::Mode }
 
       # @!attribute policies
-      #   Access policy IDs to apply; each URL must pass all of them. Requires access
-      #   policies enabled for your organization; otherwise returns
-      #   `ACCESS_POLICIES_NOT_ENABLED`.
+      #   IDs of access policies to apply. A URL must pass all of them. Access policies
+      #   must be enabled for your organization.
       #
       #   @return [Array<String>, nil]
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute tags
-      #   Labels for this request. Filter usage and request logs by them in the dashboard
-      #   or with `GET /org/logs`.
+      #   Labels for this request. Filter usage and logs by them in the dashboard or with
+      #   `GET /org/logs`.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute timeout_opts
-      #   Request deadline and what to return when it passes.
+      #   How long to wait, and what to return when time runs out.
       #
       #   @return [ContextDev::Models::WebAnswersParams::TimeoutOpts, nil]
       optional :timeout_opts, -> { ContextDev::WebAnswersParams::TimeoutOpts }, api_name: :timeoutOpts
@@ -68,19 +66,19 @@ module ContextDev
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::WebAnswersParams} for more details.
       #
-      #   @param task [String] What to research, in plain language, up to 2000 characters. Include domains or U
+      #   @param task [String] What to research, in plain language, up to 2000 characters. Add domains or URLs
       #
-      #   @param controls [ContextDev::Models::WebAnswersParams::Controls] Limit which sites the research can search, read, and cite.
+      #   @param controls [ContextDev::Models::WebAnswersParams::Controls] Choose which sites the research can use.
       #
-      #   @param json_format [Hash{Symbol=>Object}] Example of the answer object to return, not a JSON Schema. Up to 8 levels deep,
+      #   @param json_format [Hash{Symbol=>Object}] Example of the answer you want back, not a JSON Schema. Values that can't be fou
       #
-      #   @param mode [Symbol, ContextDev::Models::WebAnswersParams::Mode] `fast` prioritizes speed and adds extra verification for people and companies; `
+      #   @param mode [Symbol, ContextDev::Models::WebAnswersParams::Mode] `fast` (10 credits) answers quickly, in up to 30 seconds. `ultra` (100 credits,
       #
-      #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+      #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
       #
-      #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      #   @param timeout_opts [ContextDev::Models::WebAnswersParams::TimeoutOpts] Request deadline and what to return when it passes.
+      #   @param timeout_opts [ContextDev::Models::WebAnswersParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       #   @param zdr [Symbol, ContextDev::Models::WebAnswersParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
@@ -88,16 +86,15 @@ module ContextDev
 
       class Controls < ContextDev::Internal::Type::BaseModel
         # @!attribute exclude_sources
-        #   Never search, read, or cite these sites, sections, or pages. Same format as
-        #   `sources`.
+        #   Never use these sites, sections, or pages. Same format as `sources`.
         #
         #   @return [Array<String>, nil]
         optional :exclude_sources, ContextDev::Internal::Type::ArrayOf[String], api_name: :excludeSources
 
         # @!attribute sources
-        #   Only search, read, and cite these sites, sections, or pages. Each entry is a URL
-        #   prefix: `example.com` covers the site and its subdomains, `example.com/docs`
-        #   covers that section, and `example.com/docs/setup.html` is one page.
+        #   Only use these sites, sections, or pages. `example.com` covers the whole site
+        #   and its subdomains, `example.com/docs` one section, and
+        #   `example.com/docs/setup.html` one page.
         #
         #   @return [Array<String>, nil]
         optional :sources, ContextDev::Internal::Type::ArrayOf[String]
@@ -106,16 +103,15 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebAnswersParams::Controls} for more details.
         #
-        #   Limit which sites the research can search, read, and cite.
+        #   Choose which sites the research can use.
         #
-        #   @param exclude_sources [Array<String>] Never search, read, or cite these sites, sections, or pages. Same format as `sou
+        #   @param exclude_sources [Array<String>] Never use these sites, sections, or pages. Same format as `sources`.
         #
-        #   @param sources [Array<String>] Only search, read, and cite these sites, sections, or pages. Each entry is a URL
+        #   @param sources [Array<String>] Only use these sites, sections, or pages. `example.com` covers the whole site an
       end
 
-      # `fast` prioritizes speed and adds extra verification for people and companies;
-      # `ultra` searches and reads more sources for deeper research. Defaults to
-      # `ultra`.
+      # `fast` (10 credits) answers quickly, in up to 30 seconds. `ultra` (100 credits,
+      # the default) reads more sources for deeper research, in up to 50 seconds.
       module Mode
         extend ContextDev::Internal::Type::Enum
 
@@ -128,14 +124,14 @@ module ContextDev
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel
         # @!attribute milliseconds
-        #   Deadline in milliseconds.
+        #   Time limit in milliseconds.
         #
         #   @return [Integer]
         required :milliseconds, Integer
 
         # @!attribute behavior
-        #   `fail` returns 408 at the deadline. `return-partial` returns the results
-        #   collected so far and marks the response as partial.
+        #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        #   in time.
         #
         #   @return [Symbol, ContextDev::Models::WebAnswersParams::TimeoutOpts::Behavior, nil]
         optional :behavior, enum: -> { ContextDev::WebAnswersParams::TimeoutOpts::Behavior }
@@ -144,14 +140,14 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebAnswersParams::TimeoutOpts} for more details.
         #
-        #   Request deadline and what to return when it passes.
+        #   How long to wait, and what to return when time runs out.
         #
-        #   @param milliseconds [Integer] Deadline in milliseconds.
+        #   @param milliseconds [Integer] Time limit in milliseconds.
         #
-        #   @param behavior [Symbol, ContextDev::Models::WebAnswersParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+        #   @param behavior [Symbol, ContextDev::Models::WebAnswersParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         #
         # @see ContextDev::Models::WebAnswersParams::TimeoutOpts#behavior
         module Behavior

@@ -29,8 +29,8 @@ module ContextDev
         required :event, enum: -> { ContextDev::Webhooks::Delivery::Event }
 
         # @!attribute event_id
-        #   Event ID, sent as `X-Context-Id` and as `id` in the payload. It stays the same
-        #   across retries, so use it to deduplicate.
+        #   Event ID, also sent as `X-Context-Id`. Stays the same across retries, so you can
+        #   deduplicate with it.
         #
         #   @return [String]
         required :event_id, String
@@ -72,10 +72,9 @@ module ContextDev
         required :source, union: -> { ContextDev::Webhooks::Delivery::Source }
 
         # @!attribute status
-        #   Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt
-        #   in progress, `retrying` is waiting for an automatic retry, `delivered` was
-        #   acknowledged with a 2xx, `failed` has no automatic retries left, and `cancelled`
-        #   means the source or its webhook was removed.
+        #   `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting
+        #   for an automatic retry, `delivered` got a 2xx, `failed` has no automatic retries
+        #   left, and `cancelled` lost its source or webhook.
         #
         #   @return [Symbol, ContextDev::Models::Webhooks::Delivery::Status]
         required :status, enum: -> { ContextDev::Webhooks::Delivery::Status }
@@ -98,7 +97,7 @@ module ContextDev
         #
         #   @param event [Symbol, ContextDev::Models::Webhooks::Delivery::Event] Event that triggered the delivery.
         #
-        #   @param event_id [String] Event ID, sent as `X-Context-Id` and as `id` in the payload. It stays the same a
+        #   @param event_id [String] Event ID, also sent as `X-Context-Id`. Stays the same across retries, so you can
         #
         #   @param last_attempt [ContextDev::Models::Webhooks::Attempt, nil] Most recent attempt. `null` before the first attempt.
         #
@@ -112,7 +111,7 @@ module ContextDev
         #
         #   @param source [ContextDev::Models::Webhooks::Delivery::Source::Batch, ContextDev::Models::Webhooks::Delivery::Source::Monitor] Batch or monitor run that produced the event.
         #
-        #   @param status [Symbol, ContextDev::Models::Webhooks::Delivery::Status] Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt
+        #   @param status [Symbol, ContextDev::Models::Webhooks::Delivery::Status] `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting
         #
         #   @param url [String] URL the webhook is sent to.
 
@@ -238,10 +237,9 @@ module ContextDev
           #   @return [Array(ContextDev::Models::Webhooks::Delivery::Source::Batch, ContextDev::Models::Webhooks::Delivery::Source::Monitor)]
         end
 
-        # Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt
-        # in progress, `retrying` is waiting for an automatic retry, `delivered` was
-        # acknowledged with a 2xx, `failed` has no automatic retries left, and `cancelled`
-        # means the source or its webhook was removed.
+        # `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting
+        # for an automatic retry, `delivered` got a 2xx, `failed` has no automatic retries
+        # left, and `cancelled` lost its source or webhook.
         #
         # @see ContextDev::Models::Webhooks::Delivery#status
         module Status

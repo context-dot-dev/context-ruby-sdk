@@ -3,10 +3,8 @@
 module ContextDev
   module Resources
     class Web
-      # Research a task across the live web and Context.dev's company and people data,
-      # and get the answer in the JSON shape you provide, with the URLs it used. `fast`
-      # (10 credits) suits short lookups; `ultra` (100 credits, the default) reads more
-      # sources for deeper research.
+      # Ask anything and get a researched answer in the exact JSON shape you want, with
+      # sources. Draws on the live web, 1 billion people, and 100 million companies.
       sig do
         params(
           task: String,
@@ -21,27 +19,25 @@ module ContextDev
         ).returns(ContextDev::Models::WebAnswersResponse)
       end
       def answers(
-        # What to research, in plain language, up to 2000 characters. Include domains or
-        # URLs to focus the research.
+        # What to research, in plain language, up to 2000 characters. Add domains or URLs
+        # to focus the research.
         task:,
-        # Limit which sites the research can search, read, and cite.
+        # Choose which sites the research can use.
         controls: nil,
-        # Example of the answer object to return, not a JSON Schema. Up to 8 levels deep,
-        # 500 values, and 16,000 characters. Values that cannot be found come back as
-        # `null`. Defaults to `{ "result": "" }`.
+        # Example of the answer you want back, not a JSON Schema. Values that can't be
+        # found come back as `null`. Up to 8 levels deep, 500 values, and 16,000
+        # characters. Defaults to `{ "result": "" }`.
         json_format: nil,
-        # `fast` prioritizes speed and adds extra verification for people and companies;
-        # `ultra` searches and reads more sources for deeper research. Defaults to
-        # `ultra`.
+        # `fast` (10 credits) answers quickly, in up to 30 seconds. `ultra` (100 credits,
+        # the default) reads more sources for deeper research, in up to 50 seconds.
         mode: nil,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -50,8 +46,8 @@ module ContextDev
       )
       end
 
-      # Find a company's direct competitors from its website and web search results.
-      # Each competitor comes with a confidence level and the search results behind it.
+      # Find a company's direct competitors in one call, each with a confidence level
+      # and the search results behind it.
       sig do
         params(
           domain: String,
@@ -68,10 +64,10 @@ module ContextDev
         domain:,
         # Exact number of direct competitors to return.
         num_competitors: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -80,9 +76,8 @@ module ContextDev
       )
       end
 
-      # Extract a website's design system: colors, typography, spacing, shadows, button
-      # and card styles, and downloadable font files. Every component style includes
-      # ready-to-use CSS.
+      # Turn any website into a design system: colors, typography, spacing, shadows,
+      # buttons, cards, and font files, with ready-to-use CSS.
       sig do
         params(
           color_scheme:
@@ -107,29 +102,28 @@ module ContextDev
         # not both.
         domain: nil,
         # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-        # Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-        # capped at 1 year.
+        # Defaults to 90 days, capped at 1 year.
         max_age_ms: nil,
-        # Comma-separated access policy IDs to apply; each URL must pass all of them.
-        # Requires access policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # Comma-separated IDs of access policies to apply. A URL must pass all of them.
+        # Access policies must be enabled for your organization.
         policies: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
-        # `enabled` turns off request logs and traces and keeps request and response
-        # content out of usage logs. Brand data and hosted assets may still be stored.
-        # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+        # `enabled` keeps this request out of logs and traces, and its content out of
+        # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+        # organization, or returns 403 `ZDR_NOT_ENABLED`.
         zdr: nil,
         request_options: {}
       )
       end
 
-      # Map up to 100,000 URLs on a domain, with titles, descriptions, keywords, and
-      # language when available. Filter with regex patterns, or rank by topic with
-      # `search` for 1 extra credit. Newly discovered URLs can lack metadata.
+      # Map up to 100,000 URLs on a site in one call, with titles, descriptions,
+      # keywords, and language. Filter by regex or rank by topic.
+      #
+      # Newly discovered URLs can lack metadata.
       sig do
         params(
           domain: String,
@@ -152,33 +146,33 @@ module ContextDev
       def map_urls(
         # Domain to map, such as `stripe.com`.
         domain:,
-        # Your own HTTP proxy. The site is fetched only through it and skips the cache.
+        # Your own HTTP proxy. The site is fetched only through it, uncached.
         custom_proxy: nil,
         # Leave out URLs matching this regex, even when they match `urlRegex`.
         exclude_url_regex: nil,
-        # HTTP headers to send to the target site. Headers that carry credentials, such as
-        # `Cookie` or `Authorization`, skip the cache.
+        # HTTP headers to send to the site. Credentials such as `Cookie` or
+        # `Authorization` skip the cache.
         headers: nil,
         # Include URLs on subdomains.
         include_subdomains: nil,
-        # Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
-        # year (31536000000 ms). `0` fetches fresh.
+        # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
+        # Defaults to 2 days.
         max_age_ms: nil,
         # Maximum number of URLs to return.
         max_links: nil,
-        # Comma-separated access policy IDs to apply; each URL must pass all of them.
-        # Requires access policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # Comma-separated IDs of access policies to apply. A URL must pass all of them.
+        # Access policies must be enabled for your organization.
         policies: nil,
-        # Filter URLs by a topic or phrase, most relevant first.
+        # Topic or phrase to look for. Returns matching URLs, most relevant first. Adds 1
+        # credit.
         search: nil,
-        # Fetch this sitemap instead of discovering sitemaps. Must belong to the domain or
-        # a subdomain.
+        # Use this sitemap instead of discovering one. Must be on the domain or a
+        # subdomain.
         sitemap_url: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # Only return URLs matching this regex. Only matches count toward `maxLinks`.
         url_regex: nil,
@@ -189,14 +183,10 @@ module ContextDev
       )
       end
 
-      # Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed
-      # fields, product data, highlights, or schema-matched JSON in one request. Choose
-      # the outputs in `formats`; each one succeeds or fails on its own. Add
-      # `formats.changes` to learn whether a page changed since your last scrape.
-      # Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
+      # Get HTML, Markdown, screenshots, images, bytes, and structured fields in one
+      # request. PDFs, DOCX, Excel, and 40+ other file types supported.
       #
-      # Basic Markdown and HTML scrapes also work without an API key, with rate limits.
-      # Other outputs and options need an API key.
+      # Basic HTML and Markdown scrapes work without an API key, with rate limits.
       sig do
         params(
           url: String,
@@ -228,44 +218,41 @@ module ContextDev
       def scrape(
         # Public HTTP or HTTPS URL to scrape.
         url:,
-        # Options for the `changes` output. Requires `formats.changes: true`.
+        # Options for the `changes` output. Use with `formats.changes: true`.
         changes_params: nil,
-        # Outputs to return. Set at least one to `true`. Defaults to Markdown only
-        # (`{ "markdown": true }`) when omitted.
+        # Outputs to return. Turn on as many as you need in one request. Defaults to
+        # Markdown (`{ "markdown": true }`).
         formats: nil,
-        # Query for the `highlights` output. Required when `formats.highlights` is `true`,
-        # and allowed only then.
+        # Query for the `highlights` output. Required with `formats.highlights: true`.
         highlights_params: nil,
-        # Options for the `images` output. Requires `formats.images: true`.
+        # Options for the `images` output. Use with `formats.images: true`.
         image_params: nil,
-        # Schema and instructions for the `json` output. Required when `formats.json` is
-        # `true`, and allowed only then.
+        # Schema and instructions for the `json` output. Required with
+        # `formats.json: true`.
         json_params: nil,
-        # Options for the `markdown` output. Requires `formats.markdown: true`.
+        # Options for the `markdown` output. Use with `formats.markdown: true`.
         markdown_params: nil,
         # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-        # Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+        # Defaults to 3 days.
         max_age_ms: nil,
-        # URL patterns for the `network` output. Required when `formats.network` is
-        # `true`, and allowed only then.
+        # URL patterns for the `network` output. Required with `formats.network: true`.
         network_params: nil,
-        # Custom rules or a prebuilt parser for the `parsed` output. Required when
-        # `formats.parse` is `true`, and allowed only then.
+        # Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+        # `formats.parse: true`.
         parse_params: nil,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # Options for the `product` output. Requires `formats.product: true`.
+        # Options for the `product` output. Use with `formats.product: true`.
         product_params: nil,
-        # Options for the `screenshot` output. Requires `formats.screenshot: true`.
+        # Options for the `screenshot` output. Use with `formats.screenshot: true`.
         screenshot_params: nil,
-        # Browser and content settings shared by all outputs.
+        # Browser and content settings for every output.
         shared_params: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -274,8 +261,8 @@ module ContextDev
       )
       end
 
-      # Capture a screenshot of a website's home page, a page type such as pricing, or
-      # an exact URL. Returns the visible viewport, a scroll slice, or the full page.
+      # Screenshot any website: its home page, a page type such as pricing, or an exact
+      # URL. Capture the viewport, a slice, or the full page.
       sig do
         params(
           clear_popups: T::Boolean,
@@ -301,7 +288,7 @@ module ContextDev
       def screenshot(
         # Dismiss cookie banners and close other popups and overlays before capture.
         clear_popups: nil,
-        # Emulate a light or dark color scheme.
+        # View the page in light or dark mode.
         color_scheme: nil,
         # Country to fetch from, as an ISO 3166-1 alpha-2 code.
         country: nil,
@@ -320,7 +307,7 @@ module ContextDev
         # return the image as a data URL.
         headers: nil,
         # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-        # Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+        # Defaults to 1 day.
         max_age_ms: nil,
         # Capture this type of page instead of the home page. Context.dev finds it among
         # the domain's links, in 30 languages. Only with `domain`.
@@ -329,16 +316,16 @@ module ContextDev
         # from the top. Step by the viewport height, such as `0`, `1080`, `2160`, to walk
         # a long page. The last slice can be shorter. Overrides `fullScreenshot`.
         scroll_offset: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # Browser viewport size in pixels.
         viewport: nil,
         # Time to wait after the page loads before capturing, in milliseconds. `0` waits
-        # 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-        # or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+        # 500 ms. `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the
+        # request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
         wait_for_ms: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -347,11 +334,11 @@ module ContextDev
       )
       end
 
-      # Search the web and get ranked results, with optional page Markdown or
-      # query-relevant passages for each one. Supports search operators and filters for
-      # domain, freshness, country, and language.
+      # Search the entire internet and get ranked results, with full-page Markdown or
+      # just the passages that match your query. Filter by domain, freshness, country,
+      # and language.
       #
-      # Basic searches also work without an API key, with rate limits. Markdown and
+      # Basic searches work without an API key, with rate limits. Markdown and
       # highlights need an API key.
       sig do
         params(
@@ -393,9 +380,8 @@ module ContextDev
         exclude_domains: nil,
         # Restrict results to content published within this window.
         freshness: nil,
-        # Return passages from each result page relevant to the top-level `query`; this
-        # object only configures the output. Pages are read with the `markdownOptions`
-        # settings.
+        # Return the passages of each result that match the top-level `query`. Pages are
+        # read with the `markdownOptions` settings.
         highlights_options: nil,
         # Only return results from these domains, such as `arxiv.org`.
         include_domains: nil,
@@ -406,14 +392,13 @@ module ContextDev
         markdown_options: nil,
         # Number of results to return.
         num_results: nil,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -422,9 +407,8 @@ module ContextDev
       )
       end
 
-      # Crawl up to 500 pages from a start URL and get each page back as Markdown with
-      # metadata. Control scope with depth limits, regex patterns, and subdomain rules.
-      # For larger crawls, use a batch.
+      # Give it one URL and get up to 500 pages back as clean Markdown. Control the
+      # crawl by depth, path, and subdomain. Need more? Batches crawl up to 100,000.
       sig do
         params(
           url: String,
@@ -467,21 +451,19 @@ module ContextDev
         url:,
         # Country to fetch from, as an ISO 3166-1 alpha-2 code.
         country: nil,
-        # Your own HTTP proxy. Pages are fetched only through it and skip the cache.
-        # Cannot be combined with `country`.
+        # Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be
+        # combined with `country`.
         custom_proxy: nil,
         # Remove elements matching these CSS selectors. Overrides `includeSelectors`.
         exclude_selectors: nil,
-        # Never follow or scrape URLs matching this regex, even when they match
-        # `urlRegex`. The start URL is always scraped.
+        # Skip URLs matching this regex, even when they match `urlRegex`. The start URL is
+        # always scraped.
         exclude_url_regex: nil,
-        # Follow links to subdomains of the start URL's domain, such as `docs.example.com`
-        # from `example.com`. `www` and the apex domain always count as the same site.
+        # Follow links to subdomains, such as `docs.example.com` from `example.com`.
         follow_subdomains: nil,
-        # Which iframe contents to include in each page's Markdown. `auto` inlines only
-        # iframes that hold page content, such as same-site documents, framesets, job
-        # boards, forms, and embedded documents, and skips ads and widgets. `true` inlines
-        # every iframe; `false` inlines none.
+        # Which iframes to include in each page's Markdown. `auto` includes the ones that
+        # hold page content and skips ads and widgets. `true` includes every iframe;
+        # `false` includes none.
         include_frames: nil,
         # Include image references in the Markdown (`html-conversion` only).
         include_images: nil,
@@ -490,7 +472,7 @@ module ContextDev
         # Keep only elements matching these CSS selectors.
         include_selectors: nil,
         # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-        # Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+        # Defaults to 1 day.
         max_age_ms: nil,
         # Maximum link depth from the start URL. `0` crawls only the start URL. Omit for
         # no depth limit.
@@ -499,34 +481,31 @@ module ContextDev
         max_pages: nil,
         # Whether to parse PDFs and which pages to read.
         pdf: nil,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # Wait briefly for CSS animations and transitions to settle before reading each
-        # page.
+        # Let CSS animations and transitions settle before reading each page.
         settle_animations: nil,
         # Shorten inline base64 image data (`html-conversion` only).
         shorten_base64_images: nil,
-        # Markdown sources in order of preference: `html-conversion` converts the page
-        # HTML, `markdown-direct` uses Markdown the site publishes.
+        # Where to get the Markdown, in order of preference. `html-conversion` converts
+        # the page; `markdown-direct` uses Markdown the site publishes.
         source_preference: nil,
-        # Soft time budget for the crawl, in milliseconds. When it runs out, the crawl
-        # returns the pages collected so far. Larger values are capped at 110 seconds.
+        # Time budget for the crawl, in milliseconds. When it runs out, you get the pages
+        # collected so far.
         stop_after_ms: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
-        # Only follow and scrape URLs matching this regex. A prefix pattern of the form
-        # `^<start URL>` also follows a redirect of the start page.
+        # Only crawl URLs matching this regex.
         url_regex: nil,
         # Keep only the main content, without navigation, headers, footers, or sidebars.
         use_main_content_only: nil,
-        # Time to wait after each page loads before reading it, in milliseconds. `0` waits
-        # 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-        # or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+        # Time to wait after each page loads, in milliseconds. `timeoutOpts.milliseconds`
+        # must be at least 10000 ms longer, or the request fails with
+        # `TIMEOUT_TOO_SHORT_FOR_WAIT`.
         wait_for_ms: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.

@@ -68,8 +68,8 @@ module ContextDev
         required :name, String, nil?: true
 
         # @!attribute profiles
-        #   Public professional profile URLs. Send one to `POST /people/enrich` as
-        #   `social_urls` for the full profile.
+        #   Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the
+        #   full profile.
         #
         #   @return [Array<String>]
         required :profiles, ContextDev::Internal::Type::ArrayOf[String]
@@ -118,7 +118,7 @@ module ContextDev
         #
         #   @param name [String, nil] Full name.
         #
-        #   @param profiles [Array<String>] Public professional profile URLs. Send one to `POST /people/enrich` as `social_u
+        #   @param profiles [Array<String>] Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the
         #
         #   @param role [ContextDev::Models::PersonSearchResponse::Result::Role] The person's current role.
         #

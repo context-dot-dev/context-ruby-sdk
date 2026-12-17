@@ -33,8 +33,7 @@ module ContextDev
       end
       attr_writer :credits
 
-      # Why the batch as a whole failed. Individual page failures are counted in
-      # `page_errors`.
+      # Why the whole batch failed. Single page failures are counted in `page_errors`.
       sig { returns(T.nilable(ContextDev::Failure)) }
       attr_reader :failure
 
@@ -92,8 +91,8 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :request_id
 
-      # Links to download the results. `null` until the batch finishes; the files are
-      # deleted 180 days after that.
+      # Links to download the results. `null` until the batch finishes. Files are
+      # deleted after 180 days.
       sig do
         returns(T.nilable(ContextDev::Models::BatchRetrieveResponse::Results))
       end
@@ -109,10 +108,8 @@ module ContextDev
       end
       attr_writer :results
 
-      # Current state. `pending` batches are being validated or are waiting for a slot
-      # under your plan's concurrent batch limit, `queued` batches are ready to start,
-      # and `running` batches are scraping. `completed`, `cancelled`, and `failed` are
-      # final.
+      # `pending` is being validated or waiting for a slot, `queued` is ready to start,
+      # and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
       sig do
         returns(ContextDev::Models::BatchRetrieveResponse::Status::TaggedSymbol)
       end
@@ -200,8 +197,7 @@ module ContextDev
         crawl:,
         # Credits reserved, refunded, and charged for the batch.
         credits:,
-        # Why the batch as a whole failed. Individual page failures are counted in
-        # `page_errors`.
+        # Why the whole batch failed. Single page failures are counted in `page_errors`.
         failure:,
         # Formats requested for each page, as submitted in `input.data.formats`.
         formats:,
@@ -219,13 +215,11 @@ module ContextDev
         # Unique ID of this request, also in `X-Request-Id`. Include it when contacting
         # support.
         request_id:,
-        # Links to download the results. `null` until the batch finishes; the files are
-        # deleted 180 days after that.
+        # Links to download the results. `null` until the batch finishes. Files are
+        # deleted after 180 days.
         results:,
-        # Current state. `pending` batches are being validated or are waiting for a slot
-        # under your plan's concurrent batch limit, `queued` batches are ready to start,
-        # and `running` batches are scraping. `completed`, `cancelled`, and `failed` are
-        # final.
+        # `pending` is being validated or waiting for a slot, `queued` is ready to start,
+        # and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
         status:,
         # Tags set when the batch was submitted.
         tags:,
@@ -289,8 +283,7 @@ module ContextDev
         sig { returns(Integer) }
         attr_accessor :ocr_charged
 
-        # Credits returned when the batch finishes, such as for failed or unattempted
-        # pages.
+        # Credits returned when the batch finishes, such as for failed or skipped pages.
         sig { returns(Integer) }
         attr_accessor :refunded
 
@@ -312,8 +305,7 @@ module ContextDev
           net:,
           # Credits charged for OCR when the batch finishes.
           ocr_charged:,
-          # Credits returned when the batch finishes, such as for failed or unattempted
-          # pages.
+          # Credits returned when the batch finishes, such as for failed or skipped pages.
           refunded:,
           # Credits reserved before scraping starts. `0` while `pending`.
           reserved:
@@ -343,16 +335,15 @@ module ContextDev
             )
           end
 
-        # Return the original HTTP response body.
+        # Return the original file or response body, untouched.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :bytes
 
         sig { params(bytes: T::Boolean).void }
         attr_writer :bytes
 
-        # Report whether the page changed since your last scrape of this URL with the same
-        # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-        # available with ZDR.
+        # Report whether the page changed since your last scrape. Always reads the live
+        # page, so `maxAgeMs` is ignored. Not available with ZDR.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :changes
 
@@ -380,32 +371,30 @@ module ContextDev
         sig { params(images: T::Boolean).void }
         attr_writer :images
 
-        # Return an object matching `jsonParams.schema`, extracted from the page text and
-        # embedded data such as JSON-LD, meta tags, and framework state.
+        # Return structured data that matches your own schema (`jsonParams.schema`).
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :json
 
         sig { params(json: T::Boolean).void }
         attr_writer :json
 
-        # Return the page content, or a video transcript, as Markdown.
+        # Return clean Markdown of the page, or a video's transcript.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :markdown
 
         sig { params(markdown: T::Boolean).void }
         attr_writer :markdown
 
-        # Return the responses from URLs matching `networkParams.urls` that finished
-        # loading before the page was captured, such as the JSON behind prices. Raise
-        # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-        # the cache.
+        # Return the API responses a page loads, such as the JSON behind prices, from URLs
+        # matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+        # 1 credit and skips the cache.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :network
 
         sig { params(network: T::Boolean).void }
         attr_writer :network
 
-        # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+        # Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :parse
 
@@ -443,11 +432,10 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Return the original HTTP response body.
+          # Return the original file or response body, untouched.
           bytes: nil,
-          # Report whether the page changed since your last scrape of this URL with the same
-          # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-          # available with ZDR.
+          # Report whether the page changed since your last scrape. Always reads the live
+          # page, so `maxAgeMs` is ignored. Not available with ZDR.
           changes: nil,
           # Return Markdown excerpts relevant to `highlightsParams.query`.
           highlights: nil,
@@ -455,17 +443,15 @@ module ContextDev
           html: nil,
           # Return the images found on the page.
           images: nil,
-          # Return an object matching `jsonParams.schema`, extracted from the page text and
-          # embedded data such as JSON-LD, meta tags, and framework state.
+          # Return structured data that matches your own schema (`jsonParams.schema`).
           json: nil,
-          # Return the page content, or a video transcript, as Markdown.
+          # Return clean Markdown of the page, or a video's transcript.
           markdown: nil,
-          # Return the responses from URLs matching `networkParams.urls` that finished
-          # loading before the page was captured, such as the JSON behind prices. Raise
-          # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-          # the cache.
+          # Return the API responses a page loads, such as the JSON behind prices, from URLs
+          # matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+          # 1 credit and skips the cache.
           network: nil,
-          # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+          # Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
           parse: nil,
           # Return product details such as name, price, and availability.
           product: nil,
@@ -571,8 +557,7 @@ module ContextDev
         sig { returns(Integer) }
         attr_accessor :failed
 
-        # Accepted pages not yet attempted. A link-following crawl reports `0` once it
-        # finishes, since its unused page budget is not counted.
+        # Pages not attempted yet. A link-following crawl reports `0` once it finishes.
         sig { returns(Integer) }
         attr_accessor :pending
 
@@ -589,8 +574,7 @@ module ContextDev
         def self.new(
           # Pages that could not be scraped.
           failed:,
-          # Accepted pages not yet attempted. A link-following crawl reports `0` once it
-          # finishes, since its unused page budget is not counted.
+          # Pages not attempted yet. A link-following crawl reports `0` once it finishes.
           pending:,
           # Pages scraped successfully.
           succeeded:
@@ -616,7 +600,7 @@ module ContextDev
           end
 
         # When these links expire, 24 hours after this response. Retrieve the batch again
-        # for fresh links.
+        # for fresh ones.
         sig { returns(String) }
         attr_accessor :expires_at
 
@@ -628,8 +612,8 @@ module ContextDev
         end
         attr_accessor :files
 
-        # Links to download the results. `null` until the batch finishes; the files are
-        # deleted 180 days after that.
+        # Links to download the results. `null` until the batch finishes. Files are
+        # deleted after 180 days.
         sig do
           params(
             expires_at: String,
@@ -641,7 +625,7 @@ module ContextDev
         end
         def self.new(
           # When these links expire, 24 hours after this response. Retrieve the batch again
-          # for fresh links.
+          # for fresh ones.
           expires_at:,
           # Result files, in no particular order.
           files:
@@ -706,10 +690,8 @@ module ContextDev
         end
       end
 
-      # Current state. `pending` batches are being validated or are waiting for a slot
-      # under your plan's concurrent batch limit, `queued` batches are ready to start,
-      # and `running` batches are scraping. `completed`, `cancelled`, and `failed` are
-      # final.
+      # `pending` is being validated or waiting for a slot, `queued` is ready to start,
+      # and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
       module Status
         extend ContextDev::Internal::Type::Enum
 

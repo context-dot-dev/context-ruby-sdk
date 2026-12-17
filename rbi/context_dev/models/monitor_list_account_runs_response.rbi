@@ -109,8 +109,7 @@ module ContextDev
         sig { returns(String) }
         attr_accessor :id
 
-        # `true` when this run captured the monitor's baseline instead of checking for
-        # changes.
+        # `true` when this run recorded the baseline instead of checking for changes.
         sig { returns(T::Boolean) }
         attr_accessor :baseline_created
 
@@ -134,8 +133,8 @@ module ContextDev
         sig { returns(String) }
         attr_accessor :monitor_id
 
-        # `baseline` runs capture a fresh baseline after creation or a target or detection
-        # change. `scheduled` runs, including on-demand ones, check for changes.
+        # `baseline` runs record a fresh starting point. `scheduled` runs, including
+        # on-demand ones, check for changes.
         sig do
           returns(
             ContextDev::Models::MonitorListAccountRunsResponse::Data::RunType::TaggedSymbol
@@ -143,7 +142,7 @@ module ContextDev
         end
         attr_accessor :run_type
 
-        # Run status. `skipped` runs never executed; `skip_reason` says why.
+        # Run status. `skipped` runs never started; `skip_reason` says why.
         sig do
           returns(
             ContextDev::Models::MonitorListAccountRunsResponse::Data::Status::TaggedSymbol
@@ -186,8 +185,8 @@ module ContextDev
         end
         attr_writer :error
 
-        # Why the run was skipped; `superseded` means a concurrent run took its place or
-        # the monitor was deleted. `null` unless `status` is `skipped`.
+        # Why the run was skipped. `superseded` means another run took its place or the
+        # monitor was deleted. `null` unless `status` is `skipped`.
         sig do
           returns(
             T.nilable(
@@ -201,8 +200,8 @@ module ContextDev
         sig { returns(T.nilable(Time)) }
         attr_accessor :started_at
 
-        # Webhook deliveries for this run, one per subscribed event that fired. Omitted
-        # when no delivery was attempted.
+        # Webhook deliveries for this run, one per event. Omitted when none were
+        # attempted.
         sig { returns(T.nilable(T::Array[ContextDev::WebhookDelivery])) }
         attr_reader :webhook_deliveries
 
@@ -263,8 +262,7 @@ module ContextDev
         def self.new(
           # Unique ID of the run.
           id:,
-          # `true` when this run captured the monitor's baseline instead of checking for
-          # changes.
+          # `true` when this run recorded the baseline instead of checking for changes.
           baseline_created:,
           # Whether the run detected a change.
           change_detected:,
@@ -274,10 +272,10 @@ module ContextDev
           credits_charged:,
           # ID of the monitor this run belongs to.
           monitor_id:,
-          # `baseline` runs capture a fresh baseline after creation or a target or detection
-          # change. `scheduled` runs, including on-demand ones, check for changes.
+          # `baseline` runs record a fresh starting point. `scheduled` runs, including
+          # on-demand ones, check for changes.
           run_type:,
-          # Run status. `skipped` runs never executed; `skip_reason` says why.
+          # Run status. `skipped` runs never started; `skip_reason` says why.
           status:,
           # Type of target the monitor watches.
           target_type:,
@@ -286,13 +284,13 @@ module ContextDev
           # When the run ended. `null` until it ends.
           completed_at: nil,
           error: nil,
-          # Why the run was skipped; `superseded` means a concurrent run took its place or
-          # the monitor was deleted. `null` unless `status` is `skipped`.
+          # Why the run was skipped. `superseded` means another run took its place or the
+          # monitor was deleted. `null` unless `status` is `skipped`.
           skip_reason: nil,
           # When the run started. `null` until it starts.
           started_at: nil,
-          # Webhook deliveries for this run, one per subscribed event that fired. Omitted
-          # when no delivery was attempted.
+          # Webhook deliveries for this run, one per event. Omitted when none were
+          # attempted.
           webhook_deliveries: nil,
           # Deprecated. Use `webhook_deliveries` for all attempts.
           webhook_delivery: nil,
@@ -372,8 +370,8 @@ module ContextDev
           end
         end
 
-        # `baseline` runs capture a fresh baseline after creation or a target or detection
-        # change. `scheduled` runs, including on-demand ones, check for changes.
+        # `baseline` runs record a fresh starting point. `scheduled` runs, including
+        # on-demand ones, check for changes.
         module RunType
           extend ContextDev::Internal::Type::Enum
 
@@ -408,7 +406,7 @@ module ContextDev
           end
         end
 
-        # Run status. `skipped` runs never executed; `skip_reason` says why.
+        # Run status. `skipped` runs never started; `skip_reason` says why.
         module Status
           extend ContextDev::Internal::Type::Enum
 
@@ -536,8 +534,8 @@ module ContextDev
           end
         end
 
-        # Why the run was skipped; `superseded` means a concurrent run took its place or
-        # the monitor was deleted. `null` unless `status` is `skipped`.
+        # Why the run was skipped. `superseded` means another run took its place or the
+        # monitor was deleted. `null` unless `status` is `skipped`.
         module SkipReason
           extend ContextDev::Internal::Type::Enum
 

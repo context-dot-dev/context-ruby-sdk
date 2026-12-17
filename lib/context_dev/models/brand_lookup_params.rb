@@ -36,7 +36,7 @@ module ContextDev
         # Look up a publicly traded company by stock ticker.
         variant :by_ticker, -> { ContextDev::BrandLookupParams::Body::ByTicker }
 
-        # Extract brand data from a single page. Only that URL is read, and no data from other sources is added.
+        # Read brand data from a single page, with nothing added from other sources.
         variant :by_direct_url, -> { ContextDev::BrandLookupParams::Body::ByDirectURL }
 
         # Identify the merchant behind a card or bank transaction descriptor.
@@ -65,35 +65,33 @@ module ContextDev
 
           # @!attribute max_age_ms
           #   Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-          #   Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-          #   capped at 1 year.
+          #   Defaults to 90 days, capped at 1 year.
           #
           #   @return [Integer, nil]
           optional :max_age_ms, Integer, api_name: :maxAgeMs
 
           # @!attribute max_speed
-          #   Skip slower enrichment steps for a faster, less detailed response.
+          #   Skip slower enrichment for a faster, less detailed response.
           #
           #   @return [Boolean, nil]
           optional :max_speed, ContextDev::Internal::Type::Boolean, api_name: :maxSpeed
 
           # @!attribute policies
-          #   Access policy IDs to apply; each URL must pass all of them. Requires access
-          #   policies enabled for your organization; otherwise returns
-          #   `ACCESS_POLICIES_NOT_ENABLED`.
+          #   IDs of access policies to apply. A URL must pass all of them. Access policies
+          #   must be enabled for your organization.
           #
           #   @return [Array<String>, nil]
           optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute tags
-          #   Labels for this request. Filter usage and request logs by them in the dashboard
-          #   or with `GET /org/logs`.
+          #   Labels for this request. Filter usage and logs by them in the dashboard or with
+          #   `GET /org/logs`.
           #
           #   @return [Array<String>, nil]
           optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute timeout_opts
-          #   Request deadline and what to return when it passes.
+          #   How long to wait, and what to return when time runs out.
           #
           #   @return [ContextDev::Models::BrandLookupParams::Body::ByDomain::TimeoutOpts, nil]
           optional :timeout_opts,
@@ -101,9 +99,9 @@ module ContextDev
                    api_name: :timeoutOpts
 
           # @!attribute zdr
-          #   `enabled` turns off request logs and traces and keeps request and response
-          #   content out of usage logs. Brand data and hosted assets may still be stored.
-          #   Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          #   `enabled` keeps this request out of logs and traces, and its content out of
+          #   usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          #   organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDomain::Zdr, nil]
           optional :zdr, enum: -> { ContextDev::BrandLookupParams::Body::ByDomain::Zdr }
@@ -120,15 +118,15 @@ module ContextDev
           #
           #   @param max_age_ms [Integer] Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Def
           #
-          #   @param max_speed [Boolean] Skip slower enrichment steps for a faster, less detailed response.
+          #   @param max_speed [Boolean] Skip slower enrichment for a faster, less detailed response.
           #
-          #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+          #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
           #
-          #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+          #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
           #
-          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByDomain::TimeoutOpts] Request deadline and what to return when it passes.
+          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByDomain::TimeoutOpts] How long to wait, and what to return when time runs out.
           #
-          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDomain::Zdr] `enabled` turns off request logs and traces and keeps request and response conte
+          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDomain::Zdr] `enabled` keeps this request out of logs and traces, and its content out of usag
           #
           #   @param type [Symbol, :by_domain] Set to `by_domain` to look up a brand by domain.
 
@@ -266,14 +264,14 @@ module ContextDev
           # @see ContextDev::Models::BrandLookupParams::Body::ByDomain#timeout_opts
           class TimeoutOpts < ContextDev::Internal::Type::BaseModel
             # @!attribute milliseconds
-            #   Deadline in milliseconds.
+            #   Time limit in milliseconds.
             #
             #   @return [Integer]
             required :milliseconds, Integer
 
             # @!attribute behavior
-            #   `fail` returns 408 at the deadline. `return-partial` returns the results
-            #   collected so far and marks the response as partial.
+            #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            #   in time.
             #
             #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDomain::TimeoutOpts::Behavior, nil]
             optional :behavior, enum: -> { ContextDev::BrandLookupParams::Body::ByDomain::TimeoutOpts::Behavior }
@@ -283,14 +281,14 @@ module ContextDev
             #   {ContextDev::Models::BrandLookupParams::Body::ByDomain::TimeoutOpts} for more
             #   details.
             #
-            #   Request deadline and what to return when it passes.
+            #   How long to wait, and what to return when time runs out.
             #
-            #   @param milliseconds [Integer] Deadline in milliseconds.
+            #   @param milliseconds [Integer] Time limit in milliseconds.
             #
-            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDomain::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDomain::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             #
             # @see ContextDev::Models::BrandLookupParams::Body::ByDomain::TimeoutOpts#behavior
             module Behavior
@@ -304,9 +302,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           # @see ContextDev::Models::BrandLookupParams::Body::ByDomain#zdr
           module Zdr
@@ -349,35 +347,33 @@ module ContextDev
 
           # @!attribute max_age_ms
           #   Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-          #   Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-          #   capped at 1 year.
+          #   Defaults to 90 days, capped at 1 year.
           #
           #   @return [Integer, nil]
           optional :max_age_ms, Integer, api_name: :maxAgeMs
 
           # @!attribute max_speed
-          #   Skip slower enrichment steps for a faster, less detailed response.
+          #   Skip slower enrichment for a faster, less detailed response.
           #
           #   @return [Boolean, nil]
           optional :max_speed, ContextDev::Internal::Type::Boolean, api_name: :maxSpeed
 
           # @!attribute policies
-          #   Access policy IDs to apply; each URL must pass all of them. Requires access
-          #   policies enabled for your organization; otherwise returns
-          #   `ACCESS_POLICIES_NOT_ENABLED`.
+          #   IDs of access policies to apply. A URL must pass all of them. Access policies
+          #   must be enabled for your organization.
           #
           #   @return [Array<String>, nil]
           optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute tags
-          #   Labels for this request. Filter usage and request logs by them in the dashboard
-          #   or with `GET /org/logs`.
+          #   Labels for this request. Filter usage and logs by them in the dashboard or with
+          #   `GET /org/logs`.
           #
           #   @return [Array<String>, nil]
           optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute timeout_opts
-          #   Request deadline and what to return when it passes.
+          #   How long to wait, and what to return when time runs out.
           #
           #   @return [ContextDev::Models::BrandLookupParams::Body::ByName::TimeoutOpts, nil]
           optional :timeout_opts,
@@ -385,9 +381,9 @@ module ContextDev
                    api_name: :timeoutOpts
 
           # @!attribute zdr
-          #   `enabled` turns off request logs and traces and keeps request and response
-          #   content out of usage logs. Brand data and hosted assets may still be stored.
-          #   Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          #   `enabled` keeps this request out of logs and traces, and its content out of
+          #   usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          #   organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByName::Zdr, nil]
           optional :zdr, enum: -> { ContextDev::BrandLookupParams::Body::ByName::Zdr }
@@ -406,15 +402,15 @@ module ContextDev
           #
           #   @param max_age_ms [Integer] Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Def
           #
-          #   @param max_speed [Boolean] Skip slower enrichment steps for a faster, less detailed response.
+          #   @param max_speed [Boolean] Skip slower enrichment for a faster, less detailed response.
           #
-          #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+          #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
           #
-          #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+          #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
           #
-          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByName::TimeoutOpts] Request deadline and what to return when it passes.
+          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByName::TimeoutOpts] How long to wait, and what to return when time runs out.
           #
-          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByName::Zdr] `enabled` turns off request logs and traces and keeps request and response conte
+          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByName::Zdr] `enabled` keeps this request out of logs and traces, and its content out of usag
           #
           #   @param type [Symbol, :by_name] Set to `by_name` to look up a brand by company name.
 
@@ -802,14 +798,14 @@ module ContextDev
           # @see ContextDev::Models::BrandLookupParams::Body::ByName#timeout_opts
           class TimeoutOpts < ContextDev::Internal::Type::BaseModel
             # @!attribute milliseconds
-            #   Deadline in milliseconds.
+            #   Time limit in milliseconds.
             #
             #   @return [Integer]
             required :milliseconds, Integer
 
             # @!attribute behavior
-            #   `fail` returns 408 at the deadline. `return-partial` returns the results
-            #   collected so far and marks the response as partial.
+            #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            #   in time.
             #
             #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByName::TimeoutOpts::Behavior, nil]
             optional :behavior, enum: -> { ContextDev::BrandLookupParams::Body::ByName::TimeoutOpts::Behavior }
@@ -819,14 +815,14 @@ module ContextDev
             #   {ContextDev::Models::BrandLookupParams::Body::ByName::TimeoutOpts} for more
             #   details.
             #
-            #   Request deadline and what to return when it passes.
+            #   How long to wait, and what to return when time runs out.
             #
-            #   @param milliseconds [Integer] Deadline in milliseconds.
+            #   @param milliseconds [Integer] Time limit in milliseconds.
             #
-            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByName::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByName::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             #
             # @see ContextDev::Models::BrandLookupParams::Body::ByName::TimeoutOpts#behavior
             module Behavior
@@ -840,9 +836,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           # @see ContextDev::Models::BrandLookupParams::Body::ByName#zdr
           module Zdr
@@ -880,35 +876,33 @@ module ContextDev
 
           # @!attribute max_age_ms
           #   Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-          #   Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-          #   capped at 1 year.
+          #   Defaults to 90 days, capped at 1 year.
           #
           #   @return [Integer, nil]
           optional :max_age_ms, Integer, api_name: :maxAgeMs
 
           # @!attribute max_speed
-          #   Skip slower enrichment steps for a faster, less detailed response.
+          #   Skip slower enrichment for a faster, less detailed response.
           #
           #   @return [Boolean, nil]
           optional :max_speed, ContextDev::Internal::Type::Boolean, api_name: :maxSpeed
 
           # @!attribute policies
-          #   Access policy IDs to apply; each URL must pass all of them. Requires access
-          #   policies enabled for your organization; otherwise returns
-          #   `ACCESS_POLICIES_NOT_ENABLED`.
+          #   IDs of access policies to apply. A URL must pass all of them. Access policies
+          #   must be enabled for your organization.
           #
           #   @return [Array<String>, nil]
           optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute tags
-          #   Labels for this request. Filter usage and request logs by them in the dashboard
-          #   or with `GET /org/logs`.
+          #   Labels for this request. Filter usage and logs by them in the dashboard or with
+          #   `GET /org/logs`.
           #
           #   @return [Array<String>, nil]
           optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute timeout_opts
-          #   Request deadline and what to return when it passes.
+          #   How long to wait, and what to return when time runs out.
           #
           #   @return [ContextDev::Models::BrandLookupParams::Body::ByEmail::TimeoutOpts, nil]
           optional :timeout_opts,
@@ -916,9 +910,9 @@ module ContextDev
                    api_name: :timeoutOpts
 
           # @!attribute zdr
-          #   `enabled` turns off request logs and traces and keeps request and response
-          #   content out of usage logs. Brand data and hosted assets may still be stored.
-          #   Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          #   `enabled` keeps this request out of logs and traces, and its content out of
+          #   usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          #   organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByEmail::Zdr, nil]
           optional :zdr, enum: -> { ContextDev::BrandLookupParams::Body::ByEmail::Zdr }
@@ -936,15 +930,15 @@ module ContextDev
           #
           #   @param max_age_ms [Integer] Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Def
           #
-          #   @param max_speed [Boolean] Skip slower enrichment steps for a faster, less detailed response.
+          #   @param max_speed [Boolean] Skip slower enrichment for a faster, less detailed response.
           #
-          #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+          #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
           #
-          #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+          #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
           #
-          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByEmail::TimeoutOpts] Request deadline and what to return when it passes.
+          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByEmail::TimeoutOpts] How long to wait, and what to return when time runs out.
           #
-          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByEmail::Zdr] `enabled` turns off request logs and traces and keeps request and response conte
+          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByEmail::Zdr] `enabled` keeps this request out of logs and traces, and its content out of usag
           #
           #   @param type [Symbol, :by_email] Set to `by_email` to look up a brand from a work email address.
 
@@ -1082,14 +1076,14 @@ module ContextDev
           # @see ContextDev::Models::BrandLookupParams::Body::ByEmail#timeout_opts
           class TimeoutOpts < ContextDev::Internal::Type::BaseModel
             # @!attribute milliseconds
-            #   Deadline in milliseconds.
+            #   Time limit in milliseconds.
             #
             #   @return [Integer]
             required :milliseconds, Integer
 
             # @!attribute behavior
-            #   `fail` returns 408 at the deadline. `return-partial` returns the results
-            #   collected so far and marks the response as partial.
+            #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            #   in time.
             #
             #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByEmail::TimeoutOpts::Behavior, nil]
             optional :behavior, enum: -> { ContextDev::BrandLookupParams::Body::ByEmail::TimeoutOpts::Behavior }
@@ -1099,14 +1093,14 @@ module ContextDev
             #   {ContextDev::Models::BrandLookupParams::Body::ByEmail::TimeoutOpts} for more
             #   details.
             #
-            #   Request deadline and what to return when it passes.
+            #   How long to wait, and what to return when time runs out.
             #
-            #   @param milliseconds [Integer] Deadline in milliseconds.
+            #   @param milliseconds [Integer] Time limit in milliseconds.
             #
-            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByEmail::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByEmail::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             #
             # @see ContextDev::Models::BrandLookupParams::Body::ByEmail::TimeoutOpts#behavior
             module Behavior
@@ -1120,9 +1114,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           # @see ContextDev::Models::BrandLookupParams::Body::ByEmail#zdr
           module Zdr
@@ -1159,29 +1153,27 @@ module ContextDev
 
           # @!attribute max_age_ms
           #   Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-          #   Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-          #   capped at 1 year.
+          #   Defaults to 90 days, capped at 1 year.
           #
           #   @return [Integer, nil]
           optional :max_age_ms, Integer, api_name: :maxAgeMs
 
           # @!attribute max_speed
-          #   Skip slower enrichment steps for a faster, less detailed response.
+          #   Skip slower enrichment for a faster, less detailed response.
           #
           #   @return [Boolean, nil]
           optional :max_speed, ContextDev::Internal::Type::Boolean, api_name: :maxSpeed
 
           # @!attribute policies
-          #   Access policy IDs to apply; each URL must pass all of them. Requires access
-          #   policies enabled for your organization; otherwise returns
-          #   `ACCESS_POLICIES_NOT_ENABLED`.
+          #   IDs of access policies to apply. A URL must pass all of them. Access policies
+          #   must be enabled for your organization.
           #
           #   @return [Array<String>, nil]
           optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute tags
-          #   Labels for this request. Filter usage and request logs by them in the dashboard
-          #   or with `GET /org/logs`.
+          #   Labels for this request. Filter usage and logs by them in the dashboard or with
+          #   `GET /org/logs`.
           #
           #   @return [Array<String>, nil]
           optional :tags, ContextDev::Internal::Type::ArrayOf[String]
@@ -1193,7 +1185,7 @@ module ContextDev
           optional :ticker_exchange, enum: -> { ContextDev::BrandLookupParams::Body::ByTicker::TickerExchange }
 
           # @!attribute timeout_opts
-          #   Request deadline and what to return when it passes.
+          #   How long to wait, and what to return when time runs out.
           #
           #   @return [ContextDev::Models::BrandLookupParams::Body::ByTicker::TimeoutOpts, nil]
           optional :timeout_opts,
@@ -1201,9 +1193,9 @@ module ContextDev
                    api_name: :timeoutOpts
 
           # @!attribute zdr
-          #   `enabled` turns off request logs and traces and keeps request and response
-          #   content out of usage logs. Brand data and hosted assets may still be stored.
-          #   Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          #   `enabled` keeps this request out of logs and traces, and its content out of
+          #   usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          #   organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTicker::Zdr, nil]
           optional :zdr, enum: -> { ContextDev::BrandLookupParams::Body::ByTicker::Zdr }
@@ -1220,17 +1212,17 @@ module ContextDev
           #
           #   @param max_age_ms [Integer] Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Def
           #
-          #   @param max_speed [Boolean] Skip slower enrichment steps for a faster, less detailed response.
+          #   @param max_speed [Boolean] Skip slower enrichment for a faster, less detailed response.
           #
-          #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+          #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
           #
-          #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+          #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
           #
           #   @param ticker_exchange [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTicker::TickerExchange] Stock exchange code, such as `NASDAQ` or `LSE`.
           #
-          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByTicker::TimeoutOpts] Request deadline and what to return when it passes.
+          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByTicker::TimeoutOpts] How long to wait, and what to return when time runs out.
           #
-          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTicker::Zdr] `enabled` turns off request logs and traces and keeps request and response conte
+          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTicker::Zdr] `enabled` keeps this request out of logs and traces, and its content out of usag
           #
           #   @param type [Symbol, :by_ticker] Set to `by_ticker` to look up a brand by stock ticker.
 
@@ -1451,14 +1443,14 @@ module ContextDev
           # @see ContextDev::Models::BrandLookupParams::Body::ByTicker#timeout_opts
           class TimeoutOpts < ContextDev::Internal::Type::BaseModel
             # @!attribute milliseconds
-            #   Deadline in milliseconds.
+            #   Time limit in milliseconds.
             #
             #   @return [Integer]
             required :milliseconds, Integer
 
             # @!attribute behavior
-            #   `fail` returns 408 at the deadline. `return-partial` returns the results
-            #   collected so far and marks the response as partial.
+            #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            #   in time.
             #
             #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTicker::TimeoutOpts::Behavior, nil]
             optional :behavior, enum: -> { ContextDev::BrandLookupParams::Body::ByTicker::TimeoutOpts::Behavior }
@@ -1468,14 +1460,14 @@ module ContextDev
             #   {ContextDev::Models::BrandLookupParams::Body::ByTicker::TimeoutOpts} for more
             #   details.
             #
-            #   Request deadline and what to return when it passes.
+            #   How long to wait, and what to return when time runs out.
             #
-            #   @param milliseconds [Integer] Deadline in milliseconds.
+            #   @param milliseconds [Integer] Time limit in milliseconds.
             #
-            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTicker::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTicker::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             #
             # @see ContextDev::Models::BrandLookupParams::Body::ByTicker::TimeoutOpts#behavior
             module Behavior
@@ -1489,9 +1481,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           # @see ContextDev::Models::BrandLookupParams::Body::ByTicker#zdr
           module Zdr
@@ -1508,7 +1500,7 @@ module ContextDev
         class ByDirectURL < ContextDev::Internal::Type::BaseModel
           # @!attribute direct_url
           #   Full `http` or `https` URL of the page to read, such as
-          #   `https://stripe.com/enterprise`. Only this page is fetched.
+          #   `https://stripe.com/enterprise`.
           #
           #   @return [String]
           required :direct_url, String
@@ -1520,22 +1512,21 @@ module ContextDev
           required :type, const: :by_direct_url
 
           # @!attribute policies
-          #   Access policy IDs to apply; each URL must pass all of them. Requires access
-          #   policies enabled for your organization; otherwise returns
-          #   `ACCESS_POLICIES_NOT_ENABLED`.
+          #   IDs of access policies to apply. A URL must pass all of them. Access policies
+          #   must be enabled for your organization.
           #
           #   @return [Array<String>, nil]
           optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute tags
-          #   Labels for this request. Filter usage and request logs by them in the dashboard
-          #   or with `GET /org/logs`.
+          #   Labels for this request. Filter usage and logs by them in the dashboard or with
+          #   `GET /org/logs`.
           #
           #   @return [Array<String>, nil]
           optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute timeout_opts
-          #   Request deadline and what to return when it passes.
+          #   How long to wait, and what to return when time runs out.
           #
           #   @return [ContextDev::Models::BrandLookupParams::Body::ByDirectURL::TimeoutOpts, nil]
           optional :timeout_opts,
@@ -1543,9 +1534,9 @@ module ContextDev
                    api_name: :timeoutOpts
 
           # @!attribute zdr
-          #   `enabled` turns off request logs and traces and keeps request and response
-          #   content out of usage logs. Brand data and hosted assets may still be stored.
-          #   Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          #   `enabled` keeps this request out of logs and traces, and its content out of
+          #   usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          #   organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDirectURL::Zdr, nil]
           optional :zdr, enum: -> { ContextDev::BrandLookupParams::Body::ByDirectURL::Zdr }
@@ -1554,32 +1545,31 @@ module ContextDev
           #   Some parameter documentations has been truncated, see
           #   {ContextDev::Models::BrandLookupParams::Body::ByDirectURL} for more details.
           #
-          #   Extract brand data from a single page. Only that URL is read, and no data from
-          #   other sources is added.
+          #   Read brand data from a single page, with nothing added from other sources.
           #
           #   @param direct_url [String] Full `http` or `https` URL of the page to read, such as `https://stripe.com/ente
           #
-          #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+          #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
           #
-          #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+          #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
           #
-          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByDirectURL::TimeoutOpts] Request deadline and what to return when it passes.
+          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByDirectURL::TimeoutOpts] How long to wait, and what to return when time runs out.
           #
-          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDirectURL::Zdr] `enabled` turns off request logs and traces and keeps request and response conte
+          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDirectURL::Zdr] `enabled` keeps this request out of logs and traces, and its content out of usag
           #
           #   @param type [Symbol, :by_direct_url] Set to `by_direct_url` to extract brand data from a single page.
 
           # @see ContextDev::Models::BrandLookupParams::Body::ByDirectURL#timeout_opts
           class TimeoutOpts < ContextDev::Internal::Type::BaseModel
             # @!attribute milliseconds
-            #   Deadline in milliseconds.
+            #   Time limit in milliseconds.
             #
             #   @return [Integer]
             required :milliseconds, Integer
 
             # @!attribute behavior
-            #   `fail` returns 408 at the deadline. `return-partial` returns the results
-            #   collected so far and marks the response as partial.
+            #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            #   in time.
             #
             #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDirectURL::TimeoutOpts::Behavior, nil]
             optional :behavior, enum: -> { ContextDev::BrandLookupParams::Body::ByDirectURL::TimeoutOpts::Behavior }
@@ -1589,14 +1579,14 @@ module ContextDev
             #   {ContextDev::Models::BrandLookupParams::Body::ByDirectURL::TimeoutOpts} for more
             #   details.
             #
-            #   Request deadline and what to return when it passes.
+            #   How long to wait, and what to return when time runs out.
             #
-            #   @param milliseconds [Integer] Deadline in milliseconds.
+            #   @param milliseconds [Integer] Time limit in milliseconds.
             #
-            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDirectURL::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByDirectURL::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             #
             # @see ContextDev::Models::BrandLookupParams::Body::ByDirectURL::TimeoutOpts#behavior
             module Behavior
@@ -1610,9 +1600,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           # @see ContextDev::Models::BrandLookupParams::Body::ByDirectURL#zdr
           module Zdr
@@ -1661,14 +1651,13 @@ module ContextDev
                    nil?: true
 
           # @!attribute high_confidence_only
-          #   Run extra verification so the returned brand matches the transaction with high
-          #   confidence.
+          #   Run extra checks so you only get a brand that matches with high confidence.
           #
           #   @return [Boolean, nil]
           optional :high_confidence_only, ContextDev::Internal::Type::Boolean
 
           # @!attribute max_speed
-          #   Skip slower enrichment steps for a faster, less detailed response.
+          #   Skip slower enrichment for a faster, less detailed response.
           #
           #   @return [Boolean, nil]
           optional :max_speed, ContextDev::Internal::Type::Boolean, api_name: :maxSpeed
@@ -1687,22 +1676,21 @@ module ContextDev
           optional :phone, union: -> { ContextDev::BrandLookupParams::Body::ByTransaction::Phone }
 
           # @!attribute policies
-          #   Access policy IDs to apply; each URL must pass all of them. Requires access
-          #   policies enabled for your organization; otherwise returns
-          #   `ACCESS_POLICIES_NOT_ENABLED`.
+          #   IDs of access policies to apply. A URL must pass all of them. Access policies
+          #   must be enabled for your organization.
           #
           #   @return [Array<String>, nil]
           optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute tags
-          #   Labels for this request. Filter usage and request logs by them in the dashboard
-          #   or with `GET /org/logs`.
+          #   Labels for this request. Filter usage and logs by them in the dashboard or with
+          #   `GET /org/logs`.
           #
           #   @return [Array<String>, nil]
           optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute timeout_opts
-          #   Request deadline and what to return when it passes.
+          #   How long to wait, and what to return when time runs out.
           #
           #   @return [ContextDev::Models::BrandLookupParams::Body::ByTransaction::TimeoutOpts, nil]
           optional :timeout_opts,
@@ -1710,9 +1698,9 @@ module ContextDev
                    api_name: :timeoutOpts
 
           # @!attribute zdr
-          #   `enabled` turns off request logs and traces and keeps request and response
-          #   content out of usage logs. Brand data and hosted assets may still be stored.
-          #   Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          #   `enabled` keeps this request out of logs and traces, and its content out of
+          #   usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          #   organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTransaction::Zdr, nil]
           optional :zdr, enum: -> { ContextDev::BrandLookupParams::Body::ByTransaction::Zdr }
@@ -1731,21 +1719,21 @@ module ContextDev
           #
           #   @param force_language [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTransaction::ForceLanguage, nil] Translate the brand's `title`, `description`, and `slogan` into this language.
           #
-          #   @param high_confidence_only [Boolean] Run extra verification so the returned brand matches the transaction with high c
+          #   @param high_confidence_only [Boolean] Run extra checks so you only get a brand that matches with high confidence.
           #
-          #   @param max_speed [Boolean] Skip slower enrichment steps for a faster, less detailed response.
+          #   @param max_speed [Boolean] Skip slower enrichment for a faster, less detailed response.
           #
           #   @param mcc [String, Float] Merchant Category Code (MCC) from the transaction. Helps identify the type of bu
           #
           #   @param phone [String, Float] Merchant phone number from the transaction. Helps confirm the match.
           #
-          #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+          #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
           #
-          #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+          #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
           #
-          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByTransaction::TimeoutOpts] Request deadline and what to return when it passes.
+          #   @param timeout_opts [ContextDev::Models::BrandLookupParams::Body::ByTransaction::TimeoutOpts] How long to wait, and what to return when time runs out.
           #
-          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTransaction::Zdr] `enabled` turns off request logs and traces and keeps request and response conte
+          #   @param zdr [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTransaction::Zdr] `enabled` keeps this request out of logs and traces, and its content out of usag
           #
           #   @param type [Symbol, :by_transaction] Set to `by_transaction` to identify the merchant behind a transaction descriptor
 
@@ -2162,14 +2150,14 @@ module ContextDev
           # @see ContextDev::Models::BrandLookupParams::Body::ByTransaction#timeout_opts
           class TimeoutOpts < ContextDev::Internal::Type::BaseModel
             # @!attribute milliseconds
-            #   Deadline in milliseconds.
+            #   Time limit in milliseconds.
             #
             #   @return [Integer]
             required :milliseconds, Integer
 
             # @!attribute behavior
-            #   `fail` returns 408 at the deadline. `return-partial` returns the results
-            #   collected so far and marks the response as partial.
+            #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            #   in time.
             #
             #   @return [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTransaction::TimeoutOpts::Behavior, nil]
             optional :behavior, enum: -> { ContextDev::BrandLookupParams::Body::ByTransaction::TimeoutOpts::Behavior }
@@ -2179,14 +2167,14 @@ module ContextDev
             #   {ContextDev::Models::BrandLookupParams::Body::ByTransaction::TimeoutOpts} for
             #   more details.
             #
-            #   Request deadline and what to return when it passes.
+            #   How long to wait, and what to return when time runs out.
             #
-            #   @param milliseconds [Integer] Deadline in milliseconds.
+            #   @param milliseconds [Integer] Time limit in milliseconds.
             #
-            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTransaction::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+            #   @param behavior [Symbol, ContextDev::Models::BrandLookupParams::Body::ByTransaction::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             #
             # @see ContextDev::Models::BrandLookupParams::Body::ByTransaction::TimeoutOpts#behavior
             module Behavior
@@ -2200,9 +2188,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           #
           # @see ContextDev::Models::BrandLookupParams::Body::ByTransaction#zdr
           module Zdr

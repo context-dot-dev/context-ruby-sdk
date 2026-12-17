@@ -86,10 +86,8 @@ module ContextDev
         sig { returns(String) }
         attr_accessor :description
 
-        # Records describing the result (`self`) or referenced by it (`mention`). Multiple
-        # records can share a type. Omitted details were not provided, `null` means
-        # unknown, and an empty list means no known entries. Skip types you do not
-        # recognize.
+        # Company, person, and paper details: for the result itself (`self`) or anything
+        # it references (`mention`). `null` means unknown. Skip types you don't recognize.
         sig do
           returns(
             T::Array[
@@ -139,10 +137,8 @@ module ContextDev
         def self.new(
           # Short summary of the result.
           description:,
-          # Records describing the result (`self`) or referenced by it (`mention`). Multiple
-          # records can share a type. Omitted details were not provided, `null` means
-          # unknown, and an empty list means no known entries. Skip types you do not
-          # recognize.
+          # Company, person, and paper details: for the result itself (`self`) or anything
+          # it references (`mention`). `null` means unknown. Skip types you don't recognize.
           entities:,
           # Publish date, in ISO 8601. `null` when unknown.
           published_at:,
@@ -174,7 +170,7 @@ module ContextDev
         def to_hash
         end
 
-        # A company with its name and any available business details.
+        # A company, with any business details available.
         module Entity
           extend ContextDev::Internal::Type::Union
 
@@ -200,8 +196,8 @@ module ContextDev
             sig { returns(String) }
             attr_accessor :name
 
-            # `self` describes the result itself. A `mention` is a record referenced by the
-            # result.
+            # `self` describes the result itself. `mention` is something the result
+            # references.
             sig do
               returns(
                 ContextDev::Models::SearchResponse::Result::Entity::Company::Relation::TaggedSymbol
@@ -213,8 +209,8 @@ module ContextDev
             sig { returns(Symbol) }
             attr_accessor :type
 
-            # Stable identifier for the record. Always present for `self`. An unresolved
-            # mention has no ID.
+            # Stable ID of the record. Always present for `self`; missing for mentions that
+            # couldn't be matched.
             sig { returns(T.nilable(String)) }
             attr_reader :id
 
@@ -348,7 +344,7 @@ module ContextDev
             sig { params(stock_symbols: T::Array[String]).void }
             attr_writer :stock_symbols
 
-            # A company with its name and any available business details.
+            # A company, with any business details available.
             sig do
               params(
                 name: String,
@@ -378,11 +374,11 @@ module ContextDev
             def self.new(
               # Company name or, if unavailable, its domain.
               name:,
-              # `self` describes the result itself. A `mention` is a record referenced by the
-              # result.
+              # `self` describes the result itself. `mention` is something the result
+              # references.
               relation:,
-              # Stable identifier for the record. Always present for `self`. An unresolved
-              # mention has no ID.
+              # Stable ID of the record. Always present for `self`; missing for mentions that
+              # couldn't be matched.
               id: nil,
               # What the company does.
               description: nil,
@@ -444,8 +440,8 @@ module ContextDev
             def to_hash
             end
 
-            # `self` describes the result itself. A `mention` is a record referenced by the
-            # result.
+            # `self` describes the result itself. `mention` is something the result
+            # references.
             module Relation
               extend ContextDev::Internal::Type::Enum
 
@@ -541,12 +537,11 @@ module ContextDev
                   )
                 end
 
-              # Count including rounds of unknown type. Can exceed the length of `rounds`.
+              # Number of rounds, including those of unknown type.
               sig { returns(Integer) }
               attr_accessor :round_count
 
-              # Rounds of known type. Only a uniquely matched latest round can include an
-              # amount.
+              # Rounds of known type. Only the latest round can include an amount.
               sig do
                 returns(
                   T::Array[
@@ -556,7 +551,7 @@ module ContextDev
               end
               attr_accessor :rounds
 
-              # Most recent round with a known type. `null` when no such round is known.
+              # Most recent round of known type. `null` when unknown.
               sig do
                 returns(
                   T.nilable(
@@ -601,12 +596,11 @@ module ContextDev
                 ).returns(T.attached_class)
               end
               def self.new(
-                # Count including rounds of unknown type. Can exceed the length of `rounds`.
+                # Number of rounds, including those of unknown type.
                 round_count:,
-                # Rounds of known type. Only a uniquely matched latest round can include an
-                # amount.
+                # Rounds of known type. Only the latest round can include an amount.
                 rounds:,
-                # Most recent round with a known type. `null` when no such round is known.
+                # Most recent round of known type. `null` when unknown.
                 latest_round: nil,
                 # Current funding stage, such as `series_b`. `null` when unknown.
                 stage: nil,
@@ -652,7 +646,7 @@ module ContextDev
                 sig { returns(String) }
                 attr_accessor :type
 
-                # Round size in US dollars. `null` when unavailable in search, even if disclosed.
+                # Round size in US dollars. `null` when not available.
                 sig { returns(T.nilable(Integer)) }
                 attr_accessor :amount_usd
 
@@ -683,7 +677,7 @@ module ContextDev
                   date:,
                   # Round type, such as `seed` or `series_b`.
                   type:,
-                  # Round size in US dollars. `null` when unavailable in search, even if disclosed.
+                  # Round size in US dollars. `null` when not available.
                   amount_usd: nil,
                   # Whether the round is the `initial` financing or an `extension`. `null` when
                   # unknown.
@@ -761,11 +755,11 @@ module ContextDev
                 sig { returns(String) }
                 attr_accessor :type
 
-                # Round size in US dollars. `null` when unavailable in search, even if disclosed.
+                # Round size in US dollars. `null` when not available.
                 sig { returns(T.nilable(Integer)) }
                 attr_accessor :amount_usd
 
-                # Most recent round with a known type. `null` when no such round is known.
+                # Most recent round of known type. `null` when unknown.
                 sig do
                   params(
                     date: String,
@@ -778,7 +772,7 @@ module ContextDev
                   date:,
                   # Round type, such as `seed` or `series_b`.
                   type:,
-                  # Round size in US dollars. `null` when unavailable in search, even if disclosed.
+                  # Round size in US dollars. `null` when not available.
                   amount_usd: nil
                 )
                 end
@@ -1012,8 +1006,8 @@ module ContextDev
             sig { returns(String) }
             attr_accessor :name
 
-            # `self` describes the result itself. A `mention` is a record referenced by the
-            # result.
+            # `self` describes the result itself. `mention` is something the result
+            # references.
             sig do
               returns(
                 ContextDev::Models::SearchResponse::Result::Entity::Person::Relation::TaggedSymbol
@@ -1025,8 +1019,8 @@ module ContextDev
             sig { returns(Symbol) }
             attr_accessor :type
 
-            # Stable identifier for the record. Always present for `self`. An unresolved
-            # mention has no ID.
+            # Stable ID of the record. Always present for `self`; missing for mentions that
+            # couldn't be matched.
             sig { returns(T.nilable(String)) }
             attr_reader :id
 
@@ -1077,8 +1071,8 @@ module ContextDev
             end
             attr_writer :match
 
-            # Public professional profile URLs. Send one to `POST /people/enrich` as
-            # `social_urls` for the full profile.
+            # Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the
+            # full profile.
             sig { returns(T.nilable(T::Array[String])) }
             attr_reader :profiles
 
@@ -1121,7 +1115,7 @@ module ContextDev
             sig { returns(T.nilable(Integer)) }
             attr_accessor :years_of_experience
 
-            # A person with their name and any available professional details.
+            # A person, with any professional details available.
             sig do
               params(
                 name: String,
@@ -1146,11 +1140,11 @@ module ContextDev
             def self.new(
               # Full name.
               name:,
-              # `self` describes the result itself. A `mention` is a record referenced by the
-              # result.
+              # `self` describes the result itself. `mention` is something the result
+              # references.
               relation:,
-              # Stable identifier for the record. Always present for `self`. An unresolved
-              # mention has no ID.
+              # Stable ID of the record. Always present for `self`; missing for mentions that
+              # couldn't be matched.
               id: nil,
               # What the person does.
               description: nil,
@@ -1160,8 +1154,8 @@ module ContextDev
               location: nil,
               # How well the person matches the query. Returned only in `ultra` mode.
               match: nil,
-              # Public professional profile URLs. Send one to `POST /people/enrich` as
-              # `social_urls` for the full profile.
+              # Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the
+              # full profile.
               profiles: nil,
               # The person's current role.
               role: nil,
@@ -1202,8 +1196,8 @@ module ContextDev
             def to_hash
             end
 
-            # `self` describes the result itself. A `mention` is a record referenced by the
-            # result.
+            # `self` describes the result itself. `mention` is something the result
+            # references.
             module Relation
               extend ContextDev::Internal::Type::Enum
 
@@ -1457,8 +1451,8 @@ module ContextDev
                 )
               end
 
-            # `self` describes the result itself. A `mention` is a record referenced by the
-            # result.
+            # `self` describes the result itself. `mention` is something the result
+            # references.
             sig do
               returns(
                 ContextDev::Models::SearchResponse::Result::Entity::Paper::Relation::TaggedSymbol
@@ -1474,8 +1468,8 @@ module ContextDev
             sig { returns(Symbol) }
             attr_accessor :type
 
-            # Stable identifier for the record. Always present for `self`. An unresolved
-            # mention has no ID.
+            # Stable ID of the record. Always present for `self`; missing for mentions that
+            # couldn't be matched.
             sig { returns(T.nilable(String)) }
             attr_reader :id
 
@@ -1511,7 +1505,7 @@ module ContextDev
             sig { returns(T.nilable(Time)) }
             attr_accessor :published_at
 
-            # Passage that matches the query, or the opening passage when the query is only a
+            # Passage that matches your query, or the opening passage when you send only a
             # paper ID.
             sig { returns(T.nilable(String)) }
             attr_reader :snippet
@@ -1526,8 +1520,7 @@ module ContextDev
             sig { params(url: String).void }
             attr_writer :url
 
-            # A paper with its title and any available metadata. The full text URL and format
-            # are included together when available.
+            # A research paper, with any details available.
             sig do
               params(
                 relation:
@@ -1544,13 +1537,13 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # `self` describes the result itself. A `mention` is a record referenced by the
-              # result.
+              # `self` describes the result itself. `mention` is something the result
+              # references.
               relation:,
               # Title of the paper.
               title:,
-              # Stable identifier for the record. Always present for `self`. An unresolved
-              # mention has no ID.
+              # Stable ID of the record. Always present for `self`; missing for mentions that
+              # couldn't be matched.
               id: nil,
               # Format of the full text at `full_text_url`. `jats` is JATS XML.
               full_text_format: nil,
@@ -1558,7 +1551,7 @@ module ContextDev
               full_text_url: nil,
               # When the paper was published. `null` when unknown.
               published_at: nil,
-              # Passage that matches the query, or the opening passage when the query is only a
+              # Passage that matches your query, or the opening passage when you send only a
               # paper ID.
               snippet: nil,
               # URL of the paper's landing page.
@@ -1588,8 +1581,8 @@ module ContextDev
             def to_hash
             end
 
-            # `self` describes the result itself. A `mention` is a record referenced by the
-            # result.
+            # `self` describes the result itself. `mention` is something the result
+            # references.
             module Relation
               extend ContextDev::Internal::Type::Enum
 

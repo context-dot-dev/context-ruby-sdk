@@ -60,7 +60,7 @@ module ContextDev
       sig { params(path: String).void }
       attr_writer :path
 
-      # Case-insensitive text to find in the request query or body, such as a domain.
+      # Text to find in the request query or body, such as a domain. Not case-sensitive.
       sig { returns(T.nilable(String)) }
       attr_reader :search
 
@@ -74,8 +74,7 @@ module ContextDev
       sig { params(status_code: Integer).void }
       attr_writer :status_code
 
-      # Comma-separated tags. Returns log entries that have any of them. Up to 20 tags
-      # of 1 to 50 characters each.
+      # Comma-separated tags. Returns requests that have any of them. Up to 20.
       sig { returns(T.nilable(String)) }
       attr_reader :tags
 
@@ -120,12 +119,11 @@ module ContextDev
         page: nil,
         # Filter by endpoint path, with or without the `/v1` prefix.
         path: nil,
-        # Case-insensitive text to find in the request query or body, such as a domain.
+        # Text to find in the request query or body, such as a domain. Not case-sensitive.
         search: nil,
         # Filter by exact HTTP status code.
         status_code: nil,
-        # Comma-separated tags. Returns log entries that have any of them. Up to 20 tags
-        # of 1 to 50 characters each.
+        # Comma-separated tags. Returns requests that have any of them. Up to 20.
         tags: nil,
         # Return requests at or before this time. Defaults to now.
         to: nil,

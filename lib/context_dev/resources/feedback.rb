@@ -2,14 +2,16 @@
 
 module ContextDev
   module Resources
-    # Report bugs, wrong results, and docs mismatches to the Context.dev team.
+    # Report bugs, wrong results, and docs mismatches straight to the Context.dev
+    # team.
     class Feedback
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::FeedbackSubmitParams} for more details.
       #
-      # Report a bug, docs mismatch, or wrong result to the Context.dev team. Send
-      # `request_id`, `url`, or both. Any API key can submit, and a repeat report for
-      # the same `request_id` returns the original feedback.
+      # Found a bug, a wrong result, or a docs mismatch? Report it straight to the
+      # Context.dev team from your code or agent.
+      #
+      # Send `request_id`, `url`, or both. Any API key can submit.
       #
       # @overload submit(category:, note:, request_id: nil, tags: nil, url: nil, request_options: {})
       #
@@ -17,11 +19,11 @@ module ContextDev
       #
       # @param note [String] What went wrong and what you expected instead. Leave out API keys and personal d
       #
-      # @param request_id [String] ID of the API call the feedback is about, from its `request_id` or `X-Request-Id
+      # @param request_id [String] ID of the API call you're reporting, from its `request_id` or `X-Request-Id` hea
       #
-      # @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      # @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      # @param url [String] URL the feedback is about, such as one page of a crawl or a docs page. Send this
+      # @param url [String] URL you're reporting, such as a crawled page or a docs page. Send this, `request
       #
       # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
       #

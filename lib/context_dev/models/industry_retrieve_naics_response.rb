@@ -12,14 +12,14 @@ module ContextDev
       required :request_id, String
 
       # @!attribute codes
-      #   Array of NAICS codes and titles.
+      #   NAICS codes for the company.
       #
       #   @return [Array<ContextDev::Models::IndustryRetrieveNaicsResponse::Code>, nil]
       optional :codes,
                -> { ContextDev::Internal::Type::ArrayOf[ContextDev::Models::IndustryRetrieveNaicsResponse::Code] }
 
       # @!attribute domain
-      #   Domain found for the brand
+      #   Domain of the company.
       #
       #   @return [String, nil]
       optional :domain, String
@@ -31,8 +31,7 @@ module ContextDev
       optional :key_metadata, -> { ContextDev::Models::IndustryRetrieveNaicsResponse::KeyMetadata }
 
       # @!attribute partial
-      #   True when the timeout ended processing and this response contains only usable
-      #   results completed so far. Unfinished results are omitted.
+      #   `true` when time ran out, so only the results that finished are included.
       #
       #   @return [Boolean, nil]
       optional :partial, ContextDev::Internal::Type::Boolean
@@ -44,7 +43,7 @@ module ContextDev
       optional :status, String
 
       # @!attribute type
-      #   Industry classification type, for naics api it will be `naics`
+      #   Always `naics`.
       #
       #   @return [String, nil]
       optional :type, String
@@ -55,45 +54,45 @@ module ContextDev
       #
       #   @param request_id [String] Unique ID of this request, also in `X-Request-Id`. Include it when contacting su
       #
-      #   @param codes [Array<ContextDev::Models::IndustryRetrieveNaicsResponse::Code>] Array of NAICS codes and titles.
+      #   @param codes [Array<ContextDev::Models::IndustryRetrieveNaicsResponse::Code>] NAICS codes for the company.
       #
-      #   @param domain [String] Domain found for the brand
+      #   @param domain [String] Domain of the company.
       #
       #   @param key_metadata [ContextDev::Models::IndustryRetrieveNaicsResponse::KeyMetadata] Credits this request used and your remaining balance.
       #
-      #   @param partial [Boolean] True when the timeout ended processing and this response contains only usable re
+      #   @param partial [Boolean] `true` when time ran out, so only the results that finished are included.
       #
       #   @param status [String] Always `ok` on success.
       #
-      #   @param type [String] Industry classification type, for naics api it will be `naics`
+      #   @param type [String] Always `naics`.
 
       class Code < ContextDev::Internal::Type::BaseModel
         # @!attribute code
-        #   NAICS code
+        #   NAICS code.
         #
         #   @return [String]
         required :code, String
 
         # @!attribute confidence
-        #   Confidence level for how well this NAICS code matches the company description
+        #   How well this code fits the company.
         #
         #   @return [Symbol, ContextDev::Models::IndustryRetrieveNaicsResponse::Code::Confidence]
         required :confidence, enum: -> { ContextDev::Models::IndustryRetrieveNaicsResponse::Code::Confidence }
 
         # @!attribute name
-        #   NAICS title
+        #   Title of the NAICS code.
         #
         #   @return [String]
         required :name, String
 
         # @!method initialize(code:, confidence:, name:)
-        #   @param code [String] NAICS code
+        #   @param code [String] NAICS code.
         #
-        #   @param confidence [Symbol, ContextDev::Models::IndustryRetrieveNaicsResponse::Code::Confidence] Confidence level for how well this NAICS code matches the company description
+        #   @param confidence [Symbol, ContextDev::Models::IndustryRetrieveNaicsResponse::Code::Confidence] How well this code fits the company.
         #
-        #   @param name [String] NAICS title
+        #   @param name [String] Title of the NAICS code.
 
-        # Confidence level for how well this NAICS code matches the company description
+        # How well this code fits the company.
         #
         # @see ContextDev::Models::IndustryRetrieveNaicsResponse::Code#confidence
         module Confidence

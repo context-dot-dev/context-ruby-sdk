@@ -14,21 +14,20 @@ module ContextDev
       required :url, String
 
       # @!attribute changes_params
-      #   Options for the `changes` output. Requires `formats.changes: true`.
+      #   Options for the `changes` output. Use with `formats.changes: true`.
       #
       #   @return [ContextDev::Models::WebScrapeParams::ChangesParams, nil]
       optional :changes_params, -> { ContextDev::WebScrapeParams::ChangesParams }, api_name: :changesParams
 
       # @!attribute formats
-      #   Outputs to return. Set at least one to `true`. Defaults to Markdown only
-      #   (`{ "markdown": true }`) when omitted.
+      #   Outputs to return. Turn on as many as you need in one request. Defaults to
+      #   Markdown (`{ "markdown": true }`).
       #
       #   @return [ContextDev::Models::WebScrapeParams::Formats, nil]
       optional :formats, -> { ContextDev::WebScrapeParams::Formats }
 
       # @!attribute highlights_params
-      #   Query for the `highlights` output. Required when `formats.highlights` is `true`,
-      #   and allowed only then.
+      #   Query for the `highlights` output. Required with `formats.highlights: true`.
       #
       #   @return [ContextDev::Models::WebScrapeParams::HighlightsParams, nil]
       optional :highlights_params,
@@ -36,61 +35,59 @@ module ContextDev
                api_name: :highlightsParams
 
       # @!attribute image_params
-      #   Options for the `images` output. Requires `formats.images: true`.
+      #   Options for the `images` output. Use with `formats.images: true`.
       #
       #   @return [ContextDev::Models::WebScrapeParams::ImageParams, nil]
       optional :image_params, -> { ContextDev::WebScrapeParams::ImageParams }, api_name: :imageParams
 
       # @!attribute json_params
-      #   Schema and instructions for the `json` output. Required when `formats.json` is
-      #   `true`, and allowed only then.
+      #   Schema and instructions for the `json` output. Required with
+      #   `formats.json: true`.
       #
       #   @return [ContextDev::Models::WebScrapeParams::JsonParams, nil]
       optional :json_params, -> { ContextDev::WebScrapeParams::JsonParams }, api_name: :jsonParams
 
       # @!attribute markdown_params
-      #   Options for the `markdown` output. Requires `formats.markdown: true`.
+      #   Options for the `markdown` output. Use with `formats.markdown: true`.
       #
       #   @return [ContextDev::Models::WebScrapeParams::MarkdownParams, nil]
       optional :markdown_params, -> { ContextDev::WebScrapeParams::MarkdownParams }, api_name: :markdownParams
 
       # @!attribute max_age_ms
       #   Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-      #   Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+      #   Defaults to 3 days.
       #
       #   @return [Integer, nil]
       optional :max_age_ms, Integer, api_name: :maxAgeMs
 
       # @!attribute network_params
-      #   URL patterns for the `network` output. Required when `formats.network` is
-      #   `true`, and allowed only then.
+      #   URL patterns for the `network` output. Required with `formats.network: true`.
       #
       #   @return [ContextDev::Models::WebScrapeParams::NetworkParams, nil]
       optional :network_params, -> { ContextDev::WebScrapeParams::NetworkParams }, api_name: :networkParams
 
       # @!attribute parse_params
-      #   Custom rules or a prebuilt parser for the `parsed` output. Required when
-      #   `formats.parse` is `true`, and allowed only then.
+      #   Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+      #   `formats.parse: true`.
       #
       #   @return [ContextDev::Models::WebScrapeParams::ParseParams::CustomParser, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser, nil]
       optional :parse_params, union: -> { ContextDev::WebScrapeParams::ParseParams }, api_name: :parseParams
 
       # @!attribute policies
-      #   Access policy IDs to apply; each URL must pass all of them. Requires access
-      #   policies enabled for your organization; otherwise returns
-      #   `ACCESS_POLICIES_NOT_ENABLED`.
+      #   IDs of access policies to apply. A URL must pass all of them. Access policies
+      #   must be enabled for your organization.
       #
       #   @return [Array<String>, nil]
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute product_params
-      #   Options for the `product` output. Requires `formats.product: true`.
+      #   Options for the `product` output. Use with `formats.product: true`.
       #
       #   @return [ContextDev::Models::WebScrapeParams::ProductParams, nil]
       optional :product_params, -> { ContextDev::WebScrapeParams::ProductParams }, api_name: :productParams
 
       # @!attribute screenshot_params
-      #   Options for the `screenshot` output. Requires `formats.screenshot: true`.
+      #   Options for the `screenshot` output. Use with `formats.screenshot: true`.
       #
       #   @return [ContextDev::Models::WebScrapeParams::ScreenshotParams, nil]
       optional :screenshot_params,
@@ -98,20 +95,20 @@ module ContextDev
                api_name: :screenshotParams
 
       # @!attribute shared_params
-      #   Browser and content settings shared by all outputs.
+      #   Browser and content settings for every output.
       #
       #   @return [ContextDev::Models::WebScrapeParams::SharedParams, nil]
       optional :shared_params, -> { ContextDev::WebScrapeParams::SharedParams }, api_name: :sharedParams
 
       # @!attribute tags
-      #   Labels for this request. Filter usage and request logs by them in the dashboard
-      #   or with `GET /org/logs`.
+      #   Labels for this request. Filter usage and logs by them in the dashboard or with
+      #   `GET /org/logs`.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute timeout_opts
-      #   Request deadline and what to return when it passes.
+      #   How long to wait, and what to return when time runs out.
       #
       #   @return [ContextDev::Models::WebScrapeParams::TimeoutOpts, nil]
       optional :timeout_opts, -> { ContextDev::WebScrapeParams::TimeoutOpts }, api_name: :timeoutOpts
@@ -129,35 +126,35 @@ module ContextDev
       #
       #   @param url [String] Public HTTP or HTTPS URL to scrape.
       #
-      #   @param changes_params [ContextDev::Models::WebScrapeParams::ChangesParams] Options for the `changes` output. Requires `formats.changes: true`.
+      #   @param changes_params [ContextDev::Models::WebScrapeParams::ChangesParams] Options for the `changes` output. Use with `formats.changes: true`.
       #
-      #   @param formats [ContextDev::Models::WebScrapeParams::Formats] Outputs to return. Set at least one to `true`. Defaults to Markdown only (`{ "ma
+      #   @param formats [ContextDev::Models::WebScrapeParams::Formats] Outputs to return. Turn on as many as you need in one request. Defaults to Markd
       #
-      #   @param highlights_params [ContextDev::Models::WebScrapeParams::HighlightsParams] Query for the `highlights` output. Required when `formats.highlights` is `true`,
+      #   @param highlights_params [ContextDev::Models::WebScrapeParams::HighlightsParams] Query for the `highlights` output. Required with `formats.highlights: true`.
       #
-      #   @param image_params [ContextDev::Models::WebScrapeParams::ImageParams] Options for the `images` output. Requires `formats.images: true`.
+      #   @param image_params [ContextDev::Models::WebScrapeParams::ImageParams] Options for the `images` output. Use with `formats.images: true`.
       #
-      #   @param json_params [ContextDev::Models::WebScrapeParams::JsonParams] Schema and instructions for the `json` output. Required when `formats.json` is `
+      #   @param json_params [ContextDev::Models::WebScrapeParams::JsonParams] Schema and instructions for the `json` output. Required with `formats.json: true
       #
-      #   @param markdown_params [ContextDev::Models::WebScrapeParams::MarkdownParams] Options for the `markdown` output. Requires `formats.markdown: true`.
+      #   @param markdown_params [ContextDev::Models::WebScrapeParams::MarkdownParams] Options for the `markdown` output. Use with `formats.markdown: true`.
       #
       #   @param max_age_ms [Integer] Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defau
       #
-      #   @param network_params [ContextDev::Models::WebScrapeParams::NetworkParams] URL patterns for the `network` output. Required when `formats.network` is `true`
+      #   @param network_params [ContextDev::Models::WebScrapeParams::NetworkParams] URL patterns for the `network` output. Required with `formats.network: true`.
       #
-      #   @param parse_params [ContextDev::Models::WebScrapeParams::ParseParams::CustomParser, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser] Custom rules or a prebuilt parser for the `parsed` output. Required when `format
+      #   @param parse_params [ContextDev::Models::WebScrapeParams::ParseParams::CustomParser, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser] Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
       #
-      #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+      #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
       #
-      #   @param product_params [ContextDev::Models::WebScrapeParams::ProductParams] Options for the `product` output. Requires `formats.product: true`.
+      #   @param product_params [ContextDev::Models::WebScrapeParams::ProductParams] Options for the `product` output. Use with `formats.product: true`.
       #
-      #   @param screenshot_params [ContextDev::Models::WebScrapeParams::ScreenshotParams] Options for the `screenshot` output. Requires `formats.screenshot: true`.
+      #   @param screenshot_params [ContextDev::Models::WebScrapeParams::ScreenshotParams] Options for the `screenshot` output. Use with `formats.screenshot: true`.
       #
-      #   @param shared_params [ContextDev::Models::WebScrapeParams::SharedParams] Browser and content settings shared by all outputs.
+      #   @param shared_params [ContextDev::Models::WebScrapeParams::SharedParams] Browser and content settings for every output.
       #
-      #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      #   @param timeout_opts [ContextDev::Models::WebScrapeParams::TimeoutOpts] Request deadline and what to return when it passes.
+      #   @param timeout_opts [ContextDev::Models::WebScrapeParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       #   @param zdr [Symbol, ContextDev::Models::WebScrapeParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
@@ -165,9 +162,9 @@ module ContextDev
 
       class ChangesParams < ContextDev::Internal::Type::BaseModel
         # @!attribute compare_by
-        #   Checks that decide `changes.data.status`: `content` compares the page content,
-        #   `etag` compares its `ETag` header. The page is `changed` when any listed check
-        #   changed. An `etag` check falls back to `content` when the page has no `ETag`.
+        #   What counts as a change: `content` compares the page content, `etag` compares
+        #   its `ETag` header. Any one can trigger it. `etag` falls back to `content` when
+        #   the page has none.
         #
         #   @return [Array<Symbol, ContextDev::Models::WebScrapeParams::ChangesParams::CompareBy>, nil]
         optional :compare_by,
@@ -184,8 +181,8 @@ module ContextDev
         optional :diff, ContextDev::Internal::Type::Boolean
 
         # @!attribute stream_id
-        #   Keeps a separate change history for this URL. A scrape is compared only with
-        #   your last scrape that used the same `streamId`.
+        #   Name for a separate change history. Scrapes are compared only with others that
+        #   use the same `streamId`.
         #
         #   @return [String, nil]
         optional :stream_id, String, api_name: :streamId
@@ -194,13 +191,13 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeParams::ChangesParams} for more details.
         #
-        #   Options for the `changes` output. Requires `formats.changes: true`.
+        #   Options for the `changes` output. Use with `formats.changes: true`.
         #
-        #   @param compare_by [Array<Symbol, ContextDev::Models::WebScrapeParams::ChangesParams::CompareBy>] Checks that decide `changes.data.status`: `content` compares the page content, `
+        #   @param compare_by [Array<Symbol, ContextDev::Models::WebScrapeParams::ChangesParams::CompareBy>] What counts as a change: `content` compares the page content, `etag` compares it
         #
         #   @param diff [Boolean] Also return the lines added and removed since your last scrape, as `changes.data
         #
-        #   @param stream_id [String] Keeps a separate change history for this URL. A scrape is compared only with you
+        #   @param stream_id [String] Name for a separate change history. Scrapes are compared only with others that u
 
         module CompareBy
           extend ContextDev::Internal::Type::Enum
@@ -215,15 +212,14 @@ module ContextDev
 
       class Formats < ContextDev::Internal::Type::BaseModel
         # @!attribute bytes
-        #   Return the original HTTP response body.
+        #   Return the original file or response body, untouched.
         #
         #   @return [Boolean, nil]
         optional :bytes, ContextDev::Internal::Type::Boolean
 
         # @!attribute changes
-        #   Report whether the page changed since your last scrape of this URL with the same
-        #   content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-        #   available with ZDR.
+        #   Report whether the page changed since your last scrape. Always reads the live
+        #   page, so `maxAgeMs` is ignored. Not available with ZDR.
         #
         #   @return [Boolean, nil]
         optional :changes, ContextDev::Internal::Type::Boolean
@@ -247,29 +243,27 @@ module ContextDev
         optional :images, ContextDev::Internal::Type::Boolean
 
         # @!attribute json
-        #   Return an object matching `jsonParams.schema`, extracted from the page text and
-        #   embedded data such as JSON-LD, meta tags, and framework state.
+        #   Return structured data that matches your own schema (`jsonParams.schema`).
         #
         #   @return [Boolean, nil]
         optional :json, ContextDev::Internal::Type::Boolean
 
         # @!attribute markdown
-        #   Return the page content, or a video transcript, as Markdown.
+        #   Return clean Markdown of the page, or a video's transcript.
         #
         #   @return [Boolean, nil]
         optional :markdown, ContextDev::Internal::Type::Boolean
 
         # @!attribute network
-        #   Return the responses from URLs matching `networkParams.urls` that finished
-        #   loading before the page was captured, such as the JSON behind prices. Raise
-        #   `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-        #   the cache.
+        #   Return the API responses a page loads, such as the JSON behind prices, from URLs
+        #   matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+        #   1 credit and skips the cache.
         #
         #   @return [Boolean, nil]
         optional :network, ContextDev::Internal::Type::Boolean
 
         # @!attribute parse
-        #   Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+        #   Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
         #
         #   @return [Boolean, nil]
         optional :parse, ContextDev::Internal::Type::Boolean
@@ -290,12 +284,12 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeParams::Formats} for more details.
         #
-        #   Outputs to return. Set at least one to `true`. Defaults to Markdown only
-        #   (`{ "markdown": true }`) when omitted.
+        #   Outputs to return. Turn on as many as you need in one request. Defaults to
+        #   Markdown (`{ "markdown": true }`).
         #
-        #   @param bytes [Boolean] Return the original HTTP response body.
+        #   @param bytes [Boolean] Return the original file or response body, untouched.
         #
-        #   @param changes [Boolean] Report whether the page changed since your last scrape of this URL with the same
+        #   @param changes [Boolean] Report whether the page changed since your last scrape. Always reads the live pa
         #
         #   @param highlights [Boolean] Return Markdown excerpts relevant to `highlightsParams.query`.
         #
@@ -303,13 +297,13 @@ module ContextDev
         #
         #   @param images [Boolean] Return the images found on the page.
         #
-        #   @param json [Boolean] Return an object matching `jsonParams.schema`, extracted from the page text and
+        #   @param json [Boolean] Return structured data that matches your own schema (`jsonParams.schema`).
         #
-        #   @param markdown [Boolean] Return the page content, or a video transcript, as Markdown.
+        #   @param markdown [Boolean] Return clean Markdown of the page, or a video's transcript.
         #
-        #   @param network [Boolean] Return the responses from URLs matching `networkParams.urls` that finished loadi
+        #   @param network [Boolean] Return the API responses a page loads, such as the JSON behind prices, from URLs
         #
-        #   @param parse [Boolean] Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+        #   @param parse [Boolean] Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
         #
         #   @param product [Boolean] Return product details such as name, price, and availability.
         #
@@ -330,8 +324,7 @@ module ContextDev
         optional :max_characters, Integer, api_name: :maxCharacters
 
         # @!method initialize(query:, max_characters: nil)
-        #   Query for the `highlights` output. Required when `formats.highlights` is `true`,
-        #   and allowed only then.
+        #   Query for the `highlights` output. Required with `formats.highlights: true`.
         #
         #   @param query [String] Question or topic to find relevant passages for.
         #
@@ -340,14 +333,14 @@ module ContextDev
 
       class ImageParams < ContextDev::Internal::Type::BaseModel
         # @!attribute dedupe
-        #   Set to `visual` to drop visually duplicate images, keeping the largest copy.
+        #   `visual` drops duplicate images and keeps the largest copy.
         #
         #   @return [Symbol, ContextDev::Models::WebScrapeParams::ImageParams::Dedupe, nil]
         optional :dedupe, enum: -> { ContextDev::WebScrapeParams::ImageParams::Dedupe }
 
         # @!attribute enrich
-        #   Extra data to add to each image: `dimensions` adds `width` and `height`,
-        #   `classification` adds `classification`, and `file` adds a hosted `fileUrl`.
+        #   Extra details for each image: `dimensions` adds `width` and `height`,
+        #   `classification` says what it shows, and `file` adds a hosted `fileUrl`.
         #
         #   @return [Array<Symbol, ContextDev::Models::WebScrapeParams::ImageParams::Enrich>, nil]
         optional :enrich,
@@ -357,13 +350,13 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeParams::ImageParams} for more details.
         #
-        #   Options for the `images` output. Requires `formats.images: true`.
+        #   Options for the `images` output. Use with `formats.images: true`.
         #
-        #   @param dedupe [Symbol, ContextDev::Models::WebScrapeParams::ImageParams::Dedupe] Set to `visual` to drop visually duplicate images, keeping the largest copy.
+        #   @param dedupe [Symbol, ContextDev::Models::WebScrapeParams::ImageParams::Dedupe] `visual` drops duplicate images and keeps the largest copy.
         #
-        #   @param enrich [Array<Symbol, ContextDev::Models::WebScrapeParams::ImageParams::Enrich>] Extra data to add to each image: `dimensions` adds `width` and `height`, `classi
+        #   @param enrich [Array<Symbol, ContextDev::Models::WebScrapeParams::ImageParams::Enrich>] Extra details for each image: `dimensions` adds `width` and `height`, `classific
 
-        # Set to `visual` to drop visually duplicate images, keeping the largest copy.
+        # `visual` drops duplicate images and keeps the largest copy.
         #
         # @see ContextDev::Models::WebScrapeParams::ImageParams#dedupe
         module Dedupe
@@ -390,15 +383,15 @@ module ContextDev
 
       class JsonParams < ContextDev::Internal::Type::BaseModel
         # @!attribute schema
-        #   JSON Schema for the object to extract, not an example object. Must describe a
-        #   top-level object, up to 50 KB. Make fields optional or nullable when the page
-        #   may not state them.
+        #   JSON Schema for the object you want back, not an example. Must describe a
+        #   top-level object, up to 50 KB. Make fields nullable when a page may not state
+        #   them.
         #
         #   @return [Hash{Symbol=>Object}]
         required :schema, ContextDev::Internal::Type::HashOf[ContextDev::Internal::Type::Unknown]
 
         # @!attribute instructions
-        #   Extra guidance, such as which facts to prefer or how to read a field.
+        #   Extra guidance, such as which facts to prefer.
         #
         #   @return [String, nil]
         optional :instructions, String
@@ -407,12 +400,12 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeParams::JsonParams} for more details.
         #
-        #   Schema and instructions for the `json` output. Required when `formats.json` is
-        #   `true`, and allowed only then.
+        #   Schema and instructions for the `json` output. Required with
+        #   `formats.json: true`.
         #
-        #   @param schema [Hash{Symbol=>Object}] JSON Schema for the object to extract, not an example object. Must describe a to
+        #   @param schema [Hash{Symbol=>Object}] JSON Schema for the object you want back, not an example. Must describe a top-le
         #
-        #   @param instructions [String] Extra guidance, such as which facts to prefer or how to read a field.
+        #   @param instructions [String] Extra guidance, such as which facts to prefer.
       end
 
       class MarkdownParams < ContextDev::Internal::Type::BaseModel
@@ -429,8 +422,8 @@ module ContextDev
         optional :include_links, ContextDev::Internal::Type::Boolean, api_name: :includeLinks
 
         # @!attribute inline_images
-        #   How to write base64 images when `includeImages` is `true`: `placeholder`
-        #   shortens the data, `preserve` keeps it in full (`html-conversion` only).
+        #   How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+        #   in full. Needs `includeImages` (`html-conversion` only).
         #
         #   @return [Symbol, ContextDev::Models::WebScrapeParams::MarkdownParams::InlineImages, nil]
         optional :inline_images,
@@ -438,8 +431,8 @@ module ContextDev
                  api_name: :inlineImages
 
         # @!attribute source_preference
-        #   Markdown sources in order of preference: `html-conversion` converts the page
-        #   HTML, `markdown-direct` uses Markdown the site publishes.
+        #   Where to get the Markdown, in order of preference. `html-conversion` converts
+        #   the page; `markdown-direct` uses Markdown the site publishes.
         #
         #   @return [Array<Symbol, ContextDev::Models::WebScrapeParams::MarkdownParams::SourcePreference>, nil]
         optional :source_preference,
@@ -452,18 +445,18 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeParams::MarkdownParams} for more details.
         #
-        #   Options for the `markdown` output. Requires `formats.markdown: true`.
+        #   Options for the `markdown` output. Use with `formats.markdown: true`.
         #
         #   @param include_images [Boolean] Include image references in the Markdown (`html-conversion` only).
         #
         #   @param include_links [Boolean] Keep link URLs in the Markdown (`html-conversion` only).
         #
-        #   @param inline_images [Symbol, ContextDev::Models::WebScrapeParams::MarkdownParams::InlineImages] How to write base64 images when `includeImages` is `true`: `placeholder` shorten
+        #   @param inline_images [Symbol, ContextDev::Models::WebScrapeParams::MarkdownParams::InlineImages] How to write base64 images: `placeholder` shortens them, `preserve` keeps them i
         #
-        #   @param source_preference [Array<Symbol, ContextDev::Models::WebScrapeParams::MarkdownParams::SourcePreference>] Markdown sources in order of preference: `html-conversion` converts the page HTM
+        #   @param source_preference [Array<Symbol, ContextDev::Models::WebScrapeParams::MarkdownParams::SourcePreference>] Where to get the Markdown, in order of preference. `html-conversion` converts th
 
-        # How to write base64 images when `includeImages` is `true`: `placeholder`
-        # shortens the data, `preserve` keeps it in full (`html-conversion` only).
+        # How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+        # in full. Needs `includeImages` (`html-conversion` only).
         #
         # @see ContextDev::Models::WebScrapeParams::MarkdownParams#inline_images
         module InlineImages
@@ -495,14 +488,13 @@ module ContextDev
         required :urls, ContextDev::Internal::Type::ArrayOf[String]
 
         # @!method initialize(urls:)
-        #   URL patterns for the `network` output. Required when `formats.network` is
-        #   `true`, and allowed only then.
+        #   URL patterns for the `network` output. Required with `formats.network: true`.
         #
         #   @param urls [Array<String>] Full-URL patterns where `*` matches any characters.
       end
 
-      # Custom rules or a prebuilt parser for the `parsed` output. Required when
-      # `formats.parse` is `true`, and allowed only then.
+      # Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+      # `formats.parse: true`.
       module ParseParams
         extend ContextDev::Internal::Type::Union
 
@@ -512,7 +504,7 @@ module ContextDev
 
         class CustomParser < ContextDev::Internal::Type::BaseModel
           # @!attribute rules
-          #   Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule
+          #   Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule
           #   object. Up to 100 fields, nested up to 5 levels.
           #
           #   @return [Hash{Symbol=>String, ContextDev::Models::WebScrapeParams::ParseParams::CustomParser::Rule::UnionMember1}]
@@ -530,7 +522,7 @@ module ContextDev
           #   {ContextDev::Models::WebScrapeParams::ParseParams::CustomParser} for more
           #   details.
           #
-          #   @param rules [Hash{Symbol=>String, ContextDev::Models::WebScrapeParams::ParseParams::CustomParser::Rule::UnionMember1}] Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule
+          #   @param rules [Hash{Symbol=>String, ContextDev::Models::WebScrapeParams::ParseParams::CustomParser::Rule::UnionMember1}] Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule
           #
           #   @param type [Symbol, ContextDev::Models::WebScrapeParams::ParseParams::CustomParser::Type] Extract fields with custom CSS rules. The default when `type` is omitted.
 
@@ -828,17 +820,15 @@ module ContextDev
           required :type, const: :prebuilt
 
           # @!attribute limit
-          #   Maximum number of reviews (`google-maps-reviews`, default 100), comments
-          #   (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`,
-          #   and `reddit-user`, default 100) to return. Only these parsers accept it.
+          #   Maximum number of reviews, comments, or posts to return. Defaults to 100. Works
+          #   with `google-maps-reviews` and the Reddit parsers.
           #
           #   @return [Integer, nil]
           optional :limit, Integer
 
           # @!attribute sort
-          #   Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
-          #   `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
-          #   returns the earliest reviews first. Only this parser accepts it.
+          #   Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+          #   `relevant`, `highest`, or `lowest`. Only this parser accepts it.
           #
           #   @return [Symbol, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser::Sort, nil]
           optional :sort, enum: -> { ContextDev::WebScrapeParams::ParseParams::PrebuiltParser::Sort }
@@ -850,9 +840,9 @@ module ContextDev
           #
           #   @param parser [Symbol, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser::Parser] Prebuilt parser to run. Each one accepts specific URLs and returns its result in
           #
-          #   @param limit [Integer] Maximum number of reviews (`google-maps-reviews`, default 100), comments (`reddi
+          #   @param limit [Integer] Maximum number of reviews, comments, or posts to return. Defaults to 100. Works
           #
-          #   @param sort [Symbol, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser::Sort] Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`, `
+          #   @param sort [Symbol, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser::Sort] Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`, `relev
           #
           #   @param type [Symbol, :prebuilt] Use a prebuilt parser instead of custom rules.
 
@@ -1067,9 +1057,8 @@ module ContextDev
             #   @return [Array<Symbol>]
           end
 
-          # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
-          # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
-          # returns the earliest reviews first. Only this parser accepts it.
+          # Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+          # `relevant`, `highest`, or `lowest`. Only this parser accepts it.
           #
           # @see ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser#sort
           module Sort
@@ -1092,7 +1081,7 @@ module ContextDev
 
       class ProductParams < ContextDev::Internal::Type::BaseModel
         # @!attribute dedupe_images
-        #   Drop visually duplicate product images, keeping the largest copy.
+        #   Drop duplicate product images and keep the largest copy.
         #
         #   @return [Boolean, nil]
         optional :dedupe_images, ContextDev::Internal::Type::Boolean, api_name: :dedupeImages
@@ -1106,9 +1095,9 @@ module ContextDev
         optional :use_ai_fallback, ContextDev::Internal::Type::Boolean, api_name: :useAIFallback
 
         # @!method initialize(dedupe_images: nil, use_ai_fallback: nil)
-        #   Options for the `product` output. Requires `formats.product: true`.
+        #   Options for the `product` output. Use with `formats.product: true`.
         #
-        #   @param dedupe_images [Boolean] Drop visually duplicate product images, keeping the largest copy.
+        #   @param dedupe_images [Boolean] Drop duplicate product images and keep the largest copy.
         #
         #   @param use_ai_fallback [Boolean] Ignored. The AI fallback runs automatically.
       end
@@ -1135,7 +1124,7 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeParams::ScreenshotParams} for more details.
         #
-        #   Options for the `screenshot` output. Requires `formats.screenshot: true`.
+        #   Options for the `screenshot` output. Use with `formats.screenshot: true`.
         #
         #   @param area [Symbol, ContextDev::Models::WebScrapeParams::ScreenshotParams::Area::Page, ContextDev::Models::WebScrapeParams::ScreenshotParams::Area::Element, ContextDev::Models::WebScrapeParams::ScreenshotParams::Area::Rectangle] What to capture: `viewport`, `fullPage`, one element, or a rectangle. Up to 40 m
         #
@@ -1234,7 +1223,7 @@ module ContextDev
 
       class SharedParams < ContextDev::Internal::Type::BaseModel
         # @!attribute actions
-        #   Browser steps to run in order before capture. Requires a paid plan. Skips the
+        #   Browser steps to run, in order, before capture. Requires a paid plan. Skips the
         #   cache.
         #
         #   @return [Array<ContextDev::Models::WebScrapeParams::SharedParams::Action::Perform, ContextDev::Models::WebScrapeParams::SharedParams::Action::Scroll, ContextDev::Models::WebScrapeParams::SharedParams::Action::Wait, ContextDev::Models::WebScrapeParams::SharedParams::Action::WaitFor>, nil]
@@ -1242,16 +1231,15 @@ module ContextDev
                  -> { ContextDev::Internal::Type::ArrayOf[union: ContextDev::WebScrapeParams::SharedParams::Action] }
 
         # @!attribute country
-        #   Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`.
-        #   Case-insensitive.
+        #   Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
         #
         #   @return [String, nil]
         optional :country, String
 
         # @!attribute custom_proxy
-        #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
-        #   Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
-        #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+        #   Your own HTTP proxy. The page is fetched only through it, uncached. Can't be
+        #   combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt
+        #   parsers other than `emails`, `phone-numbers`, and `links`.
         #
         #   @return [ContextDev::Models::WebScrapeParams::SharedParams::CustomProxy, nil]
         optional :custom_proxy,
@@ -1277,16 +1265,15 @@ module ContextDev
         optional :exclude_selectors, ContextDev::Internal::Type::ArrayOf[String], api_name: :excludeSelectors
 
         # @!attribute headers
-        #   HTTP headers to send to the target site. Requests with headers skip the cache.
+        #   HTTP headers to send to the site. Skips the cache.
         #
         #   @return [Hash{Symbol=>String}, nil]
         optional :headers, ContextDev::Internal::Type::HashOf[String]
 
         # @!attribute include_frames
-        #   Which iframes to inline in HTML and text outputs. Screenshots always show
-        #   visible frames. `auto` inlines only iframes that hold page content, such as
-        #   same-site documents, framesets, job boards, forms, and embedded documents, and
-        #   skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+        #   Which iframes to include in HTML and text outputs. `auto` includes the ones that
+        #   hold page content and skips ads and widgets. `true` includes every iframe;
+        #   `false` includes none.
         #
         #   @return [Boolean, Symbol, ContextDev::Models::WebScrapeParams::SharedParams::IncludeFrames, nil]
         optional :include_frames,
@@ -1315,35 +1302,33 @@ module ContextDev
         # @!attribute profile
         #   Scrape as a signed-in user. Create a profile with `type: "new"` and your
         #   credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-        #   HTTPS URL. Profiles keep their session between requests, skip the cache, and
-        #   cannot be combined with ZDR, custom headers, `formats.bytes`, or prebuilt
-        #   parsers other than `emails`, `phone-numbers`, and `links`.
+        #   HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
+        #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
         #
         #   @return [ContextDev::Models::WebScrapeParams::SharedParams::Profile::Existing, ContextDev::Models::WebScrapeParams::SharedParams::Profile::New, nil]
         optional :profile, union: -> { ContextDev::WebScrapeParams::SharedParams::Profile }
 
         # @!attribute settle_animations
-        #   Wait for CSS animations to finish before capture. Defaults to `true` when
-        #   `formats.screenshot` is `true`.
+        #   Let CSS animations finish before capture. Defaults to `true` for screenshots.
         #
         #   @return [Boolean, nil]
         optional :settle_animations, ContextDev::Internal::Type::Boolean, api_name: :settleAnimations
 
         # @!attribute theme
-        #   Emulate a light or dark color scheme.
+        #   View the page in light or dark mode.
         #
         #   @return [Symbol, ContextDev::Models::WebScrapeParams::SharedParams::Theme, nil]
         optional :theme, enum: -> { ContextDev::WebScrapeParams::SharedParams::Theme }
 
         # @!attribute viewport
-        #   Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a
-        #   missing `width` defaults to 1440 and a missing `height` to 900.
+        #   Browser window size in pixels. Defaults to 1920 × 1080. If you set only one
+        #   side, `width` defaults to 1440 and `height` to 900.
         #
         #   @return [ContextDev::Models::WebScrapeParams::SharedParams::Viewport, nil]
         optional :viewport, -> { ContextDev::WebScrapeParams::SharedParams::Viewport }
 
         # @!attribute wait_for
-        #   Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+        #   Time to wait before capture, in milliseconds, or a CSS selector to wait for.
         #   Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
         #   `.xml`.
         #
@@ -1358,13 +1343,13 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeParams::SharedParams} for more details.
         #
-        #   Browser and content settings shared by all outputs.
+        #   Browser and content settings for every output.
         #
-        #   @param actions [Array<ContextDev::Models::WebScrapeParams::SharedParams::Action::Perform, ContextDev::Models::WebScrapeParams::SharedParams::Action::Scroll, ContextDev::Models::WebScrapeParams::SharedParams::Action::Wait, ContextDev::Models::WebScrapeParams::SharedParams::Action::WaitFor>] Browser steps to run in order before capture. Requires a paid plan. Skips the ca
+        #   @param actions [Array<ContextDev::Models::WebScrapeParams::SharedParams::Action::Perform, ContextDev::Models::WebScrapeParams::SharedParams::Action::Scroll, ContextDev::Models::WebScrapeParams::SharedParams::Action::Wait, ContextDev::Models::WebScrapeParams::SharedParams::Action::WaitFor>] Browser steps to run, in order, before capture. Requires a paid plan. Skips the
         #
-        #   @param country [String] Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`. Case-insensit
+        #   @param country [String] Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
         #
-        #   @param custom_proxy [ContextDev::Models::WebScrapeParams::SharedParams::CustomProxy] Your own HTTP proxy. The page is fetched only through it and skips the cache. Ca
+        #   @param custom_proxy [ContextDev::Models::WebScrapeParams::SharedParams::CustomProxy] Your own HTTP proxy. The page is fetched only through it, uncached. Can't be com
         #
         #   @param dismiss_cookies [Boolean] Accept cookie banners before actions and capture.
         #
@@ -1372,9 +1357,9 @@ module ContextDev
         #
         #   @param exclude_selectors [Array<String>] Remove elements matching these CSS selectors. Overrides `includeSelectors`.
         #
-        #   @param headers [Hash{Symbol=>String}] HTTP headers to send to the target site. Requests with headers skip the cache.
+        #   @param headers [Hash{Symbol=>String}] HTTP headers to send to the site. Skips the cache.
         #
-        #   @param include_frames [Boolean, Symbol, ContextDev::Models::WebScrapeParams::SharedParams::IncludeFrames] Which iframes to inline in HTML and text outputs. Screenshots always show visibl
+        #   @param include_frames [Boolean, Symbol, ContextDev::Models::WebScrapeParams::SharedParams::IncludeFrames] Which iframes to include in HTML and text outputs. `auto` includes the ones that
         #
         #   @param include_selectors [Array<String>] Keep only elements matching these CSS selectors.
         #
@@ -1384,13 +1369,13 @@ module ContextDev
         #
         #   @param profile [ContextDev::Models::WebScrapeParams::SharedParams::Profile::Existing, ContextDev::Models::WebScrapeParams::SharedParams::Profile::New] Scrape as a signed-in user. Create a profile with `type: "new"` and your credent
         #
-        #   @param settle_animations [Boolean] Wait for CSS animations to finish before capture. Defaults to `true` when `forma
+        #   @param settle_animations [Boolean] Let CSS animations finish before capture. Defaults to `true` for screenshots.
         #
-        #   @param theme [Symbol, ContextDev::Models::WebScrapeParams::SharedParams::Theme] Emulate a light or dark color scheme.
+        #   @param theme [Symbol, ContextDev::Models::WebScrapeParams::SharedParams::Theme] View the page in light or dark mode.
         #
-        #   @param viewport [ContextDev::Models::WebScrapeParams::SharedParams::Viewport] Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a m
+        #   @param viewport [ContextDev::Models::WebScrapeParams::SharedParams::Viewport] Browser window size in pixels. Defaults to 1920 × 1080. If you set only one side
         #
-        #   @param wait_for [Integer, String] Time to wait after actions, in milliseconds, or a CSS selector to wait for. Defa
+        #   @param wait_for [Integer, String] Time to wait before capture, in milliseconds, or a CSS selector to wait for. Def
 
         module Action
           extend ContextDev::Internal::Type::Union
@@ -1584,9 +1569,9 @@ module ContextDev
           optional :username, String
 
           # @!method initialize(host:, port:, password: nil, username: nil)
-          #   Your own HTTP proxy. The page is fetched only through it and skips the cache.
-          #   Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
-          #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+          #   Your own HTTP proxy. The page is fetched only through it, uncached. Can't be
+          #   combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt
+          #   parsers other than `emails`, `phone-numbers`, and `links`.
           #
           #   @param host [String] Public hostname or IPv4 address of the proxy, without protocol or port.
           #
@@ -1597,10 +1582,9 @@ module ContextDev
           #   @param username [String] Username for proxy authentication, if it needs one.
         end
 
-        # Which iframes to inline in HTML and text outputs. Screenshots always show
-        # visible frames. `auto` inlines only iframes that hold page content, such as
-        # same-site documents, framesets, job boards, forms, and embedded documents, and
-        # skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+        # Which iframes to include in HTML and text outputs. `auto` includes the ones that
+        # hold page content and skips ads and widgets. `true` includes every iframe;
+        # `false` includes none.
         #
         # @see ContextDev::Models::WebScrapeParams::SharedParams#include_frames
         module IncludeFrames
@@ -1640,14 +1624,14 @@ module ContextDev
           # @see ContextDev::Models::WebScrapeParams::SharedParams::Parsers#pdf
           class Pdf < ContextDev::Internal::Type::BaseModel
             # @!attribute end_page
-            #   Last page to parse. Defaults to the last page. Must be at least `startPage`.
+            #   Last page to parse. Defaults to the end of the document.
             #
             #   @return [Integer, nil]
             optional :end_page, Integer, api_name: :endPage
 
             # @!attribute include_numbered_pages
-            #   Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-            #   the original 1-based page number. These responses are never served from cache.
+            #   Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+            #   page number. Skips the cache.
             #
             #   @return [Boolean, nil]
             optional :include_numbered_pages,
@@ -1655,7 +1639,7 @@ module ContextDev
                      api_name: :includeNumberedPages
 
             # @!attribute ocr
-            #   Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+            #   `auto` reads scanned pages with OCR. Adds 1 credit per page read.
             #
             #   @return [Symbol, ContextDev::Models::WebScrapeParams::SharedParams::Parsers::Pdf::Ocr, nil]
             optional :ocr, enum: -> { ContextDev::WebScrapeParams::SharedParams::Parsers::Pdf::Ocr }
@@ -1673,15 +1657,15 @@ module ContextDev
             #
             #   Page range, OCR, and page markers for PDFs.
             #
-            #   @param end_page [Integer] Last page to parse. Defaults to the last page. Must be at least `startPage`.
+            #   @param end_page [Integer] Last page to parse. Defaults to the end of the document.
             #
-            #   @param include_numbered_pages [Boolean] Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
+            #   @param include_numbered_pages [Boolean] Start each PDF page with a `<!-- page N -->` marker, where `N` is the original p
             #
-            #   @param ocr [Symbol, ContextDev::Models::WebScrapeParams::SharedParams::Parsers::Pdf::Ocr] Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+            #   @param ocr [Symbol, ContextDev::Models::WebScrapeParams::SharedParams::Parsers::Pdf::Ocr] `auto` reads scanned pages with OCR. Adds 1 credit per page read.
             #
             #   @param start_page [Integer] First page to parse, starting at 1.
 
-            # Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+            # `auto` reads scanned pages with OCR. Adds 1 credit per page read.
             #
             # @see ContextDev::Models::WebScrapeParams::SharedParams::Parsers::Pdf#ocr
             module Ocr
@@ -1698,9 +1682,8 @@ module ContextDev
 
         # Scrape as a signed-in user. Create a profile with `type: "new"` and your
         # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-        # HTTPS URL. Profiles keep their session between requests, skip the cache, and
-        # cannot be combined with ZDR, custom headers, `formats.bytes`, or prebuilt
-        # parsers other than `emails`, `phone-numbers`, and `links`.
+        # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
+        # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
         #
         # @see ContextDev::Models::WebScrapeParams::SharedParams#profile
         module Profile
@@ -1772,7 +1755,7 @@ module ContextDev
           #   @return [Array(ContextDev::Models::WebScrapeParams::SharedParams::Profile::Existing, ContextDev::Models::WebScrapeParams::SharedParams::Profile::New)]
         end
 
-        # Emulate a light or dark color scheme.
+        # View the page in light or dark mode.
         #
         # @see ContextDev::Models::WebScrapeParams::SharedParams#theme
         module Theme
@@ -1800,15 +1783,15 @@ module ContextDev
           optional :width, Integer
 
           # @!method initialize(height: nil, width: nil)
-          #   Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a
-          #   missing `width` defaults to 1440 and a missing `height` to 900.
+          #   Browser window size in pixels. Defaults to 1920 × 1080. If you set only one
+          #   side, `width` defaults to 1440 and `height` to 900.
           #
           #   @param height [Integer] Browser viewport height in pixels.
           #
           #   @param width [Integer] Browser viewport width in pixels.
         end
 
-        # Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+        # Time to wait before capture, in milliseconds, or a CSS selector to wait for.
         # Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
         # `.xml`.
         #
@@ -1827,17 +1810,16 @@ module ContextDev
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel
         # @!attribute milliseconds
-        #   Deadline in milliseconds.
+        #   Time limit in milliseconds.
         #
         #   @return [Integer]
         required :milliseconds, Integer
 
         # @!attribute behavior
-        #   `fail` returns 408 at the deadline. `return-partial` returns the results
-        #   collected so far and marks the response as partial. `return-partial` requires at
-        #   least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-        #   with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-        #   the whole request could not respond by the deadline.
+        #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        #   in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+        #   single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+        #   way.
         #
         #   @return [Symbol, ContextDev::Models::WebScrapeParams::TimeoutOpts::Behavior, nil]
         optional :behavior, enum: -> { ContextDev::WebScrapeParams::TimeoutOpts::Behavior }
@@ -1846,17 +1828,16 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScrapeParams::TimeoutOpts} for more details.
         #
-        #   Request deadline and what to return when it passes.
+        #   How long to wait, and what to return when time runs out.
         #
-        #   @param milliseconds [Integer] Deadline in milliseconds.
+        #   @param milliseconds [Integer] Time limit in milliseconds.
         #
-        #   @param behavior [Symbol, ContextDev::Models::WebScrapeParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+        #   @param behavior [Symbol, ContextDev::Models::WebScrapeParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial. `return-partial` requires at
-        # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-        # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-        # the whole request could not respond by the deadline.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+        # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+        # way.
         #
         # @see ContextDev::Models::WebScrapeParams::TimeoutOpts#behavior
         module Behavior

@@ -16,8 +16,7 @@ module ContextDev
       required :height, Integer
 
       # @!attribute mode
-      #   Background the image suits. `has_opaque_background` suits both, because the
-      #   image has its own.
+      #   Background the image suits. `has_opaque_background` works on both.
       #
       #   @return [Symbol, ContextDev::Models::LogoAsset::Mode]
       required :mode, enum: -> { ContextDev::LogoAsset::Mode }
@@ -41,14 +40,11 @@ module ContextDev
       required :width, Integer
 
       # @!method initialize(colors:, height:, mode:, type:, url:, width:)
-      #   Some parameter documentations has been truncated, see
-      #   {ContextDev::Models::LogoAsset} for more details.
-      #
       #   @param colors [Array<ContextDev::Models::LogoAsset::Color>] Colors in the image.
       #
       #   @param height [Integer] Height, in pixels.
       #
-      #   @param mode [Symbol, ContextDev::Models::LogoAsset::Mode] Background the image suits. `has_opaque_background` suits both, because the imag
+      #   @param mode [Symbol, ContextDev::Models::LogoAsset::Mode] Background the image suits. `has_opaque_background` works on both.
       #
       #   @param type [Symbol, ContextDev::Models::LogoAsset::Type] `logo` is the wide version, `icon` the square one.
       #
@@ -75,8 +71,7 @@ module ContextDev
         #   @param name [String, nil] Human-readable color name.
       end
 
-      # Background the image suits. `has_opaque_background` suits both, because the
-      # image has its own.
+      # Background the image suits. `has_opaque_background` works on both.
       #
       # @see ContextDev::Models::LogoAsset#mode
       module Mode

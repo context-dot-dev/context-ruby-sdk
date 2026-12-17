@@ -2,12 +2,10 @@
 
 module ContextDev
   module Resources
-    # Search live and historical news by company or with a natural-language query.
+    # Search live and historical news from publishers worldwide.
     class News
-      # Find news about a company by name, domain, ticker, or ISIN, or search all news
-      # with a natural-language query. Each article includes its publisher, type of
-      # coverage, and, for company searches, whether the company is the main subject.
-      # Narrow results by publisher, country, language, article type, or publish date.
+      # Search live and historical news from publishers worldwide. Track a company by
+      # name, domain, ticker, or ISIN, or ask for any topic in plain language.
       sig do
         params(
           search_by:
@@ -25,26 +23,23 @@ module ContextDev
         ).returns(ContextDev::Models::NewsSearchResponse)
       end
       def search(
-        # What to search for: news about a specific company, or a natural-language query
-        # across all news.
+        # Search for news about one company, or search all news in plain language.
         search_by:,
         # Cursor from the previous page's `next_cursor`. Omit for the first page.
         cursor: nil,
-        # Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-        # `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
-        # milliseconds).
+        # Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
+        # `articleType`, plus an optional `date`.
         filter_by: nil,
         # Maximum number of articles to return per page.
         limit: nil,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # How to order results. Company searches default to `newest`; natural-language
+        # How to order results. Company searches default to `newest`; plain-language
         # searches always use `relevance`.
         sort_by: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
         request_options: {}
       )

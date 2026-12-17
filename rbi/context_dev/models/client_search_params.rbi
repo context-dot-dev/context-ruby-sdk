@@ -11,20 +11,21 @@ module ContextDev
           T.any(ContextDev::ClientSearchParams, ContextDev::Internal::AnyHash)
         end
 
-      # What to search for, in plain language.
+      # What to search for, in plain language. Up to 500 characters, or 5000 in `ultra`
+      # mode.
       sig { returns(String) }
       attr_accessor :query
 
-      # Send the previous page's `next_cursor` with the same `query`, `index`, and
-      # `limit` to fetch the next page.
+      # `next_cursor` from the previous page. Keep the same `query`, `index`, and
+      # `limit`. Not available on `web`, which returns every result in one page.
       sig { returns(T.nilable(String)) }
       attr_reader :cursor
 
       sig { params(cursor: String).void }
       attr_writer :cursor
 
-      # Where to search. `id` picks the index; the other fields are that index's
-      # filters. Defaults to `{ "id": "web" }`.
+      # What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with
+      # its own filters. Defaults to `web`.
       sig do
         returns(
           T.nilable(
@@ -61,24 +62,23 @@ module ContextDev
       sig { params(limit: Integer).void }
       attr_writer :limit
 
-      # Access policy IDs to apply; each URL must pass all of them. Requires access
-      # policies enabled for your organization; otherwise returns
-      # `ACCESS_POLICIES_NOT_ENABLED`.
+      # IDs of access policies to apply. A URL must pass all of them. Access policies
+      # must be enabled for your organization.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :policies
 
       sig { params(policies: T::Array[String]).void }
       attr_writer :policies
 
-      # Labels for this request. Filter usage and request logs by them in the dashboard
-      # or with `GET /org/logs`.
+      # Labels for this request. Filter usage and logs by them in the dashboard or with
+      # `GET /org/logs`.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # Request deadline. The request fails with 408 when it passes.
+      # Time limit for the request. It fails with 408 when time runs out.
       sig { returns(T.nilable(ContextDev::ClientSearchParams::TimeoutOpts)) }
       attr_reader :timeout_opts
 
@@ -118,24 +118,24 @@ module ContextDev
         ).returns(T.attached_class)
       end
       def self.new(
-        # What to search for, in plain language.
+        # What to search for, in plain language. Up to 500 characters, or 5000 in `ultra`
+        # mode.
         query:,
-        # Send the previous page's `next_cursor` with the same `query`, `index`, and
-        # `limit` to fetch the next page.
+        # `next_cursor` from the previous page. Keep the same `query`, `index`, and
+        # `limit`. Not available on `web`, which returns every result in one page.
         cursor: nil,
-        # Where to search. `id` picks the index; the other fields are that index's
-        # filters. Defaults to `{ "id": "web" }`.
+        # What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with
+        # its own filters. Defaults to `web`.
         index: nil,
         # Results per page.
         limit: nil,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # Request deadline. The request fails with 408 when it passes.
+        # Time limit for the request. It fails with 408 when time runs out.
         timeout_opts: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -169,8 +169,8 @@ module ContextDev
       def to_hash
       end
 
-      # Where to search. `id` picks the index; the other fields are that index's
-      # filters. Defaults to `{ "id": "web" }`.
+      # What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with
+      # its own filters. Defaults to `web`.
       module Index
         extend ContextDev::Internal::Type::Union
 
@@ -194,7 +194,7 @@ module ContextDev
               )
             end
 
-          # The open web: pages, articles, papers, and docs. Queries up to 500 characters.
+          # The entire internet: pages, articles, papers, and docs. 1 credit per 10 results.
           sig { returns(Symbol) }
           attr_accessor :id
 
@@ -218,8 +218,8 @@ module ContextDev
           sig { params(exclude_domains: T::Array[String]).void }
           attr_writer :exclude_domains
 
-          # Also return the passages of each result that best match your query. Send `{}`
-          # for the defaults.
+          # Also return the passages that best match your query. Send `{}` for the defaults.
+          # Adds 1 credit per 10 results.
           sig do
             returns(
               T.nilable(ContextDev::ClientSearchParams::Index::Web::Highlights)
@@ -283,14 +283,14 @@ module ContextDev
             date: nil,
             # Leave out results from these domains, such as `pinterest.com`.
             exclude_domains: nil,
-            # Also return the passages of each result that best match your query. Send `{}`
-            # for the defaults.
+            # Also return the passages that best match your query. Send `{}` for the defaults.
+            # Adds 1 credit per 10 results.
             highlights: nil,
             # Only return results from these domains, such as `arxiv.org`.
             include_domains: nil,
             # Only return results in these languages, as codes such as `en` or `de`.
             languages: nil,
-            # The open web: pages, articles, papers, and docs. Queries up to 500 characters.
+            # The entire internet: pages, articles, papers, and docs. 1 credit per 10 results.
             id: :web
           )
           end
@@ -323,8 +323,8 @@ module ContextDev
                 )
               end
 
-            # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            # `2026-11-01`.
+            # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            # date-time.
             sig do
               returns(
                 T.nilable(
@@ -342,8 +342,8 @@ module ContextDev
             end
             attr_writer :from
 
-            # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            # includes that whole day (UTC).
+            # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            # (UTC).
             sig do
               returns(
                 T.nilable(
@@ -371,11 +371,11 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-              # `2026-11-01`.
+              # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+              # date-time.
               from: nil,
-              # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-              # includes that whole day (UTC).
+              # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+              # (UTC).
               to: nil
             )
             end
@@ -393,8 +393,8 @@ module ContextDev
             def to_hash
             end
 
-            # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            # `2026-11-01`.
+            # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            # date-time.
             module From
               extend ContextDev::Internal::Type::Union
 
@@ -411,8 +411,8 @@ module ContextDev
               end
             end
 
-            # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            # includes that whole day (UTC).
+            # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            # (UTC).
             module To
               extend ContextDev::Internal::Type::Union
 
@@ -446,8 +446,8 @@ module ContextDev
             sig { params(max_characters: Integer).void }
             attr_writer :max_characters
 
-            # Also return the passages of each result that best match your query. Send `{}`
-            # for the defaults.
+            # Also return the passages that best match your query. Send `{}` for the defaults.
+            # Adds 1 credit per 10 results.
             sig { params(max_characters: Integer).returns(T.attached_class) }
             def self.new(
               # Maximum combined length of the passages per result, in characters.
@@ -864,7 +864,7 @@ module ContextDev
               )
             end
 
-          # News articles from publishers worldwide. Queries up to 500 characters.
+          # News articles from publishers worldwide. 1 credit per 10 results.
           sig { returns(Symbol) }
           attr_accessor :id
 
@@ -906,8 +906,8 @@ module ContextDev
           end
           attr_writer :date
 
-          # Also return the passages of each result that best match your query. Send `{}`
-          # for the defaults.
+          # Also return the passages that best match your query. Send `{}` for the defaults.
+          # Adds 1 credit per 10 results.
           sig do
             returns(
               T.nilable(ContextDev::ClientSearchParams::Index::News::Highlights)
@@ -975,8 +975,8 @@ module ContextDev
           end
           attr_writer :types
 
-          # Use at most one of `includeDomains`, `countries`, `languages`, or `types`,
-          # optionally with `date`.
+          # Filter by one of `includeDomains`, `countries`, `languages`, or `types`, plus an
+          # optional `date`.
           sig do
             params(
               countries:
@@ -1004,8 +1004,8 @@ module ContextDev
             countries: nil,
             # Publish date range.
             date: nil,
-            # Also return the passages of each result that best match your query. Send `{}`
-            # for the defaults.
+            # Also return the passages that best match your query. Send `{}` for the defaults.
+            # Adds 1 credit per 10 results.
             highlights: nil,
             # Only return articles from these publisher domains (up to 3), such as
             # `reuters.com`.
@@ -1014,7 +1014,7 @@ module ContextDev
             languages: nil,
             # Only return these types of coverage (up to 3), such as `press_release`.
             types: nil,
-            # News articles from publishers worldwide. Queries up to 500 characters.
+            # News articles from publishers worldwide. 1 credit per 10 results.
             id: :news
           )
           end
@@ -1213,8 +1213,8 @@ module ContextDev
                 )
               end
 
-            # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            # `2026-11-01`.
+            # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            # date-time.
             sig do
               returns(
                 T.nilable(
@@ -1232,8 +1232,8 @@ module ContextDev
             end
             attr_writer :from
 
-            # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            # includes that whole day (UTC).
+            # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            # (UTC).
             sig do
               returns(
                 T.nilable(
@@ -1261,11 +1261,11 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-              # `2026-11-01`.
+              # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+              # date-time.
               from: nil,
-              # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-              # includes that whole day (UTC).
+              # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+              # (UTC).
               to: nil
             )
             end
@@ -1283,8 +1283,8 @@ module ContextDev
             def to_hash
             end
 
-            # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            # `2026-11-01`.
+            # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            # date-time.
             module From
               extend ContextDev::Internal::Type::Union
 
@@ -1301,8 +1301,8 @@ module ContextDev
               end
             end
 
-            # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            # includes that whole day (UTC).
+            # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            # (UTC).
             module To
               extend ContextDev::Internal::Type::Union
 
@@ -1336,8 +1336,8 @@ module ContextDev
             sig { params(max_characters: Integer).void }
             attr_writer :max_characters
 
-            # Also return the passages of each result that best match your query. Send `{}`
-            # for the defaults.
+            # Also return the passages that best match your query. Send `{}` for the defaults.
+            # Adds 1 credit per 10 results.
             sig { params(max_characters: Integer).returns(T.attached_class) }
             def self.new(
               # Maximum combined length of the passages per result, in characters.
@@ -1795,7 +1795,7 @@ module ContextDev
               )
             end
 
-          # Research papers. Queries up to 500 characters.
+          # Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
           sig { returns(Symbol) }
           attr_accessor :id
 
@@ -1814,8 +1814,8 @@ module ContextDev
           end
           attr_writer :date
 
-          # `relevance` puts the closest matches first; `date_desc` puts the newest papers
-          # first, with undated papers last. Both orders apply to the top 250 matches.
+          # `relevance` puts the closest matches first. `date_desc` puts the newest first
+          # and undated papers last. Both cover the top 250 matches.
           sig do
             returns(
               T.nilable(
@@ -1845,10 +1845,10 @@ module ContextDev
           def self.new(
             # Publication date range. Undated papers are left out.
             date: nil,
-            # `relevance` puts the closest matches first; `date_desc` puts the newest papers
-            # first, with undated papers last. Both orders apply to the top 250 matches.
+            # `relevance` puts the closest matches first. `date_desc` puts the newest first
+            # and undated papers last. Both cover the top 250 matches.
             sort: nil,
-            # Research papers. Queries up to 500 characters.
+            # Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
             id: :scholar
           )
           end
@@ -1875,8 +1875,8 @@ module ContextDev
                 )
               end
 
-            # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            # `2026-11-01`.
+            # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            # date-time.
             sig do
               returns(
                 T.nilable(
@@ -1894,8 +1894,8 @@ module ContextDev
             end
             attr_writer :from
 
-            # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            # includes that whole day (UTC).
+            # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            # (UTC).
             sig do
               returns(
                 T.nilable(
@@ -1923,11 +1923,11 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-              # `2026-11-01`.
+              # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+              # date-time.
               from: nil,
-              # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-              # includes that whole day (UTC).
+              # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+              # (UTC).
               to: nil
             )
             end
@@ -1945,8 +1945,8 @@ module ContextDev
             def to_hash
             end
 
-            # Earliest publish date, inclusive, as an ISO 8601 date or date-time such as
-            # `2026-11-01`.
+            # Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or
+            # date-time.
             module From
               extend ContextDev::Internal::Type::Union
 
@@ -1963,8 +1963,8 @@ module ContextDev
               end
             end
 
-            # Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone
-            # includes that whole day (UTC).
+            # Latest publish date, such as `2026-11-30`. A date alone includes that whole day
+            # (UTC).
             module To
               extend ContextDev::Internal::Type::Union
 
@@ -1982,8 +1982,8 @@ module ContextDev
             end
           end
 
-          # `relevance` puts the closest matches first; `date_desc` puts the newest papers
-          # first, with undated papers last. Both orders apply to the top 250 matches.
+          # `relevance` puts the closest matches first. `date_desc` puts the newest first
+          # and undated papers last. Both cover the top 250 matches.
           module Sort
             extend ContextDev::Internal::Type::Enum
 
@@ -2028,14 +2028,14 @@ module ContextDev
               )
             end
 
-          # Professional profiles, matched on role, company, and background.
+          # 1 billion professional profiles. 10 credits per 10 results, or 50 in `ultra`
+          # mode.
           sig { returns(Symbol) }
           attr_accessor :id
 
-          # `fast` matches on role, location, and background in seconds, with queries up to
-          # 500 characters. `ultra` checks every person against each part of your query,
-          # adds a `match` score, and takes queries up to 5000 characters; it can take up to
-          # 30 seconds.
+          # `fast` matches role, location, and background in seconds. `ultra` checks every
+          # person against each part of your query and adds a `match` score; it can take up
+          # to 30 seconds.
           sig do
             returns(
               T.nilable(
@@ -2061,12 +2061,12 @@ module ContextDev
             ).returns(T.attached_class)
           end
           def self.new(
-            # `fast` matches on role, location, and background in seconds, with queries up to
-            # 500 characters. `ultra` checks every person against each part of your query,
-            # adds a `match` score, and takes queries up to 5000 characters; it can take up to
-            # 30 seconds.
+            # `fast` matches role, location, and background in seconds. `ultra` checks every
+            # person against each part of your query and adds a `match` score; it can take up
+            # to 30 seconds.
             mode: nil,
-            # Professional profiles, matched on role, company, and background.
+            # 1 billion professional profiles. 10 credits per 10 results, or 50 in `ultra`
+            # mode.
             id: :people
           )
           end
@@ -2083,10 +2083,9 @@ module ContextDev
           def to_hash
           end
 
-          # `fast` matches on role, location, and background in seconds, with queries up to
-          # 500 characters. `ultra` checks every person against each part of your query,
-          # adds a `match` score, and takes queries up to 5000 characters; it can take up to
-          # 30 seconds.
+          # `fast` matches role, location, and background in seconds. `ultra` checks every
+          # person against each part of your query and adds a `match` score; it can take up
+          # to 30 seconds.
           module Mode
             extend ContextDev::Internal::Type::Enum
 
@@ -2131,13 +2130,12 @@ module ContextDev
               )
             end
 
-          # Company profiles with industry, size, and location.
+          # 100 million company profiles. 2 credits per 10 results, or 10 in `ultra` mode.
           sig { returns(Symbol) }
           attr_accessor :id
 
-          # `fast` returns in about 2 seconds, with queries up to 500 characters. `ultra`
-          # checks every company against each part of your query and takes queries up to
-          # 5000 characters; it can take up to 20 seconds.
+          # `fast` returns in about 2 seconds. `ultra` checks every company against each
+          # part of your query; it can take up to 20 seconds.
           sig do
             returns(
               T.nilable(
@@ -2163,11 +2161,10 @@ module ContextDev
             ).returns(T.attached_class)
           end
           def self.new(
-            # `fast` returns in about 2 seconds, with queries up to 500 characters. `ultra`
-            # checks every company against each part of your query and takes queries up to
-            # 5000 characters; it can take up to 20 seconds.
+            # `fast` returns in about 2 seconds. `ultra` checks every company against each
+            # part of your query; it can take up to 20 seconds.
             mode: nil,
-            # Company profiles with industry, size, and location.
+            # 100 million company profiles. 2 credits per 10 results, or 10 in `ultra` mode.
             id: :companies
           )
           end
@@ -2184,9 +2181,8 @@ module ContextDev
           def to_hash
           end
 
-          # `fast` returns in about 2 seconds, with queries up to 500 characters. `ultra`
-          # checks every company against each part of your query and takes queries up to
-          # 5000 characters; it can take up to 20 seconds.
+          # `fast` returns in about 2 seconds. `ultra` checks every company against each
+          # part of your query; it can take up to 20 seconds.
           module Mode
             extend ContextDev::Internal::Type::Enum
 
@@ -2240,7 +2236,7 @@ module ContextDev
             )
           end
 
-        # Deadline in milliseconds.
+        # Time limit in milliseconds.
         sig { returns(Integer) }
         attr_accessor :milliseconds
 
@@ -2262,7 +2258,7 @@ module ContextDev
         end
         attr_writer :behavior
 
-        # Request deadline. The request fails with 408 when it passes.
+        # Time limit for the request. It fails with 408 when time runs out.
         sig do
           params(
             milliseconds: Integer,
@@ -2271,7 +2267,7 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Deadline in milliseconds.
+          # Time limit in milliseconds.
           milliseconds:,
           # Only `fail` is supported: the request returns 408 at the deadline.
           behavior: nil

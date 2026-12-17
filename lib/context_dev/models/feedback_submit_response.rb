@@ -5,8 +5,8 @@ module ContextDev
     # @see ContextDev::Resources::Feedback#submit
     class FeedbackSubmitResponse < ContextDev::Internal::Type::BaseModel
       # @!attribute already_submitted
-      #   `true` when feedback for this `request_id` was already recorded. `feedback_id`
-      #   is then the original ID.
+      #   `true` when you already reported this `request_id`. `feedback_id` is then the
+      #   original ID.
       #
       #   @return [Boolean]
       required :already_submitted, ContextDev::Internal::Type::Boolean
@@ -34,7 +34,7 @@ module ContextDev
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::FeedbackSubmitResponse} for more details.
       #
-      #   @param already_submitted [Boolean] `true` when feedback for this `request_id` was already recorded. `feedback_id` i
+      #   @param already_submitted [Boolean] `true` when you already reported this `request_id`. `feedback_id` is then the or
       #
       #   @param feedback_id [String] Unique ID of the feedback.
       #

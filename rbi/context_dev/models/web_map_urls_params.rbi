@@ -15,7 +15,7 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :domain
 
-      # Your own HTTP proxy. The site is fetched only through it and skips the cache.
+      # Your own HTTP proxy. The site is fetched only through it, uncached.
       sig { returns(T.nilable(ContextDev::WebMapURLsParams::CustomProxy)) }
       attr_reader :custom_proxy
 
@@ -33,8 +33,8 @@ module ContextDev
       sig { params(exclude_url_regex: String).void }
       attr_writer :exclude_url_regex
 
-      # HTTP headers to send to the target site. Headers that carry credentials, such as
-      # `Cookie` or `Authorization`, skip the cache.
+      # HTTP headers to send to the site. Credentials such as `Cookie` or
+      # `Authorization` skip the cache.
       sig { returns(T.nilable(T::Hash[Symbol, String])) }
       attr_reader :headers
 
@@ -48,8 +48,8 @@ module ContextDev
       sig { params(include_subdomains: T::Boolean).void }
       attr_writer :include_subdomains
 
-      # Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
-      # year (31536000000 ms). `0` fetches fresh.
+      # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
+      # Defaults to 2 days.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :max_age_ms
 
@@ -60,39 +60,39 @@ module ContextDev
       sig { params(max_links: Integer).void }
       attr_writer :max_links
 
-      # Comma-separated access policy IDs to apply; each URL must pass all of them.
-      # Requires access policies enabled for your organization; otherwise returns
-      # `ACCESS_POLICIES_NOT_ENABLED`.
+      # Comma-separated IDs of access policies to apply. A URL must pass all of them.
+      # Access policies must be enabled for your organization.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :policies
 
       sig { params(policies: T::Array[String]).void }
       attr_writer :policies
 
-      # Filter URLs by a topic or phrase, most relevant first.
+      # Topic or phrase to look for. Returns matching URLs, most relevant first. Adds 1
+      # credit.
       sig { returns(T.nilable(String)) }
       attr_reader :search
 
       sig { params(search: String).void }
       attr_writer :search
 
-      # Fetch this sitemap instead of discovering sitemaps. Must belong to the domain or
-      # a subdomain.
+      # Use this sitemap instead of discovering one. Must be on the domain or a
+      # subdomain.
       sig { returns(T.nilable(String)) }
       attr_reader :sitemap_url
 
       sig { params(sitemap_url: String).void }
       attr_writer :sitemap_url
 
-      # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-      # usage and request logs by them.
+      # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+      # by them.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # Request deadline and what to return when it passes.
+      # How long to wait, and what to return when time runs out.
       sig { returns(T.nilable(ContextDev::WebMapURLsParams::TimeoutOpts)) }
       attr_reader :timeout_opts
 
@@ -140,33 +140,33 @@ module ContextDev
       def self.new(
         # Domain to map, such as `stripe.com`.
         domain:,
-        # Your own HTTP proxy. The site is fetched only through it and skips the cache.
+        # Your own HTTP proxy. The site is fetched only through it, uncached.
         custom_proxy: nil,
         # Leave out URLs matching this regex, even when they match `urlRegex`.
         exclude_url_regex: nil,
-        # HTTP headers to send to the target site. Headers that carry credentials, such as
-        # `Cookie` or `Authorization`, skip the cache.
+        # HTTP headers to send to the site. Credentials such as `Cookie` or
+        # `Authorization` skip the cache.
         headers: nil,
         # Include URLs on subdomains.
         include_subdomains: nil,
-        # Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
-        # year (31536000000 ms). `0` fetches fresh.
+        # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
+        # Defaults to 2 days.
         max_age_ms: nil,
         # Maximum number of URLs to return.
         max_links: nil,
-        # Comma-separated access policy IDs to apply; each URL must pass all of them.
-        # Requires access policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # Comma-separated IDs of access policies to apply. A URL must pass all of them.
+        # Access policies must be enabled for your organization.
         policies: nil,
-        # Filter URLs by a topic or phrase, most relevant first.
+        # Topic or phrase to look for. Returns matching URLs, most relevant first. Adds 1
+        # credit.
         search: nil,
-        # Fetch this sitemap instead of discovering sitemaps. Must belong to the domain or
-        # a subdomain.
+        # Use this sitemap instead of discovering one. Must be on the domain or a
+        # subdomain.
         sitemap_url: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # Only return URLs matching this regex. Only matches count toward `maxLinks`.
         url_regex: nil,
@@ -232,7 +232,7 @@ module ContextDev
         sig { params(username: String).void }
         attr_writer :username
 
-        # Your own HTTP proxy. The site is fetched only through it and skips the cache.
+        # Your own HTTP proxy. The site is fetched only through it, uncached.
         sig do
           params(
             host: String,
@@ -271,12 +271,12 @@ module ContextDev
             )
           end
 
-        # Deadline in milliseconds.
+        # Time limit in milliseconds.
         sig { returns(Integer) }
         attr_accessor :milliseconds
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         sig do
           returns(
             T.nilable(
@@ -294,7 +294,7 @@ module ContextDev
         end
         attr_writer :behavior
 
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         sig do
           params(
             milliseconds: Integer,
@@ -303,10 +303,10 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Deadline in milliseconds.
+          # Time limit in milliseconds.
           milliseconds:,
-          # `fail` returns 408 at the deadline. `return-partial` returns the results
-          # collected so far and marks the response as partial.
+          # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          # in time.
           behavior: nil
         )
         end
@@ -323,8 +323,8 @@ module ContextDev
         def to_hash
         end
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         module Behavior
           extend ContextDev::Internal::Type::Enum
 

@@ -14,8 +14,8 @@ module ContextDev
       optional :since, Time
 
       # @!attribute tag
-      #   Return usage only for monitors that currently have this tag. Deleted monitors
-      #   are excluded.
+      #   Only include monitors that currently have this tag. Deleted monitors are left
+      #   out.
       #
       #   @return [String, nil]
       optional :tag, String
@@ -32,7 +32,7 @@ module ContextDev
       #
       #   @param since [Time] Count only runs created at or after this time.
       #
-      #   @param tag [String] Return usage only for monitors that currently have this tag. Deleted monitors ar
+      #   @param tag [String] Only include monitors that currently have this tag. Deleted monitors are left ou
       #
       #   @param until_ [Time] Count only runs created at or before this time.
       #

@@ -3,9 +3,11 @@
 module ContextDev
   module Resources
     class Webhooks
-      # Inspect and retry batch and monitor webhook deliveries.
+      # See every webhook delivery for your batches and monitors, and resend the ones
+      # you missed.
       class Deliveries
-        # Retrieve a webhook delivery's status, retry settings, and most recent attempt.
+        # Find out whether a webhook arrived, what happened on the last attempt, and when
+        # the next retry is due.
         sig do
           params(
             delivery_id: String,
@@ -16,15 +18,15 @@ module ContextDev
         def retrieve(
           # ID of the delivery.
           delivery_id,
-          # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-          # usage and request logs by them.
+          # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+          # by them.
           tags: nil,
           request_options: {}
         )
         end
 
-        # List webhook deliveries for your batches or monitors from the last 30 days,
-        # newest first. Filter by source, status, or creation time.
+        # See every webhook sent for your batches or monitors in the last 30 days, newest
+        # first. Filter by source, status, or time.
         sig do
           params(
             body:
@@ -38,7 +40,8 @@ module ContextDev
         def list(body:, request_options: {})
         end
 
-        # List a webhook delivery's attempts, newest first.
+        # See every attempt to deliver a webhook, newest first, with the status code or
+        # error from your endpoint.
         sig do
           params(
             delivery_id: String,
@@ -55,15 +58,15 @@ module ContextDev
           cursor: nil,
           # Maximum number of attempts to return per page.
           limit: nil,
-          # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-          # usage and request logs by them.
+          # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+          # by them.
           tags: nil,
           request_options: {}
         )
         end
 
-        # Resend a delivery's original payload to the source's current webhook URL, signed
-        # with its current secret. Available for 7 days after the event.
+        # Missed a webhook? Resend the original payload to your current URL, signed with
+        # your current secret. Available for 7 days after the event.
         sig do
           params(
             delivery_id: String,
@@ -78,11 +81,11 @@ module ContextDev
           delivery_id,
           # Body param: Resend even if the delivery already succeeded.
           force: nil,
-          # Body param: Labels for this request. Filter usage and request logs by them in
-          # the dashboard or with `GET /org/logs`.
+          # Body param: Labels for this request. Filter usage and logs by them in the
+          # dashboard or with `GET /org/logs`.
           tags: nil,
-          # Header param: Unique key for this retry. Repeating the request with the same key
-          # does not send the payload again.
+          # Header param: Unique key for this retry. Sending the same key again never
+          # resends the payload.
           idempotency_key: nil,
           request_options: {}
         )

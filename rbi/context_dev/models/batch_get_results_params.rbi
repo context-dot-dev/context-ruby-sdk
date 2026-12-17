@@ -25,8 +25,8 @@ module ContextDev
       sig { params(cursor: String).void }
       attr_writer :cursor
 
-      # Maximum number of results to return per page. A page can hold fewer to stay
-      # under about 8 MB, so page with `next_cursor` instead of counting records.
+      # Maximum number of results to return per page. Pages can hold fewer to stay under
+      # about 8 MB, so rely on `next_cursor`.
       sig { returns(T.nilable(Integer)) }
       attr_reader :limit
 
@@ -46,8 +46,8 @@ module ContextDev
         batch_id:,
         # Cursor from the previous page's `next_cursor`. Omit for the first page.
         cursor: nil,
-        # Maximum number of results to return per page. A page can hold fewer to stay
-        # under about 8 MB, so page with `next_cursor` instead of counting records.
+        # Maximum number of results to return per page. Pages can hold fewer to stay under
+        # about 8 MB, so rely on `next_cursor`.
         limit: nil,
         request_options: {}
       )

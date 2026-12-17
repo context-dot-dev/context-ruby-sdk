@@ -14,9 +14,9 @@ module ContextDev
       required :monitor_id, String
 
       # @!attribute change_detection
-      #   How changes are judged. Defaults to `semantic` for extract and search targets
-      #   and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-      #   support only `exact`, and extract targets only `semantic`.
+      #   How changes are judged. Defaults to `semantic` for extract targets, search
+      #   targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+      #   `exact`, and extract targets only `semantic`.
       #
       #   @return [ContextDev::Models::MonitorUpdateParams::ChangeDetection::Exact, ContextDev::Models::MonitorUpdateParams::ChangeDetection::Semantic, nil]
       optional :change_detection, union: -> { ContextDev::MonitorUpdateParams::ChangeDetection }
@@ -28,23 +28,21 @@ module ContextDev
       optional :name, String
 
       # @!attribute policies
-      #   Access policy IDs to apply to every run, or an empty list to remove them.
-      #   Requires access policies enabled for your organization; otherwise returns
-      #   `ACCESS_POLICIES_NOT_ENABLED`.
+      #   IDs of access policies to apply to every run. Send an empty list to remove them.
+      #   Access policies must be enabled for your organization.
       #
       #   @return [Array<String>, nil]
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute schedule
-      #   Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-      #   interval must be between 10 minutes and 1 year.
+      #   Run at a fixed interval, anywhere from every 10 minutes to once a year.
       #
       #   @return [ContextDev::Models::MonitorUpdateParams::Schedule, nil]
       optional :schedule, -> { ContextDev::MonitorUpdateParams::Schedule }
 
       # @!attribute status
-      #   Set `paused` to stop scheduled runs or `active` to resume them. A resumed
-      #   monitor runs promptly instead of waiting a full interval.
+      #   `paused` stops scheduled runs. `active` resumes them and runs the monitor
+      #   promptly.
       #
       #   @return [Symbol, ContextDev::Models::MonitorUpdateParams::Status, nil]
       optional :status, enum: -> { ContextDev::MonitorUpdateParams::Status }
@@ -74,15 +72,15 @@ module ContextDev
       #
       #   @param monitor_id [String] ID of the monitor.
       #
-      #   @param change_detection [ContextDev::Models::MonitorUpdateParams::ChangeDetection::Exact, ContextDev::Models::MonitorUpdateParams::ChangeDetection::Semantic] How changes are judged. Defaults to `semantic` for extract and search targets an
+      #   @param change_detection [ContextDev::Models::MonitorUpdateParams::ChangeDetection::Exact, ContextDev::Models::MonitorUpdateParams::ChangeDetection::Semantic] How changes are judged. Defaults to `semantic` for extract targets, search targe
       #
       #   @param name [String] Display name for the monitor.
       #
-      #   @param policies [Array<String>] Access policy IDs to apply to every run, or an empty list to remove them. Requir
+      #   @param policies [Array<String>] IDs of access policies to apply to every run. Send an empty list to remove them.
       #
-      #   @param schedule [ContextDev::Models::MonitorUpdateParams::Schedule] Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
+      #   @param schedule [ContextDev::Models::MonitorUpdateParams::Schedule] Run at a fixed interval, anywhere from every 10 minutes to once a year.
       #
-      #   @param status [Symbol, ContextDev::Models::MonitorUpdateParams::Status] Set `paused` to stop scheduled runs or `active` to resume them. A resumed monito
+      #   @param status [Symbol, ContextDev::Models::MonitorUpdateParams::Status] `paused` stops scheduled runs. `active` resumes them and runs the monitor prompt
       #
       #   @param tags [Array<String>] Labels for grouping monitors. Filter monitors, changes, and credit usage by tag.
       #
@@ -92,18 +90,18 @@ module ContextDev
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 
-      # How changes are judged. Defaults to `semantic` for extract and search targets
-      # and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-      # support only `exact`, and extract targets only `semantic`.
+      # How changes are judged. Defaults to `semantic` for extract targets, search
+      # targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+      # `exact`, and extract targets only `semantic`.
       module ChangeDetection
         extend ContextDev::Internal::Type::Union
 
         discriminator :type
 
-        # Report every change: visible-text diffs for pages, added or removed URLs for sitemaps, and every new result for searches.
+        # Report every change: text on pages, URLs in sitemaps, and new results for searches.
         variant :exact, -> { ContextDev::MonitorUpdateParams::ChangeDetection::Exact }
 
-        # Report only changes that matter, judged against the target's `instructions` and, for extract targets, its `schema`.
+        # Report only the changes that matter, judged against your `instructions` and `schema`.
         variant :semantic, -> { ContextDev::MonitorUpdateParams::ChangeDetection::Semantic }
 
         class Exact < ContextDev::Internal::Type::BaseModel
@@ -114,8 +112,8 @@ module ContextDev
           required :type, const: :exact
 
           # @!method initialize(type: :exact)
-          #   Report every change: visible-text diffs for pages, added or removed URLs for
-          #   sitemaps, and every new result for searches.
+          #   Report every change: text on pages, URLs in sitemaps, and new results for
+          #   searches.
           #
           #   @param type [Symbol, :exact] Use `exact` to compare visible text, sitemap URLs, or search results.
         end
@@ -128,7 +126,7 @@ module ContextDev
           required :type, const: :semantic
 
           # @!attribute confidence_threshold
-          #   Minimum confidence a change needs to be reported. Higher values mean fewer, more
+          #   Minimum confidence a change needs to be reported. Raise it for fewer, more
           #   certain alerts.
           #
           #   @return [Float, nil]
@@ -139,10 +137,10 @@ module ContextDev
           #   {ContextDev::Models::MonitorUpdateParams::ChangeDetection::Semantic} for more
           #   details.
           #
-          #   Report only changes that matter, judged against the target's `instructions` and,
-          #   for extract targets, its `schema`.
+          #   Report only the changes that matter, judged against your `instructions` and
+          #   `schema`.
           #
-          #   @param confidence_threshold [Float] Minimum confidence a change needs to be reported. Higher values mean fewer, more
+          #   @param confidence_threshold [Float] Minimum confidence a change needs to be reported. Raise it for fewer, more certa
           #
           #   @param type [Symbol, :semantic] Use `semantic` to report only changes that match the target's `instructions`.
         end
@@ -153,8 +151,8 @@ module ContextDev
 
       class Schedule < ContextDev::Internal::Type::BaseModel
         # @!attribute frequency
-        #   Number of `unit` periods between runs. The interval must be between 10 minutes
-        #   and 1 year, so at least `10` with `minutes` and at most `365` with `days`.
+        #   Number of `unit`s between runs, such as `6` with `hours`. The total must be
+        #   between 10 minutes and 1 year.
         #
         #   @return [Integer]
         required :frequency, Integer
@@ -175,10 +173,9 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::MonitorUpdateParams::Schedule} for more details.
         #
-        #   Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-        #   interval must be between 10 minutes and 1 year.
+        #   Run at a fixed interval, anywhere from every 10 minutes to once a year.
         #
-        #   @param frequency [Integer] Number of `unit` periods between runs. The interval must be between 10 minutes a
+        #   @param frequency [Integer] Number of `unit`s between runs, such as `6` with `hours`. The total must be betw
         #
         #   @param type [Symbol, ContextDev::Models::MonitorUpdateParams::Schedule::Type] Use `interval` to run on a repeating schedule.
         #
@@ -211,8 +208,8 @@ module ContextDev
         end
       end
 
-      # Set `paused` to stop scheduled runs or `active` to resume them. A resumed
-      # monitor runs promptly instead of waiting a full interval.
+      # `paused` stops scheduled runs. `active` resumes them and runs the monitor
+      # promptly.
       module Status
         extend ContextDev::Internal::Type::Enum
 
@@ -230,16 +227,16 @@ module ContextDev
 
         discriminator :type
 
-        # Watch one web page. `exact` detection reports any change to the visible text; `semantic` detection reports only confirmed changes that match `instructions`.
+        # Watch one web page. `exact` reports any text change; `semantic` reports only changes that match your `instructions`.
         variant :page, -> { ContextDev::MonitorUpdateParams::Target::Page }
 
         # Watch a sitemap and report URLs that are added or removed.
         variant :sitemap, -> { ContextDev::MonitorUpdateParams::Target::Sitemap }
 
-        # Extract structured data from the most relevant pages of a site and report meaningful changes. Pages are chosen from `schema` and `instructions`, and the page set is refreshed periodically.
+        # Watch structured data across a site and get alerted to meaningful changes. Pages are picked from your `schema` and `instructions` and refreshed over time.
         variant :extract, -> { ContextDev::MonitorUpdateParams::Target::Extract }
 
-        # Search the web on every run and report results not seen before, listed in the change's `matched_urls` and `evidence`. `semantic` detection reports only results about a new development that matches `instructions`; `exact` detection reports every new result.
+        # Search the web on every run and report new results. `semantic` reports only new developments that match your `instructions`; `exact` reports every new result.
         variant :search, -> { ContextDev::MonitorUpdateParams::Target::Search }
 
         class Page < ContextDev::Internal::Type::BaseModel
@@ -256,8 +253,8 @@ module ContextDev
           required :url, String
 
           # @!attribute actions
-          #   Browser actions to run in order after the page loads and before each capture.
-          #   Requires a paid plan. Changing it resets the baseline.
+          #   Browser actions to run, in order, before each check. Requires a paid plan.
+          #   Changing it resets the baseline.
           #
           #   @return [Array<ContextDev::Models::MonitorUpdateParams::Target::Page::Action::Wait, ContextDev::Models::MonitorUpdateParams::Target::Page::Action::Perform, ContextDev::Models::MonitorUpdateParams::Target::Page::Action::Scroll>, nil]
           optional :actions,
@@ -267,29 +264,28 @@ module ContextDev
                    nil?: true
 
           # @!attribute exclude_selectors
-          #   CSS selectors for regions to ignore, applied after `include_selectors`. Changing
-          #   it resets the baseline.
+          #   CSS selectors for the parts of the page to ignore. Changing it resets the
+          #   baseline.
           #
           #   @return [Array<String>, nil]
           optional :exclude_selectors, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute include_selectors
-          #   CSS selectors for the regions to watch. Omit or leave empty to watch the main
-          #   content. Changing it resets the baseline.
+          #   CSS selectors for the parts of the page to watch. Defaults to the main content.
+          #   Changing it resets the baseline.
           #
           #   @return [Array<String>, nil]
           optional :include_selectors, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute instructions
-          #   Plain-language description of the changes that matter. Requires `semantic`
-          #   detection, which is selected when `change_detection` is omitted.
+          #   Describe the changes you care about, in plain language. Uses `semantic`
+          #   detection.
           #
           #   @return [String, nil]
           optional :instructions, String
 
           # @!attribute normalize_whitespace
-          #   Collapse whitespace before comparing text, so spacing-only edits are not
-          #   reported.
+          #   Ignore edits that only change spacing.
           #
           #   @return [Boolean, nil]
           optional :normalize_whitespace, ContextDev::Internal::Type::Boolean
@@ -298,20 +294,20 @@ module ContextDev
           #   Some parameter documentations has been truncated, see
           #   {ContextDev::Models::MonitorUpdateParams::Target::Page} for more details.
           #
-          #   Watch one web page. `exact` detection reports any change to the visible text;
-          #   `semantic` detection reports only confirmed changes that match `instructions`.
+          #   Watch one web page. `exact` reports any text change; `semantic` reports only
+          #   changes that match your `instructions`.
           #
           #   @param url [String] Public HTTP(S) URL of the page to watch.
           #
-          #   @param actions [Array<ContextDev::Models::MonitorUpdateParams::Target::Page::Action::Wait, ContextDev::Models::MonitorUpdateParams::Target::Page::Action::Perform, ContextDev::Models::MonitorUpdateParams::Target::Page::Action::Scroll>, nil] Browser actions to run in order after the page loads and before each capture. Re
+          #   @param actions [Array<ContextDev::Models::MonitorUpdateParams::Target::Page::Action::Wait, ContextDev::Models::MonitorUpdateParams::Target::Page::Action::Perform, ContextDev::Models::MonitorUpdateParams::Target::Page::Action::Scroll>, nil] Browser actions to run, in order, before each check. Requires a paid plan. Chang
           #
-          #   @param exclude_selectors [Array<String>] CSS selectors for regions to ignore, applied after `include_selectors`. Changing
+          #   @param exclude_selectors [Array<String>] CSS selectors for the parts of the page to ignore. Changing it resets the baseli
           #
-          #   @param include_selectors [Array<String>] CSS selectors for the regions to watch. Omit or leave empty to watch the main co
+          #   @param include_selectors [Array<String>] CSS selectors for the parts of the page to watch. Defaults to the main content.
           #
-          #   @param instructions [String] Plain-language description of the changes that matter. Requires `semantic` detec
+          #   @param instructions [String] Describe the changes you care about, in plain language. Uses `semantic` detectio
           #
-          #   @param normalize_whitespace [Boolean] Collapse whitespace before comparing text, so spacing-only edits are not reporte
+          #   @param normalize_whitespace [Boolean] Ignore edits that only change spacing.
           #
           #   @param type [Symbol, :page] Use `page` to watch one web page.
 
@@ -327,7 +323,7 @@ module ContextDev
             # Perform one browser instruction written in plain language.
             variant :perform, -> { ContextDev::MonitorUpdateParams::Target::Page::Action::Perform }
 
-            # Scroll the page or a scrollable container. Waits for new content to settle after each scroll.
+            # Scroll the page or a container, waiting for new content after each scroll.
             variant :scroll, -> { ContextDev::MonitorUpdateParams::Target::Page::Action::Scroll }
 
             class Wait < ContextDev::Internal::Type::BaseModel
@@ -404,8 +400,7 @@ module ContextDev
               optional :max_scrolls, Integer, api_name: :maxScrolls
 
               # @!method initialize(amount: nil, container: nil, direction: nil, max_scrolls: nil, do_: :scroll)
-              #   Scroll the page or a scrollable container. Waits for new content to settle after
-              #   each scroll.
+              #   Scroll the page or a container, waiting for new content after each scroll.
               #
               #   @param amount [Integer, Symbol, ContextDev::Models::MonitorUpdateParams::Target::Page::Action::Scroll::Amount] Distance per scroll: pixels, one `viewport`, or `max` to reach the end.
               #
@@ -512,8 +507,7 @@ module ContextDev
 
         class Extract < ContextDev::Internal::Type::BaseModel
           # @!attribute instructions
-          #   Plain-language description of the pages and facts to track and the changes to
-          #   report.
+          #   Describe the facts to track and the changes to report, in plain language.
           #
           #   @return [String]
           required :instructions, String
@@ -525,7 +519,7 @@ module ContextDev
           required :type, const: :extract
 
           # @!attribute url
-          #   Public HTTP(S) URL where page discovery starts, usually the site home page.
+          #   Public HTTP(S) URL where page discovery starts, usually the home page.
           #
           #   @return [String]
           required :url, String
@@ -549,8 +543,8 @@ module ContextDev
           optional :max_pages, Integer
 
           # @!attribute schema
-          #   JSON Schema for the data to extract, up to 20,000 characters; it also guides
-          #   which pages are tracked. Defaults to a `summary` string and a `key_points` list.
+          #   JSON Schema for the data to extract, up to 20,000 characters. Also guides which
+          #   pages are tracked. Defaults to a `summary` and a `key_points` list.
           #
           #   @return [Hash{Symbol=>Object}, nil]
           optional :schema, ContextDev::Internal::Type::HashOf[ContextDev::Internal::Type::Unknown]
@@ -559,13 +553,12 @@ module ContextDev
           #   Some parameter documentations has been truncated, see
           #   {ContextDev::Models::MonitorUpdateParams::Target::Extract} for more details.
           #
-          #   Extract structured data from the most relevant pages of a site and report
-          #   meaningful changes. Pages are chosen from `schema` and `instructions`, and the
-          #   page set is refreshed periodically.
+          #   Watch structured data across a site and get alerted to meaningful changes. Pages
+          #   are picked from your `schema` and `instructions` and refreshed over time.
           #
-          #   @param instructions [String] Plain-language description of the pages and facts to track and the changes to re
+          #   @param instructions [String] Describe the facts to track and the changes to report, in plain language.
           #
-          #   @param url [String] Public HTTP(S) URL where page discovery starts, usually the site home page.
+          #   @param url [String] Public HTTP(S) URL where page discovery starts, usually the home page.
           #
           #   @param follow_subdomains [Boolean] Also discover pages on subdomains of the site.
           #
@@ -573,7 +566,7 @@ module ContextDev
           #
           #   @param max_pages [Integer] Maximum number of pages to track.
           #
-          #   @param schema [Hash{Symbol=>Object}] JSON Schema for the data to extract, up to 20,000 characters; it also guides whi
+          #   @param schema [Hash{Symbol=>Object}] JSON Schema for the data to extract, up to 20,000 characters. Also guides which
           #
           #   @param type [Symbol, :extract] Use `extract` to watch structured data across selected pages.
         end
@@ -593,8 +586,8 @@ module ContextDev
           required :type, const: :search
 
           # @!attribute instructions
-          #   Plain-language description of the new results that matter. Defaults to `query`.
-          #   Not allowed with `exact` detection.
+          #   Describe the new results that matter, in plain language. Defaults to `query`.
+          #   Can't be used with `exact` detection.
           #
           #   @return [String, nil]
           optional :instructions, String
@@ -603,14 +596,12 @@ module ContextDev
           #   Some parameter documentations has been truncated, see
           #   {ContextDev::Models::MonitorUpdateParams::Target::Search} for more details.
           #
-          #   Search the web on every run and report results not seen before, listed in the
-          #   change's `matched_urls` and `evidence`. `semantic` detection reports only
-          #   results about a new development that matches `instructions`; `exact` detection
-          #   reports every new result.
+          #   Search the web on every run and report new results. `semantic` reports only new
+          #   developments that match your `instructions`; `exact` reports every new result.
           #
           #   @param query [String] Web search query to run on every check. Supports `site:`, `-site:`, and quoted p
           #
-          #   @param instructions [String] Plain-language description of the new results that matter. Defaults to `query`.
+          #   @param instructions [String] Describe the new results that matter, in plain language. Defaults to `query`. Ca
           #
           #   @param type [Symbol, :search] Use `search` to watch the web for new results about a topic.
         end
@@ -628,8 +619,8 @@ module ContextDev
         required :url, String
 
         # @!attribute events
-        #   Events to send. Defaults to `change.detected`. Add `run.completed` to get a
-        #   delivery after every completed run, including runs with no change.
+        #   Events to send. Defaults to `change.detected`. Add `run.completed` to hear about
+        #   every completed run, even when nothing changed.
         #
         #   @return [Array<Symbol, ContextDev::Models::MonitorUpdateParams::Webhook::Event>, nil]
         optional :events,
@@ -649,7 +640,7 @@ module ContextDev
         #
         #   @param url [String] Public HTTP(S) URL that receives events. Slack and GovSlack webhook URLs get for
         #
-        #   @param events [Array<Symbol, ContextDev::Models::MonitorUpdateParams::Webhook::Event>] Events to send. Defaults to `change.detected`. Add `run.completed` to get a deli
+        #   @param events [Array<Symbol, ContextDev::Models::MonitorUpdateParams::Webhook::Event>] Events to send. Defaults to `change.detected`. Add `run.completed` to hear about
         #
         #   @param retry_ [ContextDev::Models::RetryConfig] Automatic retry settings. Pass `{}` for the default schedule.
 

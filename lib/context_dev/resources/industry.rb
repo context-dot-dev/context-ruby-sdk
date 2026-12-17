@@ -2,26 +2,27 @@
 
 module ContextDev
   module Resources
-    # Extract structured data, competitors, and fonts from any website.
+    # Turn websites into structured data, competitor lists, and font files.
     class Industry
       # @deprecated
       #
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::IndustryRetrieveNaicsParams} for more details.
       #
-      # Classify a company into NAICS industry codes.
+      # Turn a company's domain or name into NAICS industry codes, with a confidence
+      # level for each.
       #
       # @overload retrieve_naics(input:, max_results: nil, min_results: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #
-      # @param input [String] Brand domain or title to retrieve NAICS code for. If a valid domain is provided,
+      # @param input [String] Domain or name of the company to classify.
       #
-      # @param max_results [Integer] Maximum number of NAICS codes to return. Must be between 1 and 10. Defaults to 5
+      # @param max_results [Integer] Maximum number of codes to return, from 1 to 10. Defaults to 5.
       #
-      # @param min_results [Integer] Minimum number of NAICS codes to return. Must be at least 1. Defaults to 1.
+      # @param min_results [Integer] Minimum number of codes to return. Defaults to 1.
       #
-      # @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+      # @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
       #
-      # @param timeout_opts [ContextDev::Models::IndustryRetrieveNaicsParams::TimeoutOpts] Request deadline and what to return when it passes.
+      # @param timeout_opts [ContextDev::Models::IndustryRetrieveNaicsParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       # @param zdr [Symbol, ContextDev::Models::IndustryRetrieveNaicsParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
@@ -51,21 +52,22 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::IndustryRetrieveSicParams} for more details.
       #
-      # Classify a company into SIC industry codes.
+      # Turn a company's domain or name into SIC industry codes, with a confidence level
+      # for each. Choose the original 1987 codes or the latest SEC list.
       #
       # @overload retrieve_sic(input:, max_results: nil, min_results: nil, tags: nil, timeout_opts: nil, type: nil, zdr: nil, request_options: {})
       #
-      # @param input [String] Brand domain or title to retrieve SIC code for. If a valid domain is provided, i
+      # @param input [String] Domain or name of the company to classify.
       #
-      # @param max_results [Integer] Maximum number of SIC codes to return. Must be between 1 and 10. Defaults to 5.
+      # @param max_results [Integer] Maximum number of codes to return, from 1 to 10. Defaults to 5.
       #
-      # @param min_results [Integer] Minimum number of SIC codes to return. Must be at least 1. Defaults to 1.
+      # @param min_results [Integer] Minimum number of codes to return. Defaults to 1.
       #
-      # @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+      # @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
       #
-      # @param timeout_opts [ContextDev::Models::IndustryRetrieveSicParams::TimeoutOpts] Request deadline and what to return when it passes.
+      # @param timeout_opts [ContextDev::Models::IndustryRetrieveSicParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
-      # @param type [Symbol, ContextDev::Models::IndustryRetrieveSicParams::Type] SIC dataset: `original_sic` (1987) or `latest_sec` (current SEC list).
+      # @param type [Symbol, ContextDev::Models::IndustryRetrieveSicParams::Type] SIC list to use: `original_sic` (1987) or `latest_sec` (the current SEC list).
       #
       # @param zdr [Symbol, ContextDev::Models::IndustryRetrieveSicParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #

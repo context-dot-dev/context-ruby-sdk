@@ -11,9 +11,9 @@ module ContextDev
           T.any(ContextDev::ScholarSearchParams, ContextDev::Internal::AnyHash)
         end
 
-      # Topic or question to search for. Append one `arxiv:`, `pmcid:`, `pmid:`, or
-      # `doi:` ID to search within that paper, such as `protein folding pmid:34265844`,
-      # or send the ID on its own.
+      # Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:`
+      # ID to search inside one paper, such as `protein folding pmid:34265844`, or send
+      # just the ID.
       sig { returns(String) }
       attr_accessor :query
 
@@ -39,8 +39,8 @@ module ContextDev
       sig { params(limit: Integer).void }
       attr_writer :limit
 
-      # `relevance` puts the closest matches first; `date_desc` puts the newest papers
-      # first, with undated papers last. Both orders apply to the top 250 matches.
+      # `relevance` puts the closest matches first. `date_desc` puts the newest first
+      # and undated papers last. Both cover the top 250 matches.
       sig do
         returns(T.nilable(ContextDev::ScholarSearchParams::Sort::OrSymbol))
       end
@@ -49,8 +49,8 @@ module ContextDev
       sig { params(sort: ContextDev::ScholarSearchParams::Sort::OrSymbol).void }
       attr_writer :sort
 
-      # Labels for this request. Filter usage and request logs by them in the dashboard
-      # or with `GET /org/logs`.
+      # Labels for this request. Filter usage and logs by them in the dashboard or with
+      # `GET /org/logs`.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
@@ -69,9 +69,9 @@ module ContextDev
         ).returns(T.attached_class)
       end
       def self.new(
-        # Topic or question to search for. Append one `arxiv:`, `pmcid:`, `pmid:`, or
-        # `doi:` ID to search within that paper, such as `protein folding pmid:34265844`,
-        # or send the ID on its own.
+        # Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:`
+        # ID to search inside one paper, such as `protein folding pmid:34265844`, or send
+        # just the ID.
         query:,
         # Cursor from the previous page's `next_cursor`. Omit for the first page.
         cursor: nil,
@@ -79,11 +79,11 @@ module ContextDev
         filter_by: nil,
         # Maximum number of papers to return per page.
         limit: nil,
-        # `relevance` puts the closest matches first; `date_desc` puts the newest papers
-        # first, with undated papers last. Both orders apply to the top 250 matches.
+        # `relevance` puts the closest matches first. `date_desc` puts the newest first
+        # and undated papers last. Both cover the top 250 matches.
         sort: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
         request_options: {}
       )
@@ -186,8 +186,8 @@ module ContextDev
         end
       end
 
-      # `relevance` puts the closest matches first; `date_desc` puts the newest papers
-      # first, with undated papers last. Both orders apply to the top 250 matches.
+      # `relevance` puts the closest matches first. `date_desc` puts the newest first
+      # and undated papers last. Both cover the top 250 matches.
       module Sort
         extend ContextDev::Internal::Type::Enum
 

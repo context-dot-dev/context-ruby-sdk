@@ -46,8 +46,8 @@ module ContextDev
       required :max_depth, Integer, nil?: true
 
       # @!attribute max_pages
-      #   The `maxUrls` submitted with the crawl. A sitemap crawl scrapes only the URLs
-      #   its sitemap lists, up to this many, so `input.reserved` can be lower.
+      #   Page limit submitted with the crawl (`maxUrls`). A sitemap crawl can reserve
+      #   fewer pages.
       #
       #   @return [Integer]
       required :max_pages, Integer
@@ -91,7 +91,7 @@ module ContextDev
       #
       #   @param max_depth [Integer, nil] Maximum link depth. Always `0` for a sitemap crawl; `null` when a `start_url` cr
       #
-      #   @param max_pages [Integer] The `maxUrls` submitted with the crawl. A sitemap crawl scrapes only the URLs it
+      #   @param max_pages [Integer] Page limit submitted with the crawl (`maxUrls`). A sitemap crawl can reserve few
       #
       #   @param scrape [Array<ContextDev::Models::CrawlControls::Scrape::Regex, ContextDev::Models::CrawlControls::Scrape::Product>, nil] Matchers for the pages the crawl returned. `null` when it returned every fetched
       #
@@ -158,7 +158,7 @@ module ContextDev
         # Pages whose URL matches a regex pattern.
         variant :regex, -> { ContextDev::CrawlControls::Follow::Regex }
 
-        # Further pages of a paginated list, such as page 2 of a catalog.
+        # More pages of a paginated list, such as page 2 of a catalog.
         variant :pagination, -> { ContextDev::CrawlControls::Follow::Pagination }
 
         # Product detail pages.
@@ -193,7 +193,7 @@ module ContextDev
           required :kind, const: :pagination
 
           # @!method initialize(kind: :pagination)
-          #   Further pages of a paginated list, such as page 2 of a catalog.
+          #   More pages of a paginated list, such as page 2 of a catalog.
           #
           #   @param kind [Symbol, :pagination] Match the further pages of a paginated list.
         end

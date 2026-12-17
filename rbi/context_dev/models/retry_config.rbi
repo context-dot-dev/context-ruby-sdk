@@ -8,8 +8,8 @@ module ContextDev
           T.any(ContextDev::RetryConfig, ContextDev::Internal::AnyHash)
         end
 
-      # Delay before each automatic retry, in seconds, totaling at most 72 hours. Pass
-      # `[]` to disable automatic retries.
+      # Delay before each automatic retry, in seconds, up to 72 hours in total. `[]`
+      # turns automatic retries off.
       sig { returns(T.nilable(T::Array[Integer])) }
       attr_reader :delays_seconds
 
@@ -21,8 +21,8 @@ module ContextDev
         params(delays_seconds: T::Array[Integer]).returns(T.attached_class)
       end
       def self.new(
-        # Delay before each automatic retry, in seconds, totaling at most 72 hours. Pass
-        # `[]` to disable automatic retries.
+        # Delay before each automatic retry, in seconds, up to 72 hours in total. `[]`
+        # turns automatic retries off.
         delays_seconds: nil
       )
       end

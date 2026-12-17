@@ -2,10 +2,10 @@
 
 module ContextDev
   module Resources
-    # Prefetch brand and styleguide data so later lookups return sooner.
+    # Warm up brand data before you need it, so lookups return faster.
     class Utility
-      # Start fetching a domain's brand data in the background so a later lookup returns
-      # faster. Accepts a domain or a work email.
+      # Warm up a brand before you need it. Send a domain or work email, and the next
+      # lookup returns faster.
       sig do
         params(
           identifier:
@@ -23,17 +23,16 @@ module ContextDev
       def prefetch(
         # Domain or work email to prefetch. Provide exactly one.
         identifier:,
-        # Data to prefetch. `brand` prepares everything `POST /brand` returns;
-        # `styleguide` prepares only the styleguide.
+        # What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide`
+        # covers only the styleguide.
         type:,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # Request deadline. The request fails with 408 when it passes.
+        # Time limit for the request. It fails with 408 when time runs out.
         timeout_opts: nil,
         request_options: {}
       )

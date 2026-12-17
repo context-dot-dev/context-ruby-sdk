@@ -11,8 +11,7 @@ module ContextDev
       required :id, String
 
       # @!attribute baseline_created
-      #   `true` when this run captured the monitor's baseline instead of checking for
-      #   changes.
+      #   `true` when this run recorded the baseline instead of checking for changes.
       #
       #   @return [Boolean]
       required :baseline_created, ContextDev::Internal::Type::Boolean
@@ -50,14 +49,14 @@ module ContextDev
       required :request_id, String
 
       # @!attribute run_type
-      #   `baseline` runs capture a fresh baseline after creation or a target or detection
-      #   change. `scheduled` runs, including on-demand ones, check for changes.
+      #   `baseline` runs record a fresh starting point. `scheduled` runs, including
+      #   on-demand ones, check for changes.
       #
       #   @return [Symbol, ContextDev::Models::MonitorRetrieveRunResponse::RunType]
       required :run_type, enum: -> { ContextDev::Models::MonitorRetrieveRunResponse::RunType }
 
       # @!attribute status
-      #   Run status. `skipped` runs never executed; `skip_reason` says why.
+      #   Run status. `skipped` runs never started; `skip_reason` says why.
       #
       #   @return [Symbol, ContextDev::Models::MonitorRetrieveRunResponse::Status]
       required :status, enum: -> { ContextDev::Models::MonitorRetrieveRunResponse::Status }
@@ -92,8 +91,8 @@ module ContextDev
       optional :key_metadata, -> { ContextDev::Models::MonitorRetrieveRunResponse::KeyMetadata }
 
       # @!attribute skip_reason
-      #   Why the run was skipped; `superseded` means a concurrent run took its place or
-      #   the monitor was deleted. `null` unless `status` is `skipped`.
+      #   Why the run was skipped. `superseded` means another run took its place or the
+      #   monitor was deleted. `null` unless `status` is `skipped`.
       #
       #   @return [Symbol, ContextDev::Models::MonitorRetrieveRunResponse::SkipReason, nil]
       optional :skip_reason, enum: -> { ContextDev::Models::MonitorRetrieveRunResponse::SkipReason }, nil?: true
@@ -105,8 +104,8 @@ module ContextDev
       optional :started_at, Time, nil?: true
 
       # @!attribute webhook_deliveries
-      #   Webhook deliveries for this run, one per subscribed event that fired. Omitted
-      #   when no delivery was attempted.
+      #   Webhook deliveries for this run, one per event. Omitted when none were
+      #   attempted.
       #
       #   @return [Array<ContextDev::Models::WebhookDelivery>, nil]
       optional :webhook_deliveries, -> { ContextDev::Internal::Type::ArrayOf[ContextDev::WebhookDelivery] }
@@ -131,7 +130,7 @@ module ContextDev
       #
       #   @param id [String] Unique ID of the run.
       #
-      #   @param baseline_created [Boolean] `true` when this run captured the monitor's baseline instead of checking for cha
+      #   @param baseline_created [Boolean] `true` when this run recorded the baseline instead of checking for changes.
       #
       #   @param change_detected [Boolean] Whether the run detected a change.
       #
@@ -143,9 +142,9 @@ module ContextDev
       #
       #   @param request_id [String] Unique ID of this request, also in `X-Request-Id`. Include it when contacting su
       #
-      #   @param run_type [Symbol, ContextDev::Models::MonitorRetrieveRunResponse::RunType] `baseline` runs capture a fresh baseline after creation or a target or detection
+      #   @param run_type [Symbol, ContextDev::Models::MonitorRetrieveRunResponse::RunType] `baseline` runs record a fresh starting point. `scheduled` runs, including on-de
       #
-      #   @param status [Symbol, ContextDev::Models::MonitorRetrieveRunResponse::Status] Run status. `skipped` runs never executed; `skip_reason` says why.
+      #   @param status [Symbol, ContextDev::Models::MonitorRetrieveRunResponse::Status] Run status. `skipped` runs never started; `skip_reason` says why.
       #
       #   @param target_type [Symbol, ContextDev::Models::MonitorRetrieveRunResponse::TargetType] Type of target the monitor watches.
       #
@@ -157,11 +156,11 @@ module ContextDev
       #
       #   @param key_metadata [ContextDev::Models::MonitorRetrieveRunResponse::KeyMetadata] Credits this request used and your remaining balance.
       #
-      #   @param skip_reason [Symbol, ContextDev::Models::MonitorRetrieveRunResponse::SkipReason, nil] Why the run was skipped; `superseded` means a concurrent run took its place or t
+      #   @param skip_reason [Symbol, ContextDev::Models::MonitorRetrieveRunResponse::SkipReason, nil] Why the run was skipped. `superseded` means another run took its place or the mo
       #
       #   @param started_at [Time, nil] When the run started. `null` until it starts.
       #
-      #   @param webhook_deliveries [Array<ContextDev::Models::WebhookDelivery>] Webhook deliveries for this run, one per subscribed event that fired. Omitted wh
+      #   @param webhook_deliveries [Array<ContextDev::Models::WebhookDelivery>] Webhook deliveries for this run, one per event. Omitted when none were attempted
       #
       #   @param webhook_delivery [ContextDev::Models::WebhookDelivery] Deprecated. Use `webhook_deliveries` for all attempts.
       #
@@ -180,8 +179,8 @@ module ContextDev
         #   @return [Array<Symbol>]
       end
 
-      # `baseline` runs capture a fresh baseline after creation or a target or detection
-      # change. `scheduled` runs, including on-demand ones, check for changes.
+      # `baseline` runs record a fresh starting point. `scheduled` runs, including
+      # on-demand ones, check for changes.
       #
       # @see ContextDev::Models::MonitorRetrieveRunResponse#run_type
       module RunType
@@ -194,7 +193,7 @@ module ContextDev
         #   @return [Array<Symbol>]
       end
 
-      # Run status. `skipped` runs never executed; `skip_reason` says why.
+      # Run status. `skipped` runs never started; `skip_reason` says why.
       #
       # @see ContextDev::Models::MonitorRetrieveRunResponse#status
       module Status
@@ -267,8 +266,8 @@ module ContextDev
         #   @param credits_remaining [Integer] Credits your organization has left after this request.
       end
 
-      # Why the run was skipped; `superseded` means a concurrent run took its place or
-      # the monitor was deleted. `null` unless `status` is `skipped`.
+      # Why the run was skipped. `superseded` means another run took its place or the
+      # monitor was deleted. `null` unless `status` is `skipped`.
       #
       # @see ContextDev::Models::MonitorRetrieveRunResponse#skip_reason
       module SkipReason

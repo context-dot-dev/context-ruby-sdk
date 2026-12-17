@@ -19,26 +19,23 @@ module ContextDev
       optional :client, String
 
       # @!attribute describe_figures
-      #   Describe each chart, diagram, map or picture in a PDF in words, so figures are
-      #   searchable. Each description follows the figure's caption as a
-      #   `> **[Figure description]**` quote, and states only what the figure shows, never
-      #   values read off it. Adds 1 credit per page with a described figure.
+      #   Describe charts, diagrams, maps, and pictures in a PDF in words, so figures are
+      #   searchable. Added after each caption as a `> **[Figure description]**` quote,
+      #   without exact values. Adds 1 credit per page with a described figure.
       #
       #   @return [Boolean, nil]
       optional :describe_figures, ContextDev::Internal::Type::Boolean
 
       # @!attribute extension
-      #   File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
-      #   `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
-      #   `Content-Type` header is missing or generic.
+      #   File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or
+      #   `warc.gz`. Send it when `Content-Type` is missing or generic.
       #
       #   @return [Symbol, ContextDev::Models::ParseHandleParams::Extension, nil]
       optional :extension, enum: -> { ContextDev::ParseHandleParams::Extension }
 
       # @!attribute force_ocr
-      #   OCR every PDF page in the `pdf` page range, even pages with a readable text
-      #   layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
-      #   per page read.
+      #   Read every PDF page with OCR, even pages that already have text. Turns on `ocr`.
+      #   Adds 1 credit per page read.
       #
       #   @return [Boolean, nil]
       optional :force_ocr, ContextDev::Internal::Type::Boolean
@@ -56,15 +53,14 @@ module ContextDev
       optional :include_links, ContextDev::Internal::Type::Boolean
 
       # @!attribute include_numbered_pages
-      #   Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-      #   the original 1-based page number.
+      #   Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+      #   page number.
       #
       #   @return [Boolean, nil]
       optional :include_numbered_pages, ContextDev::Internal::Type::Boolean
 
       # @!attribute ocr
-      #   Read text from images and scanned PDF pages with OCR, within the `pdf` page
-      #   range. Adds 1 credit per page read.
+      #   Read text in images and scanned PDF pages. Adds 1 credit per page read.
       #
       #   @return [Boolean, nil]
       optional :ocr, ContextDev::Internal::Type::Boolean
@@ -82,15 +78,15 @@ module ContextDev
       optional :shorten_base64_images, ContextDev::Internal::Type::Boolean
 
       # @!attribute tags
-      #   Comma-separated labels for this request, such as `production,team-alpha`. Filter
-      #   usage and request logs by them.
+      #   Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+      #   by them.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute use_main_content_only
       #   Keep only the main content, without navigation, headers, footers, or sidebars.
-      #   Applies to HTML-like inputs.
+      #   Works on HTML-like files.
       #
       #   @return [Boolean, nil]
       optional :use_main_content_only, ContextDev::Internal::Type::Boolean
@@ -110,35 +106,34 @@ module ContextDev
       #
       #   @param client [String] Client identifier for usage attribution.
       #
-      #   @param describe_figures [Boolean] Describe each chart, diagram, map or picture in a PDF in words, so figures are s
+      #   @param describe_figures [Boolean] Describe charts, diagrams, maps, and pictures in a PDF in words, so figures are
       #
-      #   @param extension [Symbol, ContextDev::Models::ParseHandleParams::Extension] File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`, `m
+      #   @param extension [Symbol, ContextDev::Models::ParseHandleParams::Extension] File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or `warc
       #
-      #   @param force_ocr [Boolean] OCR every PDF page in the `pdf` page range, even pages with a readable text laye
+      #   @param force_ocr [Boolean] Read every PDF page with OCR, even pages that already have text. Turns on `ocr`.
       #
       #   @param include_images [Boolean] Include image references in the Markdown.
       #
       #   @param include_links [Boolean] Keep link URLs in the Markdown.
       #
-      #   @param include_numbered_pages [Boolean] Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
+      #   @param include_numbered_pages [Boolean] Start each PDF page with a `<!-- page N -->` marker, where `N` is the original p
       #
-      #   @param ocr [Boolean] Read text from images and scanned PDF pages with OCR, within the `pdf` page rang
+      #   @param ocr [Boolean] Read text in images and scanned PDF pages. Adds 1 credit per page read.
       #
       #   @param pdf [ContextDev::Models::ParseHandleParams::Pdf] PDF page range as a JSON object, such as `{"start": 2, "end": 5}`.
       #
       #   @param shorten_base64_images [Boolean] Shorten inline base64 image data.
       #
-      #   @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+      #   @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
       #
-      #   @param use_main_content_only [Boolean] Keep only the main content, without navigation, headers, footers, or sidebars. A
+      #   @param use_main_content_only [Boolean] Keep only the main content, without navigation, headers, footers, or sidebars. W
       #
       #   @param zdr [Symbol, ContextDev::Models::ParseHandleParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 
-      # File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
-      # `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
-      # `Content-Type` header is missing or generic.
+      # File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or
+      # `warc.gz`. Send it when `Content-Type` is missing or generic.
       module Extension
         extend ContextDev::Internal::Type::Enum
 
@@ -221,7 +216,7 @@ module ContextDev
 
       class Pdf < ContextDev::Internal::Type::BaseModel
         # @!attribute end_
-        #   Last page to parse. Defaults to the last page. Must be at least `start`.
+        #   Last page to parse. Defaults to the end of the document.
         #
         #   @return [Integer, nil]
         optional :end_, Integer, api_name: :end
@@ -235,7 +230,7 @@ module ContextDev
         # @!method initialize(end_: nil, start: nil)
         #   PDF page range as a JSON object, such as `{"start": 2, "end": 5}`.
         #
-        #   @param end_ [Integer] Last page to parse. Defaults to the last page. Must be at least `start`.
+        #   @param end_ [Integer] Last page to parse. Defaults to the end of the document.
         #
         #   @param start [Integer] First page to parse, starting at 1.
       end

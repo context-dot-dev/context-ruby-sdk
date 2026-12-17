@@ -24,8 +24,7 @@ module ContextDev
       optional :key_metadata, -> { ContextDev::Models::PersonEnrichResponse::KeyMetadata }
 
       # @!attribute partial
-      #   `true` when the `timeoutOpts` deadline ended processing early. The response
-      #   holds the data completed so far; unfinished fields are omitted.
+      #   `true` when time ran out, so only the fields that finished are included.
       #
       #   @return [Boolean, nil]
       optional :partial, ContextDev::Internal::Type::Boolean
@@ -40,7 +39,7 @@ module ContextDev
       #
       #   @param key_metadata [ContextDev::Models::PersonEnrichResponse::KeyMetadata] Credits this request used and your remaining balance.
       #
-      #   @param partial [Boolean] `true` when the `timeoutOpts` deadline ended processing early. The response hold
+      #   @param partial [Boolean] `true` when time ran out, so only the fields that finished are included.
 
       # The best-matching person, with an identity-match score.
       #
@@ -64,8 +63,8 @@ module ContextDev
           required :person, -> { ContextDev::Models::PersonEnrichResponse::Match::Candidate::Person }
 
           # @!attribute score
-          #   Identity-match score from 0 to 100. Higher is a stronger match; weak candidates
-          #   are still returned.
+          #   Match score from 0 to 100. Higher is stronger; weak candidates are still
+          #   returned.
           #
           #   @return [Integer]
           required :score, Integer
@@ -84,7 +83,7 @@ module ContextDev
           #
           #   @param person [ContextDev::Models::PersonEnrichResponse::Match::Candidate::Person] Profile of the matched person.
           #
-          #   @param score [Integer] Identity-match score from 0 to 100. Higher is a stronger match; weak candidates
+          #   @param score [Integer] Match score from 0 to 100. Higher is stronger; weak candidates are still returne
           #
           #   @param status [Symbol, :candidate] Always `candidate` for a match.
 
@@ -92,9 +91,8 @@ module ContextDev
           class Person < ContextDev::Internal::Type::BaseModel
             # @!attribute current_role_status
             #   Whether the person's current role is known. `present` means `current_role` is
-            #   filled in; `none` means the work history shows every role has ended; `unknown`
-            #   means it could not be confirmed either way, so treat a missing `current_role` as
-            #   unverified, not vacant.
+            #   filled in, `none` means every role has ended, and `unknown` means it couldn't be
+            #   confirmed either way.
             #
             #   @return [Symbol, ContextDev::Models::PersonEnrichResponse::Match::Candidate::Person::CurrentRoleStatus]
             required :current_role_status,
@@ -145,8 +143,7 @@ module ContextDev
             optional :bio, String
 
             # @!attribute checked_at
-            #   When Context.dev last refreshed the profile from its sources, as an ISO 8601
-            #   timestamp.
+            #   When Context.dev last refreshed the profile.
             #
             #   @return [String, nil]
             optional :checked_at, String
@@ -165,8 +162,7 @@ module ContextDev
             optional :email, String
 
             # @!attribute last_updated
-            #   When the profile data last changed at its sources, as an ISO 8601 timestamp.
-            #   Omitted when unknown.
+            #   When the profile last changed at its sources. Omitted when unknown.
             #
             #   @return [String, nil]
             optional :last_updated, String
@@ -206,22 +202,21 @@ module ContextDev
             #
             #   @param bio [String] Short bio from the person's profile.
             #
-            #   @param checked_at [String] When Context.dev last refreshed the profile from its sources, as an ISO 8601 tim
+            #   @param checked_at [String] When Context.dev last refreshed the profile.
             #
             #   @param current_role [ContextDev::Models::PersonEnrichResponse::Match::Candidate::Person::CurrentRole] The person's current job. See `current_role_status` when it is missing.
             #
             #   @param email [String] Email address of the person.
             #
-            #   @param last_updated [String] When the profile data last changed at its sources, as an ISO 8601 timestamp. Omi
+            #   @param last_updated [String] When the profile last changed at its sources. Omitted when unknown.
             #
             #   @param location [ContextDev::Models::PersonEnrichResponse::Match::Candidate::Person::Location] Where the person is based.
             #
             #   @param name [ContextDev::Models::PersonEnrichResponse::Match::Candidate::Person::Name] Name of the person.
 
             # Whether the person's current role is known. `present` means `current_role` is
-            # filled in; `none` means the work history shows every role has ended; `unknown`
-            # means it could not be confirmed either way, so treat a missing `current_role` as
-            # unverified, not vacant.
+            # filled in, `none` means every role has ended, and `unknown` means it couldn't be
+            # confirmed either way.
             #
             # @see ContextDev::Models::PersonEnrichResponse::Match::Candidate::Person#current_role_status
             module CurrentRoleStatus

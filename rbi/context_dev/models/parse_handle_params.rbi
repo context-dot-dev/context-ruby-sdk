@@ -21,19 +21,17 @@ module ContextDev
       sig { params(client: String).void }
       attr_writer :client
 
-      # Describe each chart, diagram, map or picture in a PDF in words, so figures are
-      # searchable. Each description follows the figure's caption as a
-      # `> **[Figure description]**` quote, and states only what the figure shows, never
-      # values read off it. Adds 1 credit per page with a described figure.
+      # Describe charts, diagrams, maps, and pictures in a PDF in words, so figures are
+      # searchable. Added after each caption as a `> **[Figure description]**` quote,
+      # without exact values. Adds 1 credit per page with a described figure.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :describe_figures
 
       sig { params(describe_figures: T::Boolean).void }
       attr_writer :describe_figures
 
-      # File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
-      # `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
-      # `Content-Type` header is missing or generic.
+      # File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or
+      # `warc.gz`. Send it when `Content-Type` is missing or generic.
       sig do
         returns(T.nilable(ContextDev::ParseHandleParams::Extension::OrSymbol))
       end
@@ -46,9 +44,8 @@ module ContextDev
       end
       attr_writer :extension
 
-      # OCR every PDF page in the `pdf` page range, even pages with a readable text
-      # layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
-      # per page read.
+      # Read every PDF page with OCR, even pages that already have text. Turns on `ocr`.
+      # Adds 1 credit per page read.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :force_ocr
 
@@ -69,16 +66,15 @@ module ContextDev
       sig { params(include_links: T::Boolean).void }
       attr_writer :include_links
 
-      # Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-      # the original 1-based page number.
+      # Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+      # page number.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :include_numbered_pages
 
       sig { params(include_numbered_pages: T::Boolean).void }
       attr_writer :include_numbered_pages
 
-      # Read text from images and scanned PDF pages with OCR, within the `pdf` page
-      # range. Adds 1 credit per page read.
+      # Read text in images and scanned PDF pages. Adds 1 credit per page read.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :ocr
 
@@ -99,8 +95,8 @@ module ContextDev
       sig { params(shorten_base64_images: T::Boolean).void }
       attr_writer :shorten_base64_images
 
-      # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-      # usage and request logs by them.
+      # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+      # by them.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
@@ -108,7 +104,7 @@ module ContextDev
       attr_writer :tags
 
       # Keep only the main content, without navigation, headers, footers, or sidebars.
-      # Applies to HTML-like inputs.
+      # Works on HTML-like files.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :use_main_content_only
 
@@ -146,38 +142,34 @@ module ContextDev
         body:,
         # Client identifier for usage attribution.
         client: nil,
-        # Describe each chart, diagram, map or picture in a PDF in words, so figures are
-        # searchable. Each description follows the figure's caption as a
-        # `> **[Figure description]**` quote, and states only what the figure shows, never
-        # values read off it. Adds 1 credit per page with a described figure.
+        # Describe charts, diagrams, maps, and pictures in a PDF in words, so figures are
+        # searchable. Added after each caption as a `> **[Figure description]**` quote,
+        # without exact values. Adds 1 credit per page with a described figure.
         describe_figures: nil,
-        # File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
-        # `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
-        # `Content-Type` header is missing or generic.
+        # File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or
+        # `warc.gz`. Send it when `Content-Type` is missing or generic.
         extension: nil,
-        # OCR every PDF page in the `pdf` page range, even pages with a readable text
-        # layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit
-        # per page read.
+        # Read every PDF page with OCR, even pages that already have text. Turns on `ocr`.
+        # Adds 1 credit per page read.
         force_ocr: nil,
         # Include image references in the Markdown.
         include_images: nil,
         # Keep link URLs in the Markdown.
         include_links: nil,
-        # Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-        # the original 1-based page number.
+        # Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+        # page number.
         include_numbered_pages: nil,
-        # Read text from images and scanned PDF pages with OCR, within the `pdf` page
-        # range. Adds 1 credit per page read.
+        # Read text in images and scanned PDF pages. Adds 1 credit per page read.
         ocr: nil,
         # PDF page range as a JSON object, such as `{"start": 2, "end": 5}`.
         pdf: nil,
         # Shorten inline base64 image data.
         shorten_base64_images: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
         # Keep only the main content, without navigation, headers, footers, or sidebars.
-        # Applies to HTML-like inputs.
+        # Works on HTML-like files.
         use_main_content_only: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -210,9 +202,8 @@ module ContextDev
       def to_hash
       end
 
-      # File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`,
-      # `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the
-      # `Content-Type` header is missing or generic.
+      # File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or
+      # `warc.gz`. Send it when `Content-Type` is missing or generic.
       module Extension
         extend ContextDev::Internal::Type::Enum
 
@@ -385,7 +376,7 @@ module ContextDev
             )
           end
 
-        # Last page to parse. Defaults to the last page. Must be at least `start`.
+        # Last page to parse. Defaults to the end of the document.
         sig { returns(T.nilable(Integer)) }
         attr_reader :end_
 
@@ -402,7 +393,7 @@ module ContextDev
         # PDF page range as a JSON object, such as `{"start": 2, "end": 5}`.
         sig { params(end_: Integer, start: Integer).returns(T.attached_class) }
         def self.new(
-          # Last page to parse. Defaults to the last page. Must be at least `start`.
+          # Last page to parse. Defaults to the end of the document.
           end_: nil,
           # First page to parse, starting at 1.
           start: nil

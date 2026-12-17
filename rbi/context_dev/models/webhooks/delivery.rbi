@@ -25,8 +25,8 @@ module ContextDev
         sig { returns(ContextDev::Webhooks::Delivery::Event::TaggedSymbol) }
         attr_accessor :event
 
-        # Event ID, sent as `X-Context-Id` and as `id` in the payload. It stays the same
-        # across retries, so use it to deduplicate.
+        # Event ID, also sent as `X-Context-Id`. Stays the same across retries, so you can
+        # deduplicate with it.
         sig { returns(String) }
         attr_accessor :event_id
 
@@ -72,10 +72,9 @@ module ContextDev
         sig { returns(ContextDev::Webhooks::Delivery::Source::Variants) }
         attr_accessor :source
 
-        # Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt
-        # in progress, `retrying` is waiting for an automatic retry, `delivered` was
-        # acknowledged with a 2xx, `failed` has no automatic retries left, and `cancelled`
-        # means the source or its webhook was removed.
+        # `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting
+        # for an automatic retry, `delivered` got a 2xx, `failed` has no automatic retries
+        # left, and `cancelled` lost its source or webhook.
         sig { returns(ContextDev::Webhooks::Delivery::Status::TaggedSymbol) }
         attr_accessor :status
 
@@ -114,8 +113,8 @@ module ContextDev
           delivered_at:,
           # Event that triggered the delivery.
           event:,
-          # Event ID, sent as `X-Context-Id` and as `id` in the payload. It stays the same
-          # across retries, so use it to deduplicate.
+          # Event ID, also sent as `X-Context-Id`. Stays the same across retries, so you can
+          # deduplicate with it.
           event_id:,
           # Most recent attempt. `null` before the first attempt.
           last_attempt:,
@@ -129,10 +128,9 @@ module ContextDev
           retry_expires_at:,
           # Batch or monitor run that produced the event.
           source:,
-          # Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt
-          # in progress, `retrying` is waiting for an automatic retry, `delivered` was
-          # acknowledged with a 2xx, `failed` has no automatic retries left, and `cancelled`
-          # means the source or its webhook was removed.
+          # `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting
+          # for an automatic retry, `delivered` got a 2xx, `failed` has no automatic retries
+          # left, and `cancelled` lost its source or webhook.
           status:,
           # URL the webhook is sent to.
           url:
@@ -427,10 +425,9 @@ module ContextDev
           end
         end
 
-        # Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt
-        # in progress, `retrying` is waiting for an automatic retry, `delivered` was
-        # acknowledged with a 2xx, `failed` has no automatic retries left, and `cancelled`
-        # means the source or its webhook was removed.
+        # `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting
+        # for an automatic retry, `delivered` got a 2xx, `failed` has no automatic retries
+        # left, and `cancelled` lost its source or webhook.
         module Status
           extend ContextDev::Internal::Type::Enum
 

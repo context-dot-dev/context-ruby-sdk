@@ -33,7 +33,7 @@ module ContextDev
       required :http_status, Integer, nil?: true
 
       # @!attribute status
-      #   Outcome of the delivery: `delivered` (2xx response), `rejected` (non-2xx
+      #   How the delivery ended: `delivered` (2xx response), `rejected` (non-2xx
       #   response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe
       #   public endpoint).
       #
@@ -60,7 +60,7 @@ module ContextDev
       #
       #   @param http_status [Integer, nil] Final HTTP status from your endpoint. `null` when no response was received.
       #
-      #   @param status [Symbol, ContextDev::Models::WebhookDelivery::Status] Outcome of the delivery: `delivered` (2xx response), `rejected` (non-2xx respons
+      #   @param status [Symbol, ContextDev::Models::WebhookDelivery::Status] How the delivery ended: `delivered` (2xx response), `rejected` (non-2xx response
       #
       #   @param delivery_id [String] ID for looking up or retrying this delivery, when available.
 
@@ -97,7 +97,7 @@ module ContextDev
         #   @return [Array<Symbol>]
       end
 
-      # Outcome of the delivery: `delivered` (2xx response), `rejected` (non-2xx
+      # How the delivery ended: `delivered` (2xx response), `rejected` (non-2xx
       # response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe
       # public endpoint).
       #

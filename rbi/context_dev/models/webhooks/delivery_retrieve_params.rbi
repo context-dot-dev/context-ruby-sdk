@@ -19,8 +19,8 @@ module ContextDev
         sig { returns(String) }
         attr_accessor :delivery_id
 
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         sig { returns(T.nilable(T::Array[String])) }
         attr_reader :tags
 
@@ -37,8 +37,8 @@ module ContextDev
         def self.new(
           # ID of the delivery.
           delivery_id:,
-          # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-          # usage and request logs by them.
+          # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+          # by them.
           tags: nil,
           request_options: {}
         )

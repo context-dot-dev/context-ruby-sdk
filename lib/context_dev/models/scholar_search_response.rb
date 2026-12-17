@@ -84,7 +84,7 @@ module ContextDev
         required :published_at, Time, nil?: true
 
         # @!attribute snippet
-        #   Passage that matches the query, or the opening passage when the query is only a
+        #   Passage that matches your query, or the opening passage when you send only a
         #   paper ID.
         #
         #   @return [String]
@@ -114,7 +114,7 @@ module ContextDev
         #
         #   @param published_at [Time, nil] When the paper was published. `null` when unknown.
         #
-        #   @param snippet [String] Passage that matches the query, or the opening passage when the query is only a
+        #   @param snippet [String] Passage that matches your query, or the opening passage when you send only a pap
         #
         #   @param title [String] Title of the paper.
         #

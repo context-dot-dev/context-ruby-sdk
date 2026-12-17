@@ -14,29 +14,28 @@ module ContextDev
       required :identifier, union: -> { ContextDev::UtilityPrefetchParams::Identifier }
 
       # @!attribute type
-      #   Data to prefetch. `brand` prepares everything `POST /brand` returns;
-      #   `styleguide` prepares only the styleguide.
+      #   What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide`
+      #   covers only the styleguide.
       #
       #   @return [Symbol, ContextDev::Models::UtilityPrefetchParams::Type]
       required :type, enum: -> { ContextDev::UtilityPrefetchParams::Type }
 
       # @!attribute policies
-      #   Access policy IDs to apply; each URL must pass all of them. Requires access
-      #   policies enabled for your organization; otherwise returns
-      #   `ACCESS_POLICIES_NOT_ENABLED`.
+      #   IDs of access policies to apply. A URL must pass all of them. Access policies
+      #   must be enabled for your organization.
       #
       #   @return [Array<String>, nil]
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute tags
-      #   Labels for this request. Filter usage and request logs by them in the dashboard
-      #   or with `GET /org/logs`.
+      #   Labels for this request. Filter usage and logs by them in the dashboard or with
+      #   `GET /org/logs`.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute timeout_opts
-      #   Request deadline. The request fails with 408 when it passes.
+      #   Time limit for the request. It fails with 408 when time runs out.
       #
       #   @return [ContextDev::Models::UtilityPrefetchParams::TimeoutOpts, nil]
       optional :timeout_opts, -> { ContextDev::UtilityPrefetchParams::TimeoutOpts }, api_name: :timeoutOpts
@@ -47,13 +46,13 @@ module ContextDev
       #
       #   @param identifier [ContextDev::Models::UtilityPrefetchParams::Identifier::UtilityPrefetchDomainIdentifier, ContextDev::Models::UtilityPrefetchParams::Identifier::UtilityPrefetchEmailIdentifier] Domain or work email to prefetch. Provide exactly one.
       #
-      #   @param type [Symbol, ContextDev::Models::UtilityPrefetchParams::Type] Data to prefetch. `brand` prepares everything `POST /brand` returns; `styleguide
+      #   @param type [Symbol, ContextDev::Models::UtilityPrefetchParams::Type] What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide`
       #
-      #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+      #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
       #
-      #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      #   @param timeout_opts [ContextDev::Models::UtilityPrefetchParams::TimeoutOpts] Request deadline. The request fails with 408 when it passes.
+      #   @param timeout_opts [ContextDev::Models::UtilityPrefetchParams::TimeoutOpts] Time limit for the request. It fails with 408 when time runs out.
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 
@@ -82,8 +81,8 @@ module ContextDev
 
         class UtilityPrefetchEmailIdentifier < ContextDev::Internal::Type::BaseModel
           # @!attribute email
-          #   Work email whose domain to prefetch. Free email providers such as `gmail.com`
-          #   and disposable addresses are rejected with 422.
+          #   Work email whose domain to prefetch. Free and disposable email providers
+          #   return 422.
           #
           #   @return [String]
           required :email, String
@@ -95,15 +94,15 @@ module ContextDev
           #
           #   Prefetch by work email. Context.dev uses the email's domain.
           #
-          #   @param email [String] Work email whose domain to prefetch. Free email providers such as `gmail.com` an
+          #   @param email [String] Work email whose domain to prefetch. Free and disposable email providers return
         end
 
         # @!method self.variants
         #   @return [Array(ContextDev::Models::UtilityPrefetchParams::Identifier::UtilityPrefetchDomainIdentifier, ContextDev::Models::UtilityPrefetchParams::Identifier::UtilityPrefetchEmailIdentifier)]
       end
 
-      # Data to prefetch. `brand` prepares everything `POST /brand` returns;
-      # `styleguide` prepares only the styleguide.
+      # What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide`
+      # covers only the styleguide.
       module Type
         extend ContextDev::Internal::Type::Enum
 
@@ -116,7 +115,7 @@ module ContextDev
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel
         # @!attribute milliseconds
-        #   Deadline in milliseconds.
+        #   Time limit in milliseconds.
         #
         #   @return [Integer]
         required :milliseconds, Integer
@@ -128,9 +127,9 @@ module ContextDev
         optional :behavior, enum: -> { ContextDev::UtilityPrefetchParams::TimeoutOpts::Behavior }
 
         # @!method initialize(milliseconds:, behavior: nil)
-        #   Request deadline. The request fails with 408 when it passes.
+        #   Time limit for the request. It fails with 408 when time runs out.
         #
-        #   @param milliseconds [Integer] Deadline in milliseconds.
+        #   @param milliseconds [Integer] Time limit in milliseconds.
         #
         #   @param behavior [Symbol, ContextDev::Models::UtilityPrefetchParams::TimeoutOpts::Behavior] Only `fail` is supported: the request returns 408 at the deadline.
 

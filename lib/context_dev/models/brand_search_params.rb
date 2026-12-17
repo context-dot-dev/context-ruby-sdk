@@ -8,15 +8,14 @@ module ContextDev
       include ContextDev::Internal::Type::RequestParameters
 
       # @!attribute query
-      #   Search term, matched against the fields in `queryBy`, such as `nike`,
-      #   `nike.com`, or `nik`.
+      #   Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`.
       #
       #   @return [String]
       required :query, String
 
       # @!attribute autocomplete
-      #   Match the search term as a prefix, so `nik` matches Nike while the user is still
-      #   typing. Set to `false` to match whole words only.
+      #   Match as the user types, so `stri` finds Stripe. Set to `false` to match whole
+      #   words only.
       #
       #   @return [Boolean, nil]
       optional :autocomplete, ContextDev::Internal::Type::Boolean
@@ -35,22 +34,21 @@ module ContextDev
       optional :language, enum: -> { ContextDev::BrandSearchParams::Language }
 
       # @!attribute query_by
-      #   Fields to match the search term against: `name`, `domain`, or both. Send a
-      #   comma-separated list or repeat the parameter.
+      #   Fields to search: `name`, `domain`, or both, as a comma-separated list.
       #
       #   @return [Array<Symbol, ContextDev::Models::BrandSearchParams::QueryBy>, nil]
       optional :query_by,
                -> { ContextDev::Internal::Type::ArrayOf[enum: ContextDev::BrandSearchParams::QueryBy] }
 
       # @!attribute tags
-      #   Comma-separated labels for this request, such as `production,team-alpha`. Filter
-      #   usage and request logs by them.
+      #   Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+      #   by them.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute typo_tolerance
-      #   Maximum number of typos to tolerate when matching. `0` requires exact spelling.
+      #   How many typos to allow. `0` requires exact spelling.
       #
       #   @return [Integer, nil]
       optional :typo_tolerance, Integer
@@ -59,19 +57,19 @@ module ContextDev
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::BrandSearchParams} for more details.
       #
-      #   @param query [String] Search term, matched against the fields in `queryBy`, such as `nike`, `nike.com`
+      #   @param query [String] Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`.
       #
-      #   @param autocomplete [Boolean] Match the search term as a prefix, so `nik` matches Nike while the user is still
+      #   @param autocomplete [Boolean] Match as the user types, so `stri` finds Stripe. Set to `false` to match whole w
       #
       #   @param country [Symbol, ContextDev::Models::BrandSearchParams::Country] Only return brands in this country, as an uppercase ISO 3166-1 alpha-2 code such
       #
       #   @param language [Symbol, ContextDev::Models::BrandSearchParams::Language] Only return brands with this primary language, such as `english` or `french`.
       #
-      #   @param query_by [Array<Symbol, ContextDev::Models::BrandSearchParams::QueryBy>] Fields to match the search term against: `name`, `domain`, or both. Send a comma
+      #   @param query_by [Array<Symbol, ContextDev::Models::BrandSearchParams::QueryBy>] Fields to search: `name`, `domain`, or both, as a comma-separated list.
       #
-      #   @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+      #   @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
       #
-      #   @param typo_tolerance [Integer] Maximum number of typos to tolerate when matching. `0` requires exact spelling.
+      #   @param typo_tolerance [Integer] How many typos to allow. `0` requires exact spelling.
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 

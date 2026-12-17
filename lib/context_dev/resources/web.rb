@@ -6,26 +6,24 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::WebAnswersParams} for more details.
       #
-      # Research a task across the live web and Context.dev's company and people data,
-      # and get the answer in the JSON shape you provide, with the URLs it used. `fast`
-      # (10 credits) suits short lookups; `ultra` (100 credits, the default) reads more
-      # sources for deeper research.
+      # Ask anything and get a researched answer in the exact JSON shape you want, with
+      # sources. Draws on the live web, 1 billion people, and 100 million companies.
       #
       # @overload answers(task:, controls: nil, json_format: nil, mode: nil, policies: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #
-      # @param task [String] What to research, in plain language, up to 2000 characters. Include domains or U
+      # @param task [String] What to research, in plain language, up to 2000 characters. Add domains or URLs
       #
-      # @param controls [ContextDev::Models::WebAnswersParams::Controls] Limit which sites the research can search, read, and cite.
+      # @param controls [ContextDev::Models::WebAnswersParams::Controls] Choose which sites the research can use.
       #
-      # @param json_format [Hash{Symbol=>Object}] Example of the answer object to return, not a JSON Schema. Up to 8 levels deep,
+      # @param json_format [Hash{Symbol=>Object}] Example of the answer you want back, not a JSON Schema. Values that can't be fou
       #
-      # @param mode [Symbol, ContextDev::Models::WebAnswersParams::Mode] `fast` prioritizes speed and adds extra verification for people and companies; `
+      # @param mode [Symbol, ContextDev::Models::WebAnswersParams::Mode] `fast` (10 credits) answers quickly, in up to 30 seconds. `ultra` (100 credits,
       #
-      # @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+      # @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
       #
-      # @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      # @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      # @param timeout_opts [ContextDev::Models::WebAnswersParams::TimeoutOpts] Request deadline and what to return when it passes.
+      # @param timeout_opts [ContextDev::Models::WebAnswersParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       # @param zdr [Symbol, ContextDev::Models::WebAnswersParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
@@ -48,8 +46,8 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::WebExtractCompetitorsParams} for more details.
       #
-      # Find a company's direct competitors from its website and web search results.
-      # Each competitor comes with a confidence level and the search results behind it.
+      # Find a company's direct competitors in one call, each with a confidence level
+      # and the search results behind it.
       #
       # @overload extract_competitors(domain:, num_competitors: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #
@@ -57,9 +55,9 @@ module ContextDev
       #
       # @param num_competitors [Integer] Exact number of direct competitors to return.
       #
-      # @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+      # @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
       #
-      # @param timeout_opts [ContextDev::Models::WebExtractCompetitorsParams::TimeoutOpts] Request deadline and what to return when it passes.
+      # @param timeout_opts [ContextDev::Models::WebExtractCompetitorsParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       # @param zdr [Symbol, ContextDev::Models::WebExtractCompetitorsParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
@@ -85,9 +83,8 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::WebExtractStyleguideParams} for more details.
       #
-      # Extract a website's design system: colors, typography, spacing, shadows, button
-      # and card styles, and downloadable font files. Every component style includes
-      # ready-to-use CSS.
+      # Turn any website into a design system: colors, typography, spacing, shadows,
+      # buttons, cards, and font files, with ready-to-use CSS.
       #
       # @overload extract_styleguide(color_scheme: nil, direct_url: nil, domain: nil, max_age_ms: nil, policies: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #
@@ -99,13 +96,13 @@ module ContextDev
       #
       # @param max_age_ms [Integer, nil] Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defau
       #
-      # @param policies [Array<String>] Comma-separated access policy IDs to apply; each URL must pass all of them. Requ
+      # @param policies [Array<String>] Comma-separated IDs of access policies to apply. A URL must pass all of them. Ac
       #
-      # @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+      # @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
       #
-      # @param timeout_opts [ContextDev::Models::WebExtractStyleguideParams::TimeoutOpts] Request deadline and what to return when it passes.
+      # @param timeout_opts [ContextDev::Models::WebExtractStyleguideParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
-      # @param zdr [Symbol, ContextDev::Models::WebExtractStyleguideParams::Zdr] `enabled` turns off request logs and traces and keeps request and response conte
+      # @param zdr [Symbol, ContextDev::Models::WebExtractStyleguideParams::Zdr] `enabled` keeps this request out of logs and traces, and its content out of usag
       #
       # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -132,35 +129,36 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::WebMapURLsParams} for more details.
       #
-      # Map up to 100,000 URLs on a domain, with titles, descriptions, keywords, and
-      # language when available. Filter with regex patterns, or rank by topic with
-      # `search` for 1 extra credit. Newly discovered URLs can lack metadata.
+      # Map up to 100,000 URLs on a site in one call, with titles, descriptions,
+      # keywords, and language. Filter by regex or rank by topic.
+      #
+      # Newly discovered URLs can lack metadata.
       #
       # @overload map_urls(domain:, custom_proxy: nil, exclude_url_regex: nil, headers: nil, include_subdomains: nil, max_age_ms: nil, max_links: nil, policies: nil, search: nil, sitemap_url: nil, tags: nil, timeout_opts: nil, url_regex: nil, zdr: nil, request_options: {})
       #
       # @param domain [String] Domain to map, such as `stripe.com`.
       #
-      # @param custom_proxy [ContextDev::Models::WebMapURLsParams::CustomProxy] Your own HTTP proxy. The site is fetched only through it and skips the cache.
+      # @param custom_proxy [ContextDev::Models::WebMapURLsParams::CustomProxy] Your own HTTP proxy. The site is fetched only through it, uncached.
       #
       # @param exclude_url_regex [String] Leave out URLs matching this regex, even when they match `urlRegex`.
       #
-      # @param headers [Hash{Symbol=>String}] HTTP headers to send to the target site. Headers that carry credentials, such as
+      # @param headers [Hash{Symbol=>String}] HTTP headers to send to the site. Credentials such as `Cookie` or `Authorization
       #
       # @param include_subdomains [Boolean] Include URLs on subdomains.
       #
-      # @param max_age_ms [Integer, nil] Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
+      # @param max_age_ms [Integer, nil] Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defau
       #
       # @param max_links [Integer] Maximum number of URLs to return.
       #
-      # @param policies [Array<String>] Comma-separated access policy IDs to apply; each URL must pass all of them. Requ
+      # @param policies [Array<String>] Comma-separated IDs of access policies to apply. A URL must pass all of them. Ac
       #
-      # @param search [String] Filter URLs by a topic or phrase, most relevant first.
+      # @param search [String] Topic or phrase to look for. Returns matching URLs, most relevant first. Adds 1
       #
-      # @param sitemap_url [String] Fetch this sitemap instead of discovering sitemaps. Must belong to the domain or
+      # @param sitemap_url [String] Use this sitemap instead of discovering one. Must be on the domain or a subdomai
       #
-      # @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+      # @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
       #
-      # @param timeout_opts [ContextDev::Models::WebMapURLsParams::TimeoutOpts] Request deadline and what to return when it passes.
+      # @param timeout_opts [ContextDev::Models::WebMapURLsParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       # @param url_regex [String] Only return URLs matching this regex. Only matches count toward `maxLinks`.
       #
@@ -195,48 +193,44 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::WebScrapeParams} for more details.
       #
-      # Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed
-      # fields, product data, highlights, or schema-matched JSON in one request. Choose
-      # the outputs in `formats`; each one succeeds or fails on its own. Add
-      # `formats.changes` to learn whether a page changed since your last scrape.
-      # Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
+      # Get HTML, Markdown, screenshots, images, bytes, and structured fields in one
+      # request. PDFs, DOCX, Excel, and 40+ other file types supported.
       #
-      # Basic Markdown and HTML scrapes also work without an API key, with rate limits.
-      # Other outputs and options need an API key.
+      # Basic HTML and Markdown scrapes work without an API key, with rate limits.
       #
       # @overload scrape(url:, changes_params: nil, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #
       # @param url [String] Public HTTP or HTTPS URL to scrape.
       #
-      # @param changes_params [ContextDev::Models::WebScrapeParams::ChangesParams] Options for the `changes` output. Requires `formats.changes: true`.
+      # @param changes_params [ContextDev::Models::WebScrapeParams::ChangesParams] Options for the `changes` output. Use with `formats.changes: true`.
       #
-      # @param formats [ContextDev::Models::WebScrapeParams::Formats] Outputs to return. Set at least one to `true`. Defaults to Markdown only (`{ "ma
+      # @param formats [ContextDev::Models::WebScrapeParams::Formats] Outputs to return. Turn on as many as you need in one request. Defaults to Markd
       #
-      # @param highlights_params [ContextDev::Models::WebScrapeParams::HighlightsParams] Query for the `highlights` output. Required when `formats.highlights` is `true`,
+      # @param highlights_params [ContextDev::Models::WebScrapeParams::HighlightsParams] Query for the `highlights` output. Required with `formats.highlights: true`.
       #
-      # @param image_params [ContextDev::Models::WebScrapeParams::ImageParams] Options for the `images` output. Requires `formats.images: true`.
+      # @param image_params [ContextDev::Models::WebScrapeParams::ImageParams] Options for the `images` output. Use with `formats.images: true`.
       #
-      # @param json_params [ContextDev::Models::WebScrapeParams::JsonParams] Schema and instructions for the `json` output. Required when `formats.json` is `
+      # @param json_params [ContextDev::Models::WebScrapeParams::JsonParams] Schema and instructions for the `json` output. Required with `formats.json: true
       #
-      # @param markdown_params [ContextDev::Models::WebScrapeParams::MarkdownParams] Options for the `markdown` output. Requires `formats.markdown: true`.
+      # @param markdown_params [ContextDev::Models::WebScrapeParams::MarkdownParams] Options for the `markdown` output. Use with `formats.markdown: true`.
       #
       # @param max_age_ms [Integer] Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defau
       #
-      # @param network_params [ContextDev::Models::WebScrapeParams::NetworkParams] URL patterns for the `network` output. Required when `formats.network` is `true`
+      # @param network_params [ContextDev::Models::WebScrapeParams::NetworkParams] URL patterns for the `network` output. Required with `formats.network: true`.
       #
-      # @param parse_params [ContextDev::Models::WebScrapeParams::ParseParams::CustomParser, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser] Custom rules or a prebuilt parser for the `parsed` output. Required when `format
+      # @param parse_params [ContextDev::Models::WebScrapeParams::ParseParams::CustomParser, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser] Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
       #
-      # @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+      # @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
       #
-      # @param product_params [ContextDev::Models::WebScrapeParams::ProductParams] Options for the `product` output. Requires `formats.product: true`.
+      # @param product_params [ContextDev::Models::WebScrapeParams::ProductParams] Options for the `product` output. Use with `formats.product: true`.
       #
-      # @param screenshot_params [ContextDev::Models::WebScrapeParams::ScreenshotParams] Options for the `screenshot` output. Requires `formats.screenshot: true`.
+      # @param screenshot_params [ContextDev::Models::WebScrapeParams::ScreenshotParams] Options for the `screenshot` output. Use with `formats.screenshot: true`.
       #
-      # @param shared_params [ContextDev::Models::WebScrapeParams::SharedParams] Browser and content settings shared by all outputs.
+      # @param shared_params [ContextDev::Models::WebScrapeParams::SharedParams] Browser and content settings for every output.
       #
-      # @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      # @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      # @param timeout_opts [ContextDev::Models::WebScrapeParams::TimeoutOpts] Request deadline and what to return when it passes.
+      # @param timeout_opts [ContextDev::Models::WebScrapeParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       # @param zdr [Symbol, ContextDev::Models::WebScrapeParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
@@ -259,14 +253,14 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::WebScreenshotParams} for more details.
       #
-      # Capture a screenshot of a website's home page, a page type such as pricing, or
-      # an exact URL. Returns the visible viewport, a scroll slice, or the full page.
+      # Screenshot any website: its home page, a page type such as pricing, or an exact
+      # URL. Capture the viewport, a slice, or the full page.
       #
       # @overload screenshot(clear_popups: nil, color_scheme: nil, country: nil, direct_url: nil, domain: nil, full_screenshot: nil, handle_cookie_popup: nil, headers: nil, max_age_ms: nil, page: nil, scroll_offset: nil, tags: nil, timeout_opts: nil, viewport: nil, wait_for_ms: nil, zdr: nil, request_options: {})
       #
       # @param clear_popups [Boolean] Dismiss cookie banners and close other popups and overlays before capture.
       #
-      # @param color_scheme [Symbol, ContextDev::Models::WebScreenshotParams::ColorScheme] Emulate a light or dark color scheme.
+      # @param color_scheme [Symbol, ContextDev::Models::WebScreenshotParams::ColorScheme] View the page in light or dark mode.
       #
       # @param country [Symbol, ContextDev::Models::WebScreenshotParams::Country] Country to fetch from, as an ISO 3166-1 alpha-2 code.
       #
@@ -286,9 +280,9 @@ module ContextDev
       #
       # @param scroll_offset [Integer, nil] Return the viewport-sized slice of the full page that starts this many pixels fr
       #
-      # @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+      # @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
       #
-      # @param timeout_opts [ContextDev::Models::WebScreenshotParams::TimeoutOpts] Request deadline and what to return when it passes.
+      # @param timeout_opts [ContextDev::Models::WebScreenshotParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       # @param viewport [ContextDev::Models::WebScreenshotParams::Viewport] Browser viewport size in pixels.
       #
@@ -328,11 +322,11 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::WebSearchParams} for more details.
       #
-      # Search the web and get ranked results, with optional page Markdown or
-      # query-relevant passages for each one. Supports search operators and filters for
-      # domain, freshness, country, and language.
+      # Search the entire internet and get ranked results, with full-page Markdown or
+      # just the passages that match your query. Filter by domain, freshness, country,
+      # and language.
       #
-      # Basic searches also work without an API key, with rate limits. Markdown and
+      # Basic searches work without an API key, with rate limits. Markdown and
       # highlights need an API key.
       #
       # @overload search(query:, country: nil, description_max_characters: nil, exclude_domains: nil, freshness: nil, highlights_options: nil, include_domains: nil, languages: nil, markdown_options: nil, num_results: nil, policies: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
@@ -347,7 +341,7 @@ module ContextDev
       #
       # @param freshness [Symbol, ContextDev::Models::WebSearchParams::Freshness] Restrict results to content published within this window.
       #
-      # @param highlights_options [ContextDev::Models::WebSearchParams::HighlightsOptions, nil] Return passages from each result page relevant to the top-level `query`; this ob
+      # @param highlights_options [ContextDev::Models::WebSearchParams::HighlightsOptions, nil] Return the passages of each result that match the top-level `query`. Pages are r
       #
       # @param include_domains [Array<String>] Only return results from these domains, such as `arxiv.org`.
       #
@@ -357,11 +351,11 @@ module ContextDev
       #
       # @param num_results [Integer] Number of results to return.
       #
-      # @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+      # @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
       #
-      # @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      # @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      # @param timeout_opts [ContextDev::Models::WebSearchParams::TimeoutOpts] Request deadline and what to return when it passes.
+      # @param timeout_opts [ContextDev::Models::WebSearchParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       # @param zdr [Symbol, ContextDev::Models::WebSearchParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
@@ -384,9 +378,8 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::WebWebCrawlMdParams} for more details.
       #
-      # Crawl up to 500 pages from a start URL and get each page back as Markdown with
-      # metadata. Control scope with depth limits, regex patterns, and subdomain rules.
-      # For larger crawls, use a batch.
+      # Give it one URL and get up to 500 pages back as clean Markdown. Control the
+      # crawl by depth, path, and subdomain. Need more? Batches crawl up to 100,000.
       #
       # @overload web_crawl_md(url:, country: nil, custom_proxy: nil, exclude_selectors: nil, exclude_url_regex: nil, follow_subdomains: nil, include_frames: nil, include_images: nil, include_links: nil, include_selectors: nil, max_age_ms: nil, max_depth: nil, max_pages: nil, pdf: nil, policies: nil, settle_animations: nil, shorten_base64_images: nil, source_preference: nil, stop_after_ms: nil, tags: nil, timeout_opts: nil, url_regex: nil, use_main_content_only: nil, wait_for_ms: nil, zdr: nil, request_options: {})
       #
@@ -394,15 +387,15 @@ module ContextDev
       #
       # @param country [Symbol, ContextDev::Models::WebWebCrawlMdParams::Country] Country to fetch from, as an ISO 3166-1 alpha-2 code.
       #
-      # @param custom_proxy [ContextDev::Models::WebWebCrawlMdParams::CustomProxy] Your own HTTP proxy. Pages are fetched only through it and skip the cache. Canno
+      # @param custom_proxy [ContextDev::Models::WebWebCrawlMdParams::CustomProxy] Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be c
       #
       # @param exclude_selectors [Array<String>, nil] Remove elements matching these CSS selectors. Overrides `includeSelectors`.
       #
-      # @param exclude_url_regex [String] Never follow or scrape URLs matching this regex, even when they match `urlRegex`
+      # @param exclude_url_regex [String] Skip URLs matching this regex, even when they match `urlRegex`. The start URL is
       #
-      # @param follow_subdomains [Boolean] Follow links to subdomains of the start URL's domain, such as `docs.example.com`
+      # @param follow_subdomains [Boolean] Follow links to subdomains, such as `docs.example.com` from `example.com`.
       #
-      # @param include_frames [Boolean, Symbol, ContextDev::Models::WebWebCrawlMdParams::IncludeFrames] Which iframe contents to include in each page's Markdown. `auto` inlines only if
+      # @param include_frames [Boolean, Symbol, ContextDev::Models::WebWebCrawlMdParams::IncludeFrames] Which iframes to include in each page's Markdown. `auto` includes the ones that
       #
       # @param include_images [Boolean] Include image references in the Markdown (`html-conversion` only).
       #
@@ -418,25 +411,25 @@ module ContextDev
       #
       # @param pdf [ContextDev::Models::WebWebCrawlMdParams::Pdf] Whether to parse PDFs and which pages to read.
       #
-      # @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+      # @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
       #
-      # @param settle_animations [Boolean] Wait briefly for CSS animations and transitions to settle before reading each pa
+      # @param settle_animations [Boolean] Let CSS animations and transitions settle before reading each page.
       #
       # @param shorten_base64_images [Boolean] Shorten inline base64 image data (`html-conversion` only).
       #
-      # @param source_preference [Array<Symbol, ContextDev::Models::WebWebCrawlMdParams::SourcePreference>] Markdown sources in order of preference: `html-conversion` converts the page HTM
+      # @param source_preference [Array<Symbol, ContextDev::Models::WebWebCrawlMdParams::SourcePreference>] Where to get the Markdown, in order of preference. `html-conversion` converts th
       #
-      # @param stop_after_ms [Integer] Soft time budget for the crawl, in milliseconds. When it runs out, the crawl ret
+      # @param stop_after_ms [Integer] Time budget for the crawl, in milliseconds. When it runs out, you get the pages
       #
-      # @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      # @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      # @param timeout_opts [ContextDev::Models::WebWebCrawlMdParams::TimeoutOpts] Request deadline and what to return when it passes.
+      # @param timeout_opts [ContextDev::Models::WebWebCrawlMdParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
-      # @param url_regex [String] Only follow and scrape URLs matching this regex. A prefix pattern of the form `^
+      # @param url_regex [String] Only crawl URLs matching this regex.
       #
       # @param use_main_content_only [Boolean] Keep only the main content, without navigation, headers, footers, or sidebars.
       #
-      # @param wait_for_ms [Integer, nil] Time to wait after each page loads before reading it, in milliseconds. `0` waits
+      # @param wait_for_ms [Integer, nil] Time to wait after each page loads, in milliseconds. `timeoutOpts.milliseconds`
       #
       # @param zdr [Symbol, ContextDev::Models::WebWebCrawlMdParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #

@@ -23,8 +23,7 @@ module ContextDev
       required :credits, -> { ContextDev::Models::BatchRetrieveResponse::Credits }
 
       # @!attribute failure
-      #   Why the batch as a whole failed. Individual page failures are counted in
-      #   `page_errors`.
+      #   Why the whole batch failed. Single page failures are counted in `page_errors`.
       #
       #   @return [ContextDev::Models::Failure, nil]
       required :failure, -> { ContextDev::Failure }, nil?: true
@@ -75,17 +74,15 @@ module ContextDev
       required :request_id, String
 
       # @!attribute results
-      #   Links to download the results. `null` until the batch finishes; the files are
-      #   deleted 180 days after that.
+      #   Links to download the results. `null` until the batch finishes. Files are
+      #   deleted after 180 days.
       #
       #   @return [ContextDev::Models::BatchRetrieveResponse::Results, nil]
       required :results, -> { ContextDev::Models::BatchRetrieveResponse::Results }, nil?: true
 
       # @!attribute status
-      #   Current state. `pending` batches are being validated or are waiting for a slot
-      #   under your plan's concurrent batch limit, `queued` batches are ready to start,
-      #   and `running` batches are scraping. `completed`, `cancelled`, and `failed` are
-      #   final.
+      #   `pending` is being validated or waiting for a slot, `queued` is ready to start,
+      #   and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
       #
       #   @return [Symbol, ContextDev::Models::BatchRetrieveResponse::Status]
       required :status, enum: -> { ContextDev::Models::BatchRetrieveResponse::Status }
@@ -131,7 +128,7 @@ module ContextDev
       #
       #   @param credits [ContextDev::Models::BatchRetrieveResponse::Credits] Credits reserved, refunded, and charged for the batch.
       #
-      #   @param failure [ContextDev::Models::Failure, nil] Why the batch as a whole failed. Individual page failures are counted in `page_e
+      #   @param failure [ContextDev::Models::Failure, nil] Why the whole batch failed. Single page failures are counted in `page_errors`.
       #
       #   @param formats [ContextDev::Models::BatchRetrieveResponse::Formats] Formats requested for each page, as submitted in `input.data.formats`.
       #
@@ -147,9 +144,9 @@ module ContextDev
       #
       #   @param request_id [String] Unique ID of this request, also in `X-Request-Id`. Include it when contacting su
       #
-      #   @param results [ContextDev::Models::BatchRetrieveResponse::Results, nil] Links to download the results. `null` until the batch finishes; the files are de
+      #   @param results [ContextDev::Models::BatchRetrieveResponse::Results, nil] Links to download the results. `null` until the batch finishes. Files are delete
       #
-      #   @param status [Symbol, ContextDev::Models::BatchRetrieveResponse::Status] Current state. `pending` batches are being validated or are waiting for a slot u
+      #   @param status [Symbol, ContextDev::Models::BatchRetrieveResponse::Status] `pending` is being validated or waiting for a slot, `queued` is ready to start,
       #
       #   @param tags [Array<String>] Tags set when the batch was submitted.
       #
@@ -176,8 +173,7 @@ module ContextDev
         required :ocr_charged, Integer
 
         # @!attribute refunded
-        #   Credits returned when the batch finishes, such as for failed or unattempted
-        #   pages.
+        #   Credits returned when the batch finishes, such as for failed or skipped pages.
         #
         #   @return [Integer]
         required :refunded, Integer
@@ -189,16 +185,13 @@ module ContextDev
         required :reserved, Integer
 
         # @!method initialize(net:, ocr_charged:, refunded:, reserved:)
-        #   Some parameter documentations has been truncated, see
-        #   {ContextDev::Models::BatchRetrieveResponse::Credits} for more details.
-        #
         #   Credits reserved, refunded, and charged for the batch.
         #
         #   @param net [Integer] `reserved` minus `refunded` plus `ocr_charged`.
         #
         #   @param ocr_charged [Integer] Credits charged for OCR when the batch finishes.
         #
-        #   @param refunded [Integer] Credits returned when the batch finishes, such as for failed or unattempted page
+        #   @param refunded [Integer] Credits returned when the batch finishes, such as for failed or skipped pages.
         #
         #   @param reserved [Integer] Credits reserved before scraping starts. `0` while `pending`.
       end
@@ -206,15 +199,14 @@ module ContextDev
       # @see ContextDev::Models::BatchRetrieveResponse#formats
       class Formats < ContextDev::Internal::Type::BaseModel
         # @!attribute bytes
-        #   Return the original HTTP response body.
+        #   Return the original file or response body, untouched.
         #
         #   @return [Boolean, nil]
         optional :bytes, ContextDev::Internal::Type::Boolean
 
         # @!attribute changes
-        #   Report whether the page changed since your last scrape of this URL with the same
-        #   content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-        #   available with ZDR.
+        #   Report whether the page changed since your last scrape. Always reads the live
+        #   page, so `maxAgeMs` is ignored. Not available with ZDR.
         #
         #   @return [Boolean, nil]
         optional :changes, ContextDev::Internal::Type::Boolean
@@ -238,29 +230,27 @@ module ContextDev
         optional :images, ContextDev::Internal::Type::Boolean
 
         # @!attribute json
-        #   Return an object matching `jsonParams.schema`, extracted from the page text and
-        #   embedded data such as JSON-LD, meta tags, and framework state.
+        #   Return structured data that matches your own schema (`jsonParams.schema`).
         #
         #   @return [Boolean, nil]
         optional :json, ContextDev::Internal::Type::Boolean
 
         # @!attribute markdown
-        #   Return the page content, or a video transcript, as Markdown.
+        #   Return clean Markdown of the page, or a video's transcript.
         #
         #   @return [Boolean, nil]
         optional :markdown, ContextDev::Internal::Type::Boolean
 
         # @!attribute network
-        #   Return the responses from URLs matching `networkParams.urls` that finished
-        #   loading before the page was captured, such as the JSON behind prices. Raise
-        #   `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-        #   the cache.
+        #   Return the API responses a page loads, such as the JSON behind prices, from URLs
+        #   matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+        #   1 credit and skips the cache.
         #
         #   @return [Boolean, nil]
         optional :network, ContextDev::Internal::Type::Boolean
 
         # @!attribute parse
-        #   Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+        #   Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
         #
         #   @return [Boolean, nil]
         optional :parse, ContextDev::Internal::Type::Boolean
@@ -283,9 +273,9 @@ module ContextDev
         #
         #   Formats requested for each page, as submitted in `input.data.formats`.
         #
-        #   @param bytes [Boolean] Return the original HTTP response body.
+        #   @param bytes [Boolean] Return the original file or response body, untouched.
         #
-        #   @param changes [Boolean] Report whether the page changed since your last scrape of this URL with the same
+        #   @param changes [Boolean] Report whether the page changed since your last scrape. Always reads the live pa
         #
         #   @param highlights [Boolean] Return Markdown excerpts relevant to `highlightsParams.query`.
         #
@@ -293,13 +283,13 @@ module ContextDev
         #
         #   @param images [Boolean] Return the images found on the page.
         #
-        #   @param json [Boolean] Return an object matching `jsonParams.schema`, extracted from the page text and
+        #   @param json [Boolean] Return structured data that matches your own schema (`jsonParams.schema`).
         #
-        #   @param markdown [Boolean] Return the page content, or a video transcript, as Markdown.
+        #   @param markdown [Boolean] Return clean Markdown of the page, or a video's transcript.
         #
-        #   @param network [Boolean] Return the responses from URLs matching `networkParams.urls` that finished loadi
+        #   @param network [Boolean] Return the API responses a page loads, such as the JSON behind prices, from URLs
         #
-        #   @param parse [Boolean] Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+        #   @param parse [Boolean] Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
         #
         #   @param product [Boolean] Return product details such as name, price, and availability.
         #
@@ -347,8 +337,7 @@ module ContextDev
         required :failed, Integer
 
         # @!attribute pending
-        #   Accepted pages not yet attempted. A link-following crawl reports `0` once it
-        #   finishes, since its unused page budget is not counted.
+        #   Pages not attempted yet. A link-following crawl reports `0` once it finishes.
         #
         #   @return [Integer]
         required :pending, Integer
@@ -360,14 +349,11 @@ module ContextDev
         required :succeeded, Integer
 
         # @!method initialize(failed:, pending:, succeeded:)
-        #   Some parameter documentations has been truncated, see
-        #   {ContextDev::Models::BatchRetrieveResponse::Progress} for more details.
-        #
         #   Page counts so far. Check `status` to know when the batch is done.
         #
         #   @param failed [Integer] Pages that could not be scraped.
         #
-        #   @param pending [Integer] Accepted pages not yet attempted. A link-following crawl reports `0` once it fin
+        #   @param pending [Integer] Pages not attempted yet. A link-following crawl reports `0` once it finishes.
         #
         #   @param succeeded [Integer] Pages scraped successfully.
       end
@@ -376,7 +362,7 @@ module ContextDev
       class Results < ContextDev::Internal::Type::BaseModel
         # @!attribute expires_at
         #   When these links expire, 24 hours after this response. Retrieve the batch again
-        #   for fresh links.
+        #   for fresh ones.
         #
         #   @return [String]
         required :expires_at, String
@@ -392,8 +378,8 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::BatchRetrieveResponse::Results} for more details.
         #
-        #   Links to download the results. `null` until the batch finishes; the files are
-        #   deleted 180 days after that.
+        #   Links to download the results. `null` until the batch finishes. Files are
+        #   deleted after 180 days.
         #
         #   @param expires_at [String] When these links expire, 24 hours after this response. Retrieve the batch again
         #
@@ -427,10 +413,8 @@ module ContextDev
         end
       end
 
-      # Current state. `pending` batches are being validated or are waiting for a slot
-      # under your plan's concurrent batch limit, `queued` batches are ready to start,
-      # and `running` batches are scraping. `completed`, `cancelled`, and `failed` are
-      # final.
+      # `pending` is being validated or waiting for a slot, `queued` is ready to start,
+      # and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
       #
       # @see ContextDev::Models::BatchRetrieveResponse#status
       module Status

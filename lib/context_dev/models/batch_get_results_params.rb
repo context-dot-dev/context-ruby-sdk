@@ -20,8 +20,8 @@ module ContextDev
       optional :cursor, String
 
       # @!attribute limit
-      #   Maximum number of results to return per page. A page can hold fewer to stay
-      #   under about 8 MB, so page with `next_cursor` instead of counting records.
+      #   Maximum number of results to return per page. Pages can hold fewer to stay under
+      #   about 8 MB, so rely on `next_cursor`.
       #
       #   @return [Integer, nil]
       optional :limit, Integer
@@ -34,7 +34,7 @@ module ContextDev
       #
       #   @param cursor [String] Cursor from the previous page's `next_cursor`. Omit for the first page.
       #
-      #   @param limit [Integer] Maximum number of results to return per page. A page can hold fewer to stay unde
+      #   @param limit [Integer] Maximum number of results to return per page. Pages can hold fewer to stay under
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
     end

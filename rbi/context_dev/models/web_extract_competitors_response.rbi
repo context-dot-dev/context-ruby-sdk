@@ -68,8 +68,8 @@ module ContextDev
       end
       attr_writer :key_metadata
 
-      # `true` when the deadline passed with `timeoutOpts.behavior` set to
-      # `return-partial`. Only results finished in time are included.
+      # `true` when time ran out with `return-partial`, so only the results that
+      # finished are included.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :partial
 
@@ -107,8 +107,8 @@ module ContextDev
         target:,
         # Credits this request used and your remaining balance.
         key_metadata: nil,
-        # `true` when the deadline passed with `timeoutOpts.behavior` set to
-        # `return-partial`. Only results finished in time are included.
+        # `true` when time ran out with `return-partial`, so only the results that
+        # finished are included.
         partial: nil
       )
       end

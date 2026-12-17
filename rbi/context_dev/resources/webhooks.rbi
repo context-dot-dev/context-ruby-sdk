@@ -3,7 +3,8 @@
 module ContextDev
   module Resources
     class Webhooks
-      # Inspect and retry batch and monitor webhook deliveries.
+      # See every webhook delivery for your batches and monitors, and resend the ones
+      # you missed.
       sig { returns(ContextDev::Resources::Webhooks::Deliveries) }
       attr_reader :deliveries
 

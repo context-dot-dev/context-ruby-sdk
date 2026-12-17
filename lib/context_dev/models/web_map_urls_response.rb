@@ -42,8 +42,8 @@ module ContextDev
       optional :key_metadata, -> { ContextDev::Models::WebMapURLsResponse::KeyMetadata }
 
       # @!attribute partial
-      #   `true` when the deadline passed with `timeoutOpts.behavior` set to
-      #   `return-partial`. Only results finished in time are included.
+      #   `true` when time ran out with `return-partial`, so only the results that
+      #   finished are included.
       #
       #   @return [Boolean, nil]
       optional :partial, ContextDev::Internal::Type::Boolean
@@ -64,7 +64,7 @@ module ContextDev
       #
       #   @param key_metadata [ContextDev::Models::WebMapURLsResponse::KeyMetadata] Credits this request used and your remaining balance.
       #
-      #   @param partial [Boolean] `true` when the deadline passed with `timeoutOpts.behavior` set to `return-parti
+      #   @param partial [Boolean] `true` when time ran out with `return-partial`, so only the results that finishe
 
       # @see ContextDev::Models::WebMapURLsResponse#cache_metadata
       class CacheMetadata < ContextDev::Internal::Type::BaseModel

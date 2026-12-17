@@ -2,11 +2,14 @@
 
 module ContextDev
   module Resources
-    # Watch websites on a schedule for exact or meaningful changes.
+    # Watch pages, sitemaps, searches, and site data, and get alerted when something
+    # changes.
     class Monitors
-      # Watch a web page, a sitemap, data extracted from a site, or web search results
-      # on a schedule, and get a webhook when something changes. Creating a monitor
-      # queues its baseline run right away.
+      # Get alerted when a page, a sitemap, search results, or data on a site changes.
+      # Check as often as every 10 minutes and get a webhook for every change.
+      #
+      # Pass `webhook` to get notified. The first run starts right away and records a
+      # baseline.
       sig do
         params(
           name: String,
@@ -36,17 +39,16 @@ module ContextDev
         # What to watch: a page, a sitemap, data extracted from a site, or web search
         # results.
         target:,
-        # How changes are judged. Defaults to `semantic` for extract and search targets
-        # and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-        # support only `exact`, and extract targets only `semantic`.
+        # How changes are judged. Defaults to `semantic` for extract targets, search
+        # targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+        # `exact`, and extract targets only `semantic`.
         change_detection: nil,
         # Monitor category. Always `web`.
         mode: nil,
-        # Access policy IDs to apply to every run. Requires access policies enabled for
-        # your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply to every run. Access policies must be enabled
+        # for your organization.
         policies: nil,
-        # Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-        # interval must be between 10 minutes and 1 year.
+        # Run at a fixed interval, anywhere from every 10 minutes to once a year.
         schedule: nil,
         # Labels for grouping monitors. Filter monitors, changes, and credit usage by tag.
         tags: nil,
@@ -56,7 +58,8 @@ module ContextDev
       )
       end
 
-      # Retrieve a monitor's configuration, status, and current baseline.
+      # See what a monitor is watching, whether it's healthy, and the baseline it
+      # compares against.
       sig do
         params(
           monitor_id: String,
@@ -70,8 +73,11 @@ module ContextDev
       )
       end
 
-      # Change a monitor's settings, or pause and resume it. Changing the target or
-      # change detection replaces the baseline and queues a new baseline run.
+      # Change what you watch, how often, or who gets alerted. Pause and resume any
+      # time.
+      #
+      # Changing the target or change detection replaces the baseline and queues a new
+      # baseline run.
       sig do
         params(
           monitor_id: String,
@@ -99,21 +105,19 @@ module ContextDev
       def update(
         # ID of the monitor.
         monitor_id,
-        # How changes are judged. Defaults to `semantic` for extract and search targets
-        # and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-        # support only `exact`, and extract targets only `semantic`.
+        # How changes are judged. Defaults to `semantic` for extract targets, search
+        # targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+        # `exact`, and extract targets only `semantic`.
         change_detection: nil,
         # Display name for the monitor.
         name: nil,
-        # Access policy IDs to apply to every run, or an empty list to remove them.
-        # Requires access policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply to every run. Send an empty list to remove them.
+        # Access policies must be enabled for your organization.
         policies: nil,
-        # Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-        # interval must be between 10 minutes and 1 year.
+        # Run at a fixed interval, anywhere from every 10 minutes to once a year.
         schedule: nil,
-        # Set `paused` to stop scheduled runs or `active` to resume them. A resumed
-        # monitor runs promptly instead of waiting a full interval.
+        # `paused` stops scheduled runs. `active` resumes them and runs the monitor
+        # promptly.
         status: nil,
         # Labels for grouping monitors. Filter monitors, changes, and credit usage by tag.
         tags: nil,
@@ -126,8 +130,8 @@ module ContextDev
       )
       end
 
-      # List your monitors, newest first. Search by name, URL, or instructions, and
-      # filter by status, target type, detection type, or tags.
+      # See everything you're watching, newest first. Search by name, URL, or
+      # instructions, and filter by status, type, or tag.
       sig do
         params(
           change_detection_type:
@@ -155,11 +159,11 @@ module ContextDev
         limit: nil,
         # Text to search for in the fields listed in `search_by`.
         q: nil,
-        # Comma-separated fields to search with `q`. Defaults to all fields. For search
-        # targets, `url` matches the target's `query`.
+        # Comma-separated fields to search with `q`. Defaults to all. For search monitors,
+        # `url` matches the query.
         search_by: nil,
-        # How `q` matches. `prefix` matches the start of words and tolerates one typo, for
-        # search as you type; `exact` matches whole words only. Defaults to `prefix`.
+        # How `q` matches. `prefix` (default) matches the start of words and allows one
+        # typo. `exact` matches whole words.
         search_type: nil,
         # Filter by monitor status.
         status: nil,
@@ -186,9 +190,10 @@ module ContextDev
       )
       end
 
-      # List credits charged per monitor, highest first, from up to the 10,000 most
-      # recent runs in the time window. Pass `tag` to report on one group of monitors,
-      # such as a single customer's.
+      # See which monitors use the most credits. Filter by tag to split costs by
+      # customer, team, or project.
+      #
+      # Covers up to the 10,000 most recent runs in the time window.
       sig do
         params(
           since: Time,
@@ -200,8 +205,8 @@ module ContextDev
       def get_credit_usage(
         # Count only runs created at or after this time.
         since: nil,
-        # Return usage only for monitors that currently have this tag. Deleted monitors
-        # are excluded.
+        # Only include monitors that currently have this tag. Deleted monitors are left
+        # out.
         tag: nil,
         # Count only runs created at or before this time.
         until_: nil,
@@ -209,7 +214,7 @@ module ContextDev
       )
       end
 
-      # Retrieve how many monitors your organization has and how many your plan allows.
+      # See how many monitors you have and how many your plan allows.
       sig do
         params(request_options: ContextDev::RequestOptions::OrHash).returns(
           ContextDev::Models::MonitorGetLimitsResponse
@@ -218,8 +223,8 @@ module ContextDev
       def get_limits(request_options: {})
       end
 
-      # List detected changes across all your monitors, newest first. Filter by monitor,
-      # target type, detection type, tag, or time range.
+      # See every change across all your monitors in one feed, newest first. Filter by
+      # monitor, type, tag, or time.
       sig do
         params(
           change_detection_type:
@@ -256,7 +261,7 @@ module ContextDev
       )
       end
 
-      # List runs across all your monitors, newest first.
+      # See every run across all your monitors in one feed, newest first.
       sig do
         params(
           cursor: String,
@@ -276,8 +281,8 @@ module ContextDev
       )
       end
 
-      # List a monitor's detected changes, newest first. Each change includes its full
-      # diff and evidence.
+      # See every change a monitor has caught, newest first, with the full diff and
+      # evidence.
       sig do
         params(
           monitor_id: String,
@@ -306,7 +311,8 @@ module ContextDev
       )
       end
 
-      # List a monitor's runs, newest first.
+      # See every check a monitor has run, newest first, with its status, timing, and
+      # credits.
       sig do
         params(
           monitor_id: String,
@@ -329,7 +335,8 @@ module ContextDev
       )
       end
 
-      # Retrieve a detected change with its summary, diff, URLs, and evidence.
+      # See exactly what changed: a plain-language summary, the diff, the URLs, and the
+      # evidence behind it.
       sig do
         params(
           change_id: String,
@@ -343,8 +350,8 @@ module ContextDev
       )
       end
 
-      # Retrieve a run's status, timing, credit charge, and webhook deliveries. If the
-      # run found a change, `change_id` points to it.
+      # See how a run went: status, timing, credits, webhook deliveries, and the change
+      # it found, if any.
       sig do
         params(
           run_id: String,
@@ -361,8 +368,8 @@ module ContextDev
       )
       end
 
-      # Replace the monitor's webhook signing secret. The new secret signs every
-      # delivery attempt from now on, including retries.
+      # Replace a monitor's webhook signing secret. The new one signs every delivery
+      # from now on, including retries.
       sig do
         params(
           monitor_id: String,
@@ -376,8 +383,10 @@ module ContextDev
       )
       end
 
-      # Queue a run now without changing the monitor's schedule. Returns the run ID to
-      # poll. Paused monitors return `409`.
+      # Check for changes right now, without touching the schedule. Returns a run ID to
+      # poll.
+      #
+      # Paused monitors return `409`.
       sig do
         params(
           monitor_id: String,

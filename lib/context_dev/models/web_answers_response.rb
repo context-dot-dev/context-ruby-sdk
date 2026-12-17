@@ -18,8 +18,8 @@ module ContextDev
       required :request_id, String
 
       # @!attribute sources
-      #   URLs of the pages and company or profile records read for the answer, followed
-      #   by URLs cited in `json_content`.
+      #   URLs of the pages and company or person records read for the answer, then URLs
+      #   cited in it.
       #
       #   @return [Array<String>]
       required :sources, ContextDev::Internal::Type::ArrayOf[String]
@@ -31,8 +31,8 @@ module ContextDev
       optional :key_metadata, -> { ContextDev::Models::WebAnswersResponse::KeyMetadata }
 
       # @!attribute partial
-      #   `true` when the answer is incomplete because the deadline ended research or a
-      #   requested list item has no researched values.
+      #   `true` when the answer is incomplete: time ran out, or a list item has no
+      #   researched values.
       #
       #   @return [Boolean, nil]
       optional :partial, ContextDev::Internal::Type::Boolean
@@ -45,11 +45,11 @@ module ContextDev
       #
       #   @param request_id [String] Unique ID of this request, also in `X-Request-Id`. Include it when contacting su
       #
-      #   @param sources [Array<String>] URLs of the pages and company or profile records read for the answer, followed b
+      #   @param sources [Array<String>] URLs of the pages and company or person records read for the answer, then URLs c
       #
       #   @param key_metadata [ContextDev::Models::WebAnswersResponse::KeyMetadata] Credits this request used and your remaining balance.
       #
-      #   @param partial [Boolean] `true` when the answer is incomplete because the deadline ended research or a re
+      #   @param partial [Boolean] `true` when the answer is incomplete: time ran out, or a list item has no resear
 
       # @see ContextDev::Models::WebAnswersResponse#key_metadata
       class KeyMetadata < ContextDev::Internal::Type::BaseModel

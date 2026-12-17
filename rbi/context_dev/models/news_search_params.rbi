@@ -11,8 +11,7 @@ module ContextDev
           T.any(ContextDev::NewsSearchParams, ContextDev::Internal::AnyHash)
         end
 
-      # What to search for: news about a specific company, or a natural-language query
-      # across all news.
+      # Search for news about one company, or search all news in plain language.
       sig do
         returns(
           T.any(
@@ -27,9 +26,8 @@ module ContextDev
       sig { returns(T.nilable(String)) }
       attr_accessor :cursor
 
-      # Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-      # `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
-      # milliseconds).
+      # Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
+      # `articleType`, plus an optional `date`.
       sig { returns(T.nilable(ContextDev::NewsSearchParams::FilterBy)) }
       attr_reader :filter_by
 
@@ -45,16 +43,15 @@ module ContextDev
       sig { params(limit: Integer).void }
       attr_writer :limit
 
-      # Access policy IDs to apply; each URL must pass all of them. Requires access
-      # policies enabled for your organization; otherwise returns
-      # `ACCESS_POLICIES_NOT_ENABLED`.
+      # IDs of access policies to apply. A URL must pass all of them. Access policies
+      # must be enabled for your organization.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :policies
 
       sig { params(policies: T::Array[String]).void }
       attr_writer :policies
 
-      # How to order results. Company searches default to `newest`; natural-language
+      # How to order results. Company searches default to `newest`; plain-language
       # searches always use `relevance`.
       sig { returns(T.nilable(ContextDev::NewsSearchParams::SortBy)) }
       attr_reader :sort_by
@@ -62,8 +59,8 @@ module ContextDev
       sig { params(sort_by: ContextDev::NewsSearchParams::SortBy::OrHash).void }
       attr_writer :sort_by
 
-      # Labels for this request. Filter usage and request logs by them in the dashboard
-      # or with `GET /org/logs`.
+      # Labels for this request. Filter usage and logs by them in the dashboard or with
+      # `GET /org/logs`.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
@@ -87,26 +84,23 @@ module ContextDev
         ).returns(T.attached_class)
       end
       def self.new(
-        # What to search for: news about a specific company, or a natural-language query
-        # across all news.
+        # Search for news about one company, or search all news in plain language.
         search_by:,
         # Cursor from the previous page's `next_cursor`. Omit for the first page.
         cursor: nil,
-        # Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-        # `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
-        # milliseconds).
+        # Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
+        # `articleType`, plus an optional `date`.
         filter_by: nil,
         # Maximum number of articles to return per page.
         limit: nil,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # How to order results. Company searches default to `newest`; natural-language
+        # How to order results. Company searches default to `newest`; plain-language
         # searches always use `relevance`.
         sort_by: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
         request_options: {}
       )
@@ -133,8 +127,7 @@ module ContextDev
       def to_hash
       end
 
-      # What to search for: news about a specific company, or a natural-language query
-      # across all news.
+      # Search for news about one company, or search all news in plain language.
       module SearchBy
         extend ContextDev::Internal::Type::Union
 
@@ -160,18 +153,18 @@ module ContextDev
           sig { returns(String) }
           attr_accessor :query
 
-          # Set to `natural_language` to search all news with a plain-language query.
+          # Set to `natural_language` to search all news in plain language.
           sig { returns(Symbol) }
           attr_accessor :type
 
-          # Search all news with a plain-language query. Returns up to 100 matches, ordered
-          # by relevance.
+          # Search all news in plain language. Returns up to 100 matches, most relevant
+          # first.
           sig { params(query: String, type: Symbol).returns(T.attached_class) }
           def self.new(
             # What to search for, in plain language, such as
             # `chip export restrictions to China`.
             query:,
-            # Set to `natural_language` to search all news with a plain-language query.
+            # Set to `natural_language` to search all news in plain language.
             type: :natural_language
           )
           end
@@ -190,7 +183,7 @@ module ContextDev
               )
             end
 
-          # The company to search news for, identified by name, domain, ticker, or ISIN.
+          # Company to search for, by name, domain, ticker, or ISIN.
           sig do
             returns(
               T.any(
@@ -221,7 +214,7 @@ module ContextDev
             ).returns(T.attached_class)
           end
           def self.new(
-            # The company to search news for, identified by name, domain, ticker, or ISIN.
+            # Company to search for, by name, domain, ticker, or ISIN.
             entity:,
             # Set to `entity` to find news about a specific company.
             type: :entity
@@ -245,7 +238,7 @@ module ContextDev
           def to_hash
           end
 
-          # The company to search news for, identified by name, domain, ticker, or ISIN.
+          # Company to search for, by name, domain, ticker, or ISIN.
           module Entity
             extend ContextDev::Internal::Type::Union
 
@@ -344,8 +337,7 @@ module ContextDev
               sig { returns(Symbol) }
               attr_accessor :type
 
-              # Exchange the ticker trades on. Use it when the same ticker is listed on more
-              # than one exchange.
+              # Exchange the ticker trades on. Use it when a ticker is listed on more than one.
               sig do
                 returns(
                   T.nilable(
@@ -375,8 +367,7 @@ module ContextDev
               def self.new(
                 # Stock ticker symbol, such as `AAPL`.
                 ticker:,
-                # Exchange the ticker trades on. Use it when the same ticker is listed on more
-                # than one exchange.
+                # Exchange the ticker trades on. Use it when a ticker is listed on more than one.
                 exchange: nil,
                 # Set to `ticker` to identify a publicly traded company.
                 type: :ticker
@@ -396,8 +387,7 @@ module ContextDev
               def to_hash
               end
 
-              # Exchange the ticker trades on. Use it when the same ticker is listed on more
-              # than one exchange.
+              # Exchange the ticker trades on. Use it when a ticker is listed on more than one.
               module Exchange
                 extend ContextDev::Internal::Type::Enum
 
@@ -934,9 +924,8 @@ module ContextDev
         sig { params(source_domain: T::Array[String]).void }
         attr_writer :source_domain
 
-        # Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`,
-        # `articleLanguage`, or `articleType`, optionally combined with `date` (epoch
-        # milliseconds).
+        # Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or
+        # `articleType`, plus an optional `date`.
         sig do
           params(
             article_language:
@@ -1640,7 +1629,7 @@ module ContextDev
         sig { returns(ContextDev::NewsSearchParams::SortBy::Type::OrSymbol) }
         attr_accessor :type
 
-        # How to order results. Company searches default to `newest`; natural-language
+        # How to order results. Company searches default to `newest`; plain-language
         # searches always use `relevance`.
         sig do
           params(

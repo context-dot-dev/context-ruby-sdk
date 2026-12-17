@@ -15,8 +15,8 @@ module ContextDev
         required :delivery_id, String
 
         # @!attribute tags
-        #   Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        #   usage and request logs by them.
+        #   Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        #   by them.
         #
         #   @return [Array<String>, nil]
         optional :tags, ContextDev::Internal::Type::ArrayOf[String]
@@ -27,7 +27,7 @@ module ContextDev
         #
         #   @param delivery_id [String] ID of the delivery.
         #
-        #   @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+        #   @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
         #
         #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
       end

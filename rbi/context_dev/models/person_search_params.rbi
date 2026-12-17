@@ -75,20 +75,20 @@ module ContextDev
               )
             end
 
-          # Plain-language description of the people to find. Up to 500 characters in `fast`
+          # Describe the people you want, in plain language. Up to 500 characters in `fast`
           # mode and 5000 in `ultra` mode.
           sig { returns(String) }
           attr_accessor :query
 
-          # Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-          # same `query`, `mode`, and `filters` with it.
+          # `next_cursor` from the previous page. Keep the same `query`, `mode`, and
+          # `filters`.
           sig { returns(T.nilable(String)) }
           attr_reader :cursor
 
           sig { params(cursor: String).void }
           attr_writer :cursor
 
-          # Constraints every result must match, in addition to `query`.
+          # Filters every result must match.
           sig do
             returns(
               T.nilable(ContextDev::PersonSearchParams::Body::Semantic::Filters)
@@ -104,10 +104,9 @@ module ContextDev
           end
           attr_writer :filters
 
-          # `fast` matches people on basic criteria such as role, location, or background;
-          # `ultra` runs a deeper search, checks every candidate against each criterion in
-          # your query, and adds a `match` score. Complex `ultra` searches can take up to 30
-          # seconds, so set your client timeout to match.
+          # `fast` (10 credits) matches role, location, and background. `ultra` (50 credits)
+          # checks every person against each part of your query and adds a `match` score. It
+          # can take up to 30 seconds, so set your client timeout to match.
           sig do
             returns(
               T.nilable(
@@ -125,8 +124,8 @@ module ContextDev
           end
           attr_writer :mode
 
-          # Labels for this request. Filter usage and request logs by them in the dashboard
-          # or with `GET /org/logs`.
+          # Labels for this request. Filter usage and logs by them in the dashboard or with
+          # `GET /org/logs`.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :tags
 
@@ -185,21 +184,20 @@ module ContextDev
             ).returns(T.attached_class)
           end
           def self.new(
-            # Plain-language description of the people to find. Up to 500 characters in `fast`
+            # Describe the people you want, in plain language. Up to 500 characters in `fast`
             # mode and 5000 in `ultra` mode.
             query:,
-            # Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-            # same `query`, `mode`, and `filters` with it.
+            # `next_cursor` from the previous page. Keep the same `query`, `mode`, and
+            # `filters`.
             cursor: nil,
-            # Constraints every result must match, in addition to `query`.
+            # Filters every result must match.
             filters: nil,
-            # `fast` matches people on basic criteria such as role, location, or background;
-            # `ultra` runs a deeper search, checks every candidate against each criterion in
-            # your query, and adds a `match` score. Complex `ultra` searches can take up to 30
-            # seconds, so set your client timeout to match.
+            # `fast` (10 credits) matches role, location, and background. `ultra` (50 credits)
+            # checks every person against each part of your query and adds a `match` score. It
+            # can take up to 30 seconds, so set your client timeout to match.
             mode: nil,
-            # Labels for this request. Filter usage and request logs by them in the dashboard
-            # or with `GET /org/logs`.
+            # Labels for this request. Filter usage and logs by them in the dashboard or with
+            # `GET /org/logs`.
             tags: nil,
             # Search from a plain-language description.
             type: nil,
@@ -260,7 +258,7 @@ module ContextDev
             sig { params(years_of_experience_min: Integer).void }
             attr_writer :years_of_experience_min
 
-            # Constraints every result must match, in addition to `query`.
+            # Filters every result must match.
             sig do
               params(
                 countries: T::Array[String],
@@ -292,10 +290,9 @@ module ContextDev
             end
           end
 
-          # `fast` matches people on basic criteria such as role, location, or background;
-          # `ultra` runs a deeper search, checks every candidate against each criterion in
-          # your query, and adds a `match` score. Complex `ultra` searches can take up to 30
-          # seconds, so set your client timeout to match.
+          # `fast` (10 credits) matches role, location, and background. `ultra` (50 credits)
+          # checks every person against each part of your query and adds a `match` score. It
+          # can take up to 30 seconds, so set your client timeout to match.
           module Mode
             extend ContextDev::Internal::Type::Enum
 
@@ -435,8 +432,7 @@ module ContextDev
           sig { params(countries: T::Array[String]).void }
           attr_writer :countries
 
-          # Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-          # same filters with it.
+          # `next_cursor` from the previous page. Keep the same filters.
           sig { returns(T.nilable(String)) }
           attr_reader :cursor
 
@@ -508,16 +504,16 @@ module ContextDev
           sig { params(skills: T::Array[String]).void }
           attr_writer :skills
 
-          # Labels for this request. Filter usage and request logs by them in the dashboard
-          # or with `GET /org/logs`.
+          # Labels for this request. Filter usage and logs by them in the dashboard or with
+          # `GET /org/logs`.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :tags
 
           sig { params(tags: T::Array[String]).void }
           attr_writer :tags
 
-          # Current job titles; a title matches when it contains every word of any one entry
-          # (`vp sales` matches `VP of Sales, EMEA`).
+          # Current job titles. A title matches when it contains every word of an entry, so
+          # `vp sales` matches `VP of Sales, EMEA`.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :titles
 
@@ -592,8 +588,7 @@ module ContextDev
             company_domains: nil,
             # Countries people live in, as ISO 3166-1 alpha-2 codes such as `US`.
             countries: nil,
-            # Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-            # same filters with it.
+            # `next_cursor` from the previous page. Keep the same filters.
             cursor: nil,
             # Website domains of current employers to exclude.
             excluded_company_domains: nil,
@@ -605,11 +600,11 @@ module ContextDev
             seniorities: nil,
             # Skills listed on the profile; any one matches.
             skills: nil,
-            # Labels for this request. Filter usage and request logs by them in the dashboard
-            # or with `GET /org/logs`.
+            # Labels for this request. Filter usage and logs by them in the dashboard or with
+            # `GET /org/logs`.
             tags: nil,
-            # Current job titles; a title matches when it contains every word of any one entry
-            # (`vp sales` matches `VP of Sales, EMEA`).
+            # Current job titles. A title matches when it contains every word of an entry, so
+            # `vp sales` matches `VP of Sales, EMEA`.
             titles: nil,
             # Maximum years of professional experience.
             years_of_experience_max: nil,

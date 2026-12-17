@@ -50,8 +50,8 @@ module ContextDev
       #
       #   @param next_cursor [String, nil] Pass as `cursor` to fetch the next page. `null` on the last page.
 
-      # The outcome for one page. `result` has the same shape as a `POST /web/scrape`
-      # response, and `itemId` and `meta` echo your input.
+      # The outcome for one page. `result` matches a `POST /web/scrape` response, and
+      # `itemId` and `meta` echo your input.
       module Data
         extend ContextDev::Internal::Type::Union
 
@@ -65,8 +65,7 @@ module ContextDev
 
         class Ok < ContextDev::Internal::Type::BaseModel
           # @!attribute credits_used
-          #   Credits charged for this page, including OCR. Cached results are priced the same
-          #   as in `POST /web/scrape`.
+          #   Credits charged for this page, including OCR.
           #
           #   @return [Integer]
           required :credits_used, Integer
@@ -108,13 +107,10 @@ module ContextDev
           optional :ocr_pages, Integer
 
           # @!method initialize(credits_used:, result:, url:, item_id: nil, meta: nil, ocr_pages: nil, status: :ok)
-          #   Some parameter documentations has been truncated, see
-          #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok} for more details.
-          #
           #   A page where at least one requested format succeeded. Check `result.isPartial`
           #   and each format's `success` for incomplete results.
           #
-          #   @param credits_used [Integer] Credits charged for this page, including OCR. Cached results are priced the same
+          #   @param credits_used [Integer] Credits charged for this page, including OCR.
           #
           #   @param result [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result] Scrape output, in the same shape as a `POST /web/scrape` response.
           #
@@ -131,7 +127,7 @@ module ContextDev
           # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok#result
           class Result < ContextDev::Internal::Type::BaseModel
             # @!attribute bytes
-            #   The original HTTP response body, unchanged by waits, actions, and filters.
+            #   The original response body, untouched by waits, actions, and filters.
             #
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Bytes]
             required :bytes, -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Bytes }
@@ -144,16 +140,15 @@ module ContextDev
                      -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::CacheMetadata }
 
             # @!attribute changes
-            #   Whether the page changed since your last scrape of this URL. Compares the page
-            #   Markdown, ignoring whitespace, with your last successful scrape that had
-            #   `formats.changes` on and the same content options.
+            #   Whether the page's content changed since your last scrape with the same content
+            #   options.
             #
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes]
             required :changes, -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes }
 
             # @!attribute highlights
-            #   Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
-            #   omitted text.
+            #   Excerpts that best match your query, in page order. `[Heading]` adds context;
+            #   `…` marks skipped text.
             #
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Highlights]
             required :highlights, -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Highlights }
@@ -190,7 +185,7 @@ module ContextDev
 
             # @!attribute network
             #   Responses the page loaded from URLs matching `networkParams.urls`, in arrival
-            #   order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+            #   order. Up to 20, 2 MiB each.
             #
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network]
             required :network, -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network }
@@ -231,16 +226,15 @@ module ContextDev
             required :screenshot, -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Screenshot }
 
             # @!attribute url
-            #   Final URL after redirects and browser actions. When the site blocks the request,
-            #   the URL the request reached before the block.
+            #   Final URL after redirects and browser actions, or the last one reached when the
+            #   site blocks the request.
             #
             #   @return [String]
             required :url, String
 
             # @!attribute actions_applied
-            #   One outcome per action in `sharedParams.actions`, in request order. Present when
-            #   actions ran. When any action is not `applied`, every requested output fails with
-            #   `ACTION_FAILED` and the request is not billed.
+            #   One outcome per browser action, in order. If any action isn't `applied`, every
+            #   output fails with `ACTION_FAILED` and the request is free.
             #
             #   @return [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied>, nil]
             optional :actions_applied,
@@ -248,8 +242,8 @@ module ContextDev
                      api_name: :actionsApplied
 
             # @!attribute is_partial
-            #   `true` when at least one requested output succeeded but others failed or are
-            #   incomplete. Absent otherwise.
+            #   `true` when some outputs succeeded and others failed or are incomplete. Absent
+            #   otherwise.
             #
             #   @return [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::IsPartial, nil]
             optional :is_partial,
@@ -269,13 +263,13 @@ module ContextDev
             #
             #   Scrape output, in the same shape as a `POST /web/scrape` response.
             #
-            #   @param bytes [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Bytes] The original HTTP response body, unchanged by waits, actions, and filters.
+            #   @param bytes [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Bytes] The original response body, untouched by waits, actions, and filters.
             #
             #   @param cache_metadata [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::CacheMetadata] Cache status of this response.
             #
-            #   @param changes [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes] Whether the page changed since your last scrape of this URL. Compares the page M
+            #   @param changes [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes] Whether the page's content changed since your last scrape with the same content
             #
-            #   @param highlights [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Highlights] Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks om
+            #   @param highlights [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Highlights] Excerpts that best match your query, in page order. `[Heading]` adds context; `…
             #
             #   @param html [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::HTML] Rendered HTML of the page, after content filters.
             #
@@ -299,11 +293,11 @@ module ContextDev
             #
             #   @param screenshot [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Screenshot] Screenshot as a base64 image data URL.
             #
-            #   @param url [String] Final URL after redirects and browser actions. When the site blocks the request,
+            #   @param url [String] Final URL after redirects and browser actions, or the last one reached when the
             #
-            #   @param actions_applied [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied>] One outcome per action in `sharedParams.actions`, in request order. Present when
+            #   @param actions_applied [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied>] One outcome per browser action, in order. If any action isn't `applied`, every o
             #
-            #   @param is_partial [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::IsPartial] `true` when at least one requested output succeeded but others failed or are inc
+            #   @param is_partial [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::IsPartial] `true` when some outputs succeeded and others failed or are incomplete. Absent o
             #
             #   @param key_metadata [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::KeyMetadata] Credits this request used and your remaining balance.
 
@@ -346,7 +340,7 @@ module ContextDev
               #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Bytes} for more
               #   details.
               #
-              #   The original HTTP response body, unchanged by waits, actions, and filters.
+              #   The original response body, untouched by waits, actions, and filters.
               #
               #   @param data [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Bytes::Data, nil]
               #
@@ -462,9 +456,8 @@ module ContextDev
               #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes} for
               #   more details.
               #
-              #   Whether the page changed since your last scrape of this URL. Compares the page
-              #   Markdown, ignoring whitespace, with your last successful scrape that had
-              #   `formats.changes` on and the same content options.
+              #   Whether the page's content changed since your last scrape with the same content
+              #   options.
               #
               #   @param data [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data, nil] How the page compares with your last scrape of it.
               #
@@ -479,23 +472,22 @@ module ContextDev
               # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes#data
               class Data < ContextDev::Internal::Type::BaseModel
                 # @!attribute checks
-                #   Each check on its own, whichever ones `changesParams.compareBy` used.
+                #   Each check on its own, whether or not `changesParams.compareBy` used it.
                 #
                 #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks]
                 required :checks,
                          -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks }
 
                 # @!attribute content_hash
-                #   Fingerprint of the page content. Two scrapes with the same value returned the
-                #   same content.
+                #   Fingerprint of the page content. The same value means the same content.
                 #
                 #   @return [String]
                 required :content_hash, String, api_name: :contentHash
 
                 # @!attribute diff
-                #   Lines added (`+`) and removed (`-`) since your last scrape. `null` unless
-                #   `changesParams.diff` is set, `status` is `changed`, and the change is small
-                #   enough to diff: at most 400 changed lines on a page of up to 200,000 characters.
+                #   Lines added (`+`) and removed (`-`) since your last scrape. Needs
+                #   `changesParams.diff`. `null` when nothing changed, or above 400 changed lines or
+                #   200,000 characters.
                 #
                 #   @return [String, nil]
                 required :diff, String, nil?: true
@@ -507,9 +499,8 @@ module ContextDev
                 required :previous_scrape_at, Time, api_name: :previousScrapeAt, nil?: true
 
                 # @!attribute status
-                #   `new` when you have not scraped this page with these content options before,
-                #   `changed` when any check in `changesParams.compareBy` changed since your last
-                #   scrape, `unchanged` otherwise.
+                #   `new` on your first scrape of this page with these content options, `changed`
+                #   when it differs from your last scrape, `unchanged` otherwise.
                 #
                 #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Status]
                 required :status,
@@ -522,15 +513,15 @@ module ContextDev
                 #
                 #   How the page compares with your last scrape of it.
                 #
-                #   @param checks [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks] Each check on its own, whichever ones `changesParams.compareBy` used.
+                #   @param checks [ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks] Each check on its own, whether or not `changesParams.compareBy` used it.
                 #
-                #   @param content_hash [String] Fingerprint of the page content. Two scrapes with the same value returned the sa
+                #   @param content_hash [String] Fingerprint of the page content. The same value means the same content.
                 #
-                #   @param diff [String, nil] Lines added (`+`) and removed (`-`) since your last scrape. `null` unless `chang
+                #   @param diff [String, nil] Lines added (`+`) and removed (`-`) since your last scrape. Needs `changesParams
                 #
                 #   @param previous_scrape_at [Time, nil] When you last scraped this page. `null` when `status` is `new`.
                 #
-                #   @param status [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Status] `new` when you have not scraped this page with these content options before, `ch
+                #   @param status [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Status] `new` on your first scrape of this page with these content options, `changed` wh
 
                 # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data#checks
                 class Checks < ContextDev::Internal::Type::BaseModel
@@ -545,7 +536,7 @@ module ContextDev
 
                   # @!attribute etag
                   #   Whether the page's `ETag` header changed since your last scrape. `null` when
-                  #   this scrape or the last one had no `ETag`.
+                  #   either scrape had none.
                   #
                   #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag, nil]
                   required :etag,
@@ -557,11 +548,11 @@ module ContextDev
                   #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks}
                   #   for more details.
                   #
-                  #   Each check on its own, whichever ones `changesParams.compareBy` used.
+                  #   Each check on its own, whether or not `changesParams.compareBy` used it.
                   #
                   #   @param content [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Content, nil] Whether the page content changed since your last scrape. `null` when `status` is
                   #
-                  #   @param etag [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag, nil] Whether the page's `ETag` header changed since your last scrape. `null` when thi
+                  #   @param etag [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks::Etag, nil] Whether the page's `ETag` header changed since your last scrape. `null` when eit
 
                   # Whether the page content changed since your last scrape. `null` when `status` is
                   # `new`.
@@ -578,7 +569,7 @@ module ContextDev
                   end
 
                   # Whether the page's `ETag` header changed since your last scrape. `null` when
-                  # this scrape or the last one had no `ETag`.
+                  # either scrape had none.
                   #
                   # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks#etag
                   module Etag
@@ -592,9 +583,8 @@ module ContextDev
                   end
                 end
 
-                # `new` when you have not scraped this page with these content options before,
-                # `changed` when any check in `changesParams.compareBy` changed since your last
-                # scrape, `unchanged` otherwise.
+                # `new` on your first scrape of this page with these content options, `changed`
+                # when it differs from your last scrape, `unchanged` otherwise.
                 #
                 # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data#status
                 module Status
@@ -647,8 +637,8 @@ module ContextDev
               #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Highlights} for
               #   more details.
               #
-              #   Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
-              #   omitted text.
+              #   Excerpts that best match your query, in page order. `[Heading]` adds context;
+              #   `…` marks skipped text.
               #
               #   @param data [Array<String>, nil]
               #
@@ -870,8 +860,8 @@ module ContextDev
               optional :error_code, String
 
               # @!attribute is_truncated
-              #   `true` when the page was too long to read in full, so values that appear only in
-              #   the unread part may be missing.
+              #   `true` when the page was too long to read in full, so some values may be
+              #   missing.
               #
               #   @return [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Json::IsTruncated, nil]
               optional :is_truncated,
@@ -899,12 +889,12 @@ module ContextDev
               #
               #   @param error_code [String] Machine-readable error code. Present only when `success` is `false`.
               #
-              #   @param is_truncated [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Json::IsTruncated] `true` when the page was too long to read in full, so values that appear only in
+              #   @param is_truncated [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Json::IsTruncated] `true` when the page was too long to read in full, so some values may be missing
               #
               #   @param message [String] Human-readable explanation of the error and how to resolve it.
 
-              # `true` when the page was too long to read in full, so values that appear only in
-              # the unread part may be missing.
+              # `true` when the page was too long to read in full, so some values may be
+              # missing.
               #
               # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Json#is_truncated
               module IsTruncated
@@ -950,10 +940,8 @@ module ContextDev
               optional :message, String
 
               # @!attribute source
-              #   Where the Markdown came from: `markdown-direct` when the site published it,
-              #   `html-conversion` when we converted the page HTML. A page that switches source
-              #   changes its Markdown without its content changing. Omitted when neither applies,
-              #   such as for PDFs and other files.
+              #   Where the Markdown came from: `markdown-direct` (published by the site) or
+              #   `html-conversion` (converted from the page). Omitted for PDFs and other files.
               #
               #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::Source, nil]
               optional :source,
@@ -976,12 +964,10 @@ module ContextDev
               #
               #   @param message [String] Human-readable explanation of the error and how to resolve it.
               #
-              #   @param source [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::Source] Where the Markdown came from: `markdown-direct` when the site published it, `htm
+              #   @param source [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown::Source] Where the Markdown came from: `markdown-direct` (published by the site) or `html
 
-              # Where the Markdown came from: `markdown-direct` when the site published it,
-              # `html-conversion` when we converted the page HTML. A page that switches source
-              # changes its Markdown without its content changing. Omitted when neither applies,
-              # such as for PDFs and other files.
+              # Where the Markdown came from: `markdown-direct` (published by the site) or
+              # `html-conversion` (converted from the page). Omitted for PDFs and other files.
               #
               # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Markdown#source
               module Source
@@ -998,7 +984,7 @@ module ContextDev
             # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result#metadata
             class Metadata < ContextDev::Internal::Type::BaseModel
               # @!attribute additional_meta
-              #   Other non-social meta tags that don't have their own field.
+              #   Other meta tags that don't have their own field.
               #
               #   @return [Hash{Symbol=>String, Array<String>}, nil]
               optional :additional_meta,
@@ -1025,7 +1011,7 @@ module ContextDev
               optional :canonical_url, String, api_name: :canonicalUrl
 
               # @!attribute description
-              #   Best available description, from standard, Open Graph, or Twitter meta tags.
+              #   Best description found on the page.
               #
               #   @return [String, nil]
               optional :description, String
@@ -1037,15 +1023,14 @@ module ContextDev
               optional :favicon, String
 
               # @!attribute headings
-              #   Headings (`h1` to `h6`) in document order, from the full page before any
-              #   filtering. Up to 500. Omitted when the page has none.
+              #   Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
               #
               #   @return [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata::Heading>, nil]
               optional :headings,
                        -> { ContextDev::Internal::Type::ArrayOf[ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata::Heading] }
 
               # @!attribute image
-              #   Main preview image URL, from Open Graph, Twitter, or image meta tags.
+              #   Main preview image URL.
               #
               #   @return [String, nil]
               optional :image, String
@@ -1071,7 +1056,7 @@ module ContextDev
               optional :language, String
 
               # @!attribute modified_time
-              #   Last-modified date or timestamp from page metadata, when present.
+              #   When the page was last modified, when present.
               #
               #   @return [String, nil]
               optional :modified_time, String, api_name: :modifiedTime
@@ -1085,7 +1070,7 @@ module ContextDev
                        api_name: :openGraph
 
               # @!attribute published_time
-              #   Publish date or timestamp from page metadata, when present.
+              #   When the page was published, when present.
               #
               #   @return [String, nil]
               optional :published_time, String, api_name: :publishedTime
@@ -1097,13 +1082,13 @@ module ContextDev
               optional :robots, String
 
               # @!attribute site_name
-              #   Site or app name from page metadata.
+              #   Name of the site or app.
               #
               #   @return [String, nil]
               optional :site_name, String, api_name: :siteName
 
               # @!attribute title
-              #   Best available page title.
+              #   Best title found on the page.
               #
               #   @return [String, nil]
               optional :title, String
@@ -1116,13 +1101,9 @@ module ContextDev
                        -> { ContextDev::Internal::Type::HashOf[union: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata::Twitter] }
 
               # @!method initialize(additional_meta: nil, alternates: nil, author: nil, canonical_url: nil, description: nil, favicon: nil, headings: nil, image: nil, json_ld: nil, keywords: nil, language: nil, modified_time: nil, open_graph: nil, published_time: nil, robots: nil, site_name: nil, title: nil, twitter: nil)
-              #   Some parameter documentations has been truncated, see
-              #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata} for
-              #   more details.
-              #
               #   Page metadata. Fields are omitted when not found.
               #
-              #   @param additional_meta [Hash{Symbol=>String, Array<String>}] Other non-social meta tags that don't have their own field.
+              #   @param additional_meta [Hash{Symbol=>String, Array<String>}] Other meta tags that don't have their own field.
               #
               #   @param alternates [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata::Alternate>] Alternate links from `link rel="alternate"` tags, as absolute URLs.
               #
@@ -1130,13 +1111,13 @@ module ContextDev
               #
               #   @param canonical_url [String] Absolute canonical URL, when present.
               #
-              #   @param description [String] Best available description, from standard, Open Graph, or Twitter meta tags.
+              #   @param description [String] Best description found on the page.
               #
               #   @param favicon [String] Absolute favicon URL, when present.
               #
-              #   @param headings [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata::Heading>] Headings (`h1` to `h6`) in document order, from the full page before any filteri
+              #   @param headings [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Metadata::Heading>] Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
               #
-              #   @param image [String] Main preview image URL, from Open Graph, Twitter, or image meta tags.
+              #   @param image [String] Main preview image URL.
               #
               #   @param json_ld [Array<Hash{Symbol=>Object}>] JSON-LD structured data blocks parsed from the page.
               #
@@ -1144,17 +1125,17 @@ module ContextDev
               #
               #   @param language [String] Page language, from the `html` `lang` attribute or language meta tags.
               #
-              #   @param modified_time [String] Last-modified date or timestamp from page metadata, when present.
+              #   @param modified_time [String] When the page was last modified, when present.
               #
               #   @param open_graph [Hash{Symbol=>String, Array<String>}] Open Graph tags, with the `og:` prefix removed and keys in camelCase.
               #
-              #   @param published_time [String] Publish date or timestamp from page metadata, when present.
+              #   @param published_time [String] When the page was published, when present.
               #
               #   @param robots [String] `robots` meta directive, when present.
               #
-              #   @param site_name [String] Site or app name from page metadata.
+              #   @param site_name [String] Name of the site or app.
               #
-              #   @param title [String] Best available page title.
+              #   @param title [String] Best title found on the page.
               #
               #   @param twitter [Hash{Symbol=>String, Array<String>}] Twitter card tags, with the `twitter:` prefix removed and keys in camelCase.
 
@@ -1295,7 +1276,7 @@ module ContextDev
               #   more details.
               #
               #   Responses the page loaded from URLs matching `networkParams.urls`, in arrival
-              #   order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              #   order. Up to 20, 2 MiB each.
               #
               #   @param data [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network::Data>, nil]
               #
@@ -1637,8 +1618,8 @@ module ContextDev
                            api_name: :targetAudience
 
                   # @!attribute variants
-                  #   Product variants, such as colors or sizes, with their attributes and images.
-                  #   `[]` when none are found. May not include every variant the store offers.
+                  #   Product variants, such as colors or sizes. May not include every variant the
+                  #   store offers.
                   #
                   #   @return [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Product::Data::Product::Variant>]
                   required :variants,
@@ -1681,7 +1662,7 @@ module ContextDev
                   #
                   #   @param target_audience [Array<String>] Intended audience.
                   #
-                  #   @param variants [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Product::Data::Product::Variant>] Product variants, such as colors or sizes, with their attributes and images. `[]
+                  #   @param variants [Array<ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Product::Data::Product::Variant>] Product variants, such as colors or sizes. May not include every variant the sto
 
                   # Stock or ordering availability.
                   #
@@ -1703,27 +1684,25 @@ module ContextDev
 
                   class Variant < ContextDev::Internal::Type::BaseModel
                     # @!attribute attributes
-                    #   Attributes that define this variant, such as color, size, material, or pattern,
-                    #   as stated on the page.
+                    #   What sets this variant apart, such as color, size, material, or pattern.
                     #
                     #   @return [Hash{Symbol=>String}]
                     required :attributes, ContextDev::Internal::Type::HashOf[String]
 
                     # @!attribute images
-                    #   Image URLs the source attaches to this variant.
+                    #   Image URLs for this variant.
                     #
                     #   @return [Array<String>]
                     required :images, ContextDev::Internal::Type::ArrayOf[String]
 
                     # @!attribute sku
-                    #   SKU of this variant. `null` when the source does not state one.
+                    #   SKU of this variant. `null` when not stated.
                     #
                     #   @return [String, nil]
                     required :sku, String, nil?: true
 
                     # @!attribute url
-                    #   URL of this variant or offer, when the source provides one. Several variants can
-                    #   share a URL.
+                    #   URL of this variant, when available. Variants can share a URL.
                     #
                     #   @return [String, nil]
                     required :url, String, nil?: true
@@ -1743,29 +1722,25 @@ module ContextDev
                     optional :currency, String, nil?: true
 
                     # @!attribute price
-                    #   Price of this variant, when the source states one per variant.
+                    #   Price of this variant, when stated.
                     #
                     #   @return [Float, nil]
                     optional :price, Float, nil?: true
 
                     # @!method initialize(attributes:, images:, sku:, url:, availability: nil, currency: nil, price: nil)
-                    #   Some parameter documentations has been truncated, see
-                    #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Product::Data::Product::Variant}
-                    #   for more details.
+                    #   @param attributes [Hash{Symbol=>String}] What sets this variant apart, such as color, size, material, or pattern.
                     #
-                    #   @param attributes [Hash{Symbol=>String}] Attributes that define this variant, such as color, size, material, or pattern,
+                    #   @param images [Array<String>] Image URLs for this variant.
                     #
-                    #   @param images [Array<String>] Image URLs the source attaches to this variant.
+                    #   @param sku [String, nil] SKU of this variant. `null` when not stated.
                     #
-                    #   @param sku [String, nil] SKU of this variant. `null` when the source does not state one.
-                    #
-                    #   @param url [String, nil] URL of this variant or offer, when the source provides one. Several variants can
+                    #   @param url [String, nil] URL of this variant, when available. Variants can share a URL.
                     #
                     #   @param availability [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Product::Data::Product::Variant::Availability, nil] Stock or ordering availability of this variant.
                     #
                     #   @param currency [String, nil] Currency code of `price`, such as `USD` or `EUR`, when stated.
                     #
-                    #   @param price [Float, nil] Price of this variant, when the source states one per variant.
+                    #   @param price [Float, nil] Price of this variant, when stated.
 
                     # Stock or ordering availability of this variant.
                     #
@@ -1792,8 +1767,8 @@ module ContextDev
             # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result#profile
             class Profile < ContextDev::Internal::Type::BaseModel
               # @!attribute id
-              #   ID of the browser profile. After creating a profile, save it and pass it as
-              #   `sharedParams.profile.profileId` with `type: "existing"`.
+              #   ID of the browser profile. Save it, then pass it as
+              #   `sharedParams.profile.profileId` to scrape as this user again.
               #
               #   @return [String]
               required :id, String
@@ -1805,7 +1780,7 @@ module ContextDev
               #
               #   Browser profile used for this scrape. `null` when no profile was requested.
               #
-              #   @param id [String] ID of the browser profile. After creating a profile, save it and pass it as `sha
+              #   @param id [String] ID of the browser profile. Save it, then pass it as `sharedParams.profile.profil
             end
 
             # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result#screenshot
@@ -1865,15 +1840,15 @@ module ContextDev
               required :instruction, String
 
               # @!attribute status
-              #   `applied`: the requested page state was visibly verified. `failed`: it was not
-              #   verified. `skipped`: it was not attempted.
+              #   `applied` when the result was confirmed on the page, `failed` when it wasn't,
+              #   and `skipped` when the action never ran.
               #
               #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied::Status]
               required :status,
                        enum: -> { ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied::Status }
 
               # @!attribute completion_evidence
-              #   Visible page evidence used to verify an applied action.
+              #   What on the page confirmed the action worked.
               #
               #   @return [String, nil]
               optional :completion_evidence, String, api_name: :completionEvidence
@@ -1905,9 +1880,9 @@ module ContextDev
               #
               #   @param instruction [String]
               #
-              #   @param status [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied::Status] `applied`: the requested page state was visibly verified. `failed`: it was not v
+              #   @param status [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied::Status] `applied` when the result was confirmed on the page, `failed` when it wasn't, an
               #
-              #   @param completion_evidence [String] Visible page evidence used to verify an applied action.
+              #   @param completion_evidence [String] What on the page confirmed the action worked.
               #
               #   @param duration_ms [Float]
               #
@@ -1917,8 +1892,8 @@ module ContextDev
               #
               #   @param target_description [String]
 
-              # `applied`: the requested page state was visibly verified. `failed`: it was not
-              # verified. `skipped`: it was not attempted.
+              # `applied` when the result was confirmed on the page, `failed` when it wasn't,
+              # and `skipped` when the action never ran.
               #
               # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied#status
               module Status
@@ -1933,8 +1908,8 @@ module ContextDev
               end
             end
 
-            # `true` when at least one requested output succeeded but others failed or are
-            # incomplete. Absent otherwise.
+            # `true` when some outputs succeeded and others failed or are incomplete. Absent
+            # otherwise.
             #
             # @see ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result#is_partial
             module IsPartial
@@ -1996,8 +1971,7 @@ module ContextDev
           required :url, String
 
           # @!attribute credits_used
-          #   Credits charged for this page, including OCR. Cached results are priced the same
-          #   as in `POST /web/scrape`.
+          #   Credits charged for this page, including OCR.
           #
           #   @return [Integer, nil]
           optional :credits_used, Integer
@@ -2021,16 +1995,12 @@ module ContextDev
           optional :ocr_pages, Integer
 
           # @!attribute result
-          #   Per-format errors, when the scrape returned a response. Omitted when the page
-          #   could not be scraped at all.
+          #   Errors for each format. Omitted when the page couldn't be scraped at all.
           #
           #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result, nil]
           optional :result, -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result }
 
           # @!method initialize(error_code:, message:, url:, credits_used: nil, item_id: nil, meta: nil, ocr_pages: nil, result: nil, status: :error)
-          #   Some parameter documentations has been truncated, see
-          #   {ContextDev::Models::BatchGetResultsResponse::Data::Error} for more details.
-          #
           #   A page that could not be scraped.
           #
           #   @param error_code [String] Machine-readable error code, such as `NOT_FOUND`.
@@ -2039,7 +2009,7 @@ module ContextDev
           #
           #   @param url [String] URL as submitted, or as discovered by the crawl.
           #
-          #   @param credits_used [Integer] Credits charged for this page, including OCR. Cached results are priced the same
+          #   @param credits_used [Integer] Credits charged for this page, including OCR.
           #
           #   @param item_id [String] The `itemId` you submitted with this URL.
           #
@@ -2047,14 +2017,14 @@ module ContextDev
           #
           #   @param ocr_pages [Integer] Number of PDF pages read with OCR. Omitted when OCR did not run.
           #
-          #   @param result [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result] Per-format errors, when the scrape returned a response. Omitted when the page co
+          #   @param result [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result] Errors for each format. Omitted when the page couldn't be scraped at all.
           #
           #   @param status [Symbol, :error] The page could not be scraped.
 
           # @see ContextDev::Models::BatchGetResultsResponse::Data::Error#result
           class Result < ContextDev::Internal::Type::BaseModel
             # @!attribute bytes
-            #   The original HTTP response body, unchanged by waits, actions, and filters.
+            #   The original response body, untouched by waits, actions, and filters.
             #
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Bytes]
             required :bytes, -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Bytes }
@@ -2067,16 +2037,15 @@ module ContextDev
                      -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::CacheMetadata }
 
             # @!attribute changes
-            #   Whether the page changed since your last scrape of this URL. Compares the page
-            #   Markdown, ignoring whitespace, with your last successful scrape that had
-            #   `formats.changes` on and the same content options.
+            #   Whether the page's content changed since your last scrape with the same content
+            #   options.
             #
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes]
             required :changes, -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes }
 
             # @!attribute highlights
-            #   Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
-            #   omitted text.
+            #   Excerpts that best match your query, in page order. `[Heading]` adds context;
+            #   `…` marks skipped text.
             #
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Highlights]
             required :highlights, -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Highlights }
@@ -2113,7 +2082,7 @@ module ContextDev
 
             # @!attribute network
             #   Responses the page loaded from URLs matching `networkParams.urls`, in arrival
-            #   order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+            #   order. Up to 20, 2 MiB each.
             #
             #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network]
             required :network, -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network }
@@ -2154,16 +2123,15 @@ module ContextDev
             required :screenshot, -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Screenshot }
 
             # @!attribute url
-            #   Final URL after redirects and browser actions. When the site blocks the request,
-            #   the URL the request reached before the block.
+            #   Final URL after redirects and browser actions, or the last one reached when the
+            #   site blocks the request.
             #
             #   @return [String]
             required :url, String
 
             # @!attribute actions_applied
-            #   One outcome per action in `sharedParams.actions`, in request order. Present when
-            #   actions ran. When any action is not `applied`, every requested output fails with
-            #   `ACTION_FAILED` and the request is not billed.
+            #   One outcome per browser action, in order. If any action isn't `applied`, every
+            #   output fails with `ACTION_FAILED` and the request is free.
             #
             #   @return [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied>, nil]
             optional :actions_applied,
@@ -2171,8 +2139,8 @@ module ContextDev
                      api_name: :actionsApplied
 
             # @!attribute is_partial
-            #   `true` when at least one requested output succeeded but others failed or are
-            #   incomplete. Absent otherwise.
+            #   `true` when some outputs succeeded and others failed or are incomplete. Absent
+            #   otherwise.
             #
             #   @return [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::IsPartial, nil]
             optional :is_partial,
@@ -2191,16 +2159,15 @@ module ContextDev
             #   {ContextDev::Models::BatchGetResultsResponse::Data::Error::Result} for more
             #   details.
             #
-            #   Per-format errors, when the scrape returned a response. Omitted when the page
-            #   could not be scraped at all.
+            #   Errors for each format. Omitted when the page couldn't be scraped at all.
             #
-            #   @param bytes [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Bytes] The original HTTP response body, unchanged by waits, actions, and filters.
+            #   @param bytes [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Bytes] The original response body, untouched by waits, actions, and filters.
             #
             #   @param cache_metadata [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::CacheMetadata] Cache status of this response.
             #
-            #   @param changes [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes] Whether the page changed since your last scrape of this URL. Compares the page M
+            #   @param changes [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes] Whether the page's content changed since your last scrape with the same content
             #
-            #   @param highlights [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Highlights] Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks om
+            #   @param highlights [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Highlights] Excerpts that best match your query, in page order. `[Heading]` adds context; `…
             #
             #   @param html [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::HTML] Rendered HTML of the page, after content filters.
             #
@@ -2224,11 +2191,11 @@ module ContextDev
             #
             #   @param screenshot [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Screenshot] Screenshot as a base64 image data URL.
             #
-            #   @param url [String] Final URL after redirects and browser actions. When the site blocks the request,
+            #   @param url [String] Final URL after redirects and browser actions, or the last one reached when the
             #
-            #   @param actions_applied [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied>] One outcome per action in `sharedParams.actions`, in request order. Present when
+            #   @param actions_applied [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied>] One outcome per browser action, in order. If any action isn't `applied`, every o
             #
-            #   @param is_partial [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::IsPartial] `true` when at least one requested output succeeded but others failed or are inc
+            #   @param is_partial [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::IsPartial] `true` when some outputs succeeded and others failed or are incomplete. Absent o
             #
             #   @param key_metadata [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::KeyMetadata] Credits this request used and your remaining balance.
 
@@ -2271,7 +2238,7 @@ module ContextDev
               #   {ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Bytes} for
               #   more details.
               #
-              #   The original HTTP response body, unchanged by waits, actions, and filters.
+              #   The original response body, untouched by waits, actions, and filters.
               #
               #   @param data [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Bytes::Data, nil]
               #
@@ -2387,9 +2354,8 @@ module ContextDev
               #   {ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes} for
               #   more details.
               #
-              #   Whether the page changed since your last scrape of this URL. Compares the page
-              #   Markdown, ignoring whitespace, with your last successful scrape that had
-              #   `formats.changes` on and the same content options.
+              #   Whether the page's content changed since your last scrape with the same content
+              #   options.
               #
               #   @param data [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data, nil] How the page compares with your last scrape of it.
               #
@@ -2404,23 +2370,22 @@ module ContextDev
               # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes#data
               class Data < ContextDev::Internal::Type::BaseModel
                 # @!attribute checks
-                #   Each check on its own, whichever ones `changesParams.compareBy` used.
+                #   Each check on its own, whether or not `changesParams.compareBy` used it.
                 #
                 #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks]
                 required :checks,
                          -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks }
 
                 # @!attribute content_hash
-                #   Fingerprint of the page content. Two scrapes with the same value returned the
-                #   same content.
+                #   Fingerprint of the page content. The same value means the same content.
                 #
                 #   @return [String]
                 required :content_hash, String, api_name: :contentHash
 
                 # @!attribute diff
-                #   Lines added (`+`) and removed (`-`) since your last scrape. `null` unless
-                #   `changesParams.diff` is set, `status` is `changed`, and the change is small
-                #   enough to diff: at most 400 changed lines on a page of up to 200,000 characters.
+                #   Lines added (`+`) and removed (`-`) since your last scrape. Needs
+                #   `changesParams.diff`. `null` when nothing changed, or above 400 changed lines or
+                #   200,000 characters.
                 #
                 #   @return [String, nil]
                 required :diff, String, nil?: true
@@ -2432,9 +2397,8 @@ module ContextDev
                 required :previous_scrape_at, Time, api_name: :previousScrapeAt, nil?: true
 
                 # @!attribute status
-                #   `new` when you have not scraped this page with these content options before,
-                #   `changed` when any check in `changesParams.compareBy` changed since your last
-                #   scrape, `unchanged` otherwise.
+                #   `new` on your first scrape of this page with these content options, `changed`
+                #   when it differs from your last scrape, `unchanged` otherwise.
                 #
                 #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Status]
                 required :status,
@@ -2447,15 +2411,15 @@ module ContextDev
                 #
                 #   How the page compares with your last scrape of it.
                 #
-                #   @param checks [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks] Each check on its own, whichever ones `changesParams.compareBy` used.
+                #   @param checks [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks] Each check on its own, whether or not `changesParams.compareBy` used it.
                 #
-                #   @param content_hash [String] Fingerprint of the page content. Two scrapes with the same value returned the sa
+                #   @param content_hash [String] Fingerprint of the page content. The same value means the same content.
                 #
-                #   @param diff [String, nil] Lines added (`+`) and removed (`-`) since your last scrape. `null` unless `chang
+                #   @param diff [String, nil] Lines added (`+`) and removed (`-`) since your last scrape. Needs `changesParams
                 #
                 #   @param previous_scrape_at [Time, nil] When you last scraped this page. `null` when `status` is `new`.
                 #
-                #   @param status [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Status] `new` when you have not scraped this page with these content options before, `ch
+                #   @param status [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Status] `new` on your first scrape of this page with these content options, `changed` wh
 
                 # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data#checks
                 class Checks < ContextDev::Internal::Type::BaseModel
@@ -2470,7 +2434,7 @@ module ContextDev
 
                   # @!attribute etag
                   #   Whether the page's `ETag` header changed since your last scrape. `null` when
-                  #   this scrape or the last one had no `ETag`.
+                  #   either scrape had none.
                   #
                   #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag, nil]
                   required :etag,
@@ -2482,11 +2446,11 @@ module ContextDev
                   #   {ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks}
                   #   for more details.
                   #
-                  #   Each check on its own, whichever ones `changesParams.compareBy` used.
+                  #   Each check on its own, whether or not `changesParams.compareBy` used it.
                   #
                   #   @param content [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Content, nil] Whether the page content changed since your last scrape. `null` when `status` is
                   #
-                  #   @param etag [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag, nil] Whether the page's `ETag` header changed since your last scrape. `null` when thi
+                  #   @param etag [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks::Etag, nil] Whether the page's `ETag` header changed since your last scrape. `null` when eit
 
                   # Whether the page content changed since your last scrape. `null` when `status` is
                   # `new`.
@@ -2503,7 +2467,7 @@ module ContextDev
                   end
 
                   # Whether the page's `ETag` header changed since your last scrape. `null` when
-                  # this scrape or the last one had no `ETag`.
+                  # either scrape had none.
                   #
                   # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks#etag
                   module Etag
@@ -2517,9 +2481,8 @@ module ContextDev
                   end
                 end
 
-                # `new` when you have not scraped this page with these content options before,
-                # `changed` when any check in `changesParams.compareBy` changed since your last
-                # scrape, `unchanged` otherwise.
+                # `new` on your first scrape of this page with these content options, `changed`
+                # when it differs from your last scrape, `unchanged` otherwise.
                 #
                 # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data#status
                 module Status
@@ -2572,8 +2535,8 @@ module ContextDev
               #   {ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Highlights}
               #   for more details.
               #
-              #   Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
-              #   omitted text.
+              #   Excerpts that best match your query, in page order. `[Heading]` adds context;
+              #   `…` marks skipped text.
               #
               #   @param data [Array<String>, nil]
               #
@@ -2795,8 +2758,8 @@ module ContextDev
               optional :error_code, String
 
               # @!attribute is_truncated
-              #   `true` when the page was too long to read in full, so values that appear only in
-              #   the unread part may be missing.
+              #   `true` when the page was too long to read in full, so some values may be
+              #   missing.
               #
               #   @return [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Json::IsTruncated, nil]
               optional :is_truncated,
@@ -2824,12 +2787,12 @@ module ContextDev
               #
               #   @param error_code [String] Machine-readable error code. Present only when `success` is `false`.
               #
-              #   @param is_truncated [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Json::IsTruncated] `true` when the page was too long to read in full, so values that appear only in
+              #   @param is_truncated [Boolean, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Json::IsTruncated] `true` when the page was too long to read in full, so some values may be missing
               #
               #   @param message [String] Human-readable explanation of the error and how to resolve it.
 
-              # `true` when the page was too long to read in full, so values that appear only in
-              # the unread part may be missing.
+              # `true` when the page was too long to read in full, so some values may be
+              # missing.
               #
               # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Json#is_truncated
               module IsTruncated
@@ -2875,10 +2838,8 @@ module ContextDev
               optional :message, String
 
               # @!attribute source
-              #   Where the Markdown came from: `markdown-direct` when the site published it,
-              #   `html-conversion` when we converted the page HTML. A page that switches source
-              #   changes its Markdown without its content changing. Omitted when neither applies,
-              #   such as for PDFs and other files.
+              #   Where the Markdown came from: `markdown-direct` (published by the site) or
+              #   `html-conversion` (converted from the page). Omitted for PDFs and other files.
               #
               #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::Source, nil]
               optional :source,
@@ -2901,12 +2862,10 @@ module ContextDev
               #
               #   @param message [String] Human-readable explanation of the error and how to resolve it.
               #
-              #   @param source [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::Source] Where the Markdown came from: `markdown-direct` when the site published it, `htm
+              #   @param source [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown::Source] Where the Markdown came from: `markdown-direct` (published by the site) or `html
 
-              # Where the Markdown came from: `markdown-direct` when the site published it,
-              # `html-conversion` when we converted the page HTML. A page that switches source
-              # changes its Markdown without its content changing. Omitted when neither applies,
-              # such as for PDFs and other files.
+              # Where the Markdown came from: `markdown-direct` (published by the site) or
+              # `html-conversion` (converted from the page). Omitted for PDFs and other files.
               #
               # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Markdown#source
               module Source
@@ -2923,7 +2882,7 @@ module ContextDev
             # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result#metadata
             class Metadata < ContextDev::Internal::Type::BaseModel
               # @!attribute additional_meta
-              #   Other non-social meta tags that don't have their own field.
+              #   Other meta tags that don't have their own field.
               #
               #   @return [Hash{Symbol=>String, Array<String>}, nil]
               optional :additional_meta,
@@ -2950,7 +2909,7 @@ module ContextDev
               optional :canonical_url, String, api_name: :canonicalUrl
 
               # @!attribute description
-              #   Best available description, from standard, Open Graph, or Twitter meta tags.
+              #   Best description found on the page.
               #
               #   @return [String, nil]
               optional :description, String
@@ -2962,15 +2921,14 @@ module ContextDev
               optional :favicon, String
 
               # @!attribute headings
-              #   Headings (`h1` to `h6`) in document order, from the full page before any
-              #   filtering. Up to 500. Omitted when the page has none.
+              #   Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
               #
               #   @return [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata::Heading>, nil]
               optional :headings,
                        -> { ContextDev::Internal::Type::ArrayOf[ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata::Heading] }
 
               # @!attribute image
-              #   Main preview image URL, from Open Graph, Twitter, or image meta tags.
+              #   Main preview image URL.
               #
               #   @return [String, nil]
               optional :image, String
@@ -2996,7 +2954,7 @@ module ContextDev
               optional :language, String
 
               # @!attribute modified_time
-              #   Last-modified date or timestamp from page metadata, when present.
+              #   When the page was last modified, when present.
               #
               #   @return [String, nil]
               optional :modified_time, String, api_name: :modifiedTime
@@ -3010,7 +2968,7 @@ module ContextDev
                        api_name: :openGraph
 
               # @!attribute published_time
-              #   Publish date or timestamp from page metadata, when present.
+              #   When the page was published, when present.
               #
               #   @return [String, nil]
               optional :published_time, String, api_name: :publishedTime
@@ -3022,13 +2980,13 @@ module ContextDev
               optional :robots, String
 
               # @!attribute site_name
-              #   Site or app name from page metadata.
+              #   Name of the site or app.
               #
               #   @return [String, nil]
               optional :site_name, String, api_name: :siteName
 
               # @!attribute title
-              #   Best available page title.
+              #   Best title found on the page.
               #
               #   @return [String, nil]
               optional :title, String
@@ -3041,13 +2999,9 @@ module ContextDev
                        -> { ContextDev::Internal::Type::HashOf[union: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata::Twitter] }
 
               # @!method initialize(additional_meta: nil, alternates: nil, author: nil, canonical_url: nil, description: nil, favicon: nil, headings: nil, image: nil, json_ld: nil, keywords: nil, language: nil, modified_time: nil, open_graph: nil, published_time: nil, robots: nil, site_name: nil, title: nil, twitter: nil)
-              #   Some parameter documentations has been truncated, see
-              #   {ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata} for
-              #   more details.
-              #
               #   Page metadata. Fields are omitted when not found.
               #
-              #   @param additional_meta [Hash{Symbol=>String, Array<String>}] Other non-social meta tags that don't have their own field.
+              #   @param additional_meta [Hash{Symbol=>String, Array<String>}] Other meta tags that don't have their own field.
               #
               #   @param alternates [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata::Alternate>] Alternate links from `link rel="alternate"` tags, as absolute URLs.
               #
@@ -3055,13 +3009,13 @@ module ContextDev
               #
               #   @param canonical_url [String] Absolute canonical URL, when present.
               #
-              #   @param description [String] Best available description, from standard, Open Graph, or Twitter meta tags.
+              #   @param description [String] Best description found on the page.
               #
               #   @param favicon [String] Absolute favicon URL, when present.
               #
-              #   @param headings [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata::Heading>] Headings (`h1` to `h6`) in document order, from the full page before any filteri
+              #   @param headings [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Metadata::Heading>] Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
               #
-              #   @param image [String] Main preview image URL, from Open Graph, Twitter, or image meta tags.
+              #   @param image [String] Main preview image URL.
               #
               #   @param json_ld [Array<Hash{Symbol=>Object}>] JSON-LD structured data blocks parsed from the page.
               #
@@ -3069,17 +3023,17 @@ module ContextDev
               #
               #   @param language [String] Page language, from the `html` `lang` attribute or language meta tags.
               #
-              #   @param modified_time [String] Last-modified date or timestamp from page metadata, when present.
+              #   @param modified_time [String] When the page was last modified, when present.
               #
               #   @param open_graph [Hash{Symbol=>String, Array<String>}] Open Graph tags, with the `og:` prefix removed and keys in camelCase.
               #
-              #   @param published_time [String] Publish date or timestamp from page metadata, when present.
+              #   @param published_time [String] When the page was published, when present.
               #
               #   @param robots [String] `robots` meta directive, when present.
               #
-              #   @param site_name [String] Site or app name from page metadata.
+              #   @param site_name [String] Name of the site or app.
               #
-              #   @param title [String] Best available page title.
+              #   @param title [String] Best title found on the page.
               #
               #   @param twitter [Hash{Symbol=>String, Array<String>}] Twitter card tags, with the `twitter:` prefix removed and keys in camelCase.
 
@@ -3220,7 +3174,7 @@ module ContextDev
               #   more details.
               #
               #   Responses the page loaded from URLs matching `networkParams.urls`, in arrival
-              #   order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              #   order. Up to 20, 2 MiB each.
               #
               #   @param data [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network::Data>, nil]
               #
@@ -3563,8 +3517,8 @@ module ContextDev
                            api_name: :targetAudience
 
                   # @!attribute variants
-                  #   Product variants, such as colors or sizes, with their attributes and images.
-                  #   `[]` when none are found. May not include every variant the store offers.
+                  #   Product variants, such as colors or sizes. May not include every variant the
+                  #   store offers.
                   #
                   #   @return [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Product::Data::Product::Variant>]
                   required :variants,
@@ -3607,7 +3561,7 @@ module ContextDev
                   #
                   #   @param target_audience [Array<String>] Intended audience.
                   #
-                  #   @param variants [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Product::Data::Product::Variant>] Product variants, such as colors or sizes, with their attributes and images. `[]
+                  #   @param variants [Array<ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Product::Data::Product::Variant>] Product variants, such as colors or sizes. May not include every variant the sto
 
                   # Stock or ordering availability.
                   #
@@ -3629,27 +3583,25 @@ module ContextDev
 
                   class Variant < ContextDev::Internal::Type::BaseModel
                     # @!attribute attributes
-                    #   Attributes that define this variant, such as color, size, material, or pattern,
-                    #   as stated on the page.
+                    #   What sets this variant apart, such as color, size, material, or pattern.
                     #
                     #   @return [Hash{Symbol=>String}]
                     required :attributes, ContextDev::Internal::Type::HashOf[String]
 
                     # @!attribute images
-                    #   Image URLs the source attaches to this variant.
+                    #   Image URLs for this variant.
                     #
                     #   @return [Array<String>]
                     required :images, ContextDev::Internal::Type::ArrayOf[String]
 
                     # @!attribute sku
-                    #   SKU of this variant. `null` when the source does not state one.
+                    #   SKU of this variant. `null` when not stated.
                     #
                     #   @return [String, nil]
                     required :sku, String, nil?: true
 
                     # @!attribute url
-                    #   URL of this variant or offer, when the source provides one. Several variants can
-                    #   share a URL.
+                    #   URL of this variant, when available. Variants can share a URL.
                     #
                     #   @return [String, nil]
                     required :url, String, nil?: true
@@ -3669,29 +3621,25 @@ module ContextDev
                     optional :currency, String, nil?: true
 
                     # @!attribute price
-                    #   Price of this variant, when the source states one per variant.
+                    #   Price of this variant, when stated.
                     #
                     #   @return [Float, nil]
                     optional :price, Float, nil?: true
 
                     # @!method initialize(attributes:, images:, sku:, url:, availability: nil, currency: nil, price: nil)
-                    #   Some parameter documentations has been truncated, see
-                    #   {ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Product::Data::Product::Variant}
-                    #   for more details.
+                    #   @param attributes [Hash{Symbol=>String}] What sets this variant apart, such as color, size, material, or pattern.
                     #
-                    #   @param attributes [Hash{Symbol=>String}] Attributes that define this variant, such as color, size, material, or pattern,
+                    #   @param images [Array<String>] Image URLs for this variant.
                     #
-                    #   @param images [Array<String>] Image URLs the source attaches to this variant.
+                    #   @param sku [String, nil] SKU of this variant. `null` when not stated.
                     #
-                    #   @param sku [String, nil] SKU of this variant. `null` when the source does not state one.
-                    #
-                    #   @param url [String, nil] URL of this variant or offer, when the source provides one. Several variants can
+                    #   @param url [String, nil] URL of this variant, when available. Variants can share a URL.
                     #
                     #   @param availability [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Product::Data::Product::Variant::Availability, nil] Stock or ordering availability of this variant.
                     #
                     #   @param currency [String, nil] Currency code of `price`, such as `USD` or `EUR`, when stated.
                     #
-                    #   @param price [Float, nil] Price of this variant, when the source states one per variant.
+                    #   @param price [Float, nil] Price of this variant, when stated.
 
                     # Stock or ordering availability of this variant.
                     #
@@ -3718,8 +3666,8 @@ module ContextDev
             # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result#profile
             class Profile < ContextDev::Internal::Type::BaseModel
               # @!attribute id
-              #   ID of the browser profile. After creating a profile, save it and pass it as
-              #   `sharedParams.profile.profileId` with `type: "existing"`.
+              #   ID of the browser profile. Save it, then pass it as
+              #   `sharedParams.profile.profileId` to scrape as this user again.
               #
               #   @return [String]
               required :id, String
@@ -3731,7 +3679,7 @@ module ContextDev
               #
               #   Browser profile used for this scrape. `null` when no profile was requested.
               #
-              #   @param id [String] ID of the browser profile. After creating a profile, save it and pass it as `sha
+              #   @param id [String] ID of the browser profile. Save it, then pass it as `sharedParams.profile.profil
             end
 
             # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result#screenshot
@@ -3791,15 +3739,15 @@ module ContextDev
               required :instruction, String
 
               # @!attribute status
-              #   `applied`: the requested page state was visibly verified. `failed`: it was not
-              #   verified. `skipped`: it was not attempted.
+              #   `applied` when the result was confirmed on the page, `failed` when it wasn't,
+              #   and `skipped` when the action never ran.
               #
               #   @return [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied::Status]
               required :status,
                        enum: -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied::Status }
 
               # @!attribute completion_evidence
-              #   Visible page evidence used to verify an applied action.
+              #   What on the page confirmed the action worked.
               #
               #   @return [String, nil]
               optional :completion_evidence, String, api_name: :completionEvidence
@@ -3831,9 +3779,9 @@ module ContextDev
               #
               #   @param instruction [String]
               #
-              #   @param status [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied::Status] `applied`: the requested page state was visibly verified. `failed`: it was not v
+              #   @param status [Symbol, ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied::Status] `applied` when the result was confirmed on the page, `failed` when it wasn't, an
               #
-              #   @param completion_evidence [String] Visible page evidence used to verify an applied action.
+              #   @param completion_evidence [String] What on the page confirmed the action worked.
               #
               #   @param duration_ms [Float]
               #
@@ -3843,8 +3791,8 @@ module ContextDev
               #
               #   @param target_description [String]
 
-              # `applied`: the requested page state was visibly verified. `failed`: it was not
-              # verified. `skipped`: it was not attempted.
+              # `applied` when the result was confirmed on the page, `failed` when it wasn't,
+              # and `skipped` when the action never ran.
               #
               # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied#status
               module Status
@@ -3859,8 +3807,8 @@ module ContextDev
               end
             end
 
-            # `true` when at least one requested output succeeded but others failed or are
-            # incomplete. Absent otherwise.
+            # `true` when some outputs succeeded and others failed or are incomplete. Absent
+            # otherwise.
             #
             # @see ContextDev::Models::BatchGetResultsResponse::Data::Error::Result#is_partial
             module IsPartial

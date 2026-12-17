@@ -50,10 +50,8 @@ module ContextDev
         required :description, String
 
         # @!attribute entities
-        #   Records describing the result (`self`) or referenced by it (`mention`). Multiple
-        #   records can share a type. Omitted details were not provided, `null` means
-        #   unknown, and an empty list means no known entries. Skip types you do not
-        #   recognize.
+        #   Company, person, and paper details: for the result itself (`self`) or anything
+        #   it references (`mention`). `null` means unknown. Skip types you don't recognize.
         #
         #   @return [Array<ContextDev::Models::SearchResponse::Result::Entity::Company, ContextDev::Models::SearchResponse::Result::Entity::Person, ContextDev::Models::SearchResponse::Result::Entity::Paper>]
         required :entities,
@@ -90,7 +88,7 @@ module ContextDev
         #
         #   @param description [String] Short summary of the result.
         #
-        #   @param entities [Array<ContextDev::Models::SearchResponse::Result::Entity::Company, ContextDev::Models::SearchResponse::Result::Entity::Person, ContextDev::Models::SearchResponse::Result::Entity::Paper>] Records describing the result (`self`) or referenced by it (`mention`). Multiple
+        #   @param entities [Array<ContextDev::Models::SearchResponse::Result::Entity::Company, ContextDev::Models::SearchResponse::Result::Entity::Person, ContextDev::Models::SearchResponse::Result::Entity::Paper>] Company, person, and paper details: for the result itself (`self`) or anything i
         #
         #   @param published_at [Time, nil] Publish date, in ISO 8601. `null` when unknown.
         #
@@ -100,19 +98,19 @@ module ContextDev
         #
         #   @param highlights [Array<String>] Passages of the result that best match your query. Returned when you send `highl
 
-        # A company with its name and any available business details.
+        # A company, with any business details available.
         module Entity
           extend ContextDev::Internal::Type::Union
 
           discriminator :type
 
-          # A company with its name and any available business details.
+          # A company, with any business details available.
           variant :company, -> { ContextDev::Models::SearchResponse::Result::Entity::Company }
 
-          # A person with their name and any available professional details.
+          # A person, with any professional details available.
           variant :person, -> { ContextDev::Models::SearchResponse::Result::Entity::Person }
 
-          # A paper with its title and any available metadata. The full text URL and format are included together when available.
+          # A research paper, with any details available.
           variant :paper, -> { ContextDev::Models::SearchResponse::Result::Entity::Paper }
 
           class Company < ContextDev::Internal::Type::BaseModel
@@ -123,8 +121,8 @@ module ContextDev
             required :name, String
 
             # @!attribute relation
-            #   `self` describes the result itself. A `mention` is a record referenced by the
-            #   result.
+            #   `self` describes the result itself. `mention` is something the result
+            #   references.
             #
             #   @return [Symbol, ContextDev::Models::SearchResponse::Result::Entity::Company::Relation]
             required :relation, enum: -> { ContextDev::Models::SearchResponse::Result::Entity::Company::Relation }
@@ -136,8 +134,8 @@ module ContextDev
             required :type, const: :company
 
             # @!attribute id
-            #   Stable identifier for the record. Always present for `self`. An unresolved
-            #   mention has no ID.
+            #   Stable ID of the record. Always present for `self`; missing for mentions that
+            #   couldn't be matched.
             #
             #   @return [String, nil]
             optional :id, String
@@ -218,13 +216,13 @@ module ContextDev
             #   Some parameter documentations has been truncated, see
             #   {ContextDev::Models::SearchResponse::Result::Entity::Company} for more details.
             #
-            #   A company with its name and any available business details.
+            #   A company, with any business details available.
             #
             #   @param name [String] Company name or, if unavailable, its domain.
             #
-            #   @param relation [Symbol, ContextDev::Models::SearchResponse::Result::Entity::Company::Relation] `self` describes the result itself. A `mention` is a record referenced by the re
+            #   @param relation [Symbol, ContextDev::Models::SearchResponse::Result::Entity::Company::Relation] `self` describes the result itself. `mention` is something the result references
             #
-            #   @param id [String] Stable identifier for the record. Always present for `self`. An unresolved menti
+            #   @param id [String] Stable ID of the record. Always present for `self`; missing for mentions that co
             #
             #   @param description [String, nil] What the company does.
             #
@@ -252,8 +250,8 @@ module ContextDev
             #
             #   @param type [Symbol, :company] Always `company`.
 
-            # `self` describes the result itself. A `mention` is a record referenced by the
-            # result.
+            # `self` describes the result itself. `mention` is something the result
+            # references.
             #
             # @see ContextDev::Models::SearchResponse::Result::Entity::Company#relation
             module Relation
@@ -299,21 +297,20 @@ module ContextDev
             # @see ContextDev::Models::SearchResponse::Result::Entity::Company#funding
             class Funding < ContextDev::Internal::Type::BaseModel
               # @!attribute round_count
-              #   Count including rounds of unknown type. Can exceed the length of `rounds`.
+              #   Number of rounds, including those of unknown type.
               #
               #   @return [Integer]
               required :round_count, Integer
 
               # @!attribute rounds
-              #   Rounds of known type. Only a uniquely matched latest round can include an
-              #   amount.
+              #   Rounds of known type. Only the latest round can include an amount.
               #
               #   @return [Array<ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round>]
               required :rounds,
                        -> { ContextDev::Internal::Type::ArrayOf[ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round] }
 
               # @!attribute latest_round
-              #   Most recent round with a known type. `null` when no such round is known.
+              #   Most recent round of known type. `null` when unknown.
               #
               #   @return [ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::LatestRound, nil]
               optional :latest_round,
@@ -333,17 +330,13 @@ module ContextDev
               optional :total_usd, Integer, nil?: true
 
               # @!method initialize(round_count:, rounds:, latest_round: nil, stage: nil, total_usd: nil)
-              #   Some parameter documentations has been truncated, see
-              #   {ContextDev::Models::SearchResponse::Result::Entity::Company::Funding} for more
-              #   details.
-              #
               #   Funding history.
               #
-              #   @param round_count [Integer] Count including rounds of unknown type. Can exceed the length of `rounds`.
+              #   @param round_count [Integer] Number of rounds, including those of unknown type.
               #
-              #   @param rounds [Array<ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round>] Rounds of known type. Only a uniquely matched latest round can include an amount
+              #   @param rounds [Array<ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round>] Rounds of known type. Only the latest round can include an amount.
               #
-              #   @param latest_round [ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::LatestRound, nil] Most recent round with a known type. `null` when no such round is known.
+              #   @param latest_round [ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::LatestRound, nil] Most recent round of known type. `null` when unknown.
               #
               #   @param stage [String, nil] Current funding stage, such as `series_b`. `null` when unknown.
               #
@@ -363,7 +356,7 @@ module ContextDev
                 required :type, String
 
                 # @!attribute amount_usd
-                #   Round size in US dollars. `null` when unavailable in search, even if disclosed.
+                #   Round size in US dollars. `null` when not available.
                 #
                 #   @return [Integer, nil]
                 optional :amount_usd, Integer, nil?: true
@@ -386,7 +379,7 @@ module ContextDev
                 #
                 #   @param type [String] Round type, such as `seed` or `series_b`.
                 #
-                #   @param amount_usd [Integer, nil] Round size in US dollars. `null` when unavailable in search, even if disclosed.
+                #   @param amount_usd [Integer, nil] Round size in US dollars. `null` when not available.
                 #
                 #   @param phase [Symbol, ContextDev::Models::SearchResponse::Result::Entity::Company::Funding::Round::Phase, nil] Whether the round is the `initial` financing or an `extension`. `null` when unkn
 
@@ -420,19 +413,19 @@ module ContextDev
                 required :type, String
 
                 # @!attribute amount_usd
-                #   Round size in US dollars. `null` when unavailable in search, even if disclosed.
+                #   Round size in US dollars. `null` when not available.
                 #
                 #   @return [Integer, nil]
                 optional :amount_usd, Integer, nil?: true
 
                 # @!method initialize(date:, type:, amount_usd: nil)
-                #   Most recent round with a known type. `null` when no such round is known.
+                #   Most recent round of known type. `null` when unknown.
                 #
                 #   @param date [String] Announcement date, as `YYYY-MM-DD`.
                 #
                 #   @param type [String] Round type, such as `seed` or `series_b`.
                 #
-                #   @param amount_usd [Integer, nil] Round size in US dollars. `null` when unavailable in search, even if disclosed.
+                #   @param amount_usd [Integer, nil] Round size in US dollars. `null` when not available.
               end
             end
 
@@ -583,8 +576,8 @@ module ContextDev
             required :name, String
 
             # @!attribute relation
-            #   `self` describes the result itself. A `mention` is a record referenced by the
-            #   result.
+            #   `self` describes the result itself. `mention` is something the result
+            #   references.
             #
             #   @return [Symbol, ContextDev::Models::SearchResponse::Result::Entity::Person::Relation]
             required :relation, enum: -> { ContextDev::Models::SearchResponse::Result::Entity::Person::Relation }
@@ -596,8 +589,8 @@ module ContextDev
             required :type, const: :person
 
             # @!attribute id
-            #   Stable identifier for the record. Always present for `self`. An unresolved
-            #   mention has no ID.
+            #   Stable ID of the record. Always present for `self`; missing for mentions that
+            #   couldn't be matched.
             #
             #   @return [String, nil]
             optional :id, String
@@ -627,8 +620,8 @@ module ContextDev
             optional :match, -> { ContextDev::Models::SearchResponse::Result::Entity::Person::Match }
 
             # @!attribute profiles
-            #   Public professional profile URLs. Send one to `POST /people/enrich` as
-            #   `social_urls` for the full profile.
+            #   Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the
+            #   full profile.
             #
             #   @return [Array<String>, nil]
             optional :profiles, ContextDev::Internal::Type::ArrayOf[String]
@@ -661,13 +654,13 @@ module ContextDev
             #   Some parameter documentations has been truncated, see
             #   {ContextDev::Models::SearchResponse::Result::Entity::Person} for more details.
             #
-            #   A person with their name and any available professional details.
+            #   A person, with any professional details available.
             #
             #   @param name [String] Full name.
             #
-            #   @param relation [Symbol, ContextDev::Models::SearchResponse::Result::Entity::Person::Relation] `self` describes the result itself. A `mention` is a record referenced by the re
+            #   @param relation [Symbol, ContextDev::Models::SearchResponse::Result::Entity::Person::Relation] `self` describes the result itself. `mention` is something the result references
             #
-            #   @param id [String] Stable identifier for the record. Always present for `self`. An unresolved menti
+            #   @param id [String] Stable ID of the record. Always present for `self`; missing for mentions that co
             #
             #   @param description [String, nil] What the person does.
             #
@@ -677,7 +670,7 @@ module ContextDev
             #
             #   @param match [ContextDev::Models::SearchResponse::Result::Entity::Person::Match] How well the person matches the query. Returned only in `ultra` mode.
             #
-            #   @param profiles [Array<String>] Public professional profile URLs. Send one to `POST /people/enrich` as `social_u
+            #   @param profiles [Array<String>] Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the
             #
             #   @param role [ContextDev::Models::SearchResponse::Result::Entity::Person::Role] The person's current role.
             #
@@ -689,8 +682,8 @@ module ContextDev
             #
             #   @param type [Symbol, :person] Always `person`.
 
-            # `self` describes the result itself. A `mention` is a record referenced by the
-            # result.
+            # `self` describes the result itself. `mention` is something the result
+            # references.
             #
             # @see ContextDev::Models::SearchResponse::Result::Entity::Person#relation
             module Relation
@@ -820,8 +813,8 @@ module ContextDev
 
           class Paper < ContextDev::Internal::Type::BaseModel
             # @!attribute relation
-            #   `self` describes the result itself. A `mention` is a record referenced by the
-            #   result.
+            #   `self` describes the result itself. `mention` is something the result
+            #   references.
             #
             #   @return [Symbol, ContextDev::Models::SearchResponse::Result::Entity::Paper::Relation]
             required :relation, enum: -> { ContextDev::Models::SearchResponse::Result::Entity::Paper::Relation }
@@ -839,8 +832,8 @@ module ContextDev
             required :type, const: :paper
 
             # @!attribute id
-            #   Stable identifier for the record. Always present for `self`. An unresolved
-            #   mention has no ID.
+            #   Stable ID of the record. Always present for `self`; missing for mentions that
+            #   couldn't be matched.
             #
             #   @return [String, nil]
             optional :id, String
@@ -865,7 +858,7 @@ module ContextDev
             optional :published_at, Time, nil?: true
 
             # @!attribute snippet
-            #   Passage that matches the query, or the opening passage when the query is only a
+            #   Passage that matches your query, or the opening passage when you send only a
             #   paper ID.
             #
             #   @return [String, nil]
@@ -881,14 +874,13 @@ module ContextDev
             #   Some parameter documentations has been truncated, see
             #   {ContextDev::Models::SearchResponse::Result::Entity::Paper} for more details.
             #
-            #   A paper with its title and any available metadata. The full text URL and format
-            #   are included together when available.
+            #   A research paper, with any details available.
             #
-            #   @param relation [Symbol, ContextDev::Models::SearchResponse::Result::Entity::Paper::Relation] `self` describes the result itself. A `mention` is a record referenced by the re
+            #   @param relation [Symbol, ContextDev::Models::SearchResponse::Result::Entity::Paper::Relation] `self` describes the result itself. `mention` is something the result references
             #
             #   @param title [String] Title of the paper.
             #
-            #   @param id [String] Stable identifier for the record. Always present for `self`. An unresolved menti
+            #   @param id [String] Stable ID of the record. Always present for `self`; missing for mentions that co
             #
             #   @param full_text_format [Symbol, ContextDev::Models::SearchResponse::Result::Entity::Paper::FullTextFormat] Format of the full text at `full_text_url`. `jats` is JATS XML.
             #
@@ -896,14 +888,14 @@ module ContextDev
             #
             #   @param published_at [Time, nil] When the paper was published. `null` when unknown.
             #
-            #   @param snippet [String] Passage that matches the query, or the opening passage when the query is only a
+            #   @param snippet [String] Passage that matches your query, or the opening passage when you send only a pap
             #
             #   @param url [String] URL of the paper's landing page.
             #
             #   @param type [Symbol, :paper] Always `paper`.
 
-            # `self` describes the result itself. A `mention` is a record referenced by the
-            # result.
+            # `self` describes the result itself. `mention` is something the result
+            # references.
             #
             # @see ContextDev::Models::SearchResponse::Result::Entity::Paper#relation
             module Relation

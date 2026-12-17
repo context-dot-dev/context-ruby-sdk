@@ -2,13 +2,11 @@
 
 module ContextDev
   module Resources
-    # Get a brand's logos, colors, styleguide, company details, and social links, or
-    # find brands by name or domain.
+    # Get a company's logos, colors, fonts, website styles, and social links from a
+    # single identifier.
     class Brand
-      # Look up a brand by domain, company name, work email, stock ticker, page URL, or
-      # card transaction descriptor. Returns logos, colors, backdrops, description,
-      # industries, address, stock listing, and social links. A `by_direct_url` lookup
-      # reads only that page.
+      # Turn a domain, name, email, ticker, URL, or card transaction into a brand:
+      # logos, colors, backdrops, social links, and company details.
       sig do
         params(
           body:
@@ -30,11 +28,8 @@ module ContextDev
       )
       end
 
-      # Look up a brand by domain, company name, work email, stock ticker, page URL, or
-      # card transaction descriptor. Returns logos, colors, fonts, backdrops,
-      # description, industries, address, stock listing, and social links, plus the
-      # website's styleguide: typography, spacing, shadows, and button and card styles.
-      # A `by_direct_url` lookup reads only that page.
+      # Turn a domain, name, email, ticker, URL, or card transaction into a complete
+      # brand: logos, colors, fonts, website styles, social links, and company details.
       sig do
         params(
           body:
@@ -56,10 +51,10 @@ module ContextDev
       )
       end
 
-      # Autocomplete brand names and domains as a user types, with up to 10 brands
-      # ranked by popularity and a ready-to-use logo URL for each. Filter by country and
-      # primary language. Pass a returned `domain` to `POST /brand` for the full brand
-      # profile.
+      # Add brand autocomplete to any search box. Get up to 10 brands as your user
+      # types, ranked by popularity, each with a ready-to-use logo.
+      #
+      # Pass a result's `domain` to `POST /brand` for the complete brand.
       sig do
         params(
           query: String,
@@ -73,24 +68,22 @@ module ContextDev
         ).returns(ContextDev::Models::BrandSearchResponse)
       end
       def search(
-        # Search term, matched against the fields in `queryBy`, such as `nike`,
-        # `nike.com`, or `nik`.
+        # Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`.
         query:,
-        # Match the search term as a prefix, so `nik` matches Nike while the user is still
-        # typing. Set to `false` to match whole words only.
+        # Match as the user types, so `stri` finds Stripe. Set to `false` to match whole
+        # words only.
         autocomplete: nil,
         # Only return brands in this country, as an uppercase ISO 3166-1 alpha-2 code such
         # as `US` or `GB`.
         country: nil,
         # Only return brands with this primary language, such as `english` or `french`.
         language: nil,
-        # Fields to match the search term against: `name`, `domain`, or both. Send a
-        # comma-separated list or repeat the parameter.
+        # Fields to search: `name`, `domain`, or both, as a comma-separated list.
         query_by: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Maximum number of typos to tolerate when matching. `0` requires exact spelling.
+        # How many typos to allow. `0` requires exact spelling.
         typo_tolerance: nil,
         request_options: {}
       )

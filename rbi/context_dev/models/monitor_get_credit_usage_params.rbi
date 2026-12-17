@@ -21,8 +21,8 @@ module ContextDev
       sig { params(since: Time).void }
       attr_writer :since
 
-      # Return usage only for monitors that currently have this tag. Deleted monitors
-      # are excluded.
+      # Only include monitors that currently have this tag. Deleted monitors are left
+      # out.
       sig { returns(T.nilable(String)) }
       attr_reader :tag
 
@@ -47,8 +47,8 @@ module ContextDev
       def self.new(
         # Count only runs created at or after this time.
         since: nil,
-        # Return usage only for monitors that currently have this tag. Deleted monitors
-        # are excluded.
+        # Only include monitors that currently have this tag. Deleted monitors are left
+        # out.
         tag: nil,
         # Count only runs created at or before this time.
         until_: nil,

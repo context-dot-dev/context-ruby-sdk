@@ -36,8 +36,7 @@ module ContextDev
       end
       attr_writer :key_metadata
 
-      # `true` when the `timeoutOpts` deadline ended processing early. The response
-      # holds the data completed so far; unfinished fields are omitted.
+      # `true` when time ran out, so only the fields that finished are included.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :partial
 
@@ -65,8 +64,7 @@ module ContextDev
         request_id:,
         # Credits this request used and your remaining balance.
         key_metadata: nil,
-        # `true` when the `timeoutOpts` deadline ended processing early. The response
-        # holds the data completed so far; unfinished fields are omitted.
+        # `true` when time ran out, so only the fields that finished are included.
         partial: nil
       )
       end
@@ -121,8 +119,8 @@ module ContextDev
           end
           attr_writer :person
 
-          # Identity-match score from 0 to 100. Higher is a stronger match; weak candidates
-          # are still returned.
+          # Match score from 0 to 100. Higher is stronger; weak candidates are still
+          # returned.
           sig { returns(Integer) }
           attr_accessor :score
 
@@ -142,8 +140,8 @@ module ContextDev
           def self.new(
             # Profile of the matched person.
             person:,
-            # Identity-match score from 0 to 100. Higher is a stronger match; weak candidates
-            # are still returned.
+            # Match score from 0 to 100. Higher is stronger; weak candidates are still
+            # returned.
             score:,
             # Always `candidate` for a match.
             status: :candidate
@@ -173,9 +171,8 @@ module ContextDev
               end
 
             # Whether the person's current role is known. `present` means `current_role` is
-            # filled in; `none` means the work history shows every role has ended; `unknown`
-            # means it could not be confirmed either way, so treat a missing `current_role` as
-            # unverified, not vacant.
+            # filled in, `none` means every role has ended, and `unknown` means it couldn't be
+            # confirmed either way.
             sig do
               returns(
                 ContextDev::Models::PersonEnrichResponse::Match::Candidate::Person::CurrentRoleStatus::TaggedSymbol
@@ -229,8 +226,7 @@ module ContextDev
             sig { params(bio: String).void }
             attr_writer :bio
 
-            # When Context.dev last refreshed the profile from its sources, as an ISO 8601
-            # timestamp.
+            # When Context.dev last refreshed the profile.
             sig { returns(T.nilable(String)) }
             attr_reader :checked_at
 
@@ -262,8 +258,7 @@ module ContextDev
             sig { params(email: String).void }
             attr_writer :email
 
-            # When the profile data last changed at its sources, as an ISO 8601 timestamp.
-            # Omitted when unknown.
+            # When the profile last changed at its sources. Omitted when unknown.
             sig { returns(T.nilable(String)) }
             attr_reader :last_updated
 
@@ -337,9 +332,8 @@ module ContextDev
             end
             def self.new(
               # Whether the person's current role is known. `present` means `current_role` is
-              # filled in; `none` means the work history shows every role has ended; `unknown`
-              # means it could not be confirmed either way, so treat a missing `current_role` as
-              # unverified, not vacant.
+              # filled in, `none` means every role has ended, and `unknown` means it couldn't be
+              # confirmed either way.
               current_role_status:,
               # Education history.
               education:,
@@ -355,15 +349,13 @@ module ContextDev
               avatar_url: nil,
               # Short bio from the person's profile.
               bio: nil,
-              # When Context.dev last refreshed the profile from its sources, as an ISO 8601
-              # timestamp.
+              # When Context.dev last refreshed the profile.
               checked_at: nil,
               # The person's current job. See `current_role_status` when it is missing.
               current_role: nil,
               # Email address of the person.
               email: nil,
-              # When the profile data last changed at its sources, as an ISO 8601 timestamp.
-              # Omitted when unknown.
+              # When the profile last changed at its sources. Omitted when unknown.
               last_updated: nil,
               # Where the person is based.
               location: nil,
@@ -406,9 +398,8 @@ module ContextDev
             end
 
             # Whether the person's current role is known. `present` means `current_role` is
-            # filled in; `none` means the work history shows every role has ended; `unknown`
-            # means it could not be confirmed either way, so treat a missing `current_role` as
-            # unverified, not vacant.
+            # filled in, `none` means every role has ended, and `unknown` means it couldn't be
+            # confirmed either way.
             module CurrentRoleStatus
               extend ContextDev::Internal::Type::Enum
 

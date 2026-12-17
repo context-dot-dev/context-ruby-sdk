@@ -2,9 +2,10 @@
 
 module ContextDev
   module Resources
-    # Extract structured data, competitors, and fonts from any website.
+    # Turn websites into structured data, competitor lists, and font files.
     class Industry
-      # Classify a company into NAICS industry codes.
+      # Turn a company's domain or name into NAICS industry codes, with a confidence
+      # level for each.
       sig do
         params(
           input: String,
@@ -18,19 +19,16 @@ module ContextDev
         ).returns(ContextDev::Models::IndustryRetrieveNaicsResponse)
       end
       def retrieve_naics(
-        # Brand domain or title to retrieve NAICS code for. If a valid domain is provided,
-        # it will be used for classification, otherwise, we will search for the brand
-        # using the provided title.
+        # Domain or name of the company to classify.
         input:,
-        # Maximum number of NAICS codes to return. Must be between 1 and 10. Defaults
-        # to 5.
+        # Maximum number of codes to return, from 1 to 10. Defaults to 5.
         max_results: nil,
-        # Minimum number of NAICS codes to return. Must be at least 1. Defaults to 1.
+        # Minimum number of codes to return. Defaults to 1.
         min_results: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -39,7 +37,8 @@ module ContextDev
       )
       end
 
-      # Classify a company into SIC industry codes.
+      # Turn a company's domain or name into SIC industry codes, with a confidence level
+      # for each. Choose the original 1987 codes or the latest SEC list.
       sig do
         params(
           input: String,
@@ -54,20 +53,18 @@ module ContextDev
         ).returns(ContextDev::Models::IndustryRetrieveSicResponse)
       end
       def retrieve_sic(
-        # Brand domain or title to retrieve SIC code for. If a valid domain is provided,
-        # it will be used for classification, otherwise, we will search for the brand
-        # using the provided title.
+        # Domain or name of the company to classify.
         input:,
-        # Maximum number of SIC codes to return. Must be between 1 and 10. Defaults to 5.
+        # Maximum number of codes to return, from 1 to 10. Defaults to 5.
         max_results: nil,
-        # Minimum number of SIC codes to return. Must be at least 1. Defaults to 1.
+        # Minimum number of codes to return. Defaults to 1.
         min_results: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
-        # SIC dataset: `original_sic` (1987) or `latest_sec` (current SEC list).
+        # SIC list to use: `original_sic` (1987) or `latest_sec` (the current SEC list).
         type: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.

@@ -135,15 +135,14 @@ module ContextDev
       # @see ContextDev::Models::BatchCancelResponse#formats
       class Formats < ContextDev::Internal::Type::BaseModel
         # @!attribute bytes
-        #   Return the original HTTP response body.
+        #   Return the original file or response body, untouched.
         #
         #   @return [Boolean, nil]
         optional :bytes, ContextDev::Internal::Type::Boolean
 
         # @!attribute changes
-        #   Report whether the page changed since your last scrape of this URL with the same
-        #   content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-        #   available with ZDR.
+        #   Report whether the page changed since your last scrape. Always reads the live
+        #   page, so `maxAgeMs` is ignored. Not available with ZDR.
         #
         #   @return [Boolean, nil]
         optional :changes, ContextDev::Internal::Type::Boolean
@@ -167,29 +166,27 @@ module ContextDev
         optional :images, ContextDev::Internal::Type::Boolean
 
         # @!attribute json
-        #   Return an object matching `jsonParams.schema`, extracted from the page text and
-        #   embedded data such as JSON-LD, meta tags, and framework state.
+        #   Return structured data that matches your own schema (`jsonParams.schema`).
         #
         #   @return [Boolean, nil]
         optional :json, ContextDev::Internal::Type::Boolean
 
         # @!attribute markdown
-        #   Return the page content, or a video transcript, as Markdown.
+        #   Return clean Markdown of the page, or a video's transcript.
         #
         #   @return [Boolean, nil]
         optional :markdown, ContextDev::Internal::Type::Boolean
 
         # @!attribute network
-        #   Return the responses from URLs matching `networkParams.urls` that finished
-        #   loading before the page was captured, such as the JSON behind prices. Raise
-        #   `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-        #   the cache.
+        #   Return the API responses a page loads, such as the JSON behind prices, from URLs
+        #   matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+        #   1 credit and skips the cache.
         #
         #   @return [Boolean, nil]
         optional :network, ContextDev::Internal::Type::Boolean
 
         # @!attribute parse
-        #   Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+        #   Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
         #
         #   @return [Boolean, nil]
         optional :parse, ContextDev::Internal::Type::Boolean
@@ -212,9 +209,9 @@ module ContextDev
         #
         #   Formats requested for each page, as submitted in `input.data.formats`.
         #
-        #   @param bytes [Boolean] Return the original HTTP response body.
+        #   @param bytes [Boolean] Return the original file or response body, untouched.
         #
-        #   @param changes [Boolean] Report whether the page changed since your last scrape of this URL with the same
+        #   @param changes [Boolean] Report whether the page changed since your last scrape. Always reads the live pa
         #
         #   @param highlights [Boolean] Return Markdown excerpts relevant to `highlightsParams.query`.
         #
@@ -222,13 +219,13 @@ module ContextDev
         #
         #   @param images [Boolean] Return the images found on the page.
         #
-        #   @param json [Boolean] Return an object matching `jsonParams.schema`, extracted from the page text and
+        #   @param json [Boolean] Return structured data that matches your own schema (`jsonParams.schema`).
         #
-        #   @param markdown [Boolean] Return the page content, or a video transcript, as Markdown.
+        #   @param markdown [Boolean] Return clean Markdown of the page, or a video's transcript.
         #
-        #   @param network [Boolean] Return the responses from URLs matching `networkParams.urls` that finished loadi
+        #   @param network [Boolean] Return the API responses a page loads, such as the JSON behind prices, from URLs
         #
-        #   @param parse [Boolean] Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+        #   @param parse [Boolean] Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
         #
         #   @param product [Boolean] Return product details such as name, price, and availability.
         #

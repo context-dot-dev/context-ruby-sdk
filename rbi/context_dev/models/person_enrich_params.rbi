@@ -51,31 +51,30 @@ module ContextDev
       end
       attr_writer :location
 
-      # Name of the person. Without an email or profile URL, send both `first` and
-      # `last` plus `company`, `education`, or `location`.
+      # Name of the person. Without an email or profile URL, send `first`, `last`, and
+      # `company`, `education`, or `location`.
       sig { returns(T.nilable(ContextDev::PersonEnrichParams::Name)) }
       attr_reader :name
 
       sig { params(name: ContextDev::PersonEnrichParams::Name::OrHash).void }
       attr_writer :name
 
-      # Public profile URLs for the person. A person-profile URL is enough to identify
-      # them without a name.
+      # Public profile URLs for the person. One is enough to identify them.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :social_urls
 
       sig { params(social_urls: T::Array[String]).void }
       attr_writer :social_urls
 
-      # Labels for this request. Filter usage and request logs by them in the dashboard
-      # or with `GET /org/logs`.
+      # Labels for this request. Filter usage and logs by them in the dashboard or with
+      # `GET /org/logs`.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # Request deadline and what to return when it passes.
+      # How long to wait, and what to return when time runs out.
       sig { returns(T.nilable(ContextDev::PersonEnrichParams::TimeoutOpts)) }
       attr_reader :timeout_opts
 
@@ -120,16 +119,15 @@ module ContextDev
         # Location associated with the person. Send at least one of `city`, `region`, or
         # `country`.
         location: nil,
-        # Name of the person. Without an email or profile URL, send both `first` and
-        # `last` plus `company`, `education`, or `location`.
+        # Name of the person. Without an email or profile URL, send `first`, `last`, and
+        # `company`, `education`, or `location`.
         name: nil,
-        # Public profile URLs for the person. A person-profile URL is enough to identify
-        # them without a name.
+        # Public profile URLs for the person. One is enough to identify them.
         social_urls: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -392,8 +390,8 @@ module ContextDev
         sig { params(last: String).void }
         attr_writer :last
 
-        # Name of the person. Without an email or profile URL, send both `first` and
-        # `last` plus `company`, `education`, or `location`.
+        # Name of the person. Without an email or profile URL, send `first`, `last`, and
+        # `company`, `education`, or `location`.
         sig { params(first: String, last: String).returns(T.attached_class) }
         def self.new(
           # First or given name.
@@ -417,12 +415,12 @@ module ContextDev
             )
           end
 
-        # Deadline in milliseconds.
+        # Time limit in milliseconds.
         sig { returns(Integer) }
         attr_accessor :milliseconds
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         sig do
           returns(
             T.nilable(
@@ -440,7 +438,7 @@ module ContextDev
         end
         attr_writer :behavior
 
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         sig do
           params(
             milliseconds: Integer,
@@ -449,10 +447,10 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Deadline in milliseconds.
+          # Time limit in milliseconds.
           milliseconds:,
-          # `fail` returns 408 at the deadline. `return-partial` returns the results
-          # collected so far and marks the response as partial.
+          # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          # in time.
           behavior: nil
         )
         end
@@ -469,8 +467,8 @@ module ContextDev
         def to_hash
         end
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         module Behavior
           extend ContextDev::Internal::Type::Enum
 

@@ -37,8 +37,7 @@ module ContextDev
         attr_accessor :started_at
 
         # What started the attempt: `initial` is the first send, `automatic` is a
-        # scheduled retry, and `manual` came from
-        # `POST /webhooks/deliveries/{delivery_id}/retry`.
+        # scheduled retry, and `manual` is a retry you requested.
         sig { returns(ContextDev::Webhooks::Attempt::Trigger::TaggedSymbol) }
         attr_accessor :trigger
 
@@ -69,8 +68,7 @@ module ContextDev
           # When the attempt started.
           started_at:,
           # What started the attempt: `initial` is the first send, `automatic` is a
-          # scheduled retry, and `manual` came from
-          # `POST /webhooks/deliveries/{delivery_id}/retry`.
+          # scheduled retry, and `manual` is a retry you requested.
           trigger:,
           # URL this attempt was sent to.
           url:
@@ -128,8 +126,7 @@ module ContextDev
         end
 
         # What started the attempt: `initial` is the first send, `automatic` is a
-        # scheduled retry, and `manual` came from
-        # `POST /webhooks/deliveries/{delivery_id}/retry`.
+        # scheduled retry, and `manual` is a retry you requested.
         module Trigger
           extend ContextDev::Internal::Type::Enum
 

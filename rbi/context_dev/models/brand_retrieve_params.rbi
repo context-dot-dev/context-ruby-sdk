@@ -110,39 +110,37 @@ module ContextDev
           attr_accessor :force_language
 
           # Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-          # Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-          # capped at 1 year.
+          # Defaults to 90 days, capped at 1 year.
           sig { returns(T.nilable(Integer)) }
           attr_reader :max_age_ms
 
           sig { params(max_age_ms: Integer).void }
           attr_writer :max_age_ms
 
-          # Skip slower enrichment steps for a faster, less detailed response.
+          # Skip slower enrichment for a faster, less detailed response.
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :max_speed
 
           sig { params(max_speed: T::Boolean).void }
           attr_writer :max_speed
 
-          # Access policy IDs to apply; each URL must pass all of them. Requires access
-          # policies enabled for your organization; otherwise returns
-          # `ACCESS_POLICIES_NOT_ENABLED`.
+          # IDs of access policies to apply. A URL must pass all of them. Access policies
+          # must be enabled for your organization.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :policies
 
           sig { params(policies: T::Array[String]).void }
           attr_writer :policies
 
-          # Labels for this request. Filter usage and request logs by them in the dashboard
-          # or with `GET /org/logs`.
+          # Labels for this request. Filter usage and logs by them in the dashboard or with
+          # `GET /org/logs`.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :tags
 
           sig { params(tags: T::Array[String]).void }
           attr_writer :tags
 
-          # Request deadline and what to return when it passes.
+          # How long to wait, and what to return when time runs out.
           sig do
             returns(
               T.nilable(
@@ -160,9 +158,9 @@ module ContextDev
           end
           attr_writer :timeout_opts
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           sig do
             returns(
               T.nilable(
@@ -205,23 +203,21 @@ module ContextDev
             # Translate the brand's `title`, `description`, and `slogan` into this language.
             force_language: nil,
             # Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-            # Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-            # capped at 1 year.
+            # Defaults to 90 days, capped at 1 year.
             max_age_ms: nil,
-            # Skip slower enrichment steps for a faster, less detailed response.
+            # Skip slower enrichment for a faster, less detailed response.
             max_speed: nil,
-            # Access policy IDs to apply; each URL must pass all of them. Requires access
-            # policies enabled for your organization; otherwise returns
-            # `ACCESS_POLICIES_NOT_ENABLED`.
+            # IDs of access policies to apply. A URL must pass all of them. Access policies
+            # must be enabled for your organization.
             policies: nil,
-            # Labels for this request. Filter usage and request logs by them in the dashboard
-            # or with `GET /org/logs`.
+            # Labels for this request. Filter usage and logs by them in the dashboard or with
+            # `GET /org/logs`.
             tags: nil,
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             timeout_opts: nil,
-            # `enabled` turns off request logs and traces and keeps request and response
-            # content out of usage logs. Brand data and hosted assets may still be stored.
-            # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+            # `enabled` keeps this request out of logs and traces, and its content out of
+            # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+            # organization, or returns 403 `ZDR_NOT_ENABLED`.
             zdr: nil,
             # Set to `by_domain` to look up a brand by domain.
             type: :by_domain
@@ -885,12 +881,12 @@ module ContextDev
                 )
               end
 
-            # Deadline in milliseconds.
+            # Time limit in milliseconds.
             sig { returns(Integer) }
             attr_accessor :milliseconds
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             sig do
               returns(
                 T.nilable(
@@ -908,7 +904,7 @@ module ContextDev
             end
             attr_writer :behavior
 
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             sig do
               params(
                 milliseconds: Integer,
@@ -917,10 +913,10 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # Deadline in milliseconds.
+              # Time limit in milliseconds.
               milliseconds:,
-              # `fail` returns 408 at the deadline. `return-partial` returns the results
-              # collected so far and marks the response as partial.
+              # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+              # in time.
               behavior: nil
             )
             end
@@ -937,8 +933,8 @@ module ContextDev
             def to_hash
             end
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             module Behavior
               extend ContextDev::Internal::Type::Enum
 
@@ -974,9 +970,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           module Zdr
             extend ContextDev::Internal::Type::Enum
 
@@ -1058,39 +1054,37 @@ module ContextDev
           attr_accessor :force_language
 
           # Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-          # Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-          # capped at 1 year.
+          # Defaults to 90 days, capped at 1 year.
           sig { returns(T.nilable(Integer)) }
           attr_reader :max_age_ms
 
           sig { params(max_age_ms: Integer).void }
           attr_writer :max_age_ms
 
-          # Skip slower enrichment steps for a faster, less detailed response.
+          # Skip slower enrichment for a faster, less detailed response.
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :max_speed
 
           sig { params(max_speed: T::Boolean).void }
           attr_writer :max_speed
 
-          # Access policy IDs to apply; each URL must pass all of them. Requires access
-          # policies enabled for your organization; otherwise returns
-          # `ACCESS_POLICIES_NOT_ENABLED`.
+          # IDs of access policies to apply. A URL must pass all of them. Access policies
+          # must be enabled for your organization.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :policies
 
           sig { params(policies: T::Array[String]).void }
           attr_writer :policies
 
-          # Labels for this request. Filter usage and request logs by them in the dashboard
-          # or with `GET /org/logs`.
+          # Labels for this request. Filter usage and logs by them in the dashboard or with
+          # `GET /org/logs`.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :tags
 
           sig { params(tags: T::Array[String]).void }
           attr_writer :tags
 
-          # Request deadline and what to return when it passes.
+          # How long to wait, and what to return when time runs out.
           sig do
             returns(
               T.nilable(
@@ -1108,9 +1102,9 @@ module ContextDev
           end
           attr_writer :timeout_opts
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           sig do
             returns(
               T.nilable(
@@ -1155,23 +1149,21 @@ module ContextDev
             # Translate the brand's `title`, `description`, and `slogan` into this language.
             force_language: nil,
             # Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-            # Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-            # capped at 1 year.
+            # Defaults to 90 days, capped at 1 year.
             max_age_ms: nil,
-            # Skip slower enrichment steps for a faster, less detailed response.
+            # Skip slower enrichment for a faster, less detailed response.
             max_speed: nil,
-            # Access policy IDs to apply; each URL must pass all of them. Requires access
-            # policies enabled for your organization; otherwise returns
-            # `ACCESS_POLICIES_NOT_ENABLED`.
+            # IDs of access policies to apply. A URL must pass all of them. Access policies
+            # must be enabled for your organization.
             policies: nil,
-            # Labels for this request. Filter usage and request logs by them in the dashboard
-            # or with `GET /org/logs`.
+            # Labels for this request. Filter usage and logs by them in the dashboard or with
+            # `GET /org/logs`.
             tags: nil,
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             timeout_opts: nil,
-            # `enabled` turns off request logs and traces and keeps request and response
-            # content out of usage logs. Brand data and hosted assets may still be stored.
-            # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+            # `enabled` keeps this request out of logs and traces, and its content out of
+            # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+            # organization, or returns 403 `ZDR_NOT_ENABLED`.
             zdr: nil,
             # Set to `by_name` to look up a brand by company name.
             type: :by_name
@@ -3057,12 +3049,12 @@ module ContextDev
                 )
               end
 
-            # Deadline in milliseconds.
+            # Time limit in milliseconds.
             sig { returns(Integer) }
             attr_accessor :milliseconds
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             sig do
               returns(
                 T.nilable(
@@ -3080,7 +3072,7 @@ module ContextDev
             end
             attr_writer :behavior
 
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             sig do
               params(
                 milliseconds: Integer,
@@ -3089,10 +3081,10 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # Deadline in milliseconds.
+              # Time limit in milliseconds.
               milliseconds:,
-              # `fail` returns 408 at the deadline. `return-partial` returns the results
-              # collected so far and marks the response as partial.
+              # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+              # in time.
               behavior: nil
             )
             end
@@ -3109,8 +3101,8 @@ module ContextDev
             def to_hash
             end
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             module Behavior
               extend ContextDev::Internal::Type::Enum
 
@@ -3146,9 +3138,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           module Zdr
             extend ContextDev::Internal::Type::Enum
 
@@ -3213,39 +3205,37 @@ module ContextDev
           attr_accessor :force_language
 
           # Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-          # Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-          # capped at 1 year.
+          # Defaults to 90 days, capped at 1 year.
           sig { returns(T.nilable(Integer)) }
           attr_reader :max_age_ms
 
           sig { params(max_age_ms: Integer).void }
           attr_writer :max_age_ms
 
-          # Skip slower enrichment steps for a faster, less detailed response.
+          # Skip slower enrichment for a faster, less detailed response.
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :max_speed
 
           sig { params(max_speed: T::Boolean).void }
           attr_writer :max_speed
 
-          # Access policy IDs to apply; each URL must pass all of them. Requires access
-          # policies enabled for your organization; otherwise returns
-          # `ACCESS_POLICIES_NOT_ENABLED`.
+          # IDs of access policies to apply. A URL must pass all of them. Access policies
+          # must be enabled for your organization.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :policies
 
           sig { params(policies: T::Array[String]).void }
           attr_writer :policies
 
-          # Labels for this request. Filter usage and request logs by them in the dashboard
-          # or with `GET /org/logs`.
+          # Labels for this request. Filter usage and logs by them in the dashboard or with
+          # `GET /org/logs`.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :tags
 
           sig { params(tags: T::Array[String]).void }
           attr_writer :tags
 
-          # Request deadline and what to return when it passes.
+          # How long to wait, and what to return when time runs out.
           sig do
             returns(
               T.nilable(
@@ -3263,9 +3253,9 @@ module ContextDev
           end
           attr_writer :timeout_opts
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           sig do
             returns(
               T.nilable(
@@ -3309,23 +3299,21 @@ module ContextDev
             # Translate the brand's `title`, `description`, and `slogan` into this language.
             force_language: nil,
             # Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-            # Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-            # capped at 1 year.
+            # Defaults to 90 days, capped at 1 year.
             max_age_ms: nil,
-            # Skip slower enrichment steps for a faster, less detailed response.
+            # Skip slower enrichment for a faster, less detailed response.
             max_speed: nil,
-            # Access policy IDs to apply; each URL must pass all of them. Requires access
-            # policies enabled for your organization; otherwise returns
-            # `ACCESS_POLICIES_NOT_ENABLED`.
+            # IDs of access policies to apply. A URL must pass all of them. Access policies
+            # must be enabled for your organization.
             policies: nil,
-            # Labels for this request. Filter usage and request logs by them in the dashboard
-            # or with `GET /org/logs`.
+            # Labels for this request. Filter usage and logs by them in the dashboard or with
+            # `GET /org/logs`.
             tags: nil,
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             timeout_opts: nil,
-            # `enabled` turns off request logs and traces and keeps request and response
-            # content out of usage logs. Brand data and hosted assets may still be stored.
-            # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+            # `enabled` keeps this request out of logs and traces, and its content out of
+            # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+            # organization, or returns 403 `ZDR_NOT_ENABLED`.
             zdr: nil,
             # Set to `by_email` to look up a brand from a work email address.
             type: :by_email
@@ -3989,12 +3977,12 @@ module ContextDev
                 )
               end
 
-            # Deadline in milliseconds.
+            # Time limit in milliseconds.
             sig { returns(Integer) }
             attr_accessor :milliseconds
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             sig do
               returns(
                 T.nilable(
@@ -4012,7 +4000,7 @@ module ContextDev
             end
             attr_writer :behavior
 
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             sig do
               params(
                 milliseconds: Integer,
@@ -4021,10 +4009,10 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # Deadline in milliseconds.
+              # Time limit in milliseconds.
               milliseconds:,
-              # `fail` returns 408 at the deadline. `return-partial` returns the results
-              # collected so far and marks the response as partial.
+              # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+              # in time.
               behavior: nil
             )
             end
@@ -4041,8 +4029,8 @@ module ContextDev
             def to_hash
             end
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             module Behavior
               extend ContextDev::Internal::Type::Enum
 
@@ -4078,9 +4066,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           module Zdr
             extend ContextDev::Internal::Type::Enum
 
@@ -4144,32 +4132,30 @@ module ContextDev
           attr_accessor :force_language
 
           # Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-          # Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-          # capped at 1 year.
+          # Defaults to 90 days, capped at 1 year.
           sig { returns(T.nilable(Integer)) }
           attr_reader :max_age_ms
 
           sig { params(max_age_ms: Integer).void }
           attr_writer :max_age_ms
 
-          # Skip slower enrichment steps for a faster, less detailed response.
+          # Skip slower enrichment for a faster, less detailed response.
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :max_speed
 
           sig { params(max_speed: T::Boolean).void }
           attr_writer :max_speed
 
-          # Access policy IDs to apply; each URL must pass all of them. Requires access
-          # policies enabled for your organization; otherwise returns
-          # `ACCESS_POLICIES_NOT_ENABLED`.
+          # IDs of access policies to apply. A URL must pass all of them. Access policies
+          # must be enabled for your organization.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :policies
 
           sig { params(policies: T::Array[String]).void }
           attr_writer :policies
 
-          # Labels for this request. Filter usage and request logs by them in the dashboard
-          # or with `GET /org/logs`.
+          # Labels for this request. Filter usage and logs by them in the dashboard or with
+          # `GET /org/logs`.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :tags
 
@@ -4194,7 +4180,7 @@ module ContextDev
           end
           attr_writer :ticker_exchange
 
-          # Request deadline and what to return when it passes.
+          # How long to wait, and what to return when time runs out.
           sig do
             returns(
               T.nilable(
@@ -4212,9 +4198,9 @@ module ContextDev
           end
           attr_writer :timeout_opts
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           sig do
             returns(
               T.nilable(
@@ -4259,25 +4245,23 @@ module ContextDev
             # Translate the brand's `title`, `description`, and `slogan` into this language.
             force_language: nil,
             # Maximum age of cached brand data, in milliseconds. `0` always fetches fresh.
-            # Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-            # capped at 1 year.
+            # Defaults to 90 days, capped at 1 year.
             max_age_ms: nil,
-            # Skip slower enrichment steps for a faster, less detailed response.
+            # Skip slower enrichment for a faster, less detailed response.
             max_speed: nil,
-            # Access policy IDs to apply; each URL must pass all of them. Requires access
-            # policies enabled for your organization; otherwise returns
-            # `ACCESS_POLICIES_NOT_ENABLED`.
+            # IDs of access policies to apply. A URL must pass all of them. Access policies
+            # must be enabled for your organization.
             policies: nil,
-            # Labels for this request. Filter usage and request logs by them in the dashboard
-            # or with `GET /org/logs`.
+            # Labels for this request. Filter usage and logs by them in the dashboard or with
+            # `GET /org/logs`.
             tags: nil,
             # Stock exchange code, such as `NASDAQ` or `LSE`.
             ticker_exchange: nil,
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             timeout_opts: nil,
-            # `enabled` turns off request logs and traces and keeps request and response
-            # content out of usage logs. Brand data and hosted assets may still be stored.
-            # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+            # `enabled` keeps this request out of logs and traces, and its content out of
+            # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+            # organization, or returns 403 `ZDR_NOT_ENABLED`.
             zdr: nil,
             # Set to `by_ticker` to look up a brand by stock ticker.
             type: :by_ticker
@@ -5328,12 +5312,12 @@ module ContextDev
                 )
               end
 
-            # Deadline in milliseconds.
+            # Time limit in milliseconds.
             sig { returns(Integer) }
             attr_accessor :milliseconds
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             sig do
               returns(
                 T.nilable(
@@ -5351,7 +5335,7 @@ module ContextDev
             end
             attr_writer :behavior
 
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             sig do
               params(
                 milliseconds: Integer,
@@ -5360,10 +5344,10 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # Deadline in milliseconds.
+              # Time limit in milliseconds.
               milliseconds:,
-              # `fail` returns 408 at the deadline. `return-partial` returns the results
-              # collected so far and marks the response as partial.
+              # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+              # in time.
               behavior: nil
             )
             end
@@ -5380,8 +5364,8 @@ module ContextDev
             def to_hash
             end
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             module Behavior
               extend ContextDev::Internal::Type::Enum
 
@@ -5417,9 +5401,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           module Zdr
             extend ContextDev::Internal::Type::Enum
 
@@ -5465,7 +5449,7 @@ module ContextDev
             end
 
           # Full `http` or `https` URL of the page to read, such as
-          # `https://stripe.com/enterprise`. Only this page is fetched.
+          # `https://stripe.com/enterprise`.
           sig { returns(String) }
           attr_accessor :direct_url
 
@@ -5473,24 +5457,23 @@ module ContextDev
           sig { returns(Symbol) }
           attr_accessor :type
 
-          # Access policy IDs to apply; each URL must pass all of them. Requires access
-          # policies enabled for your organization; otherwise returns
-          # `ACCESS_POLICIES_NOT_ENABLED`.
+          # IDs of access policies to apply. A URL must pass all of them. Access policies
+          # must be enabled for your organization.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :policies
 
           sig { params(policies: T::Array[String]).void }
           attr_writer :policies
 
-          # Labels for this request. Filter usage and request logs by them in the dashboard
-          # or with `GET /org/logs`.
+          # Labels for this request. Filter usage and logs by them in the dashboard or with
+          # `GET /org/logs`.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :tags
 
           sig { params(tags: T::Array[String]).void }
           attr_writer :tags
 
-          # Request deadline and what to return when it passes.
+          # How long to wait, and what to return when time runs out.
           sig do
             returns(
               T.nilable(
@@ -5508,9 +5491,9 @@ module ContextDev
           end
           attr_writer :timeout_opts
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           sig do
             returns(
               T.nilable(
@@ -5528,8 +5511,7 @@ module ContextDev
           end
           attr_writer :zdr
 
-          # Extract brand data from a single page. Only that URL is read, and no data from
-          # other sources is added.
+          # Read brand data from a single page, with nothing added from other sources.
           sig do
             params(
               direct_url: String,
@@ -5544,20 +5526,19 @@ module ContextDev
           end
           def self.new(
             # Full `http` or `https` URL of the page to read, such as
-            # `https://stripe.com/enterprise`. Only this page is fetched.
+            # `https://stripe.com/enterprise`.
             direct_url:,
-            # Access policy IDs to apply; each URL must pass all of them. Requires access
-            # policies enabled for your organization; otherwise returns
-            # `ACCESS_POLICIES_NOT_ENABLED`.
+            # IDs of access policies to apply. A URL must pass all of them. Access policies
+            # must be enabled for your organization.
             policies: nil,
-            # Labels for this request. Filter usage and request logs by them in the dashboard
-            # or with `GET /org/logs`.
+            # Labels for this request. Filter usage and logs by them in the dashboard or with
+            # `GET /org/logs`.
             tags: nil,
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             timeout_opts: nil,
-            # `enabled` turns off request logs and traces and keeps request and response
-            # content out of usage logs. Brand data and hosted assets may still be stored.
-            # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+            # `enabled` keeps this request out of logs and traces, and its content out of
+            # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+            # organization, or returns 403 `ZDR_NOT_ENABLED`.
             zdr: nil,
             # Set to `by_direct_url` to extract brand data from a single page.
             type: :by_direct_url
@@ -5590,12 +5571,12 @@ module ContextDev
                 )
               end
 
-            # Deadline in milliseconds.
+            # Time limit in milliseconds.
             sig { returns(Integer) }
             attr_accessor :milliseconds
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             sig do
               returns(
                 T.nilable(
@@ -5613,7 +5594,7 @@ module ContextDev
             end
             attr_writer :behavior
 
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             sig do
               params(
                 milliseconds: Integer,
@@ -5622,10 +5603,10 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # Deadline in milliseconds.
+              # Time limit in milliseconds.
               milliseconds:,
-              # `fail` returns 408 at the deadline. `return-partial` returns the results
-              # collected so far and marks the response as partial.
+              # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+              # in time.
               behavior: nil
             )
             end
@@ -5642,8 +5623,8 @@ module ContextDev
             def to_hash
             end
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             module Behavior
               extend ContextDev::Internal::Type::Enum
 
@@ -5679,9 +5660,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           module Zdr
             extend ContextDev::Internal::Type::Enum
 
@@ -5770,15 +5751,14 @@ module ContextDev
           end
           attr_accessor :force_language
 
-          # Run extra verification so the returned brand matches the transaction with high
-          # confidence.
+          # Run extra checks so you only get a brand that matches with high confidence.
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :high_confidence_only
 
           sig { params(high_confidence_only: T::Boolean).void }
           attr_writer :high_confidence_only
 
-          # Skip slower enrichment steps for a faster, less detailed response.
+          # Skip slower enrichment for a faster, less detailed response.
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :max_speed
 
@@ -5822,24 +5802,23 @@ module ContextDev
           end
           attr_writer :phone
 
-          # Access policy IDs to apply; each URL must pass all of them. Requires access
-          # policies enabled for your organization; otherwise returns
-          # `ACCESS_POLICIES_NOT_ENABLED`.
+          # IDs of access policies to apply. A URL must pass all of them. Access policies
+          # must be enabled for your organization.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :policies
 
           sig { params(policies: T::Array[String]).void }
           attr_writer :policies
 
-          # Labels for this request. Filter usage and request logs by them in the dashboard
-          # or with `GET /org/logs`.
+          # Labels for this request. Filter usage and logs by them in the dashboard or with
+          # `GET /org/logs`.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :tags
 
           sig { params(tags: T::Array[String]).void }
           attr_writer :tags
 
-          # Request deadline and what to return when it passes.
+          # How long to wait, and what to return when time runs out.
           sig do
             returns(
               T.nilable(
@@ -5857,9 +5836,9 @@ module ContextDev
           end
           attr_writer :timeout_opts
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           sig do
             returns(
               T.nilable(
@@ -5912,28 +5891,26 @@ module ContextDev
             country: nil,
             # Translate the brand's `title`, `description`, and `slogan` into this language.
             force_language: nil,
-            # Run extra verification so the returned brand matches the transaction with high
-            # confidence.
+            # Run extra checks so you only get a brand that matches with high confidence.
             high_confidence_only: nil,
-            # Skip slower enrichment steps for a faster, less detailed response.
+            # Skip slower enrichment for a faster, less detailed response.
             max_speed: nil,
             # Merchant Category Code (MCC) from the transaction. Helps identify the type of
             # business.
             mcc: nil,
             # Merchant phone number from the transaction. Helps confirm the match.
             phone: nil,
-            # Access policy IDs to apply; each URL must pass all of them. Requires access
-            # policies enabled for your organization; otherwise returns
-            # `ACCESS_POLICIES_NOT_ENABLED`.
+            # IDs of access policies to apply. A URL must pass all of them. Access policies
+            # must be enabled for your organization.
             policies: nil,
-            # Labels for this request. Filter usage and request logs by them in the dashboard
-            # or with `GET /org/logs`.
+            # Labels for this request. Filter usage and logs by them in the dashboard or with
+            # `GET /org/logs`.
             tags: nil,
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             timeout_opts: nil,
-            # `enabled` turns off request logs and traces and keeps request and response
-            # content out of usage logs. Brand data and hosted assets may still be stored.
-            # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+            # `enabled` keeps this request out of logs and traces, and its content out of
+            # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+            # organization, or returns 403 `ZDR_NOT_ENABLED`.
             zdr: nil,
             # Set to `by_transaction` to identify the merchant behind a transaction
             # descriptor.
@@ -7860,12 +7837,12 @@ module ContextDev
                 )
               end
 
-            # Deadline in milliseconds.
+            # Time limit in milliseconds.
             sig { returns(Integer) }
             attr_accessor :milliseconds
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             sig do
               returns(
                 T.nilable(
@@ -7883,7 +7860,7 @@ module ContextDev
             end
             attr_writer :behavior
 
-            # Request deadline and what to return when it passes.
+            # How long to wait, and what to return when time runs out.
             sig do
               params(
                 milliseconds: Integer,
@@ -7892,10 +7869,10 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # Deadline in milliseconds.
+              # Time limit in milliseconds.
               milliseconds:,
-              # `fail` returns 408 at the deadline. `return-partial` returns the results
-              # collected so far and marks the response as partial.
+              # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+              # in time.
               behavior: nil
             )
             end
@@ -7912,8 +7889,8 @@ module ContextDev
             def to_hash
             end
 
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time.
             module Behavior
               extend ContextDev::Internal::Type::Enum
 
@@ -7949,9 +7926,9 @@ module ContextDev
             end
           end
 
-          # `enabled` turns off request logs and traces and keeps request and response
-          # content out of usage logs. Brand data and hosted assets may still be stored.
-          # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+          # `enabled` keeps this request out of logs and traces, and its content out of
+          # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+          # organization, or returns 403 `ZDR_NOT_ENABLED`.
           module Zdr
             extend ContextDev::Internal::Type::Enum
 

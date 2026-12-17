@@ -14,7 +14,7 @@ module ContextDev
       required :domain, String
 
       # @!attribute custom_proxy
-      #   Your own HTTP proxy. The site is fetched only through it and skips the cache.
+      #   Your own HTTP proxy. The site is fetched only through it, uncached.
       #
       #   @return [ContextDev::Models::WebMapURLsParams::CustomProxy, nil]
       optional :custom_proxy, -> { ContextDev::WebMapURLsParams::CustomProxy }
@@ -26,8 +26,8 @@ module ContextDev
       optional :exclude_url_regex, String
 
       # @!attribute headers
-      #   HTTP headers to send to the target site. Headers that carry credentials, such as
-      #   `Cookie` or `Authorization`, skip the cache.
+      #   HTTP headers to send to the site. Credentials such as `Cookie` or
+      #   `Authorization` skip the cache.
       #
       #   @return [Hash{Symbol=>String}, nil]
       optional :headers, ContextDev::Internal::Type::HashOf[String]
@@ -39,8 +39,8 @@ module ContextDev
       optional :include_subdomains, ContextDev::Internal::Type::Boolean
 
       # @!attribute max_age_ms
-      #   Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
-      #   year (31536000000 ms). `0` fetches fresh.
+      #   Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
+      #   Defaults to 2 days.
       #
       #   @return [Integer, nil]
       optional :max_age_ms, Integer, nil?: true
@@ -52,35 +52,35 @@ module ContextDev
       optional :max_links, Integer
 
       # @!attribute policies
-      #   Comma-separated access policy IDs to apply; each URL must pass all of them.
-      #   Requires access policies enabled for your organization; otherwise returns
-      #   `ACCESS_POLICIES_NOT_ENABLED`.
+      #   Comma-separated IDs of access policies to apply. A URL must pass all of them.
+      #   Access policies must be enabled for your organization.
       #
       #   @return [Array<String>, nil]
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute search
-      #   Filter URLs by a topic or phrase, most relevant first.
+      #   Topic or phrase to look for. Returns matching URLs, most relevant first. Adds 1
+      #   credit.
       #
       #   @return [String, nil]
       optional :search, String
 
       # @!attribute sitemap_url
-      #   Fetch this sitemap instead of discovering sitemaps. Must belong to the domain or
-      #   a subdomain.
+      #   Use this sitemap instead of discovering one. Must be on the domain or a
+      #   subdomain.
       #
       #   @return [String, nil]
       optional :sitemap_url, String
 
       # @!attribute tags
-      #   Comma-separated labels for this request, such as `production,team-alpha`. Filter
-      #   usage and request logs by them.
+      #   Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+      #   by them.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute timeout_opts
-      #   Request deadline and what to return when it passes.
+      #   How long to wait, and what to return when time runs out.
       #
       #   @return [ContextDev::Models::WebMapURLsParams::TimeoutOpts, nil]
       optional :timeout_opts, -> { ContextDev::WebMapURLsParams::TimeoutOpts }
@@ -104,27 +104,27 @@ module ContextDev
       #
       #   @param domain [String] Domain to map, such as `stripe.com`.
       #
-      #   @param custom_proxy [ContextDev::Models::WebMapURLsParams::CustomProxy] Your own HTTP proxy. The site is fetched only through it and skips the cache.
+      #   @param custom_proxy [ContextDev::Models::WebMapURLsParams::CustomProxy] Your own HTTP proxy. The site is fetched only through it, uncached.
       #
       #   @param exclude_url_regex [String] Leave out URLs matching this regex, even when they match `urlRegex`.
       #
-      #   @param headers [Hash{Symbol=>String}] HTTP headers to send to the target site. Headers that carry credentials, such as
+      #   @param headers [Hash{Symbol=>String}] HTTP headers to send to the site. Credentials such as `Cookie` or `Authorization
       #
       #   @param include_subdomains [Boolean] Include URLs on subdomains.
       #
-      #   @param max_age_ms [Integer, nil] Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1
+      #   @param max_age_ms [Integer, nil] Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defau
       #
       #   @param max_links [Integer] Maximum number of URLs to return.
       #
-      #   @param policies [Array<String>] Comma-separated access policy IDs to apply; each URL must pass all of them. Requ
+      #   @param policies [Array<String>] Comma-separated IDs of access policies to apply. A URL must pass all of them. Ac
       #
-      #   @param search [String] Filter URLs by a topic or phrase, most relevant first.
+      #   @param search [String] Topic or phrase to look for. Returns matching URLs, most relevant first. Adds 1
       #
-      #   @param sitemap_url [String] Fetch this sitemap instead of discovering sitemaps. Must belong to the domain or
+      #   @param sitemap_url [String] Use this sitemap instead of discovering one. Must be on the domain or a subdomai
       #
-      #   @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+      #   @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
       #
-      #   @param timeout_opts [ContextDev::Models::WebMapURLsParams::TimeoutOpts] Request deadline and what to return when it passes.
+      #   @param timeout_opts [ContextDev::Models::WebMapURLsParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       #   @param url_regex [String] Only return URLs matching this regex. Only matches count toward `maxLinks`.
       #
@@ -158,7 +158,7 @@ module ContextDev
         optional :username, String
 
         # @!method initialize(host:, port:, password: nil, username: nil)
-        #   Your own HTTP proxy. The site is fetched only through it and skips the cache.
+        #   Your own HTTP proxy. The site is fetched only through it, uncached.
         #
         #   @param host [String] Public hostname or IPv4 address of the proxy, without protocol or port.
         #
@@ -171,14 +171,14 @@ module ContextDev
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel
         # @!attribute milliseconds
-        #   Deadline in milliseconds.
+        #   Time limit in milliseconds.
         #
         #   @return [Integer]
         required :milliseconds, Integer
 
         # @!attribute behavior
-        #   `fail` returns 408 at the deadline. `return-partial` returns the results
-        #   collected so far and marks the response as partial.
+        #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        #   in time.
         #
         #   @return [Symbol, ContextDev::Models::WebMapURLsParams::TimeoutOpts::Behavior, nil]
         optional :behavior, enum: -> { ContextDev::WebMapURLsParams::TimeoutOpts::Behavior }
@@ -187,14 +187,14 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebMapURLsParams::TimeoutOpts} for more details.
         #
-        #   Request deadline and what to return when it passes.
+        #   How long to wait, and what to return when time runs out.
         #
-        #   @param milliseconds [Integer] Deadline in milliseconds.
+        #   @param milliseconds [Integer] Time limit in milliseconds.
         #
-        #   @param behavior [Symbol, ContextDev::Models::WebMapURLsParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+        #   @param behavior [Symbol, ContextDev::Models::WebMapURLsParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         #
         # @see ContextDev::Models::WebMapURLsParams::TimeoutOpts#behavior
         module Behavior

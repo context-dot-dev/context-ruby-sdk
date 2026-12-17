@@ -8,9 +8,9 @@ module ContextDev
       include ContextDev::Internal::Type::RequestParameters
 
       # @!attribute query
-      #   Topic or question to search for. Append one `arxiv:`, `pmcid:`, `pmid:`, or
-      #   `doi:` ID to search within that paper, such as `protein folding pmid:34265844`,
-      #   or send the ID on its own.
+      #   Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:`
+      #   ID to search inside one paper, such as `protein folding pmid:34265844`, or send
+      #   just the ID.
       #
       #   @return [String]
       required :query, String
@@ -34,15 +34,15 @@ module ContextDev
       optional :limit, Integer
 
       # @!attribute sort
-      #   `relevance` puts the closest matches first; `date_desc` puts the newest papers
-      #   first, with undated papers last. Both orders apply to the top 250 matches.
+      #   `relevance` puts the closest matches first. `date_desc` puts the newest first
+      #   and undated papers last. Both cover the top 250 matches.
       #
       #   @return [Symbol, ContextDev::Models::ScholarSearchParams::Sort, nil]
       optional :sort, enum: -> { ContextDev::ScholarSearchParams::Sort }
 
       # @!attribute tags
-      #   Labels for this request. Filter usage and request logs by them in the dashboard
-      #   or with `GET /org/logs`.
+      #   Labels for this request. Filter usage and logs by them in the dashboard or with
+      #   `GET /org/logs`.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
@@ -51,7 +51,7 @@ module ContextDev
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::ScholarSearchParams} for more details.
       #
-      #   @param query [String] Topic or question to search for. Append one `arxiv:`, `pmcid:`, `pmid:`, or `doi
+      #   @param query [String] Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:` I
       #
       #   @param cursor [String, nil] Cursor from the previous page's `next_cursor`. Omit for the first page.
       #
@@ -59,9 +59,9 @@ module ContextDev
       #
       #   @param limit [Integer] Maximum number of papers to return per page.
       #
-      #   @param sort [Symbol, ContextDev::Models::ScholarSearchParams::Sort] `relevance` puts the closest matches first; `date_desc` puts the newest papers f
+      #   @param sort [Symbol, ContextDev::Models::ScholarSearchParams::Sort] `relevance` puts the closest matches first. `date_desc` puts the newest first an
       #
-      #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 
@@ -100,8 +100,8 @@ module ContextDev
         end
       end
 
-      # `relevance` puts the closest matches first; `date_desc` puts the newest papers
-      # first, with undated papers last. Both orders apply to the top 250 matches.
+      # `relevance` puts the closest matches first. `date_desc` puts the newest first
+      # and undated papers last. Both cover the top 250 matches.
       module Sort
         extend ContextDev::Internal::Type::Enum
 

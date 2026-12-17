@@ -18,96 +18,88 @@ module ContextDev
     # @return [String, nil]
     attr_reader :api_key
 
-    # Convert uploaded files, such as PDFs and Office documents, into Markdown.
+    # Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean
+    # Markdown.
     # @return [ContextDev::Resources::Parse]
     attr_reader :parse
 
     # @return [ContextDev::Resources::Web]
     attr_reader :web
 
-    # Get a brand's logos, colors, styleguide, company details, and social links, or
-    # find brands by name or domain.
+    # Get a company's logos, colors, fonts, website styles, and social links from a
+    # single identifier.
     # @return [ContextDev::Resources::Brand]
     attr_reader :brand
 
-    # Extract structured data, competitors, and fonts from any website.
+    # Turn websites into structured data, competitor lists, and font files.
     # @return [ContextDev::Resources::Industry]
     attr_reader :industry
 
-    # Prefetch brand and styleguide data so later lookups return sooner.
+    # Warm up brand data before you need it, so lookups return faster.
     # @return [ContextDev::Resources::Utility]
     attr_reader :utility
 
-    # Watch websites on a schedule for exact or meaningful changes.
+    # Watch pages, sitemaps, searches, and site data, and get alerted when something
+    # changes.
     # @return [ContextDev::Resources::Monitors]
     attr_reader :monitors
 
-    # Scrape up to 100,000 URLs or crawl a site asynchronously.
+    # Scrape up to 100,000 URLs or crawl a whole site in one request.
     # @return [ContextDev::Resources::Batch]
     attr_reader :batch
 
     # @return [ContextDev::Resources::Webhooks]
     attr_reader :webhooks
 
-    # Enrich a person from identity clues, or find people with a natural-language
-    # query.
+    # Search 1 billion people, or turn a work email or profile URL into a full
+    # professional profile.
     # @return [ContextDev::Resources::People]
     attr_reader :people
 
-    # Search live and historical news by company or with a natural-language query.
+    # Search live and historical news from publishers worldwide.
     # @return [ContextDev::Resources::News]
     attr_reader :news
 
-    # Search full-text academic papers from arXiv and Europe PMC.
+    # Search the full text of research papers from arXiv and Europe PMC.
     # @return [ContextDev::Resources::Scholar]
     attr_reader :scholar
 
-    # Inspect your organization's API requests, including retained inputs and
-    # responses.
+    # See what your organization sent, what came back, and what it cost.
     # @return [ContextDev::Resources::Logs]
     attr_reader :logs
 
     # @return [ContextDev::Resources::Browser]
     attr_reader :browser
 
-    # Report bugs, wrong results, and docs mismatches to the Context.dev team.
+    # Report bugs, wrong results, and docs mismatches straight to the Context.dev
+    # team.
     # @return [ContextDev::Resources::Feedback]
     attr_reader :feedback
 
     # Some parameter documentations has been truncated, see
     # {ContextDev::Models::ClientSearchParams} for more details.
     #
-    # One endpoint for the web, news, research papers, people, and companies. Pick
-    # where to search with `index.id`, add that index's filters, and get ranked links
-    # back. Each result can include company, person, and paper records. A `self`
-    # record describes the result. A `mention` describes a person, company, or paper
-    # it references.
+    # Search the entire internet for web pages, news articles, research papers, 1
+    # billion people, and 100 million companies.
     #
-    # Each 10 results cost 1 credit on `web`, `news`, and `scholar`, 10 on `people`
-    # (50 in `ultra` mode), and 2 on `companies` (10 in `ultra` mode). Highlights add
-    # 1 credit per 10 results.
-    #
-    # Page with `cursor` and `next_cursor` on every index but `web`, which returns up
-    # to 100 results in one page.
-    #
-    # Basic `web` searches, up to 10 results without highlights, also work without an
-    # API key, with rate limits. The other indexes and highlights need an API key.
+    # Basic web searches, up to 10 results without highlights, work without an API
+    # key, with rate limits.
     #
     # @overload search(query:, cursor: nil, index: nil, limit: nil, policies: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
     #
-    # @param query [String] What to search for, in plain language.
+    # @param query [String] What to search for, in plain language. Up to 500 characters, or 5000 in `ultra`
     #
-    # @param cursor [String] Send the previous page's `next_cursor` with the same `query`, `index`, and `limi
+    # @param cursor [String] `next_cursor` from the previous page. Keep the same `query`, `index`, and `limit
     #
-    # @param index [ContextDev::Models::ClientSearchParams::Index::Web, ContextDev::Models::ClientSearchParams::Index::News, ContextDev::Models::ClientSearchParams::Index::Scholar, ContextDev::Models::ClientSearchParams::Index::People, ContextDev::Models::ClientSearchParams::Index::Companies] Where to search. `id` picks the index; the other fields are that index's filters
+    # @param index [ContextDev::Models::ClientSearchParams::Index::Web, ContextDev::Models::ClientSearchParams::Index::News, ContextDev::Models::ClientSearchParams::Index::Scholar, ContextDev::Models::ClientSearchParams::Index::People, ContextDev::Models::ClientSearchParams::Index::Companies] What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with it
     #
     # @param limit [Integer] Results per page.
     #
-    # @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+    # @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
     #
-    # @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+    # @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
     #
-    # @param timeout_opts [ContextDev::Models::ClientSearchParams::TimeoutOpts] Request deadline. The request fails with 408 when it passes.
+    # @param timeout_opts [ContextDev::Models::ClientSearchParams::TimeoutOpts] Time limit for the request. It fails with 408 when time runs out.
     #
     # @param zdr [Symbol, ContextDev::Models::ClientSearchParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
     #

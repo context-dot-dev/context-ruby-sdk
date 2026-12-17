@@ -16,8 +16,8 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :request_id
 
-      # Up to 10 matching brands: name matches first, then domain matches, each group
-      # ordered by popularity. Empty when nothing matches.
+      # Up to 10 matching brands: name matches first, then domain matches, most popular
+      # first. Empty when nothing matches.
       sig { returns(T::Array[ContextDev::Models::BrandSearchResponse::Result]) }
       attr_accessor :results
 
@@ -48,8 +48,8 @@ module ContextDev
         # Unique ID of this request, also in `X-Request-Id`. Include it when contacting
         # support.
         request_id:,
-        # Up to 10 matching brands: name matches first, then domain matches, each group
-        # ordered by popularity. Empty when nothing matches.
+        # Up to 10 matching brands: name matches first, then domain matches, most popular
+        # first. Empty when nothing matches.
         results:,
         # Credits this request used and your remaining balance.
         key_metadata: nil
@@ -81,8 +81,8 @@ module ContextDev
         sig { returns(String) }
         attr_accessor :domain
 
-        # Logo Link URL that serves the brand's logo with your organization's client ID.
-        # Use it directly as an image source.
+        # Ready-to-use logo URL, tied to your organization. Use it directly as an image
+        # source.
         sig { returns(String) }
         attr_accessor :logo
 
@@ -149,8 +149,8 @@ module ContextDev
         def self.new(
           # Domain of the brand.
           domain:,
-          # Logo Link URL that serves the brand's logo with your organization's client ID.
-          # Use it directly as an image source.
+          # Ready-to-use logo URL, tied to your organization. Use it directly as an image
+          # source.
           logo:,
           # Name of the brand. Empty string when unknown.
           name:,

@@ -21,15 +21,14 @@ module ContextDev
         optional :force, ContextDev::Internal::Type::Boolean
 
         # @!attribute tags
-        #   Labels for this request. Filter usage and request logs by them in the dashboard
-        #   or with `GET /org/logs`.
+        #   Labels for this request. Filter usage and logs by them in the dashboard or with
+        #   `GET /org/logs`.
         #
         #   @return [Array<String>, nil]
         optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
         # @!attribute idempotency_key
-        #   Unique key for this retry. Repeating the request with the same key does not send
-        #   the payload again.
+        #   Unique key for this retry. Sending the same key again never resends the payload.
         #
         #   @return [String, nil]
         optional :idempotency_key, String
@@ -42,9 +41,9 @@ module ContextDev
         #
         #   @param force [Boolean] Resend even if the delivery already succeeded.
         #
-        #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+        #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
         #
-        #   @param idempotency_key [String] Unique key for this retry. Repeating the request with the same key does not send
+        #   @param idempotency_key [String] Unique key for this retry. Sending the same key again never resends the payload.
         #
         #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
       end

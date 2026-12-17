@@ -34,28 +34,27 @@ module ContextDev
       optional :location, -> { ContextDev::PersonEnrichParams::Location }
 
       # @!attribute name
-      #   Name of the person. Without an email or profile URL, send both `first` and
-      #   `last` plus `company`, `education`, or `location`.
+      #   Name of the person. Without an email or profile URL, send `first`, `last`, and
+      #   `company`, `education`, or `location`.
       #
       #   @return [ContextDev::Models::PersonEnrichParams::Name, nil]
       optional :name, -> { ContextDev::PersonEnrichParams::Name }
 
       # @!attribute social_urls
-      #   Public profile URLs for the person. A person-profile URL is enough to identify
-      #   them without a name.
+      #   Public profile URLs for the person. One is enough to identify them.
       #
       #   @return [Array<String>, nil]
       optional :social_urls, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute tags
-      #   Labels for this request. Filter usage and request logs by them in the dashboard
-      #   or with `GET /org/logs`.
+      #   Labels for this request. Filter usage and logs by them in the dashboard or with
+      #   `GET /org/logs`.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute timeout_opts
-      #   Request deadline and what to return when it passes.
+      #   How long to wait, and what to return when time runs out.
       #
       #   @return [ContextDev::Models::PersonEnrichParams::TimeoutOpts, nil]
       optional :timeout_opts, -> { ContextDev::PersonEnrichParams::TimeoutOpts }, api_name: :timeoutOpts
@@ -79,13 +78,13 @@ module ContextDev
       #
       #   @param location [ContextDev::Models::PersonEnrichParams::Location] Location associated with the person. Send at least one of `city`, `region`, or `
       #
-      #   @param name [ContextDev::Models::PersonEnrichParams::Name] Name of the person. Without an email or profile URL, send both `first` and `last
+      #   @param name [ContextDev::Models::PersonEnrichParams::Name] Name of the person. Without an email or profile URL, send `first`, `last`, and `
       #
-      #   @param social_urls [Array<String>] Public profile URLs for the person. A person-profile URL is enough to identify t
+      #   @param social_urls [Array<String>] Public profile URLs for the person. One is enough to identify them.
       #
-      #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      #   @param timeout_opts [ContextDev::Models::PersonEnrichParams::TimeoutOpts] Request deadline and what to return when it passes.
+      #   @param timeout_opts [ContextDev::Models::PersonEnrichParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       #   @param zdr [Symbol, ContextDev::Models::PersonEnrichParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
@@ -213,8 +212,8 @@ module ContextDev
         optional :last, String
 
         # @!method initialize(first: nil, last: nil)
-        #   Name of the person. Without an email or profile URL, send both `first` and
-        #   `last` plus `company`, `education`, or `location`.
+        #   Name of the person. Without an email or profile URL, send `first`, `last`, and
+        #   `company`, `education`, or `location`.
         #
         #   @param first [String] First or given name.
         #
@@ -223,14 +222,14 @@ module ContextDev
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel
         # @!attribute milliseconds
-        #   Deadline in milliseconds.
+        #   Time limit in milliseconds.
         #
         #   @return [Integer]
         required :milliseconds, Integer
 
         # @!attribute behavior
-        #   `fail` returns 408 at the deadline. `return-partial` returns the results
-        #   collected so far and marks the response as partial.
+        #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        #   in time.
         #
         #   @return [Symbol, ContextDev::Models::PersonEnrichParams::TimeoutOpts::Behavior, nil]
         optional :behavior, enum: -> { ContextDev::PersonEnrichParams::TimeoutOpts::Behavior }
@@ -239,14 +238,14 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::PersonEnrichParams::TimeoutOpts} for more details.
         #
-        #   Request deadline and what to return when it passes.
+        #   How long to wait, and what to return when time runs out.
         #
-        #   @param milliseconds [Integer] Deadline in milliseconds.
+        #   @param milliseconds [Integer] Time limit in milliseconds.
         #
-        #   @param behavior [Symbol, ContextDev::Models::PersonEnrichParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+        #   @param behavior [Symbol, ContextDev::Models::PersonEnrichParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         #
         # @see ContextDev::Models::PersonEnrichParams::TimeoutOpts#behavior
         module Behavior

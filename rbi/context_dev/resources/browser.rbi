@@ -3,7 +3,7 @@
 module ContextDev
   module Resources
     class Browser
-      # List the authenticated browser profiles your organization created.
+      # See the saved sign-ins your organization can scrape with.
       sig { returns(ContextDev::Resources::Browser::Profiles) }
       attr_reader :profiles
 

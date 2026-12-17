@@ -113,8 +113,8 @@ module ContextDev
         sig { returns(T.nilable(String)) }
         attr_accessor :name
 
-        # Public professional profile URLs. Send one to `POST /people/enrich` as
-        # `social_urls` for the full profile.
+        # Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the
+        # full profile.
         sig { returns(T::Array[String]) }
         attr_accessor :profiles
 
@@ -184,8 +184,8 @@ module ContextDev
           location:,
           # Full name.
           name:,
-          # Public professional profile URLs. Send one to `POST /people/enrich` as
-          # `social_urls` for the full profile.
+          # Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the
+          # full profile.
           profiles:,
           # The person's current role.
           role:,

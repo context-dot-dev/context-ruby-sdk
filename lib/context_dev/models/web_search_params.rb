@@ -40,9 +40,8 @@ module ContextDev
       optional :freshness, enum: -> { ContextDev::WebSearchParams::Freshness }
 
       # @!attribute highlights_options
-      #   Return passages from each result page relevant to the top-level `query`; this
-      #   object only configures the output. Pages are read with the `markdownOptions`
-      #   settings.
+      #   Return the passages of each result that match the top-level `query`. Pages are
+      #   read with the `markdownOptions` settings.
       #
       #   @return [ContextDev::Models::WebSearchParams::HighlightsOptions, nil]
       optional :highlights_options,
@@ -79,22 +78,21 @@ module ContextDev
       optional :num_results, Integer, api_name: :numResults
 
       # @!attribute policies
-      #   Access policy IDs to apply; each URL must pass all of them. Requires access
-      #   policies enabled for your organization; otherwise returns
-      #   `ACCESS_POLICIES_NOT_ENABLED`.
+      #   IDs of access policies to apply. A URL must pass all of them. Access policies
+      #   must be enabled for your organization.
       #
       #   @return [Array<String>, nil]
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute tags
-      #   Labels for this request. Filter usage and request logs by them in the dashboard
-      #   or with `GET /org/logs`.
+      #   Labels for this request. Filter usage and logs by them in the dashboard or with
+      #   `GET /org/logs`.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute timeout_opts
-      #   Request deadline and what to return when it passes.
+      #   How long to wait, and what to return when time runs out.
       #
       #   @return [ContextDev::Models::WebSearchParams::TimeoutOpts, nil]
       optional :timeout_opts, -> { ContextDev::WebSearchParams::TimeoutOpts }, api_name: :timeoutOpts
@@ -120,7 +118,7 @@ module ContextDev
       #
       #   @param freshness [Symbol, ContextDev::Models::WebSearchParams::Freshness] Restrict results to content published within this window.
       #
-      #   @param highlights_options [ContextDev::Models::WebSearchParams::HighlightsOptions, nil] Return passages from each result page relevant to the top-level `query`; this ob
+      #   @param highlights_options [ContextDev::Models::WebSearchParams::HighlightsOptions, nil] Return the passages of each result that match the top-level `query`. Pages are r
       #
       #   @param include_domains [Array<String>] Only return results from these domains, such as `arxiv.org`.
       #
@@ -130,11 +128,11 @@ module ContextDev
       #
       #   @param num_results [Integer] Number of results to return.
       #
-      #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+      #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
       #
-      #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      #   @param timeout_opts [ContextDev::Models::WebSearchParams::TimeoutOpts] Request deadline and what to return when it passes.
+      #   @param timeout_opts [ContextDev::Models::WebSearchParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       #   @param zdr [Symbol, ContextDev::Models::WebSearchParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
@@ -416,9 +414,8 @@ module ContextDev
         optional :max_characters, Integer, api_name: :maxCharacters
 
         # @!method initialize(enabled: nil, max_characters: nil)
-        #   Return passages from each result page relevant to the top-level `query`; this
-        #   object only configures the output. Pages are read with the `markdownOptions`
-        #   settings.
+        #   Return the passages of each result that match the top-level `query`. Pages are
+        #   read with the `markdownOptions` settings.
         #
         #   @param enabled [Boolean] Return relevant passages for each result. Adds 1 credit per 10 results.
         #
@@ -550,10 +547,9 @@ module ContextDev
         optional :enabled, ContextDev::Internal::Type::Boolean
 
         # @!attribute include_frames
-        #   Which iframe contents to include in the Markdown. `auto` inlines only iframes
-        #   that hold page content, such as same-site documents, framesets, job boards,
-        #   forms, and embedded documents, and skips ads and widgets. `true` inlines every
-        #   iframe; `false` inlines none.
+        #   Which iframe contents to include in the Markdown. `auto` includes the ones that
+        #   hold page content and skips ads and widgets. `true` includes every iframe;
+        #   `false` includes none.
         #
         #   @return [Boolean, Symbol, ContextDev::Models::WebSearchParams::MarkdownOptions::IncludeFrames, nil]
         optional :include_frames,
@@ -574,8 +570,7 @@ module ContextDev
 
         # @!attribute max_age_ms
         #   Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-        #   Defaults to 180 days (15552000000 ms) with Markdown, or 365 days (31536000000
-        #   ms) with highlights only.
+        #   Defaults to 180 days with Markdown, or 365 days with highlights only.
         #
         #   @return [Integer, nil]
         optional :max_age_ms, Integer, api_name: :maxAgeMs, nil?: true
@@ -593,7 +588,7 @@ module ContextDev
         optional :shorten_base64_images, ContextDev::Internal::Type::Boolean, api_name: :shortenBase64Images
 
         # @!attribute timeout_opts
-        #   Request deadline and what to return when it passes.
+        #   How long to wait, and what to return when time runs out.
         #
         #   @return [ContextDev::Models::WebSearchParams::MarkdownOptions::TimeoutOpts, nil]
         optional :timeout_opts,
@@ -621,7 +616,7 @@ module ContextDev
         #
         #   @param enabled [Boolean] Scrape each result page to Markdown. Adds 1 credit per result that returns Markd
         #
-        #   @param include_frames [Boolean, Symbol, ContextDev::Models::WebSearchParams::MarkdownOptions::IncludeFrames] Which iframe contents to include in the Markdown. `auto` inlines only iframes th
+        #   @param include_frames [Boolean, Symbol, ContextDev::Models::WebSearchParams::MarkdownOptions::IncludeFrames] Which iframe contents to include in the Markdown. `auto` includes the ones that
         #
         #   @param include_images [Boolean] Include image references in the Markdown.
         #
@@ -633,16 +628,15 @@ module ContextDev
         #
         #   @param shorten_base64_images [Boolean] Shorten inline base64 image data.
         #
-        #   @param timeout_opts [ContextDev::Models::WebSearchParams::MarkdownOptions::TimeoutOpts] Request deadline and what to return when it passes.
+        #   @param timeout_opts [ContextDev::Models::WebSearchParams::MarkdownOptions::TimeoutOpts] How long to wait, and what to return when time runs out.
         #
         #   @param use_main_content_only [Boolean] Keep only the main content, without navigation, headers, footers, or sidebars.
         #
         #   @param wait_for_ms [Integer, nil] Time to wait after each result page loads before reading it, in milliseconds. `0
 
-        # Which iframe contents to include in the Markdown. `auto` inlines only iframes
-        # that hold page content, such as same-site documents, framesets, job boards,
-        # forms, and embedded documents, and skips ads and widgets. `true` inlines every
-        # iframe; `false` inlines none.
+        # Which iframe contents to include in the Markdown. `auto` includes the ones that
+        # hold page content and skips ads and widgets. `true` includes every iframe;
+        # `false` includes none.
         #
         # @see ContextDev::Models::WebSearchParams::MarkdownOptions#include_frames
         module IncludeFrames
@@ -669,7 +663,7 @@ module ContextDev
         # @see ContextDev::Models::WebSearchParams::MarkdownOptions#pdf
         class Pdf < ContextDev::Internal::Type::BaseModel
           # @!attribute end_
-          #   Last page to parse. Defaults to the last page. Must be at least `start`.
+          #   Last page to parse. Defaults to the end of the document.
           #
           #   @return [Integer, nil]
           optional :end_, Integer, api_name: :end
@@ -689,7 +683,7 @@ module ContextDev
           # @!method initialize(end_: nil, should_parse: nil, start: nil)
           #   Whether to parse PDFs and which pages to read.
           #
-          #   @param end_ [Integer] Last page to parse. Defaults to the last page. Must be at least `start`.
+          #   @param end_ [Integer] Last page to parse. Defaults to the end of the document.
           #
           #   @param should_parse [Boolean] Parse PDF results. When `false`, PDF results fail with `WEBSITE_ACCESS_ERROR`.
           #
@@ -699,17 +693,16 @@ module ContextDev
         # @see ContextDev::Models::WebSearchParams::MarkdownOptions#timeout_opts
         class TimeoutOpts < ContextDev::Internal::Type::BaseModel
           # @!attribute milliseconds
-          #   Deadline in milliseconds.
+          #   Time limit in milliseconds.
           #
           #   @return [Integer]
           required :milliseconds, Integer
 
           # @!attribute behavior
-          #   `fail` returns 408 at the deadline. `return-partial` returns the results
-          #   collected so far and marks the response as partial. `return-partial` requires at
-          #   least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-          #   with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-          #   the whole request could not respond by the deadline.
+          #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          #   in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+          #   single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+          #   way.
           #
           #   @return [Symbol, ContextDev::Models::WebSearchParams::MarkdownOptions::TimeoutOpts::Behavior, nil]
           optional :behavior, enum: -> { ContextDev::WebSearchParams::MarkdownOptions::TimeoutOpts::Behavior }
@@ -719,17 +712,16 @@ module ContextDev
           #   {ContextDev::Models::WebSearchParams::MarkdownOptions::TimeoutOpts} for more
           #   details.
           #
-          #   Request deadline and what to return when it passes.
+          #   How long to wait, and what to return when time runs out.
           #
-          #   @param milliseconds [Integer] Deadline in milliseconds.
+          #   @param milliseconds [Integer] Time limit in milliseconds.
           #
-          #   @param behavior [Symbol, ContextDev::Models::WebSearchParams::MarkdownOptions::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+          #   @param behavior [Symbol, ContextDev::Models::WebSearchParams::MarkdownOptions::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-          # `fail` returns 408 at the deadline. `return-partial` returns the results
-          # collected so far and marks the response as partial. `return-partial` requires at
-          # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-          # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-          # the whole request could not respond by the deadline.
+          # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+          # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+          # way.
           #
           # @see ContextDev::Models::WebSearchParams::MarkdownOptions::TimeoutOpts#behavior
           module Behavior
@@ -746,14 +738,14 @@ module ContextDev
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel
         # @!attribute milliseconds
-        #   Deadline in milliseconds.
+        #   Time limit in milliseconds.
         #
         #   @return [Integer]
         required :milliseconds, Integer
 
         # @!attribute behavior
-        #   `fail` returns 408 at the deadline. `return-partial` returns the results
-        #   collected so far and marks the response as partial.
+        #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        #   in time.
         #
         #   @return [Symbol, ContextDev::Models::WebSearchParams::TimeoutOpts::Behavior, nil]
         optional :behavior, enum: -> { ContextDev::WebSearchParams::TimeoutOpts::Behavior }
@@ -762,14 +754,14 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebSearchParams::TimeoutOpts} for more details.
         #
-        #   Request deadline and what to return when it passes.
+        #   How long to wait, and what to return when time runs out.
         #
-        #   @param milliseconds [Integer] Deadline in milliseconds.
+        #   @param milliseconds [Integer] Time limit in milliseconds.
         #
-        #   @param behavior [Symbol, ContextDev::Models::WebSearchParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+        #   @param behavior [Symbol, ContextDev::Models::WebSearchParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         #
         # @see ContextDev::Models::WebSearchParams::TimeoutOpts#behavior
         module Behavior

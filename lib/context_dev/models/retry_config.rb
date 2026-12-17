@@ -4,8 +4,8 @@ module ContextDev
   module Models
     class RetryConfig < ContextDev::Internal::Type::BaseModel
       # @!attribute delays_seconds
-      #   Delay before each automatic retry, in seconds, totaling at most 72 hours. Pass
-      #   `[]` to disable automatic retries.
+      #   Delay before each automatic retry, in seconds, up to 72 hours in total. `[]`
+      #   turns automatic retries off.
       #
       #   @return [Array<Integer>, nil]
       optional :delays_seconds, ContextDev::Internal::Type::ArrayOf[Integer]
@@ -16,7 +16,7 @@ module ContextDev
       #
       #   Automatic retry settings. Pass `{}` for the default schedule.
       #
-      #   @param delays_seconds [Array<Integer>] Delay before each automatic retry, in seconds, totaling at most 72 hours. Pass `
+      #   @param delays_seconds [Array<Integer>] Delay before each automatic retry, in seconds, up to 72 hours in total. `[]` tur
     end
   end
 end

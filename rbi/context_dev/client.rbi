@@ -13,77 +13,69 @@ module ContextDev
     sig { returns(T.nilable(String)) }
     attr_reader :api_key
 
-    # Convert uploaded files, such as PDFs and Office documents, into Markdown.
+    # Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean
+    # Markdown.
     sig { returns(ContextDev::Resources::Parse) }
     attr_reader :parse
 
     sig { returns(ContextDev::Resources::Web) }
     attr_reader :web
 
-    # Get a brand's logos, colors, styleguide, company details, and social links, or
-    # find brands by name or domain.
+    # Get a company's logos, colors, fonts, website styles, and social links from a
+    # single identifier.
     sig { returns(ContextDev::Resources::Brand) }
     attr_reader :brand
 
-    # Extract structured data, competitors, and fonts from any website.
+    # Turn websites into structured data, competitor lists, and font files.
     sig { returns(ContextDev::Resources::Industry) }
     attr_reader :industry
 
-    # Prefetch brand and styleguide data so later lookups return sooner.
+    # Warm up brand data before you need it, so lookups return faster.
     sig { returns(ContextDev::Resources::Utility) }
     attr_reader :utility
 
-    # Watch websites on a schedule for exact or meaningful changes.
+    # Watch pages, sitemaps, searches, and site data, and get alerted when something
+    # changes.
     sig { returns(ContextDev::Resources::Monitors) }
     attr_reader :monitors
 
-    # Scrape up to 100,000 URLs or crawl a site asynchronously.
+    # Scrape up to 100,000 URLs or crawl a whole site in one request.
     sig { returns(ContextDev::Resources::Batch) }
     attr_reader :batch
 
     sig { returns(ContextDev::Resources::Webhooks) }
     attr_reader :webhooks
 
-    # Enrich a person from identity clues, or find people with a natural-language
-    # query.
+    # Search 1 billion people, or turn a work email or profile URL into a full
+    # professional profile.
     sig { returns(ContextDev::Resources::People) }
     attr_reader :people
 
-    # Search live and historical news by company or with a natural-language query.
+    # Search live and historical news from publishers worldwide.
     sig { returns(ContextDev::Resources::News) }
     attr_reader :news
 
-    # Search full-text academic papers from arXiv and Europe PMC.
+    # Search the full text of research papers from arXiv and Europe PMC.
     sig { returns(ContextDev::Resources::Scholar) }
     attr_reader :scholar
 
-    # Inspect your organization's API requests, including retained inputs and
-    # responses.
+    # See what your organization sent, what came back, and what it cost.
     sig { returns(ContextDev::Resources::Logs) }
     attr_reader :logs
 
     sig { returns(ContextDev::Resources::Browser) }
     attr_reader :browser
 
-    # Report bugs, wrong results, and docs mismatches to the Context.dev team.
+    # Report bugs, wrong results, and docs mismatches straight to the Context.dev
+    # team.
     sig { returns(ContextDev::Resources::Feedback) }
     attr_reader :feedback
 
-    # One endpoint for the web, news, research papers, people, and companies. Pick
-    # where to search with `index.id`, add that index's filters, and get ranked links
-    # back. Each result can include company, person, and paper records. A `self`
-    # record describes the result. A `mention` describes a person, company, or paper
-    # it references.
+    # Search the entire internet for web pages, news articles, research papers, 1
+    # billion people, and 100 million companies.
     #
-    # Each 10 results cost 1 credit on `web`, `news`, and `scholar`, 10 on `people`
-    # (50 in `ultra` mode), and 2 on `companies` (10 in `ultra` mode). Highlights add
-    # 1 credit per 10 results.
-    #
-    # Page with `cursor` and `next_cursor` on every index but `web`, which returns up
-    # to 100 results in one page.
-    #
-    # Basic `web` searches, up to 10 results without highlights, also work without an
-    # API key, with rate limits. The other indexes and highlights need an API key.
+    # Basic web searches, up to 10 results without highlights, work without an API
+    # key, with rate limits.
     sig do
       params(
         query: String,
@@ -105,24 +97,24 @@ module ContextDev
       ).returns(ContextDev::Models::SearchResponse)
     end
     def search(
-      # What to search for, in plain language.
+      # What to search for, in plain language. Up to 500 characters, or 5000 in `ultra`
+      # mode.
       query:,
-      # Send the previous page's `next_cursor` with the same `query`, `index`, and
-      # `limit` to fetch the next page.
+      # `next_cursor` from the previous page. Keep the same `query`, `index`, and
+      # `limit`. Not available on `web`, which returns every result in one page.
       cursor: nil,
-      # Where to search. `id` picks the index; the other fields are that index's
-      # filters. Defaults to `{ "id": "web" }`.
+      # What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with
+      # its own filters. Defaults to `web`.
       index: nil,
       # Results per page.
       limit: nil,
-      # Access policy IDs to apply; each URL must pass all of them. Requires access
-      # policies enabled for your organization; otherwise returns
-      # `ACCESS_POLICIES_NOT_ENABLED`.
+      # IDs of access policies to apply. A URL must pass all of them. Access policies
+      # must be enabled for your organization.
       policies: nil,
-      # Labels for this request. Filter usage and request logs by them in the dashboard
-      # or with `GET /org/logs`.
+      # Labels for this request. Filter usage and logs by them in the dashboard or with
+      # `GET /org/logs`.
       tags: nil,
-      # Request deadline. The request fails with 408 when it passes.
+      # Time limit for the request. It fails with 408 when time runs out.
       timeout_opts: nil,
       # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
       # your organization has ZDR.

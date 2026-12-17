@@ -15,9 +15,9 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :id
 
-      # How changes are judged. Defaults to `semantic` for extract and search targets
-      # and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-      # support only `exact`, and extract targets only `semantic`.
+      # How changes are judged. Defaults to `semantic` for extract targets, search
+      # targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+      # `exact`, and extract targets only `semantic`.
       sig do
         returns(
           ContextDev::Models::MonitorRetrieveResponse::ChangeDetection::Variants
@@ -44,10 +44,9 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :request_id
 
-      # `active` monitors run on schedule. `failed` monitors keep running after a failed
-      # run and return to `active` on the next success. `paused` monitors don't run
-      # until you set `status` to `active`; Context.dev also pauses monitors after
-      # repeated failures or credit shortfalls.
+      # `active` runs on schedule. `failed` keeps running and returns to `active` on the
+      # next success. `paused` waits until you set it to `active`; repeated failures or
+      # low credits also pause a monitor.
       sig do
         returns(
           ContextDev::Models::MonitorRetrieveResponse::Status::TaggedSymbol
@@ -67,8 +66,8 @@ module ContextDev
       attr_accessor :updated_at
 
       # What the next run compares against. Returned only by
-      # `GET /monitors/{monitor_id}`; `null` until the first capture finishes or after
-      # the target changes.
+      # `GET /monitors/{monitor_id}`. `null` until the first capture, or after the
+      # target changes.
       sig do
         returns(
           T.nilable(
@@ -131,8 +130,7 @@ module ContextDev
       sig { params(policies: T::Array[String]).void }
       attr_writer :policies
 
-      # Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-      # interval must be between 10 minutes and 1 year.
+      # Run at a fixed interval, anywhere from every 10 minutes to once a year.
       sig do
         returns(
           T.nilable(ContextDev::Models::MonitorRetrieveResponse::Schedule)
@@ -171,9 +169,8 @@ module ContextDev
       end
       attr_writer :webhook
 
-      # Details of failing webhook deliveries. `null` when deliveries succeed or no
-      # webhook is configured; cleared by the next successful delivery or a new webhook
-      # URL.
+      # Details when webhook deliveries are failing. `null` when they succeed or no
+      # webhook is set.
       sig do
         returns(
           T.nilable(ContextDev::Models::MonitorRetrieveResponse::WebhookFailure)
@@ -247,9 +244,9 @@ module ContextDev
       def self.new(
         # Unique ID of the monitor.
         id:,
-        # How changes are judged. Defaults to `semantic` for extract and search targets
-        # and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-        # support only `exact`, and extract targets only `semantic`.
+        # How changes are judged. Defaults to `semantic` for extract targets, search
+        # targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+        # `exact`, and extract targets only `semantic`.
         change_detection:,
         # When the monitor was created.
         created_at:,
@@ -260,10 +257,9 @@ module ContextDev
         # Unique ID of this request, also in `X-Request-Id`. Include it when contacting
         # support.
         request_id:,
-        # `active` monitors run on schedule. `failed` monitors keep running after a failed
-        # run and return to `active` on the next success. `paused` monitors don't run
-        # until you set `status` to `active`; Context.dev also pauses monitors after
-        # repeated failures or credit shortfalls.
+        # `active` runs on schedule. `failed` keeps running and returns to `active` on the
+        # next success. `paused` waits until you set it to `active`; repeated failures or
+        # low credits also pause a monitor.
         status:,
         # What to watch: a page, a sitemap, data extracted from a site, or web search
         # results.
@@ -271,8 +267,8 @@ module ContextDev
         # When the monitor was last updated.
         updated_at:,
         # What the next run compares against. Returned only by
-        # `GET /monitors/{monitor_id}`; `null` until the first capture finishes or after
-        # the target changes.
+        # `GET /monitors/{monitor_id}`. `null` until the first capture, or after the
+        # target changes.
         baseline: nil,
         # Credits this request used and your remaining balance.
         key_metadata: nil,
@@ -286,16 +282,14 @@ module ContextDev
         next_run_at: nil,
         # Access policy IDs applied to every run.
         policies: nil,
-        # Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-        # interval must be between 10 minutes and 1 year.
+        # Run at a fixed interval, anywhere from every 10 minutes to once a year.
         schedule: nil,
         # Labels for grouping monitors. Filter monitors, changes, and credit usage by tag.
         tags: nil,
         # Webhook that receives monitor events. `null` when no webhook is configured.
         webhook: nil,
-        # Details of failing webhook deliveries. `null` when deliveries succeed or no
-        # webhook is configured; cleared by the next successful delivery or a new webhook
-        # URL.
+        # Details when webhook deliveries are failing. `null` when they succeed or no
+        # webhook is set.
         webhook_failure: nil
       )
       end
@@ -342,9 +336,9 @@ module ContextDev
       def to_hash
       end
 
-      # How changes are judged. Defaults to `semantic` for extract and search targets
-      # and for page targets with `instructions`; otherwise `exact`. Sitemap targets
-      # support only `exact`, and extract targets only `semantic`.
+      # How changes are judged. Defaults to `semantic` for extract targets, search
+      # targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only
+      # `exact`, and extract targets only `semantic`.
       module ChangeDetection
         extend ContextDev::Internal::Type::Union
 
@@ -369,8 +363,8 @@ module ContextDev
           sig { returns(Symbol) }
           attr_accessor :type
 
-          # Report every change: visible-text diffs for pages, added or removed URLs for
-          # sitemaps, and every new result for searches.
+          # Report every change: text on pages, URLs in sitemaps, and new results for
+          # searches.
           sig { params(type: Symbol).returns(T.attached_class) }
           def self.new(
             # Use `exact` to compare visible text, sitemap URLs, or search results.
@@ -396,7 +390,7 @@ module ContextDev
           sig { returns(Symbol) }
           attr_accessor :type
 
-          # Minimum confidence a change needs to be reported. Higher values mean fewer, more
+          # Minimum confidence a change needs to be reported. Raise it for fewer, more
           # certain alerts.
           sig { returns(T.nilable(Float)) }
           attr_reader :confidence_threshold
@@ -404,15 +398,15 @@ module ContextDev
           sig { params(confidence_threshold: Float).void }
           attr_writer :confidence_threshold
 
-          # Report only changes that matter, judged against the target's `instructions` and,
-          # for extract targets, its `schema`.
+          # Report only the changes that matter, judged against your `instructions` and
+          # `schema`.
           sig do
             params(confidence_threshold: Float, type: Symbol).returns(
               T.attached_class
             )
           end
           def self.new(
-            # Minimum confidence a change needs to be reported. Higher values mean fewer, more
+            # Minimum confidence a change needs to be reported. Raise it for fewer, more
             # certain alerts.
             confidence_threshold: nil,
             # Use `semantic` to report only changes that match the target's `instructions`.
@@ -465,10 +459,9 @@ module ContextDev
         end
       end
 
-      # `active` monitors run on schedule. `failed` monitors keep running after a failed
-      # run and return to `active` on the next success. `paused` monitors don't run
-      # until you set `status` to `active`; Context.dev also pauses monitors after
-      # repeated failures or credit shortfalls.
+      # `active` runs on schedule. `failed` keeps running and returns to `active` on the
+      # next success. `paused` waits until you set it to `active`; repeated failures or
+      # low credits also pause a monitor.
       module Status
         extend ContextDev::Internal::Type::Enum
 
@@ -537,8 +530,8 @@ module ContextDev
           sig { returns(String) }
           attr_accessor :url
 
-          # Browser actions to run in order after the page loads and before each capture.
-          # Requires a paid plan. Changing it resets the baseline.
+          # Browser actions to run, in order, before each check. Requires a paid plan.
+          # Changing it resets the baseline.
           sig do
             returns(
               T.nilable(
@@ -550,40 +543,39 @@ module ContextDev
           end
           attr_accessor :actions
 
-          # CSS selectors for regions to ignore, applied after `include_selectors`. Changing
-          # it resets the baseline.
+          # CSS selectors for the parts of the page to ignore. Changing it resets the
+          # baseline.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :exclude_selectors
 
           sig { params(exclude_selectors: T::Array[String]).void }
           attr_writer :exclude_selectors
 
-          # CSS selectors for the regions to watch. Omit or leave empty to watch the main
-          # content. Changing it resets the baseline.
+          # CSS selectors for the parts of the page to watch. Defaults to the main content.
+          # Changing it resets the baseline.
           sig { returns(T.nilable(T::Array[String])) }
           attr_reader :include_selectors
 
           sig { params(include_selectors: T::Array[String]).void }
           attr_writer :include_selectors
 
-          # Plain-language description of the changes that matter. Requires `semantic`
-          # detection, which is selected when `change_detection` is omitted.
+          # Describe the changes you care about, in plain language. Uses `semantic`
+          # detection.
           sig { returns(T.nilable(String)) }
           attr_reader :instructions
 
           sig { params(instructions: String).void }
           attr_writer :instructions
 
-          # Collapse whitespace before comparing text, so spacing-only edits are not
-          # reported.
+          # Ignore edits that only change spacing.
           sig { returns(T.nilable(T::Boolean)) }
           attr_reader :normalize_whitespace
 
           sig { params(normalize_whitespace: T::Boolean).void }
           attr_writer :normalize_whitespace
 
-          # Watch one web page. `exact` detection reports any change to the visible text;
-          # `semantic` detection reports only confirmed changes that match `instructions`.
+          # Watch one web page. `exact` reports any text change; `semantic` reports only
+          # changes that match your `instructions`.
           sig do
             params(
               url: String,
@@ -607,20 +599,19 @@ module ContextDev
           def self.new(
             # Public HTTP(S) URL of the page to watch.
             url:,
-            # Browser actions to run in order after the page loads and before each capture.
-            # Requires a paid plan. Changing it resets the baseline.
+            # Browser actions to run, in order, before each check. Requires a paid plan.
+            # Changing it resets the baseline.
             actions: nil,
-            # CSS selectors for regions to ignore, applied after `include_selectors`. Changing
-            # it resets the baseline.
+            # CSS selectors for the parts of the page to ignore. Changing it resets the
+            # baseline.
             exclude_selectors: nil,
-            # CSS selectors for the regions to watch. Omit or leave empty to watch the main
-            # content. Changing it resets the baseline.
+            # CSS selectors for the parts of the page to watch. Defaults to the main content.
+            # Changing it resets the baseline.
             include_selectors: nil,
-            # Plain-language description of the changes that matter. Requires `semantic`
-            # detection, which is selected when `change_detection` is omitted.
+            # Describe the changes you care about, in plain language. Uses `semantic`
+            # detection.
             instructions: nil,
-            # Collapse whitespace before comparing text, so spacing-only edits are not
-            # reported.
+            # Ignore edits that only change spacing.
             normalize_whitespace: nil,
             # Use `page` to watch one web page.
             type: :page
@@ -795,8 +786,7 @@ module ContextDev
               sig { params(max_scrolls: Integer).void }
               attr_writer :max_scrolls
 
-              # Scroll the page or a scrollable container. Waits for new content to settle after
-              # each scroll.
+              # Scroll the page or a container, waiting for new content after each scroll.
               sig do
                 params(
                   amount:
@@ -1028,8 +1018,7 @@ module ContextDev
               )
             end
 
-          # Plain-language description of the pages and facts to track and the changes to
-          # report.
+          # Describe the facts to track and the changes to report, in plain language.
           sig { returns(String) }
           attr_accessor :instructions
 
@@ -1037,7 +1026,7 @@ module ContextDev
           sig { returns(Symbol) }
           attr_accessor :type
 
-          # Public HTTP(S) URL where page discovery starts, usually the site home page.
+          # Public HTTP(S) URL where page discovery starts, usually the home page.
           sig { returns(String) }
           attr_accessor :url
 
@@ -1062,17 +1051,16 @@ module ContextDev
           sig { params(max_pages: Integer).void }
           attr_writer :max_pages
 
-          # JSON Schema for the data to extract, up to 20,000 characters; it also guides
-          # which pages are tracked. Defaults to a `summary` string and a `key_points` list.
+          # JSON Schema for the data to extract, up to 20,000 characters. Also guides which
+          # pages are tracked. Defaults to a `summary` and a `key_points` list.
           sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
           attr_reader :schema
 
           sig { params(schema: T::Hash[Symbol, T.anything]).void }
           attr_writer :schema
 
-          # Extract structured data from the most relevant pages of a site and report
-          # meaningful changes. Pages are chosen from `schema` and `instructions`, and the
-          # page set is refreshed periodically.
+          # Watch structured data across a site and get alerted to meaningful changes. Pages
+          # are picked from your `schema` and `instructions` and refreshed over time.
           sig do
             params(
               instructions: String,
@@ -1085,10 +1073,9 @@ module ContextDev
             ).returns(T.attached_class)
           end
           def self.new(
-            # Plain-language description of the pages and facts to track and the changes to
-            # report.
+            # Describe the facts to track and the changes to report, in plain language.
             instructions:,
-            # Public HTTP(S) URL where page discovery starts, usually the site home page.
+            # Public HTTP(S) URL where page discovery starts, usually the home page.
             url:,
             # Also discover pages on subdomains of the site.
             follow_subdomains: nil,
@@ -1096,8 +1083,8 @@ module ContextDev
             max_depth: nil,
             # Maximum number of pages to track.
             max_pages: nil,
-            # JSON Schema for the data to extract, up to 20,000 characters; it also guides
-            # which pages are tracked. Defaults to a `summary` string and a `key_points` list.
+            # JSON Schema for the data to extract, up to 20,000 characters. Also guides which
+            # pages are tracked. Defaults to a `summary` and a `key_points` list.
             schema: nil,
             # Use `extract` to watch structured data across selected pages.
             type: :extract
@@ -1139,18 +1126,16 @@ module ContextDev
           sig { returns(Symbol) }
           attr_accessor :type
 
-          # Plain-language description of the new results that matter. Defaults to `query`.
-          # Not allowed with `exact` detection.
+          # Describe the new results that matter, in plain language. Defaults to `query`.
+          # Can't be used with `exact` detection.
           sig { returns(T.nilable(String)) }
           attr_reader :instructions
 
           sig { params(instructions: String).void }
           attr_writer :instructions
 
-          # Search the web on every run and report results not seen before, listed in the
-          # change's `matched_urls` and `evidence`. `semantic` detection reports only
-          # results about a new development that matches `instructions`; `exact` detection
-          # reports every new result.
+          # Search the web on every run and report new results. `semantic` reports only new
+          # developments that match your `instructions`; `exact` reports every new result.
           sig do
             params(query: String, instructions: String, type: Symbol).returns(
               T.attached_class
@@ -1160,8 +1145,8 @@ module ContextDev
             # Web search query to run on every check. Supports `site:`, `-site:`, and quoted
             # phrases.
             query:,
-            # Plain-language description of the new results that matter. Defaults to `query`.
-            # Not allowed with `exact` detection.
+            # Describe the new results that matter, in plain language. Defaults to `query`.
+            # Can't be used with `exact` detection.
             instructions: nil,
             # Use `search` to watch the web for new results about a topic.
             type: :search
@@ -1189,8 +1174,8 @@ module ContextDev
       end
 
       # What the next run compares against. Returned only by
-      # `GET /monitors/{monitor_id}`; `null` until the first capture finishes or after
-      # the target changes.
+      # `GET /monitors/{monitor_id}`. `null` until the first capture, or after the
+      # target changes.
       module Baseline
         extend ContextDev::Internal::Type::Union
 
@@ -1221,7 +1206,7 @@ module ContextDev
           sig { returns(String) }
           attr_accessor :text
 
-          # Baseline for a `page` target: the page's visible text from the last capture.
+          # The page's visible text from the last capture.
           sig do
             params(captured_at: Time, text: String).returns(T.attached_class)
           end
@@ -1259,8 +1244,7 @@ module ContextDev
           sig { returns(T::Array[String]) }
           attr_accessor :urls
 
-          # Baseline for a `sitemap` target: the normalized set of URLs from the last
-          # capture.
+          # The sitemap's URLs from the last capture.
           sig do
             params(
               captured_at: Time,
@@ -1300,8 +1284,8 @@ module ContextDev
           sig { returns(Time) }
           attr_accessor :captured_at
 
-          # Latest extracted data, matching the target's `schema`. Refreshed at most once a
-          # day; `null` before the first capture.
+          # Latest extracted data, in the shape of your `schema`. Refreshed at most once a
+          # day. `null` before the first capture.
           sig { returns(T.anything) }
           attr_accessor :data
 
@@ -1309,8 +1293,7 @@ module ContextDev
           sig { returns(T::Array[String]) }
           attr_accessor :urls_analyzed
 
-          # Baseline for an `extract` target: the tracked pages and the data last extracted
-          # from them.
+          # The pages being tracked and the data last extracted from them.
           sig do
             params(
               captured_at: Time,
@@ -1321,8 +1304,8 @@ module ContextDev
           def self.new(
             # When `data` was last extracted.
             captured_at:,
-            # Latest extracted data, matching the target's `schema`. Refreshed at most once a
-            # day; `null` before the first capture.
+            # Latest extracted data, in the shape of your `schema`. Refreshed at most once a
+            # day. `null` before the first capture.
             data:,
             # Pages the monitor tracks for changes.
             urls_analyzed:
@@ -1365,7 +1348,7 @@ module ContextDev
           end
           attr_accessor :results
 
-          # Baseline for a `search` target: the results from the last capture.
+          # The search results from the last capture.
           sig do
             params(
               captured_at: Time,
@@ -1549,8 +1532,8 @@ module ContextDev
             )
           end
 
-        # Number of `unit` periods between runs. The interval must be between 10 minutes
-        # and 1 year, so at least `10` with `minutes` and at most `365` with `days`.
+        # Number of `unit`s between runs, such as `6` with `hours`. The total must be
+        # between 10 minutes and 1 year.
         sig { returns(Integer) }
         attr_accessor :frequency
 
@@ -1570,8 +1553,7 @@ module ContextDev
         end
         attr_accessor :unit
 
-        # Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The
-        # interval must be between 10 minutes and 1 year.
+        # Run at a fixed interval, anywhere from every 10 minutes to once a year.
         sig do
           params(
             frequency: Integer,
@@ -1582,8 +1564,8 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Number of `unit` periods between runs. The interval must be between 10 minutes
-          # and 1 year, so at least `10` with `minutes` and at most `365` with `days`.
+          # Number of `unit`s between runs, such as `6` with `hours`. The total must be
+          # between 10 minutes and 1 year.
           frequency:,
           # Use `interval` to run on a repeating schedule.
           type:,
@@ -1691,8 +1673,8 @@ module ContextDev
         sig { returns(String) }
         attr_accessor :url
 
-        # Events to send. Defaults to `change.detected`. Add `run.completed` to get a
-        # delivery after every completed run, including runs with no change.
+        # Events to send. Defaults to `change.detected`. Add `run.completed` to hear about
+        # every completed run, even when nothing changed.
         sig do
           returns(
             T.nilable(
@@ -1721,8 +1703,8 @@ module ContextDev
         sig { params(retry_: ContextDev::RetryConfig::OrHash).void }
         attr_writer :retry_
 
-        # Signing secret for verifying deliveries, generated by Context.dev. Returned only
-        # to API keys with full access or the `monitors:write` permission.
+        # Secret for verifying deliveries. Returned only to API keys with full access or
+        # the `monitors:write` permission.
         sig { returns(T.nilable(String)) }
         attr_reader :secret
 
@@ -1745,13 +1727,13 @@ module ContextDev
           # Public HTTP(S) URL that receives events. Slack and GovSlack webhook URLs get
           # formatted messages.
           url:,
-          # Events to send. Defaults to `change.detected`. Add `run.completed` to get a
-          # delivery after every completed run, including runs with no change.
+          # Events to send. Defaults to `change.detected`. Add `run.completed` to hear about
+          # every completed run, even when nothing changed.
           events: nil,
           # Automatic retry settings. Pass `{}` for the default schedule.
           retry_: nil,
-          # Signing secret for verifying deliveries, generated by Context.dev. Returned only
-          # to API keys with full access or the `monitors:write` permission.
+          # Secret for verifying deliveries. Returned only to API keys with full access or
+          # the `monitors:write` permission.
           secret: nil
         )
         end
@@ -1828,9 +1810,8 @@ module ContextDev
         sig { returns(String) }
         attr_accessor :last_message
 
-        # Outcome of the most recent failed delivery: `rejected` (non-2xx response),
-        # `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public
-        # endpoint).
+        # How the last failed delivery ended: `rejected` (non-2xx response), `failed` (no
+        # response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
         sig do
           returns(
             ContextDev::Models::MonitorRetrieveResponse::WebhookFailure::LastStatus::TaggedSymbol
@@ -1838,9 +1819,8 @@ module ContextDev
         end
         attr_accessor :last_status
 
-        # Details of failing webhook deliveries. `null` when deliveries succeed or no
-        # webhook is configured; cleared by the next successful delivery or a new webhook
-        # URL.
+        # Details when webhook deliveries are failing. `null` when they succeed or no
+        # webhook is set.
         sig do
           params(
             consecutive_failures: Integer,
@@ -1857,9 +1837,8 @@ module ContextDev
           last_failed_at:,
           # Human-readable explanation of the most recent failure.
           last_message:,
-          # Outcome of the most recent failed delivery: `rejected` (non-2xx response),
-          # `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public
-          # endpoint).
+          # How the last failed delivery ended: `rejected` (non-2xx response), `failed` (no
+          # response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
           last_status:
         )
         end
@@ -1878,9 +1857,8 @@ module ContextDev
         def to_hash
         end
 
-        # Outcome of the most recent failed delivery: `rejected` (non-2xx response),
-        # `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public
-        # endpoint).
+        # How the last failed delivery ended: `rejected` (non-2xx response), `failed` (no
+        # response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
         module LastStatus
           extend ContextDev::Internal::Type::Enum
 

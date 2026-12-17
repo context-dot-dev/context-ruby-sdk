@@ -25,29 +25,28 @@ module ContextDev
       end
       attr_accessor :identifier
 
-      # Data to prefetch. `brand` prepares everything `POST /brand` returns;
-      # `styleguide` prepares only the styleguide.
+      # What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide`
+      # covers only the styleguide.
       sig { returns(ContextDev::UtilityPrefetchParams::Type::OrSymbol) }
       attr_accessor :type
 
-      # Access policy IDs to apply; each URL must pass all of them. Requires access
-      # policies enabled for your organization; otherwise returns
-      # `ACCESS_POLICIES_NOT_ENABLED`.
+      # IDs of access policies to apply. A URL must pass all of them. Access policies
+      # must be enabled for your organization.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :policies
 
       sig { params(policies: T::Array[String]).void }
       attr_writer :policies
 
-      # Labels for this request. Filter usage and request logs by them in the dashboard
-      # or with `GET /org/logs`.
+      # Labels for this request. Filter usage and logs by them in the dashboard or with
+      # `GET /org/logs`.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # Request deadline. The request fails with 408 when it passes.
+      # Time limit for the request. It fails with 408 when time runs out.
       sig { returns(T.nilable(ContextDev::UtilityPrefetchParams::TimeoutOpts)) }
       attr_reader :timeout_opts
 
@@ -75,17 +74,16 @@ module ContextDev
       def self.new(
         # Domain or work email to prefetch. Provide exactly one.
         identifier:,
-        # Data to prefetch. `brand` prepares everything `POST /brand` returns;
-        # `styleguide` prepares only the styleguide.
+        # What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide`
+        # covers only the styleguide.
         type:,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # Request deadline. The request fails with 408 when it passes.
+        # Time limit for the request. It fails with 408 when time runs out.
         timeout_opts: nil,
         request_options: {}
       )
@@ -157,16 +155,16 @@ module ContextDev
               )
             end
 
-          # Work email whose domain to prefetch. Free email providers such as `gmail.com`
-          # and disposable addresses are rejected with 422.
+          # Work email whose domain to prefetch. Free and disposable email providers
+          # return 422.
           sig { returns(String) }
           attr_accessor :email
 
           # Prefetch by work email. Context.dev uses the email's domain.
           sig { params(email: String).returns(T.attached_class) }
           def self.new(
-            # Work email whose domain to prefetch. Free email providers such as `gmail.com`
-            # and disposable addresses are rejected with 422.
+            # Work email whose domain to prefetch. Free and disposable email providers
+            # return 422.
             email:
           )
           end
@@ -185,8 +183,8 @@ module ContextDev
         end
       end
 
-      # Data to prefetch. `brand` prepares everything `POST /brand` returns;
-      # `styleguide` prepares only the styleguide.
+      # What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide`
+      # covers only the styleguide.
       module Type
         extend ContextDev::Internal::Type::Enum
 
@@ -222,7 +220,7 @@ module ContextDev
             )
           end
 
-        # Deadline in milliseconds.
+        # Time limit in milliseconds.
         sig { returns(Integer) }
         attr_accessor :milliseconds
 
@@ -244,7 +242,7 @@ module ContextDev
         end
         attr_writer :behavior
 
-        # Request deadline. The request fails with 408 when it passes.
+        # Time limit for the request. It fails with 408 when time runs out.
         sig do
           params(
             milliseconds: Integer,
@@ -253,7 +251,7 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Deadline in milliseconds.
+          # Time limit in milliseconds.
           milliseconds:,
           # Only `fail` is supported: the request returns 408 at the deadline.
           behavior: nil

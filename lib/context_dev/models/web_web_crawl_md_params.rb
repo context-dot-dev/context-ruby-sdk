@@ -20,8 +20,8 @@ module ContextDev
       optional :country, enum: -> { ContextDev::WebWebCrawlMdParams::Country }
 
       # @!attribute custom_proxy
-      #   Your own HTTP proxy. Pages are fetched only through it and skip the cache.
-      #   Cannot be combined with `country`.
+      #   Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be
+      #   combined with `country`.
       #
       #   @return [ContextDev::Models::WebWebCrawlMdParams::CustomProxy, nil]
       optional :custom_proxy, -> { ContextDev::WebWebCrawlMdParams::CustomProxy }, api_name: :customProxy
@@ -36,24 +36,22 @@ module ContextDev
                nil?: true
 
       # @!attribute exclude_url_regex
-      #   Never follow or scrape URLs matching this regex, even when they match
-      #   `urlRegex`. The start URL is always scraped.
+      #   Skip URLs matching this regex, even when they match `urlRegex`. The start URL is
+      #   always scraped.
       #
       #   @return [String, nil]
       optional :exclude_url_regex, String, api_name: :excludeUrlRegex
 
       # @!attribute follow_subdomains
-      #   Follow links to subdomains of the start URL's domain, such as `docs.example.com`
-      #   from `example.com`. `www` and the apex domain always count as the same site.
+      #   Follow links to subdomains, such as `docs.example.com` from `example.com`.
       #
       #   @return [Boolean, nil]
       optional :follow_subdomains, ContextDev::Internal::Type::Boolean, api_name: :followSubdomains
 
       # @!attribute include_frames
-      #   Which iframe contents to include in each page's Markdown. `auto` inlines only
-      #   iframes that hold page content, such as same-site documents, framesets, job
-      #   boards, forms, and embedded documents, and skips ads and widgets. `true` inlines
-      #   every iframe; `false` inlines none.
+      #   Which iframes to include in each page's Markdown. `auto` includes the ones that
+      #   hold page content and skips ads and widgets. `true` includes every iframe;
+      #   `false` includes none.
       #
       #   @return [Boolean, Symbol, ContextDev::Models::WebWebCrawlMdParams::IncludeFrames, nil]
       optional :include_frames,
@@ -83,7 +81,7 @@ module ContextDev
 
       # @!attribute max_age_ms
       #   Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-      #   Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+      #   Defaults to 1 day.
       #
       #   @return [Integer, nil]
       optional :max_age_ms, Integer, api_name: :maxAgeMs, nil?: true
@@ -108,16 +106,14 @@ module ContextDev
       optional :pdf, -> { ContextDev::WebWebCrawlMdParams::Pdf }
 
       # @!attribute policies
-      #   Access policy IDs to apply; each URL must pass all of them. Requires access
-      #   policies enabled for your organization; otherwise returns
-      #   `ACCESS_POLICIES_NOT_ENABLED`.
+      #   IDs of access policies to apply. A URL must pass all of them. Access policies
+      #   must be enabled for your organization.
       #
       #   @return [Array<String>, nil]
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute settle_animations
-      #   Wait briefly for CSS animations and transitions to settle before reading each
-      #   page.
+      #   Let CSS animations and transitions settle before reading each page.
       #
       #   @return [Boolean, nil]
       optional :settle_animations, ContextDev::Internal::Type::Boolean, api_name: :settleAnimations
@@ -129,8 +125,8 @@ module ContextDev
       optional :shorten_base64_images, ContextDev::Internal::Type::Boolean, api_name: :shortenBase64Images
 
       # @!attribute source_preference
-      #   Markdown sources in order of preference: `html-conversion` converts the page
-      #   HTML, `markdown-direct` uses Markdown the site publishes.
+      #   Where to get the Markdown, in order of preference. `html-conversion` converts
+      #   the page; `markdown-direct` uses Markdown the site publishes.
       #
       #   @return [Array<Symbol, ContextDev::Models::WebWebCrawlMdParams::SourcePreference>, nil]
       optional :source_preference,
@@ -140,28 +136,27 @@ module ContextDev
                api_name: :sourcePreference
 
       # @!attribute stop_after_ms
-      #   Soft time budget for the crawl, in milliseconds. When it runs out, the crawl
-      #   returns the pages collected so far. Larger values are capped at 110 seconds.
+      #   Time budget for the crawl, in milliseconds. When it runs out, you get the pages
+      #   collected so far.
       #
       #   @return [Integer, nil]
       optional :stop_after_ms, Integer, api_name: :stopAfterMs
 
       # @!attribute tags
-      #   Labels for this request. Filter usage and request logs by them in the dashboard
-      #   or with `GET /org/logs`.
+      #   Labels for this request. Filter usage and logs by them in the dashboard or with
+      #   `GET /org/logs`.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute timeout_opts
-      #   Request deadline and what to return when it passes.
+      #   How long to wait, and what to return when time runs out.
       #
       #   @return [ContextDev::Models::WebWebCrawlMdParams::TimeoutOpts, nil]
       optional :timeout_opts, -> { ContextDev::WebWebCrawlMdParams::TimeoutOpts }, api_name: :timeoutOpts
 
       # @!attribute url_regex
-      #   Only follow and scrape URLs matching this regex. A prefix pattern of the form
-      #   `^<start URL>` also follows a redirect of the start page.
+      #   Only crawl URLs matching this regex.
       #
       #   @return [String, nil]
       optional :url_regex, String, api_name: :urlRegex
@@ -173,9 +168,9 @@ module ContextDev
       optional :use_main_content_only, ContextDev::Internal::Type::Boolean, api_name: :useMainContentOnly
 
       # @!attribute wait_for_ms
-      #   Time to wait after each page loads before reading it, in milliseconds. `0` waits
-      #   500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-      #   or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+      #   Time to wait after each page loads, in milliseconds. `timeoutOpts.milliseconds`
+      #   must be at least 10000 ms longer, or the request fails with
+      #   `TIMEOUT_TOO_SHORT_FOR_WAIT`.
       #
       #   @return [Integer, nil]
       optional :wait_for_ms, Integer, api_name: :waitForMs, nil?: true
@@ -195,15 +190,15 @@ module ContextDev
       #
       #   @param country [Symbol, ContextDev::Models::WebWebCrawlMdParams::Country] Country to fetch from, as an ISO 3166-1 alpha-2 code.
       #
-      #   @param custom_proxy [ContextDev::Models::WebWebCrawlMdParams::CustomProxy] Your own HTTP proxy. Pages are fetched only through it and skip the cache. Canno
+      #   @param custom_proxy [ContextDev::Models::WebWebCrawlMdParams::CustomProxy] Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be c
       #
       #   @param exclude_selectors [Array<String>, nil] Remove elements matching these CSS selectors. Overrides `includeSelectors`.
       #
-      #   @param exclude_url_regex [String] Never follow or scrape URLs matching this regex, even when they match `urlRegex`
+      #   @param exclude_url_regex [String] Skip URLs matching this regex, even when they match `urlRegex`. The start URL is
       #
-      #   @param follow_subdomains [Boolean] Follow links to subdomains of the start URL's domain, such as `docs.example.com`
+      #   @param follow_subdomains [Boolean] Follow links to subdomains, such as `docs.example.com` from `example.com`.
       #
-      #   @param include_frames [Boolean, Symbol, ContextDev::Models::WebWebCrawlMdParams::IncludeFrames] Which iframe contents to include in each page's Markdown. `auto` inlines only if
+      #   @param include_frames [Boolean, Symbol, ContextDev::Models::WebWebCrawlMdParams::IncludeFrames] Which iframes to include in each page's Markdown. `auto` includes the ones that
       #
       #   @param include_images [Boolean] Include image references in the Markdown (`html-conversion` only).
       #
@@ -219,25 +214,25 @@ module ContextDev
       #
       #   @param pdf [ContextDev::Models::WebWebCrawlMdParams::Pdf] Whether to parse PDFs and which pages to read.
       #
-      #   @param policies [Array<String>] Access policy IDs to apply; each URL must pass all of them. Requires access poli
+      #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
       #
-      #   @param settle_animations [Boolean] Wait briefly for CSS animations and transitions to settle before reading each pa
+      #   @param settle_animations [Boolean] Let CSS animations and transitions settle before reading each page.
       #
       #   @param shorten_base64_images [Boolean] Shorten inline base64 image data (`html-conversion` only).
       #
-      #   @param source_preference [Array<Symbol, ContextDev::Models::WebWebCrawlMdParams::SourcePreference>] Markdown sources in order of preference: `html-conversion` converts the page HTM
+      #   @param source_preference [Array<Symbol, ContextDev::Models::WebWebCrawlMdParams::SourcePreference>] Where to get the Markdown, in order of preference. `html-conversion` converts th
       #
-      #   @param stop_after_ms [Integer] Soft time budget for the crawl, in milliseconds. When it runs out, the crawl ret
+      #   @param stop_after_ms [Integer] Time budget for the crawl, in milliseconds. When it runs out, you get the pages
       #
-      #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      #   @param timeout_opts [ContextDev::Models::WebWebCrawlMdParams::TimeoutOpts] Request deadline and what to return when it passes.
+      #   @param timeout_opts [ContextDev::Models::WebWebCrawlMdParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
-      #   @param url_regex [String] Only follow and scrape URLs matching this regex. A prefix pattern of the form `^
+      #   @param url_regex [String] Only crawl URLs matching this regex.
       #
       #   @param use_main_content_only [Boolean] Keep only the main content, without navigation, headers, footers, or sidebars.
       #
-      #   @param wait_for_ms [Integer, nil] Time to wait after each page loads before reading it, in milliseconds. `0` waits
+      #   @param wait_for_ms [Integer, nil] Time to wait after each page loads, in milliseconds. `timeoutOpts.milliseconds`
       #
       #   @param zdr [Symbol, ContextDev::Models::WebWebCrawlMdParams::Zdr] `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless you
       #
@@ -482,8 +477,8 @@ module ContextDev
         optional :username, String
 
         # @!method initialize(host:, port:, password: nil, username: nil)
-        #   Your own HTTP proxy. Pages are fetched only through it and skip the cache.
-        #   Cannot be combined with `country`.
+        #   Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be
+        #   combined with `country`.
         #
         #   @param host [String] Public hostname or IPv4 address of the proxy, without protocol or port.
         #
@@ -494,10 +489,9 @@ module ContextDev
         #   @param username [String] Username for proxy authentication, if it needs one.
       end
 
-      # Which iframe contents to include in each page's Markdown. `auto` inlines only
-      # iframes that hold page content, such as same-site documents, framesets, job
-      # boards, forms, and embedded documents, and skips ads and widgets. `true` inlines
-      # every iframe; `false` inlines none.
+      # Which iframes to include in each page's Markdown. `auto` includes the ones that
+      # hold page content and skips ads and widgets. `true` includes every iframe;
+      # `false` includes none.
       module IncludeFrames
         extend ContextDev::Internal::Type::Union
 
@@ -521,7 +515,7 @@ module ContextDev
 
       class Pdf < ContextDev::Internal::Type::BaseModel
         # @!attribute end_
-        #   Last page to parse. Defaults to the last page. Must be at least `start`.
+        #   Last page to parse. Defaults to the end of the document.
         #
         #   @return [Integer, nil]
         optional :end_, Integer, api_name: :end
@@ -533,8 +527,8 @@ module ContextDev
         optional :ocr, ContextDev::Internal::Type::Boolean
 
         # @!attribute should_parse
-        #   Parse PDF pages. When `false`, PDFs are left out of the results and not counted
-        #   as failures.
+        #   Parse PDFs. When `false`, PDFs are left out of the results and don't count as
+        #   failures.
         #
         #   @return [Boolean, nil]
         optional :should_parse, ContextDev::Internal::Type::Boolean, api_name: :shouldParse
@@ -551,11 +545,11 @@ module ContextDev
         #
         #   Whether to parse PDFs and which pages to read.
         #
-        #   @param end_ [Integer] Last page to parse. Defaults to the last page. Must be at least `start`.
+        #   @param end_ [Integer] Last page to parse. Defaults to the end of the document.
         #
         #   @param ocr [Boolean] Read scanned PDF pages with OCR. Pages that already have text are kept as is.
         #
-        #   @param should_parse [Boolean] Parse PDF pages. When `false`, PDFs are left out of the results and not counted
+        #   @param should_parse [Boolean] Parse PDFs. When `false`, PDFs are left out of the results and don't count as fa
         #
         #   @param start [Integer] First page to parse, starting at 1.
       end
@@ -572,14 +566,14 @@ module ContextDev
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel
         # @!attribute milliseconds
-        #   Deadline in milliseconds.
+        #   Time limit in milliseconds.
         #
         #   @return [Integer]
         required :milliseconds, Integer
 
         # @!attribute behavior
-        #   `fail` returns 408 at the deadline. `return-partial` returns the results
-        #   collected so far and marks the response as partial.
+        #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        #   in time.
         #
         #   @return [Symbol, ContextDev::Models::WebWebCrawlMdParams::TimeoutOpts::Behavior, nil]
         optional :behavior, enum: -> { ContextDev::WebWebCrawlMdParams::TimeoutOpts::Behavior }
@@ -588,14 +582,14 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebWebCrawlMdParams::TimeoutOpts} for more details.
         #
-        #   Request deadline and what to return when it passes.
+        #   How long to wait, and what to return when time runs out.
         #
-        #   @param milliseconds [Integer] Deadline in milliseconds.
+        #   @param milliseconds [Integer] Time limit in milliseconds.
         #
-        #   @param behavior [Symbol, ContextDev::Models::WebWebCrawlMdParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+        #   @param behavior [Symbol, ContextDev::Models::WebWebCrawlMdParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         #
         # @see ContextDev::Models::WebWebCrawlMdParams::TimeoutOpts#behavior
         module Behavior

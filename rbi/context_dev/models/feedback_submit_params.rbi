@@ -12,7 +12,7 @@ module ContextDev
         end
 
       # Kind of issue. Use `quality_degradation` for wrong or incomplete results and
-      # `bad_brand` for wrong or outdated brand data, such as a logo or colors.
+      # `bad_brand` for wrong or outdated brand data.
       sig { returns(ContextDev::FeedbackSubmitParams::Category::OrSymbol) }
       attr_accessor :category
 
@@ -21,24 +21,24 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :note
 
-      # ID of the API call the feedback is about, from its `request_id` or
-      # `X-Request-Id` header. Send this, `url`, or both.
+      # ID of the API call you're reporting, from its `request_id` or `X-Request-Id`
+      # header. Send this, `url`, or both.
       sig { returns(T.nilable(String)) }
       attr_reader :request_id
 
       sig { params(request_id: String).void }
       attr_writer :request_id
 
-      # Labels for this request. Filter usage and request logs by them in the dashboard
-      # or with `GET /org/logs`.
+      # Labels for this request. Filter usage and logs by them in the dashboard or with
+      # `GET /org/logs`.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # URL the feedback is about, such as one page of a crawl or a docs page. Send
-      # this, `request_id`, or both.
+      # URL you're reporting, such as a crawled page or a docs page. Send this,
+      # `request_id`, or both.
       sig { returns(T.nilable(String)) }
       attr_reader :url
 
@@ -57,19 +57,19 @@ module ContextDev
       end
       def self.new(
         # Kind of issue. Use `quality_degradation` for wrong or incomplete results and
-        # `bad_brand` for wrong or outdated brand data, such as a logo or colors.
+        # `bad_brand` for wrong or outdated brand data.
         category:,
         # What went wrong and what you expected instead. Leave out API keys and personal
         # data.
         note:,
-        # ID of the API call the feedback is about, from its `request_id` or
-        # `X-Request-Id` header. Send this, `url`, or both.
+        # ID of the API call you're reporting, from its `request_id` or `X-Request-Id`
+        # header. Send this, `url`, or both.
         request_id: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # URL the feedback is about, such as one page of a crawl or a docs page. Send
-        # this, `request_id`, or both.
+        # URL you're reporting, such as a crawled page or a docs page. Send this,
+        # `request_id`, or both.
         url: nil,
         request_options: {}
       )
@@ -91,7 +91,7 @@ module ContextDev
       end
 
       # Kind of issue. Use `quality_degradation` for wrong or incomplete results and
-      # `bad_brand` for wrong or outdated brand data, such as a logo or colors.
+      # `bad_brand` for wrong or outdated brand data.
       module Category
         extend ContextDev::Internal::Type::Enum
 

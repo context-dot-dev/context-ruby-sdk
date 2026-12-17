@@ -16,7 +16,7 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :request_id
 
-      # Array of NAICS codes and titles.
+      # NAICS codes for the company.
       sig do
         returns(
           T.nilable(
@@ -36,7 +36,7 @@ module ContextDev
       end
       attr_writer :codes
 
-      # Domain found for the brand
+      # Domain of the company.
       sig { returns(T.nilable(String)) }
       attr_reader :domain
 
@@ -61,8 +61,7 @@ module ContextDev
       end
       attr_writer :key_metadata
 
-      # True when the timeout ended processing and this response contains only usable
-      # results completed so far. Unfinished results are omitted.
+      # `true` when time ran out, so only the results that finished are included.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :partial
 
@@ -76,7 +75,7 @@ module ContextDev
       sig { params(status: String).void }
       attr_writer :status
 
-      # Industry classification type, for naics api it will be `naics`
+      # Always `naics`.
       sig { returns(T.nilable(String)) }
       attr_reader :type
 
@@ -102,18 +101,17 @@ module ContextDev
         # Unique ID of this request, also in `X-Request-Id`. Include it when contacting
         # support.
         request_id:,
-        # Array of NAICS codes and titles.
+        # NAICS codes for the company.
         codes: nil,
-        # Domain found for the brand
+        # Domain of the company.
         domain: nil,
         # Credits this request used and your remaining balance.
         key_metadata: nil,
-        # True when the timeout ended processing and this response contains only usable
-        # results completed so far. Unfinished results are omitted.
+        # `true` when time ran out, so only the results that finished are included.
         partial: nil,
         # Always `ok` on success.
         status: nil,
-        # Industry classification type, for naics api it will be `naics`
+        # Always `naics`.
         type: nil
       )
       end
@@ -145,11 +143,11 @@ module ContextDev
             )
           end
 
-        # NAICS code
+        # NAICS code.
         sig { returns(String) }
         attr_accessor :code
 
-        # Confidence level for how well this NAICS code matches the company description
+        # How well this code fits the company.
         sig do
           returns(
             ContextDev::Models::IndustryRetrieveNaicsResponse::Code::Confidence::TaggedSymbol
@@ -157,7 +155,7 @@ module ContextDev
         end
         attr_accessor :confidence
 
-        # NAICS title
+        # Title of the NAICS code.
         sig { returns(String) }
         attr_accessor :name
 
@@ -170,11 +168,11 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # NAICS code
+          # NAICS code.
           code:,
-          # Confidence level for how well this NAICS code matches the company description
+          # How well this code fits the company.
           confidence:,
-          # NAICS title
+          # Title of the NAICS code.
           name:
         )
         end
@@ -192,7 +190,7 @@ module ContextDev
         def to_hash
         end
 
-        # Confidence level for how well this NAICS code matches the company description
+        # How well this code fits the company.
         module Confidence
           extend ContextDev::Internal::Type::Enum
 

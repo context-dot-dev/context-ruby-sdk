@@ -20,8 +20,8 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :request_id
 
-      # URLs of the pages and company or profile records read for the answer, followed
-      # by URLs cited in `json_content`.
+      # URLs of the pages and company or person records read for the answer, then URLs
+      # cited in it.
       sig { returns(T::Array[String]) }
       attr_accessor :sources
 
@@ -39,8 +39,8 @@ module ContextDev
       end
       attr_writer :key_metadata
 
-      # `true` when the answer is incomplete because the deadline ended research or a
-      # requested list item has no researched values.
+      # `true` when the answer is incomplete: time ran out, or a list item has no
+      # researched values.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :partial
 
@@ -63,13 +63,13 @@ module ContextDev
         # Unique ID of this request, also in `X-Request-Id`. Include it when contacting
         # support.
         request_id:,
-        # URLs of the pages and company or profile records read for the answer, followed
-        # by URLs cited in `json_content`.
+        # URLs of the pages and company or person records read for the answer, then URLs
+        # cited in it.
         sources:,
         # Credits this request used and your remaining balance.
         key_metadata: nil,
-        # `true` when the answer is incomplete because the deadline ended research or a
-        # requested list item has no researched values.
+        # `true` when the answer is incomplete: time ran out, or a list item has no
+        # researched values.
         partial: nil
       )
       end

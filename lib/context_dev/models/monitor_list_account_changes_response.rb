@@ -126,7 +126,7 @@ module ContextDev
         optional :added_url_count, Integer
 
         # @!attribute added_urls
-        #   URLs added to the sitemap, up to 500. `added_url_count` has the full count.
+        #   URLs added to the sitemap. Up to 500; `added_url_count` has the full count.
         #
         #   @return [Array<String>, nil]
         optional :added_urls, ContextDev::Internal::Type::ArrayOf[String]
@@ -151,8 +151,7 @@ module ContextDev
         optional :confidence, Float
 
         # @!attribute diff
-        #   Text diff of the change, for page and extract targets. Extract diffs have one
-        #   section per changed page.
+        #   Text diff of the change, for page and extract targets.
         #
         #   @return [String, nil]
         optional :diff, String
@@ -177,9 +176,8 @@ module ContextDev
         optional :matched_url_count, Integer
 
         # @!attribute matched_urls
-        #   URLs where the change was found: the changed pages for page and extract targets,
-        #   or the new results for search targets. Up to 500; `matched_url_count` has the
-        #   full count.
+        #   Pages where the change was found, or the new search results. Up to 500;
+        #   `matched_url_count` has the full count.
         #
         #   @return [Array<String>, nil]
         optional :matched_urls, ContextDev::Internal::Type::ArrayOf[String]
@@ -191,8 +189,8 @@ module ContextDev
         optional :removed_url_count, Integer
 
         # @!attribute removed_urls
-        #   URLs removed from the sitemap, or pages no longer found for extract targets, up
-        #   to 500. `removed_url_count` has the full count.
+        #   URLs removed from the sitemap, or extract pages no longer found. Up to 500;
+        #   `removed_url_count` has the full count.
         #
         #   @return [Array<String>, nil]
         optional :removed_urls, ContextDev::Internal::Type::ArrayOf[String]
@@ -201,8 +199,8 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::MonitorListAccountChangesResponse::Data} for more details.
         #
-        #   A change detected by a monitor run, with a summary and, depending on the target,
-        #   a text diff, added or removed URLs, matched results, and evidence.
+        #   A change your monitor detected, with a summary and, depending on the target, a
+        #   diff, URLs, and evidence.
         #
         #   @param id [String] Unique ID of the change.
         #
@@ -228,7 +226,7 @@ module ContextDev
         #
         #   @param added_url_count [Integer] Total number of URLs added.
         #
-        #   @param added_urls [Array<String>] URLs added to the sitemap, up to 500. `added_url_count` has the full count.
+        #   @param added_urls [Array<String>] URLs added to the sitemap. Up to 500; `added_url_count` has the full count.
         #
         #   @param after_text_excerpt [String] Excerpt of the page text after the change. Page targets only.
         #
@@ -236,7 +234,7 @@ module ContextDev
         #
         #   @param confidence [Float] Confidence that the change matters, from 0 to 1. Set by `semantic` detection onl
         #
-        #   @param diff [String] Text diff of the change, for page and extract targets. Extract diffs have one se
+        #   @param diff [String] Text diff of the change, for page and extract targets.
         #
         #   @param evidence [Array<ContextDev::Models::MonitorListAccountChangesResponse::Data::Evidence>] Before and after excerpts that support the change.
         #
@@ -244,11 +242,11 @@ module ContextDev
         #
         #   @param matched_url_count [Integer] Total number of matched URLs.
         #
-        #   @param matched_urls [Array<String>] URLs where the change was found: the changed pages for page and extract targets,
+        #   @param matched_urls [Array<String>] Pages where the change was found, or the new search results. Up to 500; `matched
         #
         #   @param removed_url_count [Integer] Total number of URLs removed.
         #
-        #   @param removed_urls [Array<String>] URLs removed from the sitemap, or pages no longer found for extract targets, up
+        #   @param removed_urls [Array<String>] URLs removed from the sitemap, or extract pages no longer found. Up to 500; `rem
 
         # Change detection type the monitor uses.
         #

@@ -128,7 +128,7 @@ module ContextDev
         sig { returns(T.nilable(Time)) }
         attr_accessor :published_at
 
-        # Passage that matches the query, or the opening passage when the query is only a
+        # Passage that matches your query, or the opening passage when you send only a
         # paper ID.
         sig { returns(String) }
         attr_accessor :snippet
@@ -162,7 +162,7 @@ module ContextDev
           full_text_url:,
           # When the paper was published. `null` when unknown.
           published_at:,
-          # Passage that matches the query, or the opening passage when the query is only a
+          # Passage that matches your query, or the opening passage when you send only a
           # paper ID.
           snippet:,
           # Title of the paper.

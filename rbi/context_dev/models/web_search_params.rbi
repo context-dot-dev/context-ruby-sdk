@@ -48,9 +48,8 @@ module ContextDev
       end
       attr_writer :freshness
 
-      # Return passages from each result page relevant to the top-level `query`; this
-      # object only configures the output. Pages are read with the `markdownOptions`
-      # settings.
+      # Return the passages of each result that match the top-level `query`. Pages are
+      # read with the `markdownOptions` settings.
       sig { returns(T.nilable(ContextDev::WebSearchParams::HighlightsOptions)) }
       attr_reader :highlights_options
 
@@ -117,24 +116,23 @@ module ContextDev
       sig { params(num_results: Integer).void }
       attr_writer :num_results
 
-      # Access policy IDs to apply; each URL must pass all of them. Requires access
-      # policies enabled for your organization; otherwise returns
-      # `ACCESS_POLICIES_NOT_ENABLED`.
+      # IDs of access policies to apply. A URL must pass all of them. Access policies
+      # must be enabled for your organization.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :policies
 
       sig { params(policies: T::Array[String]).void }
       attr_writer :policies
 
-      # Labels for this request. Filter usage and request logs by them in the dashboard
-      # or with `GET /org/logs`.
+      # Labels for this request. Filter usage and logs by them in the dashboard or with
+      # `GET /org/logs`.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # Request deadline and what to return when it passes.
+      # How long to wait, and what to return when time runs out.
       sig { returns(T.nilable(ContextDev::WebSearchParams::TimeoutOpts)) }
       attr_reader :timeout_opts
 
@@ -193,9 +191,8 @@ module ContextDev
         exclude_domains: nil,
         # Restrict results to content published within this window.
         freshness: nil,
-        # Return passages from each result page relevant to the top-level `query`; this
-        # object only configures the output. Pages are read with the `markdownOptions`
-        # settings.
+        # Return the passages of each result that match the top-level `query`. Pages are
+        # read with the `markdownOptions` settings.
         highlights_options: nil,
         # Only return results from these domains, such as `arxiv.org`.
         include_domains: nil,
@@ -206,14 +203,13 @@ module ContextDev
         markdown_options: nil,
         # Number of results to return.
         num_results: nil,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -573,9 +569,8 @@ module ContextDev
         sig { params(max_characters: Integer).void }
         attr_writer :max_characters
 
-        # Return passages from each result page relevant to the top-level `query`; this
-        # object only configures the output. Pages are read with the `markdownOptions`
-        # settings.
+        # Return the passages of each result that match the top-level `query`. Pages are
+        # read with the `markdownOptions` settings.
         sig do
           params(enabled: T::Boolean, max_characters: Integer).returns(
             T.attached_class
@@ -1045,10 +1040,9 @@ module ContextDev
         sig { params(enabled: T::Boolean).void }
         attr_writer :enabled
 
-        # Which iframe contents to include in the Markdown. `auto` inlines only iframes
-        # that hold page content, such as same-site documents, framesets, job boards,
-        # forms, and embedded documents, and skips ads and widgets. `true` inlines every
-        # iframe; `false` inlines none.
+        # Which iframe contents to include in the Markdown. `auto` includes the ones that
+        # hold page content and skips ads and widgets. `true` includes every iframe;
+        # `false` includes none.
         sig do
           returns(
             T.nilable(
@@ -1087,8 +1081,7 @@ module ContextDev
         attr_writer :include_links
 
         # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-        # Defaults to 180 days (15552000000 ms) with Markdown, or 365 days (31536000000
-        # ms) with highlights only.
+        # Defaults to 180 days with Markdown, or 365 days with highlights only.
         sig { returns(T.nilable(Integer)) }
         attr_accessor :max_age_ms
 
@@ -1112,7 +1105,7 @@ module ContextDev
         sig { params(shorten_base64_images: T::Boolean).void }
         attr_writer :shorten_base64_images
 
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         sig do
           returns(
             T.nilable(ContextDev::WebSearchParams::MarkdownOptions::TimeoutOpts)
@@ -1164,24 +1157,22 @@ module ContextDev
           # Scrape each result page to Markdown. Adds 1 credit per result that returns
           # Markdown.
           enabled: nil,
-          # Which iframe contents to include in the Markdown. `auto` inlines only iframes
-          # that hold page content, such as same-site documents, framesets, job boards,
-          # forms, and embedded documents, and skips ads and widgets. `true` inlines every
-          # iframe; `false` inlines none.
+          # Which iframe contents to include in the Markdown. `auto` includes the ones that
+          # hold page content and skips ads and widgets. `true` includes every iframe;
+          # `false` includes none.
           include_frames: nil,
           # Include image references in the Markdown.
           include_images: nil,
           # Keep link URLs in the Markdown.
           include_links: nil,
           # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-          # Defaults to 180 days (15552000000 ms) with Markdown, or 365 days (31536000000
-          # ms) with highlights only.
+          # Defaults to 180 days with Markdown, or 365 days with highlights only.
           max_age_ms: nil,
           # Whether to parse PDFs and which pages to read.
           pdf: nil,
           # Shorten inline base64 image data.
           shorten_base64_images: nil,
-          # Request deadline and what to return when it passes.
+          # How long to wait, and what to return when time runs out.
           timeout_opts: nil,
           # Keep only the main content, without navigation, headers, footers, or sidebars.
           use_main_content_only: nil,
@@ -1215,10 +1206,9 @@ module ContextDev
         def to_hash
         end
 
-        # Which iframe contents to include in the Markdown. `auto` inlines only iframes
-        # that hold page content, such as same-site documents, framesets, job boards,
-        # forms, and embedded documents, and skips ads and widgets. `true` inlines every
-        # iframe; `false` inlines none.
+        # Which iframe contents to include in the Markdown. `auto` includes the ones that
+        # hold page content and skips ads and widgets. `true` includes every iframe;
+        # `false` includes none.
         module IncludeFrames
           extend ContextDev::Internal::Type::Union
 
@@ -1265,7 +1255,7 @@ module ContextDev
               )
             end
 
-          # Last page to parse. Defaults to the last page. Must be at least `start`.
+          # Last page to parse. Defaults to the end of the document.
           sig { returns(T.nilable(Integer)) }
           attr_reader :end_
 
@@ -1295,7 +1285,7 @@ module ContextDev
             ).returns(T.attached_class)
           end
           def self.new(
-            # Last page to parse. Defaults to the last page. Must be at least `start`.
+            # Last page to parse. Defaults to the end of the document.
             end_: nil,
             # Parse PDF results. When `false`, PDF results fail with `WEBSITE_ACCESS_ERROR`.
             should_parse: nil,
@@ -1322,15 +1312,14 @@ module ContextDev
               )
             end
 
-          # Deadline in milliseconds.
+          # Time limit in milliseconds.
           sig { returns(Integer) }
           attr_accessor :milliseconds
 
-          # `fail` returns 408 at the deadline. `return-partial` returns the results
-          # collected so far and marks the response as partial. `return-partial` requires at
-          # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-          # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-          # the whole request could not respond by the deadline.
+          # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+          # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+          # way.
           sig do
             returns(
               T.nilable(
@@ -1348,7 +1337,7 @@ module ContextDev
           end
           attr_writer :behavior
 
-          # Request deadline and what to return when it passes.
+          # How long to wait, and what to return when time runs out.
           sig do
             params(
               milliseconds: Integer,
@@ -1357,13 +1346,12 @@ module ContextDev
             ).returns(T.attached_class)
           end
           def self.new(
-            # Deadline in milliseconds.
+            # Time limit in milliseconds.
             milliseconds:,
-            # `fail` returns 408 at the deadline. `return-partial` returns the results
-            # collected so far and marks the response as partial. `return-partial` requires at
-            # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-            # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-            # the whole request could not respond by the deadline.
+            # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+            # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+            # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+            # way.
             behavior: nil
           )
           end
@@ -1380,11 +1368,10 @@ module ContextDev
           def to_hash
           end
 
-          # `fail` returns 408 at the deadline. `return-partial` returns the results
-          # collected so far and marks the response as partial. `return-partial` requires at
-          # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-          # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-          # the whole request could not respond by the deadline.
+          # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+          # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+          # way.
           module Behavior
             extend ContextDev::Internal::Type::Enum
 
@@ -1430,12 +1417,12 @@ module ContextDev
             )
           end
 
-        # Deadline in milliseconds.
+        # Time limit in milliseconds.
         sig { returns(Integer) }
         attr_accessor :milliseconds
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         sig do
           returns(
             T.nilable(
@@ -1453,7 +1440,7 @@ module ContextDev
         end
         attr_writer :behavior
 
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         sig do
           params(
             milliseconds: Integer,
@@ -1462,10 +1449,10 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Deadline in milliseconds.
+          # Time limit in milliseconds.
           milliseconds:,
-          # `fail` returns 408 at the deadline. `return-partial` returns the results
-          # collected so far and marks the response as partial.
+          # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          # in time.
           behavior: nil
         )
         end
@@ -1482,8 +1469,8 @@ module ContextDev
         def to_hash
         end
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         module Behavior
           extend ContextDev::Internal::Type::Enum
 

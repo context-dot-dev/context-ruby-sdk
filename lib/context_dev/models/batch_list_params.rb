@@ -20,15 +20,14 @@ module ContextDev
       optional :limit, Integer
 
       # @!attribute q
-      #   Search term matched against batch IDs, crawl sources (start URL or sitemap
-      #   domain), and tags.
+      #   Text to search for in batch IDs, start URLs, sitemap domains, and tags.
       #
       #   @return [String, nil]
       optional :q, String
 
       # @!attribute search_type
-      #   How `q` matches: `prefix` matches the start of a term, for search-as-you-type,
-      #   and `exact` matches whole terms. Defaults to `prefix`.
+      #   How `q` matches. `prefix` (default) matches the start of a term, for search as
+      #   you type. `exact` matches whole terms.
       #
       #   @return [Symbol, ContextDev::Models::BatchListParams::SearchType, nil]
       optional :search_type, enum: -> { ContextDev::BatchListParams::SearchType }
@@ -40,8 +39,7 @@ module ContextDev
       optional :status, enum: -> { ContextDev::BatchListParams::Status }
 
       # @!attribute tags
-      #   Comma-separated tags. Returns batches that have any of them. You can also repeat
-      #   the `tags` parameter.
+      #   Comma-separated tags. Returns batches that have any of them.
       #
       #   @return [String, Array<String>, nil]
       optional :tags, union: -> { ContextDev::BatchListParams::Tags }
@@ -54,18 +52,18 @@ module ContextDev
       #
       #   @param limit [Integer] Maximum number of batches to return per page.
       #
-      #   @param q [String] Search term matched against batch IDs, crawl sources (start URL or sitemap domai
+      #   @param q [String] Text to search for in batch IDs, start URLs, sitemap domains, and tags.
       #
-      #   @param search_type [Symbol, ContextDev::Models::BatchListParams::SearchType] How `q` matches: `prefix` matches the start of a term, for search-as-you-type, a
+      #   @param search_type [Symbol, ContextDev::Models::BatchListParams::SearchType] How `q` matches. `prefix` (default) matches the start of a term, for search as y
       #
       #   @param status [Symbol, ContextDev::Models::BatchListParams::Status] Filter by batch status.
       #
-      #   @param tags [String, Array<String>] Comma-separated tags. Returns batches that have any of them. You can also repeat
+      #   @param tags [String, Array<String>] Comma-separated tags. Returns batches that have any of them.
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 
-      # How `q` matches: `prefix` matches the start of a term, for search-as-you-type,
-      # and `exact` matches whole terms. Defaults to `prefix`.
+      # How `q` matches. `prefix` (default) matches the start of a term, for search as
+      # you type. `exact` matches whole terms.
       module SearchType
         extend ContextDev::Internal::Type::Enum
 
@@ -92,8 +90,7 @@ module ContextDev
         #   @return [Array<Symbol>]
       end
 
-      # Comma-separated tags. Returns batches that have any of them. You can also repeat
-      # the `tags` parameter.
+      # Comma-separated tags. Returns batches that have any of them.
       module Tags
         extend ContextDev::Internal::Type::Union
 

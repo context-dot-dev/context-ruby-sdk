@@ -34,7 +34,7 @@ module ContextDev
       sig { returns(T.nilable(Integer)) }
       attr_accessor :http_status
 
-      # Outcome of the delivery: `delivered` (2xx response), `rejected` (non-2xx
+      # How the delivery ended: `delivered` (2xx response), `rejected` (non-2xx
       # response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe
       # public endpoint).
       sig { returns(ContextDev::WebhookDelivery::Status::TaggedSymbol) }
@@ -68,7 +68,7 @@ module ContextDev
         event_id:,
         # Final HTTP status from your endpoint. `null` when no response was received.
         http_status:,
-        # Outcome of the delivery: `delivered` (2xx response), `rejected` (non-2xx
+        # How the delivery ended: `delivered` (2xx response), `rejected` (non-2xx
         # response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe
         # public endpoint).
         status:,
@@ -152,7 +152,7 @@ module ContextDev
         end
       end
 
-      # Outcome of the delivery: `delivered` (2xx response), `rejected` (non-2xx
+      # How the delivery ended: `delivered` (2xx response), `rejected` (non-2xx
       # response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe
       # public endpoint).
       module Status

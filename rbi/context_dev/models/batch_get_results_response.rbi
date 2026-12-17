@@ -117,8 +117,8 @@ module ContextDev
       def to_hash
       end
 
-      # The outcome for one page. `result` has the same shape as a `POST /web/scrape`
-      # response, and `itemId` and `meta` echo your input.
+      # The outcome for one page. `result` matches a `POST /web/scrape` response, and
+      # `itemId` and `meta` echo your input.
       module Data
         extend ContextDev::Internal::Type::Union
 
@@ -139,8 +139,7 @@ module ContextDev
               )
             end
 
-          # Credits charged for this page, including OCR. Cached results are priced the same
-          # as in `POST /web/scrape`.
+          # Credits charged for this page, including OCR.
           sig { returns(Integer) }
           attr_accessor :credits_used
 
@@ -204,8 +203,7 @@ module ContextDev
             ).returns(T.attached_class)
           end
           def self.new(
-            # Credits charged for this page, including OCR. Cached results are priced the same
-            # as in `POST /web/scrape`.
+            # Credits charged for this page, including OCR.
             credits_used:,
             # Scrape output, in the same shape as a `POST /web/scrape` response.
             result:,
@@ -248,7 +246,7 @@ module ContextDev
                 )
               end
 
-            # The original HTTP response body, unchanged by waits, actions, and filters.
+            # The original response body, untouched by waits, actions, and filters.
             sig do
               returns(
                 ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Bytes
@@ -280,9 +278,8 @@ module ContextDev
             end
             attr_writer :cache_metadata
 
-            # Whether the page changed since your last scrape of this URL. Compares the page
-            # Markdown, ignoring whitespace, with your last successful scrape that had
-            # `formats.changes` on and the same content options.
+            # Whether the page's content changed since your last scrape with the same content
+            # options.
             sig do
               returns(
                 ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes
@@ -298,8 +295,8 @@ module ContextDev
             end
             attr_writer :changes
 
-            # Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
-            # omitted text.
+            # Excerpts that best match your query, in page order. `[Heading]` adds context;
+            # `…` marks skipped text.
             sig do
               returns(
                 ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Highlights
@@ -396,7 +393,7 @@ module ContextDev
             attr_writer :metadata
 
             # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
-            # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+            # order. Up to 20, 2 MiB each.
             sig do
               returns(
                 ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Network
@@ -487,14 +484,13 @@ module ContextDev
             end
             attr_writer :screenshot
 
-            # Final URL after redirects and browser actions. When the site blocks the request,
-            # the URL the request reached before the block.
+            # Final URL after redirects and browser actions, or the last one reached when the
+            # site blocks the request.
             sig { returns(String) }
             attr_accessor :url
 
-            # One outcome per action in `sharedParams.actions`, in request order. Present when
-            # actions ran. When any action is not `applied`, every requested output fails with
-            # `ACTION_FAILED` and the request is not billed.
+            # One outcome per browser action, in order. If any action isn't `applied`, every
+            # output fails with `ACTION_FAILED` and the request is free.
             sig do
               returns(
                 T.nilable(
@@ -516,8 +512,8 @@ module ContextDev
             end
             attr_writer :actions_applied
 
-            # `true` when at least one requested output succeeded but others failed or are
-            # incomplete. Absent otherwise.
+            # `true` when some outputs succeeded and others failed or are incomplete. Absent
+            # otherwise.
             sig do
               returns(
                 T.nilable(
@@ -599,16 +595,15 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # The original HTTP response body, unchanged by waits, actions, and filters.
+              # The original response body, untouched by waits, actions, and filters.
               bytes:,
               # Cache status of this response.
               cache_metadata:,
-              # Whether the page changed since your last scrape of this URL. Compares the page
-              # Markdown, ignoring whitespace, with your last successful scrape that had
-              # `formats.changes` on and the same content options.
+              # Whether the page's content changed since your last scrape with the same content
+              # options.
               changes:,
-              # Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
-              # omitted text.
+              # Excerpts that best match your query, in page order. `[Heading]` adds context;
+              # `…` marks skipped text.
               highlights:,
               # Rendered HTML of the page, after content filters.
               html:,
@@ -621,7 +616,7 @@ module ContextDev
               # Page metadata. Fields are omitted when not found.
               metadata:,
               # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
-              # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              # order. Up to 20, 2 MiB each.
               network:,
               # Fields extracted by `parseParams`. Custom rules return each field after content
               # filters, with `null` when nothing matches (`[]` for `list` rules). Prebuilt
@@ -636,15 +631,14 @@ module ContextDev
               request_id:,
               # Screenshot as a base64 image data URL.
               screenshot:,
-              # Final URL after redirects and browser actions. When the site blocks the request,
-              # the URL the request reached before the block.
+              # Final URL after redirects and browser actions, or the last one reached when the
+              # site blocks the request.
               url:,
-              # One outcome per action in `sharedParams.actions`, in request order. Present when
-              # actions ran. When any action is not `applied`, every requested output fails with
-              # `ACTION_FAILED` and the request is not billed.
+              # One outcome per browser action, in order. If any action isn't `applied`, every
+              # output fails with `ACTION_FAILED` and the request is free.
               actions_applied: nil,
-              # `true` when at least one requested output succeeded but others failed or are
-              # incomplete. Absent otherwise.
+              # `true` when some outputs succeeded and others failed or are incomplete. Absent
+              # otherwise.
               is_partial: nil,
               # Credits this request used and your remaining balance.
               key_metadata: nil
@@ -751,7 +745,7 @@ module ContextDev
               sig { params(message: String).void }
               attr_writer :message
 
-              # The original HTTP response body, unchanged by waits, actions, and filters.
+              # The original response body, untouched by waits, actions, and filters.
               sig do
                 params(
                   data:
@@ -978,9 +972,8 @@ module ContextDev
               sig { params(message: String).void }
               attr_writer :message
 
-              # Whether the page changed since your last scrape of this URL. Compares the page
-              # Markdown, ignoring whitespace, with your last successful scrape that had
-              # `formats.changes` on and the same content options.
+              # Whether the page's content changed since your last scrape with the same content
+              # options.
               sig do
                 params(
                   data:
@@ -1034,7 +1027,7 @@ module ContextDev
                     )
                   end
 
-                # Each check on its own, whichever ones `changesParams.compareBy` used.
+                # Each check on its own, whether or not `changesParams.compareBy` used it.
                 sig do
                   returns(
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Checks
@@ -1050,14 +1043,13 @@ module ContextDev
                 end
                 attr_writer :checks
 
-                # Fingerprint of the page content. Two scrapes with the same value returned the
-                # same content.
+                # Fingerprint of the page content. The same value means the same content.
                 sig { returns(String) }
                 attr_accessor :content_hash
 
-                # Lines added (`+`) and removed (`-`) since your last scrape. `null` unless
-                # `changesParams.diff` is set, `status` is `changed`, and the change is small
-                # enough to diff: at most 400 changed lines on a page of up to 200,000 characters.
+                # Lines added (`+`) and removed (`-`) since your last scrape. Needs
+                # `changesParams.diff`. `null` when nothing changed, or above 400 changed lines or
+                # 200,000 characters.
                 sig { returns(T.nilable(String)) }
                 attr_accessor :diff
 
@@ -1065,9 +1057,8 @@ module ContextDev
                 sig { returns(T.nilable(Time)) }
                 attr_accessor :previous_scrape_at
 
-                # `new` when you have not scraped this page with these content options before,
-                # `changed` when any check in `changesParams.compareBy` changed since your last
-                # scrape, `unchanged` otherwise.
+                # `new` on your first scrape of this page with these content options, `changed`
+                # when it differs from your last scrape, `unchanged` otherwise.
                 sig do
                   returns(
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Changes::Data::Status::TaggedSymbol
@@ -1088,20 +1079,18 @@ module ContextDev
                   ).returns(T.attached_class)
                 end
                 def self.new(
-                  # Each check on its own, whichever ones `changesParams.compareBy` used.
+                  # Each check on its own, whether or not `changesParams.compareBy` used it.
                   checks:,
-                  # Fingerprint of the page content. Two scrapes with the same value returned the
-                  # same content.
+                  # Fingerprint of the page content. The same value means the same content.
                   content_hash:,
-                  # Lines added (`+`) and removed (`-`) since your last scrape. `null` unless
-                  # `changesParams.diff` is set, `status` is `changed`, and the change is small
-                  # enough to diff: at most 400 changed lines on a page of up to 200,000 characters.
+                  # Lines added (`+`) and removed (`-`) since your last scrape. Needs
+                  # `changesParams.diff`. `null` when nothing changed, or above 400 changed lines or
+                  # 200,000 characters.
                   diff:,
                   # When you last scraped this page. `null` when `status` is `new`.
                   previous_scrape_at:,
-                  # `new` when you have not scraped this page with these content options before,
-                  # `changed` when any check in `changesParams.compareBy` changed since your last
-                  # scrape, `unchanged` otherwise.
+                  # `new` on your first scrape of this page with these content options, `changed`
+                  # when it differs from your last scrape, `unchanged` otherwise.
                   status:
                 )
                 end
@@ -1143,7 +1132,7 @@ module ContextDev
                   attr_accessor :content
 
                   # Whether the page's `ETag` header changed since your last scrape. `null` when
-                  # this scrape or the last one had no `ETag`.
+                  # either scrape had none.
                   sig do
                     returns(
                       T.nilable(
@@ -1153,7 +1142,7 @@ module ContextDev
                   end
                   attr_accessor :etag
 
-                  # Each check on its own, whichever ones `changesParams.compareBy` used.
+                  # Each check on its own, whether or not `changesParams.compareBy` used it.
                   sig do
                     params(
                       content:
@@ -1171,7 +1160,7 @@ module ContextDev
                     # `new`.
                     content:,
                     # Whether the page's `ETag` header changed since your last scrape. `null` when
-                    # this scrape or the last one had no `ETag`.
+                    # either scrape had none.
                     etag:
                   )
                   end
@@ -1230,7 +1219,7 @@ module ContextDev
                   end
 
                   # Whether the page's `ETag` header changed since your last scrape. `null` when
-                  # this scrape or the last one had no `ETag`.
+                  # either scrape had none.
                   module Etag
                     extend ContextDev::Internal::Type::Enum
 
@@ -1266,9 +1255,8 @@ module ContextDev
                   end
                 end
 
-                # `new` when you have not scraped this page with these content options before,
-                # `changed` when any check in `changesParams.compareBy` changed since your last
-                # scrape, `unchanged` otherwise.
+                # `new` on your first scrape of this page with these content options, `changed`
+                # when it differs from your last scrape, `unchanged` otherwise.
                 module Status
                   extend ContextDev::Internal::Type::Enum
 
@@ -1345,8 +1333,8 @@ module ContextDev
               sig { params(message: String).void }
               attr_writer :message
 
-              # Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
-              # omitted text.
+              # Excerpts that best match your query, in page order. `[Heading]` adds context;
+              # `…` marks skipped text.
               sig do
                 params(
                   data: T.nilable(T::Array[String]),
@@ -1749,8 +1737,8 @@ module ContextDev
               sig { params(error_code: String).void }
               attr_writer :error_code
 
-              # `true` when the page was too long to read in full, so values that appear only in
-              # the unread part may be missing.
+              # `true` when the page was too long to read in full, so some values may be
+              # missing.
               sig do
                 returns(
                   T.nilable(
@@ -1796,8 +1784,8 @@ module ContextDev
                 success:,
                 # Machine-readable error code. Present only when `success` is `false`.
                 error_code: nil,
-                # `true` when the page was too long to read in full, so values that appear only in
-                # the unread part may be missing.
+                # `true` when the page was too long to read in full, so some values may be
+                # missing.
                 is_truncated: nil,
                 # Human-readable explanation of the error and how to resolve it.
                 message: nil
@@ -1820,8 +1808,8 @@ module ContextDev
               def to_hash
               end
 
-              # `true` when the page was too long to read in full, so values that appear only in
-              # the unread part may be missing.
+              # `true` when the page was too long to read in full, so some values may be
+              # missing.
               module IsTruncated
                 extend ContextDev::Internal::Type::Enum
 
@@ -1887,10 +1875,8 @@ module ContextDev
               sig { params(message: String).void }
               attr_writer :message
 
-              # Where the Markdown came from: `markdown-direct` when the site published it,
-              # `html-conversion` when we converted the page HTML. A page that switches source
-              # changes its Markdown without its content changing. Omitted when neither applies,
-              # such as for PDFs and other files.
+              # Where the Markdown came from: `markdown-direct` (published by the site) or
+              # `html-conversion` (converted from the page). Omitted for PDFs and other files.
               sig do
                 returns(
                   T.nilable(
@@ -1931,10 +1917,8 @@ module ContextDev
                 error_code: nil,
                 # Human-readable explanation of the error and how to resolve it.
                 message: nil,
-                # Where the Markdown came from: `markdown-direct` when the site published it,
-                # `html-conversion` when we converted the page HTML. A page that switches source
-                # changes its Markdown without its content changing. Omitted when neither applies,
-                # such as for PDFs and other files.
+                # Where the Markdown came from: `markdown-direct` (published by the site) or
+                # `html-conversion` (converted from the page). Omitted for PDFs and other files.
                 source: nil
               )
               end
@@ -1955,10 +1939,8 @@ module ContextDev
               def to_hash
               end
 
-              # Where the Markdown came from: `markdown-direct` when the site published it,
-              # `html-conversion` when we converted the page HTML. A page that switches source
-              # changes its Markdown without its content changing. Omitted when neither applies,
-              # such as for PDFs and other files.
+              # Where the Markdown came from: `markdown-direct` (published by the site) or
+              # `html-conversion` (converted from the page). Omitted for PDFs and other files.
               module Source
                 extend ContextDev::Internal::Type::Enum
 
@@ -2003,7 +1985,7 @@ module ContextDev
                   )
                 end
 
-              # Other non-social meta tags that don't have their own field.
+              # Other meta tags that don't have their own field.
               sig do
                 returns(
                   T.nilable(
@@ -2063,7 +2045,7 @@ module ContextDev
               sig { params(canonical_url: String).void }
               attr_writer :canonical_url
 
-              # Best available description, from standard, Open Graph, or Twitter meta tags.
+              # Best description found on the page.
               sig { returns(T.nilable(String)) }
               attr_reader :description
 
@@ -2077,8 +2059,7 @@ module ContextDev
               sig { params(favicon: String).void }
               attr_writer :favicon
 
-              # Headings (`h1` to `h6`) in document order, from the full page before any
-              # filtering. Up to 500. Omitted when the page has none.
+              # Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
               sig do
                 returns(
                   T.nilable(
@@ -2100,7 +2081,7 @@ module ContextDev
               end
               attr_writer :headings
 
-              # Main preview image URL, from Open Graph, Twitter, or image meta tags.
+              # Main preview image URL.
               sig { returns(T.nilable(String)) }
               attr_reader :image
 
@@ -2130,7 +2111,7 @@ module ContextDev
               sig { params(language: String).void }
               attr_writer :language
 
-              # Last-modified date or timestamp from page metadata, when present.
+              # When the page was last modified, when present.
               sig { returns(T.nilable(String)) }
               attr_reader :modified_time
 
@@ -2161,7 +2142,7 @@ module ContextDev
               end
               attr_writer :open_graph
 
-              # Publish date or timestamp from page metadata, when present.
+              # When the page was published, when present.
               sig { returns(T.nilable(String)) }
               attr_reader :published_time
 
@@ -2175,14 +2156,14 @@ module ContextDev
               sig { params(robots: String).void }
               attr_writer :robots
 
-              # Site or app name from page metadata.
+              # Name of the site or app.
               sig { returns(T.nilable(String)) }
               attr_reader :site_name
 
               sig { params(site_name: String).void }
               attr_writer :site_name
 
-              # Best available page title.
+              # Best title found on the page.
               sig { returns(T.nilable(String)) }
               attr_reader :title
 
@@ -2255,7 +2236,7 @@ module ContextDev
                 ).returns(T.attached_class)
               end
               def self.new(
-                # Other non-social meta tags that don't have their own field.
+                # Other meta tags that don't have their own field.
                 additional_meta: nil,
                 # Alternate links from `link rel="alternate"` tags, as absolute URLs.
                 alternates: nil,
@@ -2263,14 +2244,13 @@ module ContextDev
                 author: nil,
                 # Absolute canonical URL, when present.
                 canonical_url: nil,
-                # Best available description, from standard, Open Graph, or Twitter meta tags.
+                # Best description found on the page.
                 description: nil,
                 # Absolute favicon URL, when present.
                 favicon: nil,
-                # Headings (`h1` to `h6`) in document order, from the full page before any
-                # filtering. Up to 500. Omitted when the page has none.
+                # Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
                 headings: nil,
-                # Main preview image URL, from Open Graph, Twitter, or image meta tags.
+                # Main preview image URL.
                 image: nil,
                 # JSON-LD structured data blocks parsed from the page.
                 json_ld: nil,
@@ -2278,17 +2258,17 @@ module ContextDev
                 keywords: nil,
                 # Page language, from the `html` `lang` attribute or language meta tags.
                 language: nil,
-                # Last-modified date or timestamp from page metadata, when present.
+                # When the page was last modified, when present.
                 modified_time: nil,
                 # Open Graph tags, with the `og:` prefix removed and keys in camelCase.
                 open_graph: nil,
-                # Publish date or timestamp from page metadata, when present.
+                # When the page was published, when present.
                 published_time: nil,
                 # `robots` meta directive, when present.
                 robots: nil,
-                # Site or app name from page metadata.
+                # Name of the site or app.
                 site_name: nil,
-                # Best available page title.
+                # Best title found on the page.
                 title: nil,
                 # Twitter card tags, with the `twitter:` prefix removed and keys in camelCase.
                 twitter: nil
@@ -2552,7 +2532,7 @@ module ContextDev
               attr_writer :message
 
               # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
-              # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              # order. Up to 20, 2 MiB each.
               sig do
                 params(
                   data:
@@ -3204,8 +3184,8 @@ module ContextDev
                   sig { returns(T::Array[String]) }
                   attr_accessor :target_audience
 
-                  # Product variants, such as colors or sizes, with their attributes and images.
-                  # `[]` when none are found. May not include every variant the store offers.
+                  # Product variants, such as colors or sizes. May not include every variant the
+                  # store offers.
                   sig do
                     returns(
                       T::Array[
@@ -3273,8 +3253,8 @@ module ContextDev
                     tags:,
                     # Intended audience.
                     target_audience:,
-                    # Product variants, such as colors or sizes, with their attributes and images.
-                    # `[]` when none are found. May not include every variant the store offers.
+                    # Product variants, such as colors or sizes. May not include every variant the
+                    # store offers.
                     variants:
                   )
                   end
@@ -3379,21 +3359,19 @@ module ContextDev
                         )
                       end
 
-                    # Attributes that define this variant, such as color, size, material, or pattern,
-                    # as stated on the page.
+                    # What sets this variant apart, such as color, size, material, or pattern.
                     sig { returns(T::Hash[Symbol, String]) }
                     attr_accessor :attributes
 
-                    # Image URLs the source attaches to this variant.
+                    # Image URLs for this variant.
                     sig { returns(T::Array[String]) }
                     attr_accessor :images
 
-                    # SKU of this variant. `null` when the source does not state one.
+                    # SKU of this variant. `null` when not stated.
                     sig { returns(T.nilable(String)) }
                     attr_accessor :sku
 
-                    # URL of this variant or offer, when the source provides one. Several variants can
-                    # share a URL.
+                    # URL of this variant, when available. Variants can share a URL.
                     sig { returns(T.nilable(String)) }
                     attr_accessor :url
 
@@ -3411,7 +3389,7 @@ module ContextDev
                     sig { returns(T.nilable(String)) }
                     attr_accessor :currency
 
-                    # Price of this variant, when the source states one per variant.
+                    # Price of this variant, when stated.
                     sig { returns(T.nilable(Float)) }
                     attr_accessor :price
 
@@ -3430,21 +3408,19 @@ module ContextDev
                       ).returns(T.attached_class)
                     end
                     def self.new(
-                      # Attributes that define this variant, such as color, size, material, or pattern,
-                      # as stated on the page.
+                      # What sets this variant apart, such as color, size, material, or pattern.
                       attributes:,
-                      # Image URLs the source attaches to this variant.
+                      # Image URLs for this variant.
                       images:,
-                      # SKU of this variant. `null` when the source does not state one.
+                      # SKU of this variant. `null` when not stated.
                       sku:,
-                      # URL of this variant or offer, when the source provides one. Several variants can
-                      # share a URL.
+                      # URL of this variant, when available. Variants can share a URL.
                       url:,
                       # Stock or ordering availability of this variant.
                       availability: nil,
                       # Currency code of `price`, such as `USD` or `EUR`, when stated.
                       currency: nil,
-                      # Price of this variant, when the source states one per variant.
+                      # Price of this variant, when stated.
                       price: nil
                     )
                     end
@@ -3541,16 +3517,16 @@ module ContextDev
                   )
                 end
 
-              # ID of the browser profile. After creating a profile, save it and pass it as
-              # `sharedParams.profile.profileId` with `type: "existing"`.
+              # ID of the browser profile. Save it, then pass it as
+              # `sharedParams.profile.profileId` to scrape as this user again.
               sig { returns(String) }
               attr_accessor :id
 
               # Browser profile used for this scrape. `null` when no profile was requested.
               sig { params(id: String).returns(T.attached_class) }
               def self.new(
-                # ID of the browser profile. After creating a profile, save it and pass it as
-                # `sharedParams.profile.profileId` with `type: "existing"`.
+                # ID of the browser profile. Save it, then pass it as
+                # `sharedParams.profile.profileId` to scrape as this user again.
                 id:
               )
               end
@@ -3646,8 +3622,8 @@ module ContextDev
               sig { returns(String) }
               attr_accessor :instruction
 
-              # `applied`: the requested page state was visibly verified. `failed`: it was not
-              # verified. `skipped`: it was not attempted.
+              # `applied` when the result was confirmed on the page, `failed` when it wasn't,
+              # and `skipped` when the action never ran.
               sig do
                 returns(
                   ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::ActionsApplied::Status::TaggedSymbol
@@ -3655,7 +3631,7 @@ module ContextDev
               end
               attr_accessor :status
 
-              # Visible page evidence used to verify an applied action.
+              # What on the page confirmed the action worked.
               sig { returns(T.nilable(String)) }
               attr_reader :completion_evidence
 
@@ -3700,10 +3676,10 @@ module ContextDev
               end
               def self.new(
                 instruction:,
-                # `applied`: the requested page state was visibly verified. `failed`: it was not
-                # verified. `skipped`: it was not attempted.
+                # `applied` when the result was confirmed on the page, `failed` when it wasn't,
+                # and `skipped` when the action never ran.
                 status:,
-                # Visible page evidence used to verify an applied action.
+                # What on the page confirmed the action worked.
                 completion_evidence: nil,
                 duration_ms: nil,
                 error: nil,
@@ -3729,8 +3705,8 @@ module ContextDev
               def to_hash
               end
 
-              # `applied`: the requested page state was visibly verified. `failed`: it was not
-              # verified. `skipped`: it was not attempted.
+              # `applied` when the result was confirmed on the page, `failed` when it wasn't,
+              # and `skipped` when the action never ran.
               module Status
                 extend ContextDev::Internal::Type::Enum
 
@@ -3771,8 +3747,8 @@ module ContextDev
               end
             end
 
-            # `true` when at least one requested output succeeded but others failed or are
-            # incomplete. Absent otherwise.
+            # `true` when some outputs succeeded and others failed or are incomplete. Absent
+            # otherwise.
             module IsPartial
               extend ContextDev::Internal::Type::Enum
 
@@ -3870,8 +3846,7 @@ module ContextDev
           sig { returns(String) }
           attr_accessor :url
 
-          # Credits charged for this page, including OCR. Cached results are priced the same
-          # as in `POST /web/scrape`.
+          # Credits charged for this page, including OCR.
           sig { returns(T.nilable(Integer)) }
           attr_reader :credits_used
 
@@ -3899,8 +3874,7 @@ module ContextDev
           sig { params(ocr_pages: Integer).void }
           attr_writer :ocr_pages
 
-          # Per-format errors, when the scrape returned a response. Omitted when the page
-          # could not be scraped at all.
+          # Errors for each format. Omitted when the page couldn't be scraped at all.
           sig do
             returns(
               T.nilable(
@@ -3940,8 +3914,7 @@ module ContextDev
             message:,
             # URL as submitted, or as discovered by the crawl.
             url:,
-            # Credits charged for this page, including OCR. Cached results are priced the same
-            # as in `POST /web/scrape`.
+            # Credits charged for this page, including OCR.
             credits_used: nil,
             # The `itemId` you submitted with this URL.
             item_id: nil,
@@ -3949,8 +3922,7 @@ module ContextDev
             meta: nil,
             # Number of PDF pages read with OCR. Omitted when OCR did not run.
             ocr_pages: nil,
-            # Per-format errors, when the scrape returned a response. Omitted when the page
-            # could not be scraped at all.
+            # Errors for each format. Omitted when the page couldn't be scraped at all.
             result: nil,
             # The page could not be scraped.
             status: :error
@@ -3985,7 +3957,7 @@ module ContextDev
                 )
               end
 
-            # The original HTTP response body, unchanged by waits, actions, and filters.
+            # The original response body, untouched by waits, actions, and filters.
             sig do
               returns(
                 ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Bytes
@@ -4017,9 +3989,8 @@ module ContextDev
             end
             attr_writer :cache_metadata
 
-            # Whether the page changed since your last scrape of this URL. Compares the page
-            # Markdown, ignoring whitespace, with your last successful scrape that had
-            # `formats.changes` on and the same content options.
+            # Whether the page's content changed since your last scrape with the same content
+            # options.
             sig do
               returns(
                 ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes
@@ -4035,8 +4006,8 @@ module ContextDev
             end
             attr_writer :changes
 
-            # Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
-            # omitted text.
+            # Excerpts that best match your query, in page order. `[Heading]` adds context;
+            # `…` marks skipped text.
             sig do
               returns(
                 ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Highlights
@@ -4133,7 +4104,7 @@ module ContextDev
             attr_writer :metadata
 
             # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
-            # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+            # order. Up to 20, 2 MiB each.
             sig do
               returns(
                 ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Network
@@ -4224,14 +4195,13 @@ module ContextDev
             end
             attr_writer :screenshot
 
-            # Final URL after redirects and browser actions. When the site blocks the request,
-            # the URL the request reached before the block.
+            # Final URL after redirects and browser actions, or the last one reached when the
+            # site blocks the request.
             sig { returns(String) }
             attr_accessor :url
 
-            # One outcome per action in `sharedParams.actions`, in request order. Present when
-            # actions ran. When any action is not `applied`, every requested output fails with
-            # `ACTION_FAILED` and the request is not billed.
+            # One outcome per browser action, in order. If any action isn't `applied`, every
+            # output fails with `ACTION_FAILED` and the request is free.
             sig do
               returns(
                 T.nilable(
@@ -4253,8 +4223,8 @@ module ContextDev
             end
             attr_writer :actions_applied
 
-            # `true` when at least one requested output succeeded but others failed or are
-            # incomplete. Absent otherwise.
+            # `true` when some outputs succeeded and others failed or are incomplete. Absent
+            # otherwise.
             sig do
               returns(
                 T.nilable(
@@ -4290,8 +4260,7 @@ module ContextDev
             end
             attr_writer :key_metadata
 
-            # Per-format errors, when the scrape returned a response. Omitted when the page
-            # could not be scraped at all.
+            # Errors for each format. Omitted when the page couldn't be scraped at all.
             sig do
               params(
                 bytes:
@@ -4337,16 +4306,15 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # The original HTTP response body, unchanged by waits, actions, and filters.
+              # The original response body, untouched by waits, actions, and filters.
               bytes:,
               # Cache status of this response.
               cache_metadata:,
-              # Whether the page changed since your last scrape of this URL. Compares the page
-              # Markdown, ignoring whitespace, with your last successful scrape that had
-              # `formats.changes` on and the same content options.
+              # Whether the page's content changed since your last scrape with the same content
+              # options.
               changes:,
-              # Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
-              # omitted text.
+              # Excerpts that best match your query, in page order. `[Heading]` adds context;
+              # `…` marks skipped text.
               highlights:,
               # Rendered HTML of the page, after content filters.
               html:,
@@ -4359,7 +4327,7 @@ module ContextDev
               # Page metadata. Fields are omitted when not found.
               metadata:,
               # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
-              # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              # order. Up to 20, 2 MiB each.
               network:,
               # Fields extracted by `parseParams`. Custom rules return each field after content
               # filters, with `null` when nothing matches (`[]` for `list` rules). Prebuilt
@@ -4374,15 +4342,14 @@ module ContextDev
               request_id:,
               # Screenshot as a base64 image data URL.
               screenshot:,
-              # Final URL after redirects and browser actions. When the site blocks the request,
-              # the URL the request reached before the block.
+              # Final URL after redirects and browser actions, or the last one reached when the
+              # site blocks the request.
               url:,
-              # One outcome per action in `sharedParams.actions`, in request order. Present when
-              # actions ran. When any action is not `applied`, every requested output fails with
-              # `ACTION_FAILED` and the request is not billed.
+              # One outcome per browser action, in order. If any action isn't `applied`, every
+              # output fails with `ACTION_FAILED` and the request is free.
               actions_applied: nil,
-              # `true` when at least one requested output succeeded but others failed or are
-              # incomplete. Absent otherwise.
+              # `true` when some outputs succeeded and others failed or are incomplete. Absent
+              # otherwise.
               is_partial: nil,
               # Credits this request used and your remaining balance.
               key_metadata: nil
@@ -4489,7 +4456,7 @@ module ContextDev
               sig { params(message: String).void }
               attr_writer :message
 
-              # The original HTTP response body, unchanged by waits, actions, and filters.
+              # The original response body, untouched by waits, actions, and filters.
               sig do
                 params(
                   data:
@@ -4716,9 +4683,8 @@ module ContextDev
               sig { params(message: String).void }
               attr_writer :message
 
-              # Whether the page changed since your last scrape of this URL. Compares the page
-              # Markdown, ignoring whitespace, with your last successful scrape that had
-              # `formats.changes` on and the same content options.
+              # Whether the page's content changed since your last scrape with the same content
+              # options.
               sig do
                 params(
                   data:
@@ -4772,7 +4738,7 @@ module ContextDev
                     )
                   end
 
-                # Each check on its own, whichever ones `changesParams.compareBy` used.
+                # Each check on its own, whether or not `changesParams.compareBy` used it.
                 sig do
                   returns(
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Checks
@@ -4788,14 +4754,13 @@ module ContextDev
                 end
                 attr_writer :checks
 
-                # Fingerprint of the page content. Two scrapes with the same value returned the
-                # same content.
+                # Fingerprint of the page content. The same value means the same content.
                 sig { returns(String) }
                 attr_accessor :content_hash
 
-                # Lines added (`+`) and removed (`-`) since your last scrape. `null` unless
-                # `changesParams.diff` is set, `status` is `changed`, and the change is small
-                # enough to diff: at most 400 changed lines on a page of up to 200,000 characters.
+                # Lines added (`+`) and removed (`-`) since your last scrape. Needs
+                # `changesParams.diff`. `null` when nothing changed, or above 400 changed lines or
+                # 200,000 characters.
                 sig { returns(T.nilable(String)) }
                 attr_accessor :diff
 
@@ -4803,9 +4768,8 @@ module ContextDev
                 sig { returns(T.nilable(Time)) }
                 attr_accessor :previous_scrape_at
 
-                # `new` when you have not scraped this page with these content options before,
-                # `changed` when any check in `changesParams.compareBy` changed since your last
-                # scrape, `unchanged` otherwise.
+                # `new` on your first scrape of this page with these content options, `changed`
+                # when it differs from your last scrape, `unchanged` otherwise.
                 sig do
                   returns(
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Changes::Data::Status::TaggedSymbol
@@ -4826,20 +4790,18 @@ module ContextDev
                   ).returns(T.attached_class)
                 end
                 def self.new(
-                  # Each check on its own, whichever ones `changesParams.compareBy` used.
+                  # Each check on its own, whether or not `changesParams.compareBy` used it.
                   checks:,
-                  # Fingerprint of the page content. Two scrapes with the same value returned the
-                  # same content.
+                  # Fingerprint of the page content. The same value means the same content.
                   content_hash:,
-                  # Lines added (`+`) and removed (`-`) since your last scrape. `null` unless
-                  # `changesParams.diff` is set, `status` is `changed`, and the change is small
-                  # enough to diff: at most 400 changed lines on a page of up to 200,000 characters.
+                  # Lines added (`+`) and removed (`-`) since your last scrape. Needs
+                  # `changesParams.diff`. `null` when nothing changed, or above 400 changed lines or
+                  # 200,000 characters.
                   diff:,
                   # When you last scraped this page. `null` when `status` is `new`.
                   previous_scrape_at:,
-                  # `new` when you have not scraped this page with these content options before,
-                  # `changed` when any check in `changesParams.compareBy` changed since your last
-                  # scrape, `unchanged` otherwise.
+                  # `new` on your first scrape of this page with these content options, `changed`
+                  # when it differs from your last scrape, `unchanged` otherwise.
                   status:
                 )
                 end
@@ -4881,7 +4843,7 @@ module ContextDev
                   attr_accessor :content
 
                   # Whether the page's `ETag` header changed since your last scrape. `null` when
-                  # this scrape or the last one had no `ETag`.
+                  # either scrape had none.
                   sig do
                     returns(
                       T.nilable(
@@ -4891,7 +4853,7 @@ module ContextDev
                   end
                   attr_accessor :etag
 
-                  # Each check on its own, whichever ones `changesParams.compareBy` used.
+                  # Each check on its own, whether or not `changesParams.compareBy` used it.
                   sig do
                     params(
                       content:
@@ -4909,7 +4871,7 @@ module ContextDev
                     # `new`.
                     content:,
                     # Whether the page's `ETag` header changed since your last scrape. `null` when
-                    # this scrape or the last one had no `ETag`.
+                    # either scrape had none.
                     etag:
                   )
                   end
@@ -4968,7 +4930,7 @@ module ContextDev
                   end
 
                   # Whether the page's `ETag` header changed since your last scrape. `null` when
-                  # this scrape or the last one had no `ETag`.
+                  # either scrape had none.
                   module Etag
                     extend ContextDev::Internal::Type::Enum
 
@@ -5004,9 +4966,8 @@ module ContextDev
                   end
                 end
 
-                # `new` when you have not scraped this page with these content options before,
-                # `changed` when any check in `changesParams.compareBy` changed since your last
-                # scrape, `unchanged` otherwise.
+                # `new` on your first scrape of this page with these content options, `changed`
+                # when it differs from your last scrape, `unchanged` otherwise.
                 module Status
                   extend ContextDev::Internal::Type::Enum
 
@@ -5083,8 +5044,8 @@ module ContextDev
               sig { params(message: String).void }
               attr_writer :message
 
-              # Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks
-              # omitted text.
+              # Excerpts that best match your query, in page order. `[Heading]` adds context;
+              # `…` marks skipped text.
               sig do
                 params(
                   data: T.nilable(T::Array[String]),
@@ -5487,8 +5448,8 @@ module ContextDev
               sig { params(error_code: String).void }
               attr_writer :error_code
 
-              # `true` when the page was too long to read in full, so values that appear only in
-              # the unread part may be missing.
+              # `true` when the page was too long to read in full, so some values may be
+              # missing.
               sig do
                 returns(
                   T.nilable(
@@ -5534,8 +5495,8 @@ module ContextDev
                 success:,
                 # Machine-readable error code. Present only when `success` is `false`.
                 error_code: nil,
-                # `true` when the page was too long to read in full, so values that appear only in
-                # the unread part may be missing.
+                # `true` when the page was too long to read in full, so some values may be
+                # missing.
                 is_truncated: nil,
                 # Human-readable explanation of the error and how to resolve it.
                 message: nil
@@ -5558,8 +5519,8 @@ module ContextDev
               def to_hash
               end
 
-              # `true` when the page was too long to read in full, so values that appear only in
-              # the unread part may be missing.
+              # `true` when the page was too long to read in full, so some values may be
+              # missing.
               module IsTruncated
                 extend ContextDev::Internal::Type::Enum
 
@@ -5625,10 +5586,8 @@ module ContextDev
               sig { params(message: String).void }
               attr_writer :message
 
-              # Where the Markdown came from: `markdown-direct` when the site published it,
-              # `html-conversion` when we converted the page HTML. A page that switches source
-              # changes its Markdown without its content changing. Omitted when neither applies,
-              # such as for PDFs and other files.
+              # Where the Markdown came from: `markdown-direct` (published by the site) or
+              # `html-conversion` (converted from the page). Omitted for PDFs and other files.
               sig do
                 returns(
                   T.nilable(
@@ -5669,10 +5628,8 @@ module ContextDev
                 error_code: nil,
                 # Human-readable explanation of the error and how to resolve it.
                 message: nil,
-                # Where the Markdown came from: `markdown-direct` when the site published it,
-                # `html-conversion` when we converted the page HTML. A page that switches source
-                # changes its Markdown without its content changing. Omitted when neither applies,
-                # such as for PDFs and other files.
+                # Where the Markdown came from: `markdown-direct` (published by the site) or
+                # `html-conversion` (converted from the page). Omitted for PDFs and other files.
                 source: nil
               )
               end
@@ -5693,10 +5650,8 @@ module ContextDev
               def to_hash
               end
 
-              # Where the Markdown came from: `markdown-direct` when the site published it,
-              # `html-conversion` when we converted the page HTML. A page that switches source
-              # changes its Markdown without its content changing. Omitted when neither applies,
-              # such as for PDFs and other files.
+              # Where the Markdown came from: `markdown-direct` (published by the site) or
+              # `html-conversion` (converted from the page). Omitted for PDFs and other files.
               module Source
                 extend ContextDev::Internal::Type::Enum
 
@@ -5741,7 +5696,7 @@ module ContextDev
                   )
                 end
 
-              # Other non-social meta tags that don't have their own field.
+              # Other meta tags that don't have their own field.
               sig do
                 returns(
                   T.nilable(
@@ -5801,7 +5756,7 @@ module ContextDev
               sig { params(canonical_url: String).void }
               attr_writer :canonical_url
 
-              # Best available description, from standard, Open Graph, or Twitter meta tags.
+              # Best description found on the page.
               sig { returns(T.nilable(String)) }
               attr_reader :description
 
@@ -5815,8 +5770,7 @@ module ContextDev
               sig { params(favicon: String).void }
               attr_writer :favicon
 
-              # Headings (`h1` to `h6`) in document order, from the full page before any
-              # filtering. Up to 500. Omitted when the page has none.
+              # Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
               sig do
                 returns(
                   T.nilable(
@@ -5838,7 +5792,7 @@ module ContextDev
               end
               attr_writer :headings
 
-              # Main preview image URL, from Open Graph, Twitter, or image meta tags.
+              # Main preview image URL.
               sig { returns(T.nilable(String)) }
               attr_reader :image
 
@@ -5868,7 +5822,7 @@ module ContextDev
               sig { params(language: String).void }
               attr_writer :language
 
-              # Last-modified date or timestamp from page metadata, when present.
+              # When the page was last modified, when present.
               sig { returns(T.nilable(String)) }
               attr_reader :modified_time
 
@@ -5899,7 +5853,7 @@ module ContextDev
               end
               attr_writer :open_graph
 
-              # Publish date or timestamp from page metadata, when present.
+              # When the page was published, when present.
               sig { returns(T.nilable(String)) }
               attr_reader :published_time
 
@@ -5913,14 +5867,14 @@ module ContextDev
               sig { params(robots: String).void }
               attr_writer :robots
 
-              # Site or app name from page metadata.
+              # Name of the site or app.
               sig { returns(T.nilable(String)) }
               attr_reader :site_name
 
               sig { params(site_name: String).void }
               attr_writer :site_name
 
-              # Best available page title.
+              # Best title found on the page.
               sig { returns(T.nilable(String)) }
               attr_reader :title
 
@@ -5993,7 +5947,7 @@ module ContextDev
                 ).returns(T.attached_class)
               end
               def self.new(
-                # Other non-social meta tags that don't have their own field.
+                # Other meta tags that don't have their own field.
                 additional_meta: nil,
                 # Alternate links from `link rel="alternate"` tags, as absolute URLs.
                 alternates: nil,
@@ -6001,14 +5955,13 @@ module ContextDev
                 author: nil,
                 # Absolute canonical URL, when present.
                 canonical_url: nil,
-                # Best available description, from standard, Open Graph, or Twitter meta tags.
+                # Best description found on the page.
                 description: nil,
                 # Absolute favicon URL, when present.
                 favicon: nil,
-                # Headings (`h1` to `h6`) in document order, from the full page before any
-                # filtering. Up to 500. Omitted when the page has none.
+                # Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
                 headings: nil,
-                # Main preview image URL, from Open Graph, Twitter, or image meta tags.
+                # Main preview image URL.
                 image: nil,
                 # JSON-LD structured data blocks parsed from the page.
                 json_ld: nil,
@@ -6016,17 +5969,17 @@ module ContextDev
                 keywords: nil,
                 # Page language, from the `html` `lang` attribute or language meta tags.
                 language: nil,
-                # Last-modified date or timestamp from page metadata, when present.
+                # When the page was last modified, when present.
                 modified_time: nil,
                 # Open Graph tags, with the `og:` prefix removed and keys in camelCase.
                 open_graph: nil,
-                # Publish date or timestamp from page metadata, when present.
+                # When the page was published, when present.
                 published_time: nil,
                 # `robots` meta directive, when present.
                 robots: nil,
-                # Site or app name from page metadata.
+                # Name of the site or app.
                 site_name: nil,
-                # Best available page title.
+                # Best title found on the page.
                 title: nil,
                 # Twitter card tags, with the `twitter:` prefix removed and keys in camelCase.
                 twitter: nil
@@ -6290,7 +6243,7 @@ module ContextDev
               attr_writer :message
 
               # Responses the page loaded from URLs matching `networkParams.urls`, in arrival
-              # order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+              # order. Up to 20, 2 MiB each.
               sig do
                 params(
                   data:
@@ -6942,8 +6895,8 @@ module ContextDev
                   sig { returns(T::Array[String]) }
                   attr_accessor :target_audience
 
-                  # Product variants, such as colors or sizes, with their attributes and images.
-                  # `[]` when none are found. May not include every variant the store offers.
+                  # Product variants, such as colors or sizes. May not include every variant the
+                  # store offers.
                   sig do
                     returns(
                       T::Array[
@@ -7011,8 +6964,8 @@ module ContextDev
                     tags:,
                     # Intended audience.
                     target_audience:,
-                    # Product variants, such as colors or sizes, with their attributes and images.
-                    # `[]` when none are found. May not include every variant the store offers.
+                    # Product variants, such as colors or sizes. May not include every variant the
+                    # store offers.
                     variants:
                   )
                   end
@@ -7117,21 +7070,19 @@ module ContextDev
                         )
                       end
 
-                    # Attributes that define this variant, such as color, size, material, or pattern,
-                    # as stated on the page.
+                    # What sets this variant apart, such as color, size, material, or pattern.
                     sig { returns(T::Hash[Symbol, String]) }
                     attr_accessor :attributes
 
-                    # Image URLs the source attaches to this variant.
+                    # Image URLs for this variant.
                     sig { returns(T::Array[String]) }
                     attr_accessor :images
 
-                    # SKU of this variant. `null` when the source does not state one.
+                    # SKU of this variant. `null` when not stated.
                     sig { returns(T.nilable(String)) }
                     attr_accessor :sku
 
-                    # URL of this variant or offer, when the source provides one. Several variants can
-                    # share a URL.
+                    # URL of this variant, when available. Variants can share a URL.
                     sig { returns(T.nilable(String)) }
                     attr_accessor :url
 
@@ -7149,7 +7100,7 @@ module ContextDev
                     sig { returns(T.nilable(String)) }
                     attr_accessor :currency
 
-                    # Price of this variant, when the source states one per variant.
+                    # Price of this variant, when stated.
                     sig { returns(T.nilable(Float)) }
                     attr_accessor :price
 
@@ -7168,21 +7119,19 @@ module ContextDev
                       ).returns(T.attached_class)
                     end
                     def self.new(
-                      # Attributes that define this variant, such as color, size, material, or pattern,
-                      # as stated on the page.
+                      # What sets this variant apart, such as color, size, material, or pattern.
                       attributes:,
-                      # Image URLs the source attaches to this variant.
+                      # Image URLs for this variant.
                       images:,
-                      # SKU of this variant. `null` when the source does not state one.
+                      # SKU of this variant. `null` when not stated.
                       sku:,
-                      # URL of this variant or offer, when the source provides one. Several variants can
-                      # share a URL.
+                      # URL of this variant, when available. Variants can share a URL.
                       url:,
                       # Stock or ordering availability of this variant.
                       availability: nil,
                       # Currency code of `price`, such as `USD` or `EUR`, when stated.
                       currency: nil,
-                      # Price of this variant, when the source states one per variant.
+                      # Price of this variant, when stated.
                       price: nil
                     )
                     end
@@ -7279,16 +7228,16 @@ module ContextDev
                   )
                 end
 
-              # ID of the browser profile. After creating a profile, save it and pass it as
-              # `sharedParams.profile.profileId` with `type: "existing"`.
+              # ID of the browser profile. Save it, then pass it as
+              # `sharedParams.profile.profileId` to scrape as this user again.
               sig { returns(String) }
               attr_accessor :id
 
               # Browser profile used for this scrape. `null` when no profile was requested.
               sig { params(id: String).returns(T.attached_class) }
               def self.new(
-                # ID of the browser profile. After creating a profile, save it and pass it as
-                # `sharedParams.profile.profileId` with `type: "existing"`.
+                # ID of the browser profile. Save it, then pass it as
+                # `sharedParams.profile.profileId` to scrape as this user again.
                 id:
               )
               end
@@ -7384,8 +7333,8 @@ module ContextDev
               sig { returns(String) }
               attr_accessor :instruction
 
-              # `applied`: the requested page state was visibly verified. `failed`: it was not
-              # verified. `skipped`: it was not attempted.
+              # `applied` when the result was confirmed on the page, `failed` when it wasn't,
+              # and `skipped` when the action never ran.
               sig do
                 returns(
                   ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::ActionsApplied::Status::TaggedSymbol
@@ -7393,7 +7342,7 @@ module ContextDev
               end
               attr_accessor :status
 
-              # Visible page evidence used to verify an applied action.
+              # What on the page confirmed the action worked.
               sig { returns(T.nilable(String)) }
               attr_reader :completion_evidence
 
@@ -7438,10 +7387,10 @@ module ContextDev
               end
               def self.new(
                 instruction:,
-                # `applied`: the requested page state was visibly verified. `failed`: it was not
-                # verified. `skipped`: it was not attempted.
+                # `applied` when the result was confirmed on the page, `failed` when it wasn't,
+                # and `skipped` when the action never ran.
                 status:,
-                # Visible page evidence used to verify an applied action.
+                # What on the page confirmed the action worked.
                 completion_evidence: nil,
                 duration_ms: nil,
                 error: nil,
@@ -7467,8 +7416,8 @@ module ContextDev
               def to_hash
               end
 
-              # `applied`: the requested page state was visibly verified. `failed`: it was not
-              # verified. `skipped`: it was not attempted.
+              # `applied` when the result was confirmed on the page, `failed` when it wasn't,
+              # and `skipped` when the action never ran.
               module Status
                 extend ContextDev::Internal::Type::Enum
 
@@ -7509,8 +7458,8 @@ module ContextDev
               end
             end
 
-            # `true` when at least one requested output succeeded but others failed or are
-            # incomplete. Absent otherwise.
+            # `true` when some outputs succeeded and others failed or are incomplete. Absent
+            # otherwise.
             module IsPartial
               extend ContextDev::Internal::Type::Enum
 

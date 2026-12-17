@@ -59,8 +59,8 @@ module ContextDev
 
       class Data < ContextDev::Internal::Type::BaseModel
         # @!attribute id
-        #   Unique ID of the article. It stays the same across requests, so you can use it
-        #   to deduplicate.
+        #   Unique ID of the article. Stays the same across requests, so you can deduplicate
+        #   with it.
         #
         #   @return [String]
         required :id, String
@@ -72,8 +72,8 @@ module ContextDev
         required :authors, ContextDev::Internal::Type::ArrayOf[String]
 
         # @!attribute description
-        #   Summary or excerpt of the article. For natural-language searches, it includes
-        #   the matching passages, up to 2,000 characters.
+        #   Summary or excerpt of the article. Plain-language searches include the matching
+        #   passages, up to 2,000 characters.
         #
         #   @return [String, nil]
         required :description, String, nil?: true
@@ -92,7 +92,7 @@ module ContextDev
 
         # @!attribute match
         #   How the article relates to the company you searched for. `null` for
-        #   natural-language searches.
+        #   plain-language searches.
         #
         #   @return [ContextDev::Models::NewsSearchResponse::Data::Match, nil]
         required :match, -> { ContextDev::Models::NewsSearchResponse::Data::Match }, nil?: true
@@ -112,7 +112,7 @@ module ContextDev
 
         # @!attribute story_id
         #   ID shared by articles that cover the same story on the same day. Use it to group
-        #   syndicated copies of one announcement across outlets.
+        #   syndicated copies.
         #
         #   @return [String]
         required :story_id, String
@@ -124,8 +124,8 @@ module ContextDev
         required :title, String
 
         # @!attribute type
-        #   Type of coverage. Use it to separate independent reporting (`editorial`) from
-        #   company-issued content (`press_release`, `regulatory_filing`, `advisory`).
+        #   Type of coverage. `editorial` is independent reporting; `press_release`,
+        #   `regulatory_filing`, and `advisory` are issued by companies.
         #
         #   @return [Symbol, ContextDev::Models::NewsSearchResponse::Data::Type]
         required :type, enum: -> { ContextDev::Models::NewsSearchResponse::Data::Type }
@@ -140,17 +140,17 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::NewsSearchResponse::Data} for more details.
         #
-        #   @param id [String] Unique ID of the article. It stays the same across requests, so you can use it t
+        #   @param id [String] Unique ID of the article. Stays the same across requests, so you can deduplicate
         #
         #   @param authors [Array<String>] Authors named in the byline. Empty when there is no byline.
         #
-        #   @param description [String, nil] Summary or excerpt of the article. For natural-language searches, it includes th
+        #   @param description [String, nil] Summary or excerpt of the article. Plain-language searches include the matching
         #
         #   @param image_url [String, nil] URL of the article's lead image. `null` when there is none.
         #
         #   @param language [String, nil] Language of the article, as an ISO 639-1 code such as `en`. `null` when unknown.
         #
-        #   @param match [ContextDev::Models::NewsSearchResponse::Data::Match, nil] How the article relates to the company you searched for. `null` for natural-lang
+        #   @param match [ContextDev::Models::NewsSearchResponse::Data::Match, nil] How the article relates to the company you searched for. `null` for plain-langua
         #
         #   @param published_at [Time, nil] When the article was published. `null` when the publisher does not give a reliab
         #
@@ -160,7 +160,7 @@ module ContextDev
         #
         #   @param title [String] Headline of the article.
         #
-        #   @param type [Symbol, ContextDev::Models::NewsSearchResponse::Data::Type] Type of coverage. Use it to separate independent reporting (`editorial`) from co
+        #   @param type [Symbol, ContextDev::Models::NewsSearchResponse::Data::Type] Type of coverage. `editorial` is independent reporting; `press_release`, `regula
         #
         #   @param url [String] URL of the article on the publisher's site.
 
@@ -173,8 +173,8 @@ module ContextDev
           required :confidence, Float, nil?: true
 
           # @!attribute level
-          #   `primary` when the article is mainly about the company; `secondary` when the
-          #   company is mentioned but is not the main subject.
+          #   `primary` when the article is mainly about the company, `secondary` when it only
+          #   mentions it.
           #
           #   @return [Symbol, ContextDev::Models::NewsSearchResponse::Data::Match::Level]
           required :level, enum: -> { ContextDev::Models::NewsSearchResponse::Data::Match::Level }
@@ -184,14 +184,14 @@ module ContextDev
           #   {ContextDev::Models::NewsSearchResponse::Data::Match} for more details.
           #
           #   How the article relates to the company you searched for. `null` for
-          #   natural-language searches.
+          #   plain-language searches.
           #
           #   @param confidence [Float, nil] Confidence in the match, from 0 to 1. `null` when no score is available.
           #
-          #   @param level [Symbol, ContextDev::Models::NewsSearchResponse::Data::Match::Level] `primary` when the article is mainly about the company; `secondary` when the com
+          #   @param level [Symbol, ContextDev::Models::NewsSearchResponse::Data::Match::Level] `primary` when the article is mainly about the company, `secondary` when it only
 
-          # `primary` when the article is mainly about the company; `secondary` when the
-          # company is mentioned but is not the main subject.
+          # `primary` when the article is mainly about the company, `secondary` when it only
+          # mentions it.
           #
           # @see ContextDev::Models::NewsSearchResponse::Data::Match#level
           module Level
@@ -208,8 +208,8 @@ module ContextDev
         # @see ContextDev::Models::NewsSearchResponse::Data#source
         class Source < ContextDev::Internal::Type::BaseModel
           # @!attribute direct
-          #   Whether the article came directly from the publisher's own feed rather than
-          #   through an aggregator.
+          #   Whether the article came straight from the publisher's own feed instead of an
+          #   aggregator.
           #
           #   @return [Boolean]
           required :direct, ContextDev::Internal::Type::Boolean
@@ -232,15 +232,15 @@ module ContextDev
           #
           #   Publication that published the article.
           #
-          #   @param direct [Boolean] Whether the article came directly from the publisher's own feed rather than thro
+          #   @param direct [Boolean] Whether the article came straight from the publisher's own feed instead of an ag
           #
           #   @param domain [String] Website domain of the publication, such as `reuters.com`.
           #
           #   @param name [String] Name of the publication, such as Reuters.
         end
 
-        # Type of coverage. Use it to separate independent reporting (`editorial`) from
-        # company-issued content (`press_release`, `regulatory_filing`, `advisory`).
+        # Type of coverage. `editorial` is independent reporting; `press_release`,
+        # `regulatory_filing`, and `advisory` are issued by companies.
         #
         # @see ContextDev::Models::NewsSearchResponse::Data#type
         module Type

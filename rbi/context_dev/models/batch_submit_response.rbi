@@ -84,10 +84,8 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :request_id
 
-      # Current state. `pending` batches are being validated or are waiting for a slot
-      # under your plan's concurrent batch limit, `queued` batches are ready to start,
-      # and `running` batches are scraping. `completed`, `cancelled`, and `failed` are
-      # final.
+      # `pending` is being validated or waiting for a slot, `queued` is ready to start,
+      # and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
       sig do
         returns(ContextDev::Models::BatchSubmitResponse::Status::TaggedSymbol)
       end
@@ -111,8 +109,8 @@ module ContextDev
       end
       attr_writer :key_metadata
 
-      # Secret for verifying `X-Context-Signature` on this batch's webhooks. Returned
-      # only here and only when you set a webhook, so store it.
+      # Secret for verifying this batch's webhooks with `X-Context-Signature`. Returned
+      # only here, so store it.
       sig { returns(T.nilable(String)) }
       attr_reader :webhook_secret
 
@@ -164,17 +162,15 @@ module ContextDev
         # Unique ID of this request, also in `X-Request-Id`. Include it when contacting
         # support.
         request_id:,
-        # Current state. `pending` batches are being validated or are waiting for a slot
-        # under your plan's concurrent batch limit, `queued` batches are ready to start,
-        # and `running` batches are scraping. `completed`, `cancelled`, and `failed` are
-        # final.
+        # `pending` is being validated or waiting for a slot, `queued` is ready to start,
+        # and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
         status:,
         # Tags set when the batch was submitted.
         tags:,
         # Credits this request used and your remaining balance.
         key_metadata: nil,
-        # Secret for verifying `X-Context-Signature` on this batch's webhooks. Returned
-        # only here and only when you set a webhook, so store it.
+        # Secret for verifying this batch's webhooks with `X-Context-Signature`. Returned
+        # only here, so store it.
         webhook_secret: nil
       )
       end
@@ -333,16 +329,15 @@ module ContextDev
             )
           end
 
-        # Return the original HTTP response body.
+        # Return the original file or response body, untouched.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :bytes
 
         sig { params(bytes: T::Boolean).void }
         attr_writer :bytes
 
-        # Report whether the page changed since your last scrape of this URL with the same
-        # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-        # available with ZDR.
+        # Report whether the page changed since your last scrape. Always reads the live
+        # page, so `maxAgeMs` is ignored. Not available with ZDR.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :changes
 
@@ -370,32 +365,30 @@ module ContextDev
         sig { params(images: T::Boolean).void }
         attr_writer :images
 
-        # Return an object matching `jsonParams.schema`, extracted from the page text and
-        # embedded data such as JSON-LD, meta tags, and framework state.
+        # Return structured data that matches your own schema (`jsonParams.schema`).
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :json
 
         sig { params(json: T::Boolean).void }
         attr_writer :json
 
-        # Return the page content, or a video transcript, as Markdown.
+        # Return clean Markdown of the page, or a video's transcript.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :markdown
 
         sig { params(markdown: T::Boolean).void }
         attr_writer :markdown
 
-        # Return the responses from URLs matching `networkParams.urls` that finished
-        # loading before the page was captured, such as the JSON behind prices. Raise
-        # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-        # the cache.
+        # Return the API responses a page loads, such as the JSON behind prices, from URLs
+        # matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+        # 1 credit and skips the cache.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :network
 
         sig { params(network: T::Boolean).void }
         attr_writer :network
 
-        # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+        # Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :parse
 
@@ -433,11 +426,10 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Return the original HTTP response body.
+          # Return the original file or response body, untouched.
           bytes: nil,
-          # Report whether the page changed since your last scrape of this URL with the same
-          # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-          # available with ZDR.
+          # Report whether the page changed since your last scrape. Always reads the live
+          # page, so `maxAgeMs` is ignored. Not available with ZDR.
           changes: nil,
           # Return Markdown excerpts relevant to `highlightsParams.query`.
           highlights: nil,
@@ -445,17 +437,15 @@ module ContextDev
           html: nil,
           # Return the images found on the page.
           images: nil,
-          # Return an object matching `jsonParams.schema`, extracted from the page text and
-          # embedded data such as JSON-LD, meta tags, and framework state.
+          # Return structured data that matches your own schema (`jsonParams.schema`).
           json: nil,
-          # Return the page content, or a video transcript, as Markdown.
+          # Return clean Markdown of the page, or a video's transcript.
           markdown: nil,
-          # Return the responses from URLs matching `networkParams.urls` that finished
-          # loading before the page was captured, such as the JSON behind prices. Raise
-          # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-          # the cache.
+          # Return the API responses a page loads, such as the JSON behind prices, from URLs
+          # matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+          # 1 credit and skips the cache.
           network: nil,
-          # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+          # Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
           parse: nil,
           # Return product details such as name, price, and availability.
           product: nil,
@@ -548,10 +538,8 @@ module ContextDev
         end
       end
 
-      # Current state. `pending` batches are being validated or are waiting for a slot
-      # under your plan's concurrent batch limit, `queued` batches are ready to start,
-      # and `running` batches are scraping. `completed`, `cancelled`, and `failed` are
-      # final.
+      # `pending` is being validated or waiting for a slot, `queued` is ready to start,
+      # and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
       module Status
         extend ContextDev::Internal::Type::Enum
 

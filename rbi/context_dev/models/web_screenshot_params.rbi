@@ -18,7 +18,7 @@ module ContextDev
       sig { params(clear_popups: T::Boolean).void }
       attr_writer :clear_popups
 
-      # Emulate a light or dark color scheme.
+      # View the page in light or dark mode.
       sig do
         returns(
           T.nilable(ContextDev::WebScreenshotParams::ColorScheme::OrSymbol)
@@ -93,7 +93,7 @@ module ContextDev
       attr_writer :headers
 
       # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-      # Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+      # Defaults to 1 day.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :max_age_ms
 
@@ -113,15 +113,15 @@ module ContextDev
       sig { returns(T.nilable(Integer)) }
       attr_accessor :scroll_offset
 
-      # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-      # usage and request logs by them.
+      # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+      # by them.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # Request deadline and what to return when it passes.
+      # How long to wait, and what to return when time runs out.
       sig { returns(T.nilable(ContextDev::WebScreenshotParams::TimeoutOpts)) }
       attr_reader :timeout_opts
 
@@ -142,8 +142,8 @@ module ContextDev
       attr_writer :viewport
 
       # Time to wait after the page loads before capturing, in milliseconds. `0` waits
-      # 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-      # or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+      # 500 ms. `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the
+      # request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :wait_for_ms
 
@@ -180,7 +180,7 @@ module ContextDev
       def self.new(
         # Dismiss cookie banners and close other popups and overlays before capture.
         clear_popups: nil,
-        # Emulate a light or dark color scheme.
+        # View the page in light or dark mode.
         color_scheme: nil,
         # Country to fetch from, as an ISO 3166-1 alpha-2 code.
         country: nil,
@@ -199,7 +199,7 @@ module ContextDev
         # return the image as a data URL.
         headers: nil,
         # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-        # Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+        # Defaults to 1 day.
         max_age_ms: nil,
         # Capture this type of page instead of the home page. Context.dev finds it among
         # the domain's links, in 30 languages. Only with `domain`.
@@ -208,16 +208,16 @@ module ContextDev
         # from the top. Step by the viewport height, such as `0`, `1080`, `2160`, to walk
         # a long page. The last slice can be shorter. Overrides `fullScreenshot`.
         scroll_offset: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # Browser viewport size in pixels.
         viewport: nil,
         # Time to wait after the page loads before capturing, in milliseconds. `0` waits
-        # 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-        # or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+        # 500 ms. `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the
+        # request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
         wait_for_ms: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -254,7 +254,7 @@ module ContextDev
       def to_hash
       end
 
-      # Emulate a light or dark color scheme.
+      # View the page in light or dark mode.
       module ColorScheme
         extend ContextDev::Internal::Type::Enum
 
@@ -583,15 +583,14 @@ module ContextDev
             )
           end
 
-        # Deadline in milliseconds.
+        # Time limit in milliseconds.
         sig { returns(Integer) }
         attr_accessor :milliseconds
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial. `return-partial` requires at
-        # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-        # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-        # the whole request could not respond by the deadline.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+        # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+        # way.
         sig do
           returns(
             T.nilable(
@@ -609,7 +608,7 @@ module ContextDev
         end
         attr_writer :behavior
 
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         sig do
           params(
             milliseconds: Integer,
@@ -618,13 +617,12 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Deadline in milliseconds.
+          # Time limit in milliseconds.
           milliseconds:,
-          # `fail` returns 408 at the deadline. `return-partial` returns the results
-          # collected so far and marks the response as partial. `return-partial` requires at
-          # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-          # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-          # the whole request could not respond by the deadline.
+          # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+          # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+          # way.
           behavior: nil
         )
         end
@@ -641,11 +639,10 @@ module ContextDev
         def to_hash
         end
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial. `return-partial` requires at
-        # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-        # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-        # the whole request could not respond by the deadline.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+        # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+        # way.
         module Behavior
           extend ContextDev::Internal::Type::Enum
 

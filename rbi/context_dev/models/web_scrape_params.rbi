@@ -15,7 +15,7 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :url
 
-      # Options for the `changes` output. Requires `formats.changes: true`.
+      # Options for the `changes` output. Use with `formats.changes: true`.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::ChangesParams)) }
       attr_reader :changes_params
 
@@ -26,16 +26,15 @@ module ContextDev
       end
       attr_writer :changes_params
 
-      # Outputs to return. Set at least one to `true`. Defaults to Markdown only
-      # (`{ "markdown": true }`) when omitted.
+      # Outputs to return. Turn on as many as you need in one request. Defaults to
+      # Markdown (`{ "markdown": true }`).
       sig { returns(T.nilable(ContextDev::WebScrapeParams::Formats)) }
       attr_reader :formats
 
       sig { params(formats: ContextDev::WebScrapeParams::Formats::OrHash).void }
       attr_writer :formats
 
-      # Query for the `highlights` output. Required when `formats.highlights` is `true`,
-      # and allowed only then.
+      # Query for the `highlights` output. Required with `formats.highlights: true`.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::HighlightsParams)) }
       attr_reader :highlights_params
 
@@ -47,7 +46,7 @@ module ContextDev
       end
       attr_writer :highlights_params
 
-      # Options for the `images` output. Requires `formats.images: true`.
+      # Options for the `images` output. Use with `formats.images: true`.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::ImageParams)) }
       attr_reader :image_params
 
@@ -58,8 +57,8 @@ module ContextDev
       end
       attr_writer :image_params
 
-      # Schema and instructions for the `json` output. Required when `formats.json` is
-      # `true`, and allowed only then.
+      # Schema and instructions for the `json` output. Required with
+      # `formats.json: true`.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::JsonParams)) }
       attr_reader :json_params
 
@@ -70,7 +69,7 @@ module ContextDev
       end
       attr_writer :json_params
 
-      # Options for the `markdown` output. Requires `formats.markdown: true`.
+      # Options for the `markdown` output. Use with `formats.markdown: true`.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::MarkdownParams)) }
       attr_reader :markdown_params
 
@@ -82,15 +81,14 @@ module ContextDev
       attr_writer :markdown_params
 
       # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-      # Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+      # Defaults to 3 days.
       sig { returns(T.nilable(Integer)) }
       attr_reader :max_age_ms
 
       sig { params(max_age_ms: Integer).void }
       attr_writer :max_age_ms
 
-      # URL patterns for the `network` output. Required when `formats.network` is
-      # `true`, and allowed only then.
+      # URL patterns for the `network` output. Required with `formats.network: true`.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::NetworkParams)) }
       attr_reader :network_params
 
@@ -101,8 +99,8 @@ module ContextDev
       end
       attr_writer :network_params
 
-      # Custom rules or a prebuilt parser for the `parsed` output. Required when
-      # `formats.parse` is `true`, and allowed only then.
+      # Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+      # `formats.parse: true`.
       sig do
         returns(
           T.nilable(
@@ -126,16 +124,15 @@ module ContextDev
       end
       attr_writer :parse_params
 
-      # Access policy IDs to apply; each URL must pass all of them. Requires access
-      # policies enabled for your organization; otherwise returns
-      # `ACCESS_POLICIES_NOT_ENABLED`.
+      # IDs of access policies to apply. A URL must pass all of them. Access policies
+      # must be enabled for your organization.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :policies
 
       sig { params(policies: T::Array[String]).void }
       attr_writer :policies
 
-      # Options for the `product` output. Requires `formats.product: true`.
+      # Options for the `product` output. Use with `formats.product: true`.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::ProductParams)) }
       attr_reader :product_params
 
@@ -146,7 +143,7 @@ module ContextDev
       end
       attr_writer :product_params
 
-      # Options for the `screenshot` output. Requires `formats.screenshot: true`.
+      # Options for the `screenshot` output. Use with `formats.screenshot: true`.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::ScreenshotParams)) }
       attr_reader :screenshot_params
 
@@ -158,7 +155,7 @@ module ContextDev
       end
       attr_writer :screenshot_params
 
-      # Browser and content settings shared by all outputs.
+      # Browser and content settings for every output.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::SharedParams)) }
       attr_reader :shared_params
 
@@ -169,15 +166,15 @@ module ContextDev
       end
       attr_writer :shared_params
 
-      # Labels for this request. Filter usage and request logs by them in the dashboard
-      # or with `GET /org/logs`.
+      # Labels for this request. Filter usage and logs by them in the dashboard or with
+      # `GET /org/logs`.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # Request deadline and what to return when it passes.
+      # How long to wait, and what to return when time runs out.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::TimeoutOpts)) }
       attr_reader :timeout_opts
 
@@ -227,44 +224,41 @@ module ContextDev
       def self.new(
         # Public HTTP or HTTPS URL to scrape.
         url:,
-        # Options for the `changes` output. Requires `formats.changes: true`.
+        # Options for the `changes` output. Use with `formats.changes: true`.
         changes_params: nil,
-        # Outputs to return. Set at least one to `true`. Defaults to Markdown only
-        # (`{ "markdown": true }`) when omitted.
+        # Outputs to return. Turn on as many as you need in one request. Defaults to
+        # Markdown (`{ "markdown": true }`).
         formats: nil,
-        # Query for the `highlights` output. Required when `formats.highlights` is `true`,
-        # and allowed only then.
+        # Query for the `highlights` output. Required with `formats.highlights: true`.
         highlights_params: nil,
-        # Options for the `images` output. Requires `formats.images: true`.
+        # Options for the `images` output. Use with `formats.images: true`.
         image_params: nil,
-        # Schema and instructions for the `json` output. Required when `formats.json` is
-        # `true`, and allowed only then.
+        # Schema and instructions for the `json` output. Required with
+        # `formats.json: true`.
         json_params: nil,
-        # Options for the `markdown` output. Requires `formats.markdown: true`.
+        # Options for the `markdown` output. Use with `formats.markdown: true`.
         markdown_params: nil,
         # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-        # Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+        # Defaults to 3 days.
         max_age_ms: nil,
-        # URL patterns for the `network` output. Required when `formats.network` is
-        # `true`, and allowed only then.
+        # URL patterns for the `network` output. Required with `formats.network: true`.
         network_params: nil,
-        # Custom rules or a prebuilt parser for the `parsed` output. Required when
-        # `formats.parse` is `true`, and allowed only then.
+        # Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+        # `formats.parse: true`.
         parse_params: nil,
-        # Access policy IDs to apply; each URL must pass all of them. Requires access
-        # policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # IDs of access policies to apply. A URL must pass all of them. Access policies
+        # must be enabled for your organization.
         policies: nil,
-        # Options for the `product` output. Requires `formats.product: true`.
+        # Options for the `product` output. Use with `formats.product: true`.
         product_params: nil,
-        # Options for the `screenshot` output. Requires `formats.screenshot: true`.
+        # Options for the `screenshot` output. Use with `formats.screenshot: true`.
         screenshot_params: nil,
-        # Browser and content settings shared by all outputs.
+        # Browser and content settings for every output.
         shared_params: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -313,9 +307,9 @@ module ContextDev
             )
           end
 
-        # Checks that decide `changes.data.status`: `content` compares the page content,
-        # `etag` compares its `ETag` header. The page is `changed` when any listed check
-        # changed. An `etag` check falls back to `content` when the page has no `ETag`.
+        # What counts as a change: `content` compares the page content, `etag` compares
+        # its `ETag` header. Any one can trigger it. `etag` falls back to `content` when
+        # the page has none.
         sig do
           returns(
             T.nilable(
@@ -345,15 +339,15 @@ module ContextDev
         sig { params(diff: T::Boolean).void }
         attr_writer :diff
 
-        # Keeps a separate change history for this URL. A scrape is compared only with
-        # your last scrape that used the same `streamId`.
+        # Name for a separate change history. Scrapes are compared only with others that
+        # use the same `streamId`.
         sig { returns(T.nilable(String)) }
         attr_reader :stream_id
 
         sig { params(stream_id: String).void }
         attr_writer :stream_id
 
-        # Options for the `changes` output. Requires `formats.changes: true`.
+        # Options for the `changes` output. Use with `formats.changes: true`.
         sig do
           params(
             compare_by:
@@ -365,15 +359,15 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Checks that decide `changes.data.status`: `content` compares the page content,
-          # `etag` compares its `ETag` header. The page is `changed` when any listed check
-          # changed. An `etag` check falls back to `content` when the page has no `ETag`.
+          # What counts as a change: `content` compares the page content, `etag` compares
+          # its `ETag` header. Any one can trigger it. `etag` falls back to `content` when
+          # the page has none.
           compare_by: nil,
           # Also return the lines added and removed since your last scrape, as
           # `changes.data.diff`.
           diff: nil,
-          # Keeps a separate change history for this URL. A scrape is compared only with
-          # your last scrape that used the same `streamId`.
+          # Name for a separate change history. Scrapes are compared only with others that
+          # use the same `streamId`.
           stream_id: nil
         )
         end
@@ -437,16 +431,15 @@ module ContextDev
             )
           end
 
-        # Return the original HTTP response body.
+        # Return the original file or response body, untouched.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :bytes
 
         sig { params(bytes: T::Boolean).void }
         attr_writer :bytes
 
-        # Report whether the page changed since your last scrape of this URL with the same
-        # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-        # available with ZDR.
+        # Report whether the page changed since your last scrape. Always reads the live
+        # page, so `maxAgeMs` is ignored. Not available with ZDR.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :changes
 
@@ -474,32 +467,30 @@ module ContextDev
         sig { params(images: T::Boolean).void }
         attr_writer :images
 
-        # Return an object matching `jsonParams.schema`, extracted from the page text and
-        # embedded data such as JSON-LD, meta tags, and framework state.
+        # Return structured data that matches your own schema (`jsonParams.schema`).
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :json
 
         sig { params(json: T::Boolean).void }
         attr_writer :json
 
-        # Return the page content, or a video transcript, as Markdown.
+        # Return clean Markdown of the page, or a video's transcript.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :markdown
 
         sig { params(markdown: T::Boolean).void }
         attr_writer :markdown
 
-        # Return the responses from URLs matching `networkParams.urls` that finished
-        # loading before the page was captured, such as the JSON behind prices. Raise
-        # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-        # the cache.
+        # Return the API responses a page loads, such as the JSON behind prices, from URLs
+        # matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+        # 1 credit and skips the cache.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :network
 
         sig { params(network: T::Boolean).void }
         attr_writer :network
 
-        # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+        # Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :parse
 
@@ -520,8 +511,8 @@ module ContextDev
         sig { params(screenshot: T::Boolean).void }
         attr_writer :screenshot
 
-        # Outputs to return. Set at least one to `true`. Defaults to Markdown only
-        # (`{ "markdown": true }`) when omitted.
+        # Outputs to return. Turn on as many as you need in one request. Defaults to
+        # Markdown (`{ "markdown": true }`).
         sig do
           params(
             bytes: T::Boolean,
@@ -538,11 +529,10 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Return the original HTTP response body.
+          # Return the original file or response body, untouched.
           bytes: nil,
-          # Report whether the page changed since your last scrape of this URL with the same
-          # content options. Always reads the live page, so `maxAgeMs` is ignored. Not
-          # available with ZDR.
+          # Report whether the page changed since your last scrape. Always reads the live
+          # page, so `maxAgeMs` is ignored. Not available with ZDR.
           changes: nil,
           # Return Markdown excerpts relevant to `highlightsParams.query`.
           highlights: nil,
@@ -550,17 +540,15 @@ module ContextDev
           html: nil,
           # Return the images found on the page.
           images: nil,
-          # Return an object matching `jsonParams.schema`, extracted from the page text and
-          # embedded data such as JSON-LD, meta tags, and framework state.
+          # Return structured data that matches your own schema (`jsonParams.schema`).
           json: nil,
-          # Return the page content, or a video transcript, as Markdown.
+          # Return clean Markdown of the page, or a video's transcript.
           markdown: nil,
-          # Return the responses from URLs matching `networkParams.urls` that finished
-          # loading before the page was captured, such as the JSON behind prices. Raise
-          # `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips
-          # the cache.
+          # Return the API responses a page loads, such as the JSON behind prices, from URLs
+          # matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds
+          # 1 credit and skips the cache.
           network: nil,
-          # Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+          # Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
           parse: nil,
           # Return product details such as name, price, and availability.
           product: nil,
@@ -610,8 +598,7 @@ module ContextDev
         sig { params(max_characters: Integer).void }
         attr_writer :max_characters
 
-        # Query for the `highlights` output. Required when `formats.highlights` is `true`,
-        # and allowed only then.
+        # Query for the `highlights` output. Required with `formats.highlights: true`.
         sig do
           params(query: String, max_characters: Integer).returns(
             T.attached_class
@@ -639,7 +626,7 @@ module ContextDev
             )
           end
 
-        # Set to `visual` to drop visually duplicate images, keeping the largest copy.
+        # `visual` drops duplicate images and keeps the largest copy.
         sig do
           returns(
             T.nilable(
@@ -656,8 +643,8 @@ module ContextDev
         end
         attr_writer :dedupe
 
-        # Extra data to add to each image: `dimensions` adds `width` and `height`,
-        # `classification` adds `classification`, and `file` adds a hosted `fileUrl`.
+        # Extra details for each image: `dimensions` adds `width` and `height`,
+        # `classification` says what it shows, and `file` adds a hosted `fileUrl`.
         sig do
           returns(
             T.nilable(
@@ -679,7 +666,7 @@ module ContextDev
         end
         attr_writer :enrich
 
-        # Options for the `images` output. Requires `formats.images: true`.
+        # Options for the `images` output. Use with `formats.images: true`.
         sig do
           params(
             dedupe: ContextDev::WebScrapeParams::ImageParams::Dedupe::OrSymbol,
@@ -690,10 +677,10 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Set to `visual` to drop visually duplicate images, keeping the largest copy.
+          # `visual` drops duplicate images and keeps the largest copy.
           dedupe: nil,
-          # Extra data to add to each image: `dimensions` adds `width` and `height`,
-          # `classification` adds `classification`, and `file` adds a hosted `fileUrl`.
+          # Extra details for each image: `dimensions` adds `width` and `height`,
+          # `classification` says what it shows, and `file` adds a hosted `fileUrl`.
           enrich: nil
         )
         end
@@ -713,7 +700,7 @@ module ContextDev
         def to_hash
         end
 
-        # Set to `visual` to drop visually duplicate images, keeping the largest copy.
+        # `visual` drops duplicate images and keeps the largest copy.
         module Dedupe
           extend ContextDev::Internal::Type::Enum
 
@@ -791,21 +778,21 @@ module ContextDev
             )
           end
 
-        # JSON Schema for the object to extract, not an example object. Must describe a
-        # top-level object, up to 50 KB. Make fields optional or nullable when the page
-        # may not state them.
+        # JSON Schema for the object you want back, not an example. Must describe a
+        # top-level object, up to 50 KB. Make fields nullable when a page may not state
+        # them.
         sig { returns(T::Hash[Symbol, T.anything]) }
         attr_accessor :schema
 
-        # Extra guidance, such as which facts to prefer or how to read a field.
+        # Extra guidance, such as which facts to prefer.
         sig { returns(T.nilable(String)) }
         attr_reader :instructions
 
         sig { params(instructions: String).void }
         attr_writer :instructions
 
-        # Schema and instructions for the `json` output. Required when `formats.json` is
-        # `true`, and allowed only then.
+        # Schema and instructions for the `json` output. Required with
+        # `formats.json: true`.
         sig do
           params(
             schema: T::Hash[Symbol, T.anything],
@@ -813,11 +800,11 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # JSON Schema for the object to extract, not an example object. Must describe a
-          # top-level object, up to 50 KB. Make fields optional or nullable when the page
-          # may not state them.
+          # JSON Schema for the object you want back, not an example. Must describe a
+          # top-level object, up to 50 KB. Make fields nullable when a page may not state
+          # them.
           schema:,
-          # Extra guidance, such as which facts to prefer or how to read a field.
+          # Extra guidance, such as which facts to prefer.
           instructions: nil
         )
         end
@@ -854,8 +841,8 @@ module ContextDev
         sig { params(include_links: T::Boolean).void }
         attr_writer :include_links
 
-        # How to write base64 images when `includeImages` is `true`: `placeholder`
-        # shortens the data, `preserve` keeps it in full (`html-conversion` only).
+        # How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+        # in full. Needs `includeImages` (`html-conversion` only).
         sig do
           returns(
             T.nilable(
@@ -873,8 +860,8 @@ module ContextDev
         end
         attr_writer :inline_images
 
-        # Markdown sources in order of preference: `html-conversion` converts the page
-        # HTML, `markdown-direct` uses Markdown the site publishes.
+        # Where to get the Markdown, in order of preference. `html-conversion` converts
+        # the page; `markdown-direct` uses Markdown the site publishes.
         sig do
           returns(
             T.nilable(
@@ -896,7 +883,7 @@ module ContextDev
         end
         attr_writer :source_preference
 
-        # Options for the `markdown` output. Requires `formats.markdown: true`.
+        # Options for the `markdown` output. Use with `formats.markdown: true`.
         sig do
           params(
             include_images: T::Boolean,
@@ -914,11 +901,11 @@ module ContextDev
           include_images: nil,
           # Keep link URLs in the Markdown (`html-conversion` only).
           include_links: nil,
-          # How to write base64 images when `includeImages` is `true`: `placeholder`
-          # shortens the data, `preserve` keeps it in full (`html-conversion` only).
+          # How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+          # in full. Needs `includeImages` (`html-conversion` only).
           inline_images: nil,
-          # Markdown sources in order of preference: `html-conversion` converts the page
-          # HTML, `markdown-direct` uses Markdown the site publishes.
+          # Where to get the Markdown, in order of preference. `html-conversion` converts
+          # the page; `markdown-direct` uses Markdown the site publishes.
           source_preference: nil
         )
         end
@@ -940,8 +927,8 @@ module ContextDev
         def to_hash
         end
 
-        # How to write base64 images when `includeImages` is `true`: `placeholder`
-        # shortens the data, `preserve` keeps it in full (`html-conversion` only).
+        # How to write base64 images: `placeholder` shortens them, `preserve` keeps them
+        # in full. Needs `includeImages` (`html-conversion` only).
         module InlineImages
           extend ContextDev::Internal::Type::Enum
 
@@ -1024,8 +1011,7 @@ module ContextDev
         sig { returns(T::Array[String]) }
         attr_accessor :urls
 
-        # URL patterns for the `network` output. Required when `formats.network` is
-        # `true`, and allowed only then.
+        # URL patterns for the `network` output. Required with `formats.network: true`.
         sig { params(urls: T::Array[String]).returns(T.attached_class) }
         def self.new(
           # Full-URL patterns where `*` matches any characters.
@@ -1038,8 +1024,8 @@ module ContextDev
         end
       end
 
-      # Custom rules or a prebuilt parser for the `parsed` output. Required when
-      # `formats.parse` is `true`, and allowed only then.
+      # Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with
+      # `formats.parse: true`.
       module ParseParams
         extend ContextDev::Internal::Type::Union
 
@@ -1060,7 +1046,7 @@ module ContextDev
               )
             end
 
-          # Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule
+          # Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule
           # object. Up to 100 fields, nested up to 5 levels.
           sig do
             returns(
@@ -1108,7 +1094,7 @@ module ContextDev
             ).returns(T.attached_class)
           end
           def self.new(
-            # Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule
+            # Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule
             # object. Up to 100 fields, nested up to 5 levels.
             rules:,
             # Extract fields with custom CSS rules. The default when `type` is omitted.
@@ -1563,18 +1549,16 @@ module ContextDev
           sig { returns(Symbol) }
           attr_accessor :type
 
-          # Maximum number of reviews (`google-maps-reviews`, default 100), comments
-          # (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`,
-          # and `reddit-user`, default 100) to return. Only these parsers accept it.
+          # Maximum number of reviews, comments, or posts to return. Defaults to 100. Works
+          # with `google-maps-reviews` and the Reddit parsers.
           sig { returns(T.nilable(Integer)) }
           attr_reader :limit
 
           sig { params(limit: Integer).void }
           attr_writer :limit
 
-          # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
-          # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
-          # returns the earliest reviews first. Only this parser accepts it.
+          # Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+          # `relevant`, `highest`, or `lowest`. Only this parser accepts it.
           sig do
             returns(
               T.nilable(
@@ -1778,13 +1762,11 @@ module ContextDev
             #   `data.links` (`[{ url, text }]`). `text` falls back to `aria-label` or image
             #   alt text and is `null` when a link has none.
             parser:,
-            # Maximum number of reviews (`google-maps-reviews`, default 100), comments
-            # (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`,
-            # and `reddit-user`, default 100) to return. Only these parsers accept it.
+            # Maximum number of reviews, comments, or posts to return. Defaults to 100. Works
+            # with `google-maps-reviews` and the Reddit parsers.
             limit: nil,
-            # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
-            # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
-            # returns the earliest reviews first. Only this parser accepts it.
+            # Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+            # `relevant`, `highest`, or `lowest`. Only this parser accepts it.
             sort: nil,
             # Use a prebuilt parser instead of custom rules.
             type: :prebuilt
@@ -2139,9 +2121,8 @@ module ContextDev
             end
           end
 
-          # Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`,
-          # `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest`
-          # returns the earliest reviews first. Only this parser accepts it.
+          # Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`,
+          # `relevant`, `highest`, or `lowest`. Only this parser accepts it.
           module Sort
             extend ContextDev::Internal::Type::Enum
 
@@ -2210,7 +2191,7 @@ module ContextDev
             )
           end
 
-        # Drop visually duplicate product images, keeping the largest copy.
+        # Drop duplicate product images and keep the largest copy.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :dedupe_images
 
@@ -2224,7 +2205,7 @@ module ContextDev
         sig { params(use_ai_fallback: T::Boolean).void }
         attr_writer :use_ai_fallback
 
-        # Options for the `product` output. Requires `formats.product: true`.
+        # Options for the `product` output. Use with `formats.product: true`.
         sig do
           params(
             dedupe_images: T::Boolean,
@@ -2232,7 +2213,7 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Drop visually duplicate product images, keeping the largest copy.
+          # Drop duplicate product images and keep the largest copy.
           dedupe_images: nil,
           # Ignored. The AI fallback runs automatically.
           use_ai_fallback: nil
@@ -2302,7 +2283,7 @@ module ContextDev
         end
         attr_writer :format_
 
-        # Options for the `screenshot` output. Requires `formats.screenshot: true`.
+        # Options for the `screenshot` output. Use with `formats.screenshot: true`.
         sig do
           params(
             area:
@@ -2530,7 +2511,7 @@ module ContextDev
             )
           end
 
-        # Browser steps to run in order before capture. Requires a paid plan. Skips the
+        # Browser steps to run, in order, before capture. Requires a paid plan. Skips the
         # cache.
         sig do
           returns(
@@ -2563,17 +2544,16 @@ module ContextDev
         end
         attr_writer :actions
 
-        # Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`.
-        # Case-insensitive.
+        # Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
         sig { returns(T.nilable(String)) }
         attr_reader :country
 
         sig { params(country: String).void }
         attr_writer :country
 
-        # Your own HTTP proxy. The page is fetched only through it and skips the cache.
-        # Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
-        # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+        # Your own HTTP proxy. The page is fetched only through it, uncached. Can't be
+        # combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt
+        # parsers other than `emails`, `phone-numbers`, and `links`.
         sig do
           returns(
             T.nilable(ContextDev::WebScrapeParams::SharedParams::CustomProxy)
@@ -2610,17 +2590,16 @@ module ContextDev
         sig { params(exclude_selectors: T::Array[String]).void }
         attr_writer :exclude_selectors
 
-        # HTTP headers to send to the target site. Requests with headers skip the cache.
+        # HTTP headers to send to the site. Skips the cache.
         sig { returns(T.nilable(T::Hash[Symbol, String])) }
         attr_reader :headers
 
         sig { params(headers: T::Hash[Symbol, String]).void }
         attr_writer :headers
 
-        # Which iframes to inline in HTML and text outputs. Screenshots always show
-        # visible frames. `auto` inlines only iframes that hold page content, such as
-        # same-site documents, framesets, job boards, forms, and embedded documents, and
-        # skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+        # Which iframes to include in HTML and text outputs. `auto` includes the ones that
+        # hold page content and skips ads and widgets. `true` includes every iframe;
+        # `false` includes none.
         sig do
           returns(
             T.nilable(
@@ -2674,9 +2653,8 @@ module ContextDev
 
         # Scrape as a signed-in user. Create a profile with `type: "new"` and your
         # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-        # HTTPS URL. Profiles keep their session between requests, skip the cache, and
-        # cannot be combined with ZDR, custom headers, `formats.bytes`, or prebuilt
-        # parsers other than `emails`, `phone-numbers`, and `links`.
+        # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
+        # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
         sig do
           returns(
             T.nilable(
@@ -2700,15 +2678,14 @@ module ContextDev
         end
         attr_writer :profile
 
-        # Wait for CSS animations to finish before capture. Defaults to `true` when
-        # `formats.screenshot` is `true`.
+        # Let CSS animations finish before capture. Defaults to `true` for screenshots.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :settle_animations
 
         sig { params(settle_animations: T::Boolean).void }
         attr_writer :settle_animations
 
-        # Emulate a light or dark color scheme.
+        # View the page in light or dark mode.
         sig do
           returns(
             T.nilable(
@@ -2725,8 +2702,8 @@ module ContextDev
         end
         attr_writer :theme
 
-        # Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a
-        # missing `width` defaults to 1440 and a missing `height` to 900.
+        # Browser window size in pixels. Defaults to 1920 × 1080. If you set only one
+        # side, `width` defaults to 1440 and `height` to 900.
         sig do
           returns(
             T.nilable(ContextDev::WebScrapeParams::SharedParams::Viewport)
@@ -2742,7 +2719,7 @@ module ContextDev
         end
         attr_writer :viewport
 
-        # Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+        # Time to wait before capture, in milliseconds, or a CSS selector to wait for.
         # Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
         # `.xml`.
         sig do
@@ -2762,7 +2739,7 @@ module ContextDev
         end
         attr_writer :wait_for
 
-        # Browser and content settings shared by all outputs.
+        # Browser and content settings for every output.
         sig do
           params(
             actions:
@@ -2803,15 +2780,14 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Browser steps to run in order before capture. Requires a paid plan. Skips the
+          # Browser steps to run, in order, before capture. Requires a paid plan. Skips the
           # cache.
           actions: nil,
-          # Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`.
-          # Case-insensitive.
+          # Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
           country: nil,
-          # Your own HTTP proxy. The page is fetched only through it and skips the cache.
-          # Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
-          # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+          # Your own HTTP proxy. The page is fetched only through it, uncached. Can't be
+          # combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt
+          # parsers other than `emails`, `phone-numbers`, and `links`.
           custom_proxy: nil,
           # Accept cookie banners before actions and capture.
           dismiss_cookies: nil,
@@ -2819,12 +2795,11 @@ module ContextDev
           dismiss_popups: nil,
           # Remove elements matching these CSS selectors. Overrides `includeSelectors`.
           exclude_selectors: nil,
-          # HTTP headers to send to the target site. Requests with headers skip the cache.
+          # HTTP headers to send to the site. Skips the cache.
           headers: nil,
-          # Which iframes to inline in HTML and text outputs. Screenshots always show
-          # visible frames. `auto` inlines only iframes that hold page content, such as
-          # same-site documents, framesets, job boards, forms, and embedded documents, and
-          # skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+          # Which iframes to include in HTML and text outputs. `auto` includes the ones that
+          # hold page content and skips ads and widgets. `true` includes every iframe;
+          # `false` includes none.
           include_frames: nil,
           # Keep only elements matching these CSS selectors.
           include_selectors: nil,
@@ -2835,19 +2810,17 @@ module ContextDev
           parsers: nil,
           # Scrape as a signed-in user. Create a profile with `type: "new"` and your
           # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-          # HTTPS URL. Profiles keep their session between requests, skip the cache, and
-          # cannot be combined with ZDR, custom headers, `formats.bytes`, or prebuilt
-          # parsers other than `emails`, `phone-numbers`, and `links`.
+          # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
+          # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
           profile: nil,
-          # Wait for CSS animations to finish before capture. Defaults to `true` when
-          # `formats.screenshot` is `true`.
+          # Let CSS animations finish before capture. Defaults to `true` for screenshots.
           settle_animations: nil,
-          # Emulate a light or dark color scheme.
+          # View the page in light or dark mode.
           theme: nil,
-          # Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a
-          # missing `width` defaults to 1440 and a missing `height` to 900.
+          # Browser window size in pixels. Defaults to 1920 × 1080. If you set only one
+          # side, `width` defaults to 1440 and `height` to 900.
           viewport: nil,
-          # Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+          # Time to wait before capture, in milliseconds, or a CSS selector to wait for.
           # Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
           # `.xml`.
           wait_for: nil
@@ -3261,9 +3234,9 @@ module ContextDev
           sig { params(username: String).void }
           attr_writer :username
 
-          # Your own HTTP proxy. The page is fetched only through it and skips the cache.
-          # Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or
-          # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+          # Your own HTTP proxy. The page is fetched only through it, uncached. Can't be
+          # combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt
+          # parsers other than `emails`, `phone-numbers`, and `links`.
           sig do
             params(
               host: String,
@@ -3298,10 +3271,9 @@ module ContextDev
           end
         end
 
-        # Which iframes to inline in HTML and text outputs. Screenshots always show
-        # visible frames. `auto` inlines only iframes that hold page content, such as
-        # same-site documents, framesets, job boards, forms, and embedded documents, and
-        # skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+        # Which iframes to include in HTML and text outputs. `auto` includes the ones that
+        # hold page content and skips ads and widgets. `true` includes every iframe;
+        # `false` includes none.
         module IncludeFrames
           extend ContextDev::Internal::Type::Union
 
@@ -3394,22 +3366,22 @@ module ContextDev
                 )
               end
 
-            # Last page to parse. Defaults to the last page. Must be at least `startPage`.
+            # Last page to parse. Defaults to the end of the document.
             sig { returns(T.nilable(Integer)) }
             attr_reader :end_page
 
             sig { params(end_page: Integer).void }
             attr_writer :end_page
 
-            # Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-            # the original 1-based page number. These responses are never served from cache.
+            # Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+            # page number. Skips the cache.
             sig { returns(T.nilable(T::Boolean)) }
             attr_reader :include_numbered_pages
 
             sig { params(include_numbered_pages: T::Boolean).void }
             attr_writer :include_numbered_pages
 
-            # Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+            # `auto` reads scanned pages with OCR. Adds 1 credit per page read.
             sig do
               returns(
                 T.nilable(
@@ -3445,12 +3417,12 @@ module ContextDev
               ).returns(T.attached_class)
             end
             def self.new(
-              # Last page to parse. Defaults to the last page. Must be at least `startPage`.
+              # Last page to parse. Defaults to the end of the document.
               end_page: nil,
-              # Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is
-              # the original 1-based page number. These responses are never served from cache.
+              # Start each PDF page with a `<!-- page N -->` marker, where `N` is the original
+              # page number. Skips the cache.
               include_numbered_pages: nil,
-              # Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+              # `auto` reads scanned pages with OCR. Adds 1 credit per page read.
               ocr: nil,
               # First page to parse, starting at 1.
               start_page: nil
@@ -3471,7 +3443,7 @@ module ContextDev
             def to_hash
             end
 
-            # Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+            # `auto` reads scanned pages with OCR. Adds 1 credit per page read.
             module Ocr
               extend ContextDev::Internal::Type::Enum
 
@@ -3510,9 +3482,8 @@ module ContextDev
 
         # Scrape as a signed-in user. Create a profile with `type: "new"` and your
         # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-        # HTTPS URL. Profiles keep their session between requests, skip the cache, and
-        # cannot be combined with ZDR, custom headers, `formats.bytes`, or prebuilt
-        # parsers other than `emails`, `phone-numbers`, and `links`.
+        # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
+        # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
         module Profile
           extend ContextDev::Internal::Type::Union
 
@@ -3630,7 +3601,7 @@ module ContextDev
           end
         end
 
-        # Emulate a light or dark color scheme.
+        # View the page in light or dark mode.
         module Theme
           extend ContextDev::Internal::Type::Enum
 
@@ -3685,8 +3656,8 @@ module ContextDev
           sig { params(width: Integer).void }
           attr_writer :width
 
-          # Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a
-          # missing `width` defaults to 1440 and a missing `height` to 900.
+          # Browser window size in pixels. Defaults to 1920 × 1080. If you set only one
+          # side, `width` defaults to 1440 and `height` to 900.
           sig do
             params(height: Integer, width: Integer).returns(T.attached_class)
           end
@@ -3703,7 +3674,7 @@ module ContextDev
           end
         end
 
-        # Time to wait after actions, in milliseconds, or a CSS selector to wait for.
+        # Time to wait before capture, in milliseconds, or a CSS selector to wait for.
         # Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in
         # `.xml`.
         module WaitFor
@@ -3732,15 +3703,14 @@ module ContextDev
             )
           end
 
-        # Deadline in milliseconds.
+        # Time limit in milliseconds.
         sig { returns(Integer) }
         attr_accessor :milliseconds
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial. `return-partial` requires at
-        # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-        # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-        # the whole request could not respond by the deadline.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+        # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+        # way.
         sig do
           returns(
             T.nilable(
@@ -3758,7 +3728,7 @@ module ContextDev
         end
         attr_writer :behavior
 
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         sig do
           params(
             milliseconds: Integer,
@@ -3767,13 +3737,12 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Deadline in milliseconds.
+          # Time limit in milliseconds.
           milliseconds:,
-          # `fail` returns 408 at the deadline. `return-partial` returns the results
-          # collected so far and marks the response as partial. `return-partial` requires at
-          # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-          # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-          # the whole request could not respond by the deadline.
+          # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+          # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+          # way.
           behavior: nil
         )
         end
@@ -3790,11 +3759,10 @@ module ContextDev
         def to_hash
         end
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial. `return-partial` requires at
-        # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-        # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-        # the whole request could not respond by the deadline.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+        # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+        # way.
         module Behavior
           extend ContextDev::Internal::Type::Enum
 

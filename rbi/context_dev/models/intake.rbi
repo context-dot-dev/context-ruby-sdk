@@ -8,8 +8,7 @@ module ContextDev
           T.any(ContextDev::Intake, ContextDev::Internal::AnyHash)
         end
 
-      # URLs dropped because another entry resolved to the same page. Sitemap crawls
-      # report duplicates too, since sitemaps often list a page more than once.
+      # URLs dropped because they point to the same page as another entry.
       sig { returns(Integer) }
       attr_accessor :duplicates
 
@@ -21,8 +20,8 @@ module ContextDev
       sig { returns(Integer) }
       attr_accessor :reserved
 
-      # `true` when `reserved` is a crawl ceiling, `false` when it is an exact URL
-      # count.
+      # `true` when `reserved` is the crawl's page limit, `false` when it is an exact
+      # URL count.
       sig { returns(T::Boolean) }
       attr_accessor :reserved_is_ceiling
 
@@ -41,15 +40,14 @@ module ContextDev
         ).returns(T.attached_class)
       end
       def self.new(
-        # URLs dropped because another entry resolved to the same page. Sitemap crawls
-        # report duplicates too, since sitemaps often list a page more than once.
+        # URLs dropped because they point to the same page as another entry.
         duplicates:,
         # URLs rejected as invalid. `null` for a crawl.
         invalid:,
         # Pages accepted for scraping. `progress` counts toward this total.
         reserved:,
-        # `true` when `reserved` is a crawl ceiling, `false` when it is an exact URL
-        # count.
+        # `true` when `reserved` is the crawl's page limit, `false` when it is an exact
+        # URL count.
         reserved_is_ceiling:,
         # URLs in your list before validation and de-duplication. `null` for a crawl.
         submitted:

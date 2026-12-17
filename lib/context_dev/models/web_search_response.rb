@@ -36,9 +36,8 @@ module ContextDev
       optional :key_metadata, -> { ContextDev::Models::WebSearchResponse::KeyMetadata }
 
       # @!attribute partial
-      #   `true` when the deadline passed with `timeoutOpts.behavior` set to
-      #   `return-partial`. Only results finished in time are included. Partial results
-      #   are not cached.
+      #   `true` when time ran out with `return-partial`, so only the pages that finished
+      #   are included. Partial results are not cached.
       #
       #   @return [Boolean, nil]
       optional :partial, ContextDev::Internal::Type::Boolean
@@ -57,7 +56,7 @@ module ContextDev
       #
       #   @param key_metadata [ContextDev::Models::WebSearchResponse::KeyMetadata] Credits this request used and your remaining balance.
       #
-      #   @param partial [Boolean] `true` when the deadline passed with `timeoutOpts.behavior` set to `return-parti
+      #   @param partial [Boolean] `true` when time ran out with `return-partial`, so only the pages that finished
 
       # @see ContextDev::Models::WebSearchResponse#cache_metadata
       class CacheMetadata < ContextDev::Internal::Type::BaseModel

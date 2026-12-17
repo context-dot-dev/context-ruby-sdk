@@ -36,8 +36,7 @@ module ContextDev
 
         # @!attribute trigger
         #   What started the attempt: `initial` is the first send, `automatic` is a
-        #   scheduled retry, and `manual` came from
-        #   `POST /webhooks/deliveries/{delivery_id}/retry`.
+        #   scheduled retry, and `manual` is a retry you requested.
         #
         #   @return [Symbol, ContextDev::Models::Webhooks::Attempt::Trigger]
         required :trigger, enum: -> { ContextDev::Webhooks::Attempt::Trigger }
@@ -89,8 +88,7 @@ module ContextDev
         end
 
         # What started the attempt: `initial` is the first send, `automatic` is a
-        # scheduled retry, and `manual` came from
-        # `POST /webhooks/deliveries/{delivery_id}/retry`.
+        # scheduled retry, and `manual` is a retry you requested.
         #
         # @see ContextDev::Models::Webhooks::Attempt#trigger
         module Trigger

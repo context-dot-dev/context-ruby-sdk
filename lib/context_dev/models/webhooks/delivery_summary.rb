@@ -53,10 +53,9 @@ module ContextDev
         required :source, union: -> { ContextDev::Webhooks::DeliverySummary::Source }
 
         # @!attribute status
-        #   Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt
-        #   in progress, `retrying` is waiting for an automatic retry, `delivered` was
-        #   acknowledged with a 2xx, `failed` has no automatic retries left, and `cancelled`
-        #   means the source or its webhook was removed.
+        #   `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting
+        #   for an automatic retry, `delivered` got a 2xx, `failed` has no automatic retries
+        #   left, and `cancelled` lost its source or webhook.
         #
         #   @return [Symbol, ContextDev::Models::Webhooks::DeliverySummary::Status]
         required :status, enum: -> { ContextDev::Webhooks::DeliverySummary::Status }
@@ -87,7 +86,7 @@ module ContextDev
         #
         #   @param source [ContextDev::Models::Webhooks::DeliverySummary::Source::Batch, ContextDev::Models::Webhooks::DeliverySummary::Source::Monitor] Batch or monitor run that produced the event.
         #
-        #   @param status [Symbol, ContextDev::Models::Webhooks::DeliverySummary::Status] Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt
+        #   @param status [Symbol, ContextDev::Models::Webhooks::DeliverySummary::Status] `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting
         #
         #   @param url [String] URL the webhook is sent to.
 
@@ -213,10 +212,9 @@ module ContextDev
           #   @return [Array(ContextDev::Models::Webhooks::DeliverySummary::Source::Batch, ContextDev::Models::Webhooks::DeliverySummary::Source::Monitor)]
         end
 
-        # Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt
-        # in progress, `retrying` is waiting for an automatic retry, `delivered` was
-        # acknowledged with a 2xx, `failed` has no automatic retries left, and `cancelled`
-        # means the source or its webhook was removed.
+        # `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting
+        # for an automatic retry, `delivered` got a 2xx, `failed` has no automatic retries
+        # left, and `cancelled` lost its source or webhook.
         #
         # @see ContextDev::Models::Webhooks::DeliverySummary#status
         module Status

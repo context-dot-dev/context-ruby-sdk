@@ -16,8 +16,7 @@ module ContextDev
       sig { returns(Integer) }
       attr_accessor :height
 
-      # Background the image suits. `has_opaque_background` suits both, because the
-      # image has its own.
+      # Background the image suits. `has_opaque_background` works on both.
       sig { returns(ContextDev::LogoAsset::Mode::TaggedSymbol) }
       attr_accessor :mode
 
@@ -48,8 +47,7 @@ module ContextDev
         colors:,
         # Height, in pixels.
         height:,
-        # Background the image suits. `has_opaque_background` suits both, because the
-        # image has its own.
+        # Background the image suits. `has_opaque_background` works on both.
         mode:,
         # `logo` is the wide version, `icon` the square one.
         type:,
@@ -105,8 +103,7 @@ module ContextDev
         end
       end
 
-      # Background the image suits. `has_opaque_background` suits both, because the
-      # image has its own.
+      # Background the image suits. `has_opaque_background` works on both.
       module Mode
         extend ContextDev::Internal::Type::Enum
 

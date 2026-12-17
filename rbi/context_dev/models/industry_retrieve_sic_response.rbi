@@ -16,7 +16,7 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :request_id
 
-      # Echoes back which SIC dataset was used to classify the brand.
+      # SIC list used for this result.
       sig do
         returns(
           T.nilable(
@@ -34,9 +34,7 @@ module ContextDev
       end
       attr_writer :classification
 
-      # Array of SIC codes with confidence scores. Extra fields depend on the requested
-      # classification: `original_sic` results include `majorGroup` and
-      # `majorGroupName`; `latest_sec` results include `office`.
+      # SIC codes for the company.
       sig do
         returns(
           T.nilable(
@@ -56,7 +54,7 @@ module ContextDev
       end
       attr_writer :codes
 
-      # Domain found for the brand
+      # Domain of the company.
       sig { returns(T.nilable(String)) }
       attr_reader :domain
 
@@ -81,8 +79,7 @@ module ContextDev
       end
       attr_writer :key_metadata
 
-      # True when the timeout ended processing and this response contains only usable
-      # results completed so far. Unfinished results are omitted.
+      # `true` when time ran out, so only the results that finished are included.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :partial
 
@@ -96,7 +93,7 @@ module ContextDev
       sig { params(status: String).void }
       attr_writer :status
 
-      # Industry classification type, for sic api it will be `sic`
+      # Always `sic`.
       sig { returns(T.nilable(String)) }
       attr_reader :type
 
@@ -124,22 +121,19 @@ module ContextDev
         # Unique ID of this request, also in `X-Request-Id`. Include it when contacting
         # support.
         request_id:,
-        # Echoes back which SIC dataset was used to classify the brand.
+        # SIC list used for this result.
         classification: nil,
-        # Array of SIC codes with confidence scores. Extra fields depend on the requested
-        # classification: `original_sic` results include `majorGroup` and
-        # `majorGroupName`; `latest_sec` results include `office`.
+        # SIC codes for the company.
         codes: nil,
-        # Domain found for the brand
+        # Domain of the company.
         domain: nil,
         # Credits this request used and your remaining balance.
         key_metadata: nil,
-        # True when the timeout ended processing and this response contains only usable
-        # results completed so far. Unfinished results are omitted.
+        # `true` when time ran out, so only the results that finished are included.
         partial: nil,
         # Always `ok` on success.
         status: nil,
-        # Industry classification type, for sic api it will be `sic`
+        # Always `sic`.
         type: nil
       )
       end
@@ -164,7 +158,7 @@ module ContextDev
       def to_hash
       end
 
-      # Echoes back which SIC dataset was used to classify the brand.
+      # SIC list used for this result.
       module Classification
         extend ContextDev::Internal::Type::Enum
 
@@ -208,11 +202,11 @@ module ContextDev
             )
           end
 
-        # SIC code (4-digit).
+        # Four-digit SIC code.
         sig { returns(String) }
         attr_accessor :code
 
-        # Confidence level for how well this SIC code matches the company description.
+        # How well this code fits the company.
         sig do
           returns(
             ContextDev::Models::IndustryRetrieveSicResponse::Code::Confidence::TaggedSymbol
@@ -220,28 +214,26 @@ module ContextDev
         end
         attr_accessor :confidence
 
-        # SIC industry title.
+        # Title of the SIC code.
         sig { returns(String) }
         attr_accessor :name
 
-        # 2-digit major group identifier (the leading two digits of the code). Only
-        # present when `classification` is `original_sic`.
+        # Two-digit major group, from the first two digits of the code. Only with
+        # `original_sic`.
         sig { returns(T.nilable(String)) }
         attr_reader :major_group
 
         sig { params(major_group: String).void }
         attr_writer :major_group
 
-        # Description of the 2-digit major group. Only present when `classification` is
-        # `original_sic`.
+        # Name of the major group. Only with `original_sic`.
         sig { returns(T.nilable(String)) }
         attr_reader :major_group_name
 
         sig { params(major_group_name: String).void }
         attr_writer :major_group_name
 
-        # SEC review office responsible for filings under this code. Only present when
-        # `classification` is `latest_sec`.
+        # SEC office that reviews filings under this code. Only with `latest_sec`.
         sig { returns(T.nilable(String)) }
         attr_reader :office
 
@@ -260,20 +252,18 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # SIC code (4-digit).
+          # Four-digit SIC code.
           code:,
-          # Confidence level for how well this SIC code matches the company description.
+          # How well this code fits the company.
           confidence:,
-          # SIC industry title.
+          # Title of the SIC code.
           name:,
-          # 2-digit major group identifier (the leading two digits of the code). Only
-          # present when `classification` is `original_sic`.
-          major_group: nil,
-          # Description of the 2-digit major group. Only present when `classification` is
+          # Two-digit major group, from the first two digits of the code. Only with
           # `original_sic`.
+          major_group: nil,
+          # Name of the major group. Only with `original_sic`.
           major_group_name: nil,
-          # SEC review office responsible for filings under this code. Only present when
-          # `classification` is `latest_sec`.
+          # SEC office that reviews filings under this code. Only with `latest_sec`.
           office: nil
         )
         end
@@ -294,7 +284,7 @@ module ContextDev
         def to_hash
         end
 
-        # Confidence level for how well this SIC code matches the company description.
+        # How well this code fits the company.
         module Confidence
           extend ContextDev::Internal::Type::Enum
 

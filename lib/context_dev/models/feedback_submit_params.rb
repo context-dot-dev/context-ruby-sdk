@@ -9,7 +9,7 @@ module ContextDev
 
       # @!attribute category
       #   Kind of issue. Use `quality_degradation` for wrong or incomplete results and
-      #   `bad_brand` for wrong or outdated brand data, such as a logo or colors.
+      #   `bad_brand` for wrong or outdated brand data.
       #
       #   @return [Symbol, ContextDev::Models::FeedbackSubmitParams::Category]
       required :category, enum: -> { ContextDev::FeedbackSubmitParams::Category }
@@ -22,22 +22,22 @@ module ContextDev
       required :note, String
 
       # @!attribute request_id
-      #   ID of the API call the feedback is about, from its `request_id` or
-      #   `X-Request-Id` header. Send this, `url`, or both.
+      #   ID of the API call you're reporting, from its `request_id` or `X-Request-Id`
+      #   header. Send this, `url`, or both.
       #
       #   @return [String, nil]
       optional :request_id, String
 
       # @!attribute tags
-      #   Labels for this request. Filter usage and request logs by them in the dashboard
-      #   or with `GET /org/logs`.
+      #   Labels for this request. Filter usage and logs by them in the dashboard or with
+      #   `GET /org/logs`.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute url
-      #   URL the feedback is about, such as one page of a crawl or a docs page. Send
-      #   this, `request_id`, or both.
+      #   URL you're reporting, such as a crawled page or a docs page. Send this,
+      #   `request_id`, or both.
       #
       #   @return [String, nil]
       optional :url, String
@@ -50,16 +50,16 @@ module ContextDev
       #
       #   @param note [String] What went wrong and what you expected instead. Leave out API keys and personal d
       #
-      #   @param request_id [String] ID of the API call the feedback is about, from its `request_id` or `X-Request-Id
+      #   @param request_id [String] ID of the API call you're reporting, from its `request_id` or `X-Request-Id` hea
       #
-      #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+      #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
-      #   @param url [String] URL the feedback is about, such as one page of a crawl or a docs page. Send this
+      #   @param url [String] URL you're reporting, such as a crawled page or a docs page. Send this, `request
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 
       # Kind of issue. Use `quality_degradation` for wrong or incomplete results and
-      # `bad_brand` for wrong or outdated brand data, such as a logo or colors.
+      # `bad_brand` for wrong or outdated brand data.
       module Category
         extend ContextDev::Internal::Type::Enum
 

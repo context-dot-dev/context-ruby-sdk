@@ -12,22 +12,20 @@ module ContextDev
       required :request_id, String
 
       # @!attribute classification
-      #   Echoes back which SIC dataset was used to classify the brand.
+      #   SIC list used for this result.
       #
       #   @return [Symbol, ContextDev::Models::IndustryRetrieveSicResponse::Classification, nil]
       optional :classification, enum: -> { ContextDev::Models::IndustryRetrieveSicResponse::Classification }
 
       # @!attribute codes
-      #   Array of SIC codes with confidence scores. Extra fields depend on the requested
-      #   classification: `original_sic` results include `majorGroup` and
-      #   `majorGroupName`; `latest_sec` results include `office`.
+      #   SIC codes for the company.
       #
       #   @return [Array<ContextDev::Models::IndustryRetrieveSicResponse::Code>, nil]
       optional :codes,
                -> { ContextDev::Internal::Type::ArrayOf[ContextDev::Models::IndustryRetrieveSicResponse::Code] }
 
       # @!attribute domain
-      #   Domain found for the brand
+      #   Domain of the company.
       #
       #   @return [String, nil]
       optional :domain, String
@@ -39,8 +37,7 @@ module ContextDev
       optional :key_metadata, -> { ContextDev::Models::IndustryRetrieveSicResponse::KeyMetadata }
 
       # @!attribute partial
-      #   True when the timeout ended processing and this response contains only usable
-      #   results completed so far. Unfinished results are omitted.
+      #   `true` when time ran out, so only the results that finished are included.
       #
       #   @return [Boolean, nil]
       optional :partial, ContextDev::Internal::Type::Boolean
@@ -52,7 +49,7 @@ module ContextDev
       optional :status, String
 
       # @!attribute type
-      #   Industry classification type, for sic api it will be `sic`
+      #   Always `sic`.
       #
       #   @return [String, nil]
       optional :type, String
@@ -63,21 +60,21 @@ module ContextDev
       #
       #   @param request_id [String] Unique ID of this request, also in `X-Request-Id`. Include it when contacting su
       #
-      #   @param classification [Symbol, ContextDev::Models::IndustryRetrieveSicResponse::Classification] Echoes back which SIC dataset was used to classify the brand.
+      #   @param classification [Symbol, ContextDev::Models::IndustryRetrieveSicResponse::Classification] SIC list used for this result.
       #
-      #   @param codes [Array<ContextDev::Models::IndustryRetrieveSicResponse::Code>] Array of SIC codes with confidence scores. Extra fields depend on the requested
+      #   @param codes [Array<ContextDev::Models::IndustryRetrieveSicResponse::Code>] SIC codes for the company.
       #
-      #   @param domain [String] Domain found for the brand
+      #   @param domain [String] Domain of the company.
       #
       #   @param key_metadata [ContextDev::Models::IndustryRetrieveSicResponse::KeyMetadata] Credits this request used and your remaining balance.
       #
-      #   @param partial [Boolean] True when the timeout ended processing and this response contains only usable re
+      #   @param partial [Boolean] `true` when time ran out, so only the results that finished are included.
       #
       #   @param status [String] Always `ok` on success.
       #
-      #   @param type [String] Industry classification type, for sic api it will be `sic`
+      #   @param type [String] Always `sic`.
 
-      # Echoes back which SIC dataset was used to classify the brand.
+      # SIC list used for this result.
       #
       # @see ContextDev::Models::IndustryRetrieveSicResponse#classification
       module Classification
@@ -92,40 +89,38 @@ module ContextDev
 
       class Code < ContextDev::Internal::Type::BaseModel
         # @!attribute code
-        #   SIC code (4-digit).
+        #   Four-digit SIC code.
         #
         #   @return [String]
         required :code, String
 
         # @!attribute confidence
-        #   Confidence level for how well this SIC code matches the company description.
+        #   How well this code fits the company.
         #
         #   @return [Symbol, ContextDev::Models::IndustryRetrieveSicResponse::Code::Confidence]
         required :confidence, enum: -> { ContextDev::Models::IndustryRetrieveSicResponse::Code::Confidence }
 
         # @!attribute name
-        #   SIC industry title.
+        #   Title of the SIC code.
         #
         #   @return [String]
         required :name, String
 
         # @!attribute major_group
-        #   2-digit major group identifier (the leading two digits of the code). Only
-        #   present when `classification` is `original_sic`.
+        #   Two-digit major group, from the first two digits of the code. Only with
+        #   `original_sic`.
         #
         #   @return [String, nil]
         optional :major_group, String, api_name: :majorGroup
 
         # @!attribute major_group_name
-        #   Description of the 2-digit major group. Only present when `classification` is
-        #   `original_sic`.
+        #   Name of the major group. Only with `original_sic`.
         #
         #   @return [String, nil]
         optional :major_group_name, String, api_name: :majorGroupName
 
         # @!attribute office
-        #   SEC review office responsible for filings under this code. Only present when
-        #   `classification` is `latest_sec`.
+        #   SEC office that reviews filings under this code. Only with `latest_sec`.
         #
         #   @return [String, nil]
         optional :office, String
@@ -134,19 +129,19 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::IndustryRetrieveSicResponse::Code} for more details.
         #
-        #   @param code [String] SIC code (4-digit).
+        #   @param code [String] Four-digit SIC code.
         #
-        #   @param confidence [Symbol, ContextDev::Models::IndustryRetrieveSicResponse::Code::Confidence] Confidence level for how well this SIC code matches the company description.
+        #   @param confidence [Symbol, ContextDev::Models::IndustryRetrieveSicResponse::Code::Confidence] How well this code fits the company.
         #
-        #   @param name [String] SIC industry title.
+        #   @param name [String] Title of the SIC code.
         #
-        #   @param major_group [String] 2-digit major group identifier (the leading two digits of the code). Only presen
+        #   @param major_group [String] Two-digit major group, from the first two digits of the code. Only with `origina
         #
-        #   @param major_group_name [String] Description of the 2-digit major group. Only present when `classification` is `o
+        #   @param major_group_name [String] Name of the major group. Only with `original_sic`.
         #
-        #   @param office [String] SEC review office responsible for filings under this code. Only present when `cl
+        #   @param office [String] SEC office that reviews filings under this code. Only with `latest_sec`.
 
-        # Confidence level for how well this SIC code matches the company description.
+        # How well this code fits the company.
         #
         # @see ContextDev::Models::IndustryRetrieveSicResponse::Code#confidence
         module Confidence

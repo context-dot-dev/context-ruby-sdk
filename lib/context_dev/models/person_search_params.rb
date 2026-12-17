@@ -30,37 +30,36 @@ module ContextDev
 
         class Semantic < ContextDev::Internal::Type::BaseModel
           # @!attribute query
-          #   Plain-language description of the people to find. Up to 500 characters in `fast`
+          #   Describe the people you want, in plain language. Up to 500 characters in `fast`
           #   mode and 5000 in `ultra` mode.
           #
           #   @return [String]
           required :query, String
 
           # @!attribute cursor
-          #   Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-          #   same `query`, `mode`, and `filters` with it.
+          #   `next_cursor` from the previous page. Keep the same `query`, `mode`, and
+          #   `filters`.
           #
           #   @return [String, nil]
           optional :cursor, String
 
           # @!attribute filters
-          #   Constraints every result must match, in addition to `query`.
+          #   Filters every result must match.
           #
           #   @return [ContextDev::Models::PersonSearchParams::Body::Semantic::Filters, nil]
           optional :filters, -> { ContextDev::PersonSearchParams::Body::Semantic::Filters }
 
           # @!attribute mode
-          #   `fast` matches people on basic criteria such as role, location, or background;
-          #   `ultra` runs a deeper search, checks every candidate against each criterion in
-          #   your query, and adds a `match` score. Complex `ultra` searches can take up to 30
-          #   seconds, so set your client timeout to match.
+          #   `fast` (10 credits) matches role, location, and background. `ultra` (50 credits)
+          #   checks every person against each part of your query and adds a `match` score. It
+          #   can take up to 30 seconds, so set your client timeout to match.
           #
           #   @return [Symbol, ContextDev::Models::PersonSearchParams::Body::Semantic::Mode, nil]
           optional :mode, enum: -> { ContextDev::PersonSearchParams::Body::Semantic::Mode }
 
           # @!attribute tags
-          #   Labels for this request. Filter usage and request logs by them in the dashboard
-          #   or with `GET /org/logs`.
+          #   Labels for this request. Filter usage and logs by them in the dashboard or with
+          #   `GET /org/logs`.
           #
           #   @return [Array<String>, nil]
           optional :tags, ContextDev::Internal::Type::ArrayOf[String]
@@ -84,15 +83,15 @@ module ContextDev
           #
           #   Find people from a plain-language description.
           #
-          #   @param query [String] Plain-language description of the people to find. Up to 500 characters in `fast`
+          #   @param query [String] Describe the people you want, in plain language. Up to 500 characters in `fast`
           #
-          #   @param cursor [String] Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
+          #   @param cursor [String] `next_cursor` from the previous page. Keep the same `query`, `mode`, and `filter
           #
-          #   @param filters [ContextDev::Models::PersonSearchParams::Body::Semantic::Filters] Constraints every result must match, in addition to `query`.
+          #   @param filters [ContextDev::Models::PersonSearchParams::Body::Semantic::Filters] Filters every result must match.
           #
-          #   @param mode [Symbol, ContextDev::Models::PersonSearchParams::Body::Semantic::Mode] `fast` matches people on basic criteria such as role, location, or background; `
+          #   @param mode [Symbol, ContextDev::Models::PersonSearchParams::Body::Semantic::Mode] `fast` (10 credits) matches role, location, and background. `ultra` (50 credits)
           #
-          #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+          #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
           #
           #   @param type [Symbol, ContextDev::Models::PersonSearchParams::Body::Semantic::Type] Search from a plain-language description.
           #
@@ -124,7 +123,7 @@ module ContextDev
             #   {ContextDev::Models::PersonSearchParams::Body::Semantic::Filters} for more
             #   details.
             #
-            #   Constraints every result must match, in addition to `query`.
+            #   Filters every result must match.
             #
             #   @param countries [Array<String>] Only return people who live in these countries, as ISO 3166-1 alpha-2 codes such
             #
@@ -133,10 +132,9 @@ module ContextDev
             #   @param years_of_experience_min [Integer] Minimum years of professional experience.
           end
 
-          # `fast` matches people on basic criteria such as role, location, or background;
-          # `ultra` runs a deeper search, checks every candidate against each criterion in
-          # your query, and adds a `match` score. Complex `ultra` searches can take up to 30
-          # seconds, so set your client timeout to match.
+          # `fast` (10 credits) matches role, location, and background. `ultra` (50 credits)
+          # checks every person against each part of your query and adds a `match` score. It
+          # can take up to 30 seconds, so set your client timeout to match.
           #
           # @see ContextDev::Models::PersonSearchParams::Body::Semantic#mode
           module Mode
@@ -202,8 +200,7 @@ module ContextDev
           optional :countries, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute cursor
-          #   Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
-          #   same filters with it.
+          #   `next_cursor` from the previous page. Keep the same filters.
           #
           #   @return [String, nil]
           optional :cursor, String
@@ -241,15 +238,15 @@ module ContextDev
           optional :skills, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute tags
-          #   Labels for this request. Filter usage and request logs by them in the dashboard
-          #   or with `GET /org/logs`.
+          #   Labels for this request. Filter usage and logs by them in the dashboard or with
+          #   `GET /org/logs`.
           #
           #   @return [Array<String>, nil]
           optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
           # @!attribute titles
-          #   Current job titles; a title matches when it contains every word of any one entry
-          #   (`vp sales` matches `VP of Sales, EMEA`).
+          #   Current job titles. A title matches when it contains every word of an entry, so
+          #   `vp sales` matches `VP of Sales, EMEA`.
           #
           #   @return [Array<String>, nil]
           optional :titles, ContextDev::Internal::Type::ArrayOf[String]
@@ -287,7 +284,7 @@ module ContextDev
           #
           #   @param countries [Array<String>] Countries people live in, as ISO 3166-1 alpha-2 codes such as `US`.
           #
-          #   @param cursor [String] Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
+          #   @param cursor [String] `next_cursor` from the previous page. Keep the same filters.
           #
           #   @param excluded_company_domains [Array<String>] Website domains of current employers to exclude.
           #
@@ -299,9 +296,9 @@ module ContextDev
           #
           #   @param skills [Array<String>] Skills listed on the profile; any one matches.
           #
-          #   @param tags [Array<String>] Labels for this request. Filter usage and request logs by them in the dashboard
+          #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
           #
-          #   @param titles [Array<String>] Current job titles; a title matches when it contains every word of any one entry
+          #   @param titles [Array<String>] Current job titles. A title matches when it contains every word of an entry, so
           #
           #   @param years_of_experience_max [Integer] Maximum years of professional experience.
           #

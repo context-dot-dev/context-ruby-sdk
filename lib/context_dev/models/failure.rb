@@ -16,8 +16,7 @@ module ContextDev
       required :message, String
 
       # @!method initialize(code:, message:)
-      #   Why the batch as a whole failed. Individual page failures are counted in
-      #   `page_errors`.
+      #   Why the whole batch failed. Single page failures are counted in `page_errors`.
       #
       #   @param code [String] Machine-readable failure code, such as `stalled` or `USAGE_EXCEEDED`.
       #

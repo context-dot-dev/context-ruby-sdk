@@ -2,11 +2,10 @@
 
 module ContextDev
   module Resources
-    # Scrape up to 100,000 URLs or crawl a site asynchronously.
+    # Scrape up to 100,000 URLs or crawl a whole site in one request.
     class Batch
-      # Retrieve a batch's status, progress, and credit usage, plus links to download
-      # its results once it finishes. Result files are deleted 180 days after the batch
-      # finishes.
+      # Track a batch as it runs: pages done, credits used, and download links when it
+      # finishes. Results are kept for 180 days.
       #
       # @overload retrieve(batch_id, request_options: {})
       #
@@ -29,8 +28,8 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::BatchListParams} for more details.
       #
-      # List your batches, newest first. Filter by status or tags, or search by batch
-      # ID, crawl source, or tag.
+      # See every batch you've run, newest first. Filter by status or tag, or search by
+      # ID, start URL, or domain.
       #
       # @overload list(cursor: nil, limit: nil, q: nil, search_type: nil, status: nil, tags: nil, request_options: {})
       #
@@ -38,13 +37,13 @@ module ContextDev
       #
       # @param limit [Integer] Maximum number of batches to return per page.
       #
-      # @param q [String] Search term matched against batch IDs, crawl sources (start URL or sitemap domai
+      # @param q [String] Text to search for in batch IDs, start URLs, sitemap domains, and tags.
       #
-      # @param search_type [Symbol, ContextDev::Models::BatchListParams::SearchType] How `q` matches: `prefix` matches the start of a term, for search-as-you-type, a
+      # @param search_type [Symbol, ContextDev::Models::BatchListParams::SearchType] How `q` matches. `prefix` (default) matches the start of a term, for search as y
       #
       # @param status [Symbol, ContextDev::Models::BatchListParams::Status] Filter by batch status.
       #
-      # @param tags [String, Array<String>] Comma-separated tags. Returns batches that have any of them. You can also repeat
+      # @param tags [String, Array<String>] Comma-separated tags. Returns batches that have any of them.
       #
       # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -84,8 +83,8 @@ module ContextDev
         )
       end
 
-      # Stop a batch from starting new pages. Pages already in progress finish, then the
-      # batch becomes `cancelled` and unused credits are refunded.
+      # Stop a batch and get your unused credits back. Pages already in progress finish
+      # first.
       #
       # @overload cancel(batch_id, request_options: {})
       #
@@ -108,9 +107,8 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::BatchGetResultsParams} for more details.
       #
-      # Page through a finished batch's results as JSON. Each record's `result` has the
-      # same outputs and per-format errors as `POST /web/scrape`. Results are kept for
-      # 180 days after the batch finishes.
+      # Read a finished batch's results as JSON, page by page, in the same shape as
+      # `POST /web/scrape`. Results are kept for 180 days.
       #
       # @overload get_results(batch_id, cursor: nil, limit: nil, request_options: {})
       #
@@ -118,7 +116,7 @@ module ContextDev
       #
       # @param cursor [String] Cursor from the previous page's `next_cursor`. Omit for the first page.
       #
-      # @param limit [Integer] Maximum number of results to return per page. A page can hold fewer to stay unde
+      # @param limit [Integer] Maximum number of results to return per page. Pages can hold fewer to stay under
       #
       # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -140,21 +138,22 @@ module ContextDev
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::BatchSubmitParams} for more details.
       #
-      # Scrape up to 100,000 URLs, or crawl a site, asynchronously with every Scrape
-      # Anything format and option from `POST /web/scrape`. Poll `GET /batch/{batch_id}`
-      # or pass `webhook` to be notified when the batch finishes. URLs and credits are
-      # checked after the batch is accepted, so a batch that fails those checks ends as
-      # `failed` with a `failure` code instead of returning an error.
+      # Scrape up to 100,000 URLs or crawl a whole site in one request, with every
+      # Scrape Anything format. Get a webhook when it's done.
+      #
+      # Pass `webhook` to get notified, or track progress with `GET /batch/{batch_id}`.
+      # URLs and credits are checked after the batch is accepted, so a batch that fails
+      # those checks ends as `failed` with a `failure` code.
       #
       # @overload submit(input:, policies: nil, tags: nil, webhook: nil, idempotency_key: nil, request_options: {})
       #
       # @param input [ContextDev::Models::BatchSubmitParams::Input::Scrape, ContextDev::Models::BatchSubmitParams::Input::Crawl] Body param: What to scrape: a list of URLs (`scrape`) or a site crawl (`crawl`).
       #
-      # @param policies [Array<String>] Body param: Access policy IDs to apply to every page; each URL must pass all of
+      # @param policies [Array<String>] Body param: IDs of access policies to apply to every page. A URL must pass all o
       #
       # @param tags [Array<String>] Body param: Tags to store on the batch. Filter `GET /batch/list` by them later.
       #
-      # @param webhook [ContextDev::Models::BatchSubmitParams::Webhook] Body param: Webhook to notify when the batch finishes. Omit `retry` for a single
+      # @param webhook [ContextDev::Models::BatchSubmitParams::Webhook] Body param: Webhook to notify when the batch finishes. Pass `retry: {}` for auto
       #
       # @param idempotency_key [String] Header param: Unique key for this submission. Retrying with the same key and bod
       #

@@ -14,36 +14,33 @@ module ContextDev
           )
         end
 
-      # Brand domain or title to retrieve NAICS code for. If a valid domain is provided,
-      # it will be used for classification, otherwise, we will search for the brand
-      # using the provided title.
+      # Domain or name of the company to classify.
       sig { returns(String) }
       attr_accessor :input
 
-      # Maximum number of NAICS codes to return. Must be between 1 and 10. Defaults
-      # to 5.
+      # Maximum number of codes to return, from 1 to 10. Defaults to 5.
       sig { returns(T.nilable(Integer)) }
       attr_reader :max_results
 
       sig { params(max_results: Integer).void }
       attr_writer :max_results
 
-      # Minimum number of NAICS codes to return. Must be at least 1. Defaults to 1.
+      # Minimum number of codes to return. Defaults to 1.
       sig { returns(T.nilable(Integer)) }
       attr_reader :min_results
 
       sig { params(min_results: Integer).void }
       attr_writer :min_results
 
-      # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-      # usage and request logs by them.
+      # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+      # by them.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # Request deadline and what to return when it passes.
+      # How long to wait, and what to return when time runs out.
       sig do
         returns(T.nilable(ContextDev::IndustryRetrieveNaicsParams::TimeoutOpts))
       end
@@ -84,19 +81,16 @@ module ContextDev
         ).returns(T.attached_class)
       end
       def self.new(
-        # Brand domain or title to retrieve NAICS code for. If a valid domain is provided,
-        # it will be used for classification, otherwise, we will search for the brand
-        # using the provided title.
+        # Domain or name of the company to classify.
         input:,
-        # Maximum number of NAICS codes to return. Must be between 1 and 10. Defaults
-        # to 5.
+        # Maximum number of codes to return, from 1 to 10. Defaults to 5.
         max_results: nil,
-        # Minimum number of NAICS codes to return. Must be at least 1. Defaults to 1.
+        # Minimum number of codes to return. Defaults to 1.
         min_results: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
         # `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
         # your organization has ZDR.
@@ -130,12 +124,12 @@ module ContextDev
             )
           end
 
-        # Deadline in milliseconds.
+        # Time limit in milliseconds.
         sig { returns(Integer) }
         attr_accessor :milliseconds
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         sig do
           returns(
             T.nilable(
@@ -153,7 +147,7 @@ module ContextDev
         end
         attr_writer :behavior
 
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         sig do
           params(
             milliseconds: Integer,
@@ -162,10 +156,10 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Deadline in milliseconds.
+          # Time limit in milliseconds.
           milliseconds:,
-          # `fail` returns 408 at the deadline. `return-partial` returns the results
-          # collected so far and marks the response as partial.
+          # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          # in time.
           behavior: nil
         )
         end
@@ -182,8 +176,8 @@ module ContextDev
         def to_hash
         end
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time.
         module Behavior
           extend ContextDev::Internal::Type::Enum
 

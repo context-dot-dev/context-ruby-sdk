@@ -2,11 +2,10 @@
 
 module ContextDev
   module Resources
-    # Search full-text academic papers from arXiv and Europe PMC.
+    # Search the full text of research papers from arXiv and Europe PMC.
     class Scholar
-      # Search the full text of papers from arXiv and Europe PMC by topic or question.
-      # Each result includes the matching passage and a direct link to the full text.
-      # Page through up to 250 matches, ranked by relevance or newest first.
+      # Search the full text of research papers from arXiv and Europe PMC. Get the
+      # passage that matches your question and a direct link to the full paper.
       sig do
         params(
           query: String,
@@ -19,9 +18,9 @@ module ContextDev
         ).returns(ContextDev::Models::ScholarSearchResponse)
       end
       def search(
-        # Topic or question to search for. Append one `arxiv:`, `pmcid:`, `pmid:`, or
-        # `doi:` ID to search within that paper, such as `protein folding pmid:34265844`,
-        # or send the ID on its own.
+        # Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:`
+        # ID to search inside one paper, such as `protein folding pmid:34265844`, or send
+        # just the ID.
         query:,
         # Cursor from the previous page's `next_cursor`. Omit for the first page.
         cursor: nil,
@@ -29,11 +28,11 @@ module ContextDev
         filter_by: nil,
         # Maximum number of papers to return per page.
         limit: nil,
-        # `relevance` puts the closest matches first; `date_desc` puts the newest papers
-        # first, with undated papers last. Both orders apply to the top 250 matches.
+        # `relevance` puts the closest matches first. `date_desc` puts the newest first
+        # and undated papers last. Both cover the top 250 matches.
         sort: nil,
-        # Labels for this request. Filter usage and request logs by them in the dashboard
-        # or with `GET /org/logs`.
+        # Labels for this request. Filter usage and logs by them in the dashboard or with
+        # `GET /org/logs`.
         tags: nil,
         request_options: {}
       )

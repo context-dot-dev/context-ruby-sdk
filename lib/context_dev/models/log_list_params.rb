@@ -50,7 +50,7 @@ module ContextDev
       optional :path, String
 
       # @!attribute search
-      #   Case-insensitive text to find in the request query or body, such as a domain.
+      #   Text to find in the request query or body, such as a domain. Not case-sensitive.
       #
       #   @return [String, nil]
       optional :search, String
@@ -62,8 +62,7 @@ module ContextDev
       optional :status_code, Integer
 
       # @!attribute tags
-      #   Comma-separated tags. Returns log entries that have any of them. Up to 20 tags
-      #   of 1 to 50 characters each.
+      #   Comma-separated tags. Returns requests that have any of them. Up to 20.
       #
       #   @return [String, nil]
       optional :tags, String
@@ -92,11 +91,11 @@ module ContextDev
       #
       #   @param path [String] Filter by endpoint path, with or without the `/v1` prefix.
       #
-      #   @param search [String] Case-insensitive text to find in the request query or body, such as a domain.
+      #   @param search [String] Text to find in the request query or body, such as a domain. Not case-sensitive.
       #
       #   @param status_code [Integer] Filter by exact HTTP status code.
       #
-      #   @param tags [String] Comma-separated tags. Returns log entries that have any of them. Up to 20 tags o
+      #   @param tags [String] Comma-separated tags. Returns requests that have any of them. Up to 20.
       #
       #   @param to [Time] Return requests at or before this time. Defaults to now.
       #

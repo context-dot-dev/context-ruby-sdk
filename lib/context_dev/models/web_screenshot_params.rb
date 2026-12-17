@@ -14,7 +14,7 @@ module ContextDev
       optional :clear_popups, ContextDev::Internal::Type::Boolean
 
       # @!attribute color_scheme
-      #   Emulate a light or dark color scheme.
+      #   View the page in light or dark mode.
       #
       #   @return [Symbol, ContextDev::Models::WebScreenshotParams::ColorScheme, nil]
       optional :color_scheme, enum: -> { ContextDev::WebScreenshotParams::ColorScheme }
@@ -61,7 +61,7 @@ module ContextDev
 
       # @!attribute max_age_ms
       #   Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-      #   Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+      #   Defaults to 1 day.
       #
       #   @return [Integer, nil]
       optional :max_age_ms, Integer, nil?: true
@@ -82,14 +82,14 @@ module ContextDev
       optional :scroll_offset, Integer, nil?: true
 
       # @!attribute tags
-      #   Comma-separated labels for this request, such as `production,team-alpha`. Filter
-      #   usage and request logs by them.
+      #   Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+      #   by them.
       #
       #   @return [Array<String>, nil]
       optional :tags, ContextDev::Internal::Type::ArrayOf[String]
 
       # @!attribute timeout_opts
-      #   Request deadline and what to return when it passes.
+      #   How long to wait, and what to return when time runs out.
       #
       #   @return [ContextDev::Models::WebScreenshotParams::TimeoutOpts, nil]
       optional :timeout_opts, -> { ContextDev::WebScreenshotParams::TimeoutOpts }
@@ -102,8 +102,8 @@ module ContextDev
 
       # @!attribute wait_for_ms
       #   Time to wait after the page loads before capturing, in milliseconds. `0` waits
-      #   500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms,
-      #   or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+      #   500 ms. `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the
+      #   request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
       #
       #   @return [Integer, nil]
       optional :wait_for_ms, Integer, nil?: true
@@ -121,7 +121,7 @@ module ContextDev
       #
       #   @param clear_popups [Boolean] Dismiss cookie banners and close other popups and overlays before capture.
       #
-      #   @param color_scheme [Symbol, ContextDev::Models::WebScreenshotParams::ColorScheme] Emulate a light or dark color scheme.
+      #   @param color_scheme [Symbol, ContextDev::Models::WebScreenshotParams::ColorScheme] View the page in light or dark mode.
       #
       #   @param country [Symbol, ContextDev::Models::WebScreenshotParams::Country] Country to fetch from, as an ISO 3166-1 alpha-2 code.
       #
@@ -141,9 +141,9 @@ module ContextDev
       #
       #   @param scroll_offset [Integer, nil] Return the viewport-sized slice of the full page that starts this many pixels fr
       #
-      #   @param tags [Array<String>] Comma-separated labels for this request, such as `production,team-alpha`. Filter
+      #   @param tags [Array<String>] Comma-separated labels, such as `production,team-alpha`. Filter usage and logs b
       #
-      #   @param timeout_opts [ContextDev::Models::WebScreenshotParams::TimeoutOpts] Request deadline and what to return when it passes.
+      #   @param timeout_opts [ContextDev::Models::WebScreenshotParams::TimeoutOpts] How long to wait, and what to return when time runs out.
       #
       #   @param viewport [ContextDev::Models::WebScreenshotParams::Viewport] Browser viewport size in pixels.
       #
@@ -153,7 +153,7 @@ module ContextDev
       #
       #   @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}]
 
-      # Emulate a light or dark color scheme.
+      # View the page in light or dark mode.
       module ColorScheme
         extend ContextDev::Internal::Type::Enum
 
@@ -408,17 +408,16 @@ module ContextDev
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel
         # @!attribute milliseconds
-        #   Deadline in milliseconds.
+        #   Time limit in milliseconds.
         #
         #   @return [Integer]
         required :milliseconds, Integer
 
         # @!attribute behavior
-        #   `fail` returns 408 at the deadline. `return-partial` returns the results
-        #   collected so far and marks the response as partial. `return-partial` requires at
-        #   least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-        #   with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-        #   the whole request could not respond by the deadline.
+        #   `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        #   in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+        #   single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+        #   way.
         #
         #   @return [Symbol, ContextDev::Models::WebScreenshotParams::TimeoutOpts::Behavior, nil]
         optional :behavior, enum: -> { ContextDev::WebScreenshotParams::TimeoutOpts::Behavior }
@@ -427,17 +426,16 @@ module ContextDev
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::WebScreenshotParams::TimeoutOpts} for more details.
         #
-        #   Request deadline and what to return when it passes.
+        #   How long to wait, and what to return when time runs out.
         #
-        #   @param milliseconds [Integer] Deadline in milliseconds.
+        #   @param milliseconds [Integer] Time limit in milliseconds.
         #
-        #   @param behavior [Symbol, ContextDev::Models::WebScreenshotParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns the results collect
+        #   @param behavior [Symbol, ContextDev::Models::WebScreenshotParams::TimeoutOpts::Behavior] `fail` returns 408 at the deadline. `return-partial` returns whatever finished i
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial. `return-partial` requires at
-        # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-        # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-        # the whole request could not respond by the deadline.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+        # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+        # way.
         #
         # @see ContextDev::Models::WebScreenshotParams::TimeoutOpts#behavior
         module Behavior

@@ -48,29 +48,27 @@ module ContextDev
       attr_writer :domain
 
       # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-      # Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-      # capped at 1 year.
+      # Defaults to 90 days, capped at 1 year.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :max_age_ms
 
-      # Comma-separated access policy IDs to apply; each URL must pass all of them.
-      # Requires access policies enabled for your organization; otherwise returns
-      # `ACCESS_POLICIES_NOT_ENABLED`.
+      # Comma-separated IDs of access policies to apply. A URL must pass all of them.
+      # Access policies must be enabled for your organization.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :policies
 
       sig { params(policies: T::Array[String]).void }
       attr_writer :policies
 
-      # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-      # usage and request logs by them.
+      # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+      # by them.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
 
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
-      # Request deadline and what to return when it passes.
+      # How long to wait, and what to return when time runs out.
       sig do
         returns(T.nilable(ContextDev::WebExtractStyleguideParams::TimeoutOpts))
       end
@@ -84,9 +82,9 @@ module ContextDev
       end
       attr_writer :timeout_opts
 
-      # `enabled` turns off request logs and traces and keeps request and response
-      # content out of usage logs. Brand data and hosted assets may still be stored.
-      # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+      # `enabled` keeps this request out of logs and traces, and its content out of
+      # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+      # organization, or returns 403 `ZDR_NOT_ENABLED`.
       sig do
         returns(
           T.nilable(ContextDev::WebExtractStyleguideParams::Zdr::OrSymbol)
@@ -123,21 +121,19 @@ module ContextDev
         # not both.
         domain: nil,
         # Maximum age of a cached result, in milliseconds. `0` always fetches fresh.
-        # Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are
-        # capped at 1 year.
+        # Defaults to 90 days, capped at 1 year.
         max_age_ms: nil,
-        # Comma-separated access policy IDs to apply; each URL must pass all of them.
-        # Requires access policies enabled for your organization; otherwise returns
-        # `ACCESS_POLICIES_NOT_ENABLED`.
+        # Comma-separated IDs of access policies to apply. A URL must pass all of them.
+        # Access policies must be enabled for your organization.
         policies: nil,
-        # Comma-separated labels for this request, such as `production,team-alpha`. Filter
-        # usage and request logs by them.
+        # Comma-separated labels, such as `production,team-alpha`. Filter usage and logs
+        # by them.
         tags: nil,
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         timeout_opts: nil,
-        # `enabled` turns off request logs and traces and keeps request and response
-        # content out of usage logs. Brand data and hosted assets may still be stored.
-        # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+        # `enabled` keeps this request out of logs and traces, and its content out of
+        # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+        # organization, or returns 403 `ZDR_NOT_ENABLED`.
         zdr: nil,
         request_options: {}
       )
@@ -203,15 +199,14 @@ module ContextDev
             )
           end
 
-        # Deadline in milliseconds.
+        # Time limit in milliseconds.
         sig { returns(Integer) }
         attr_accessor :milliseconds
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial. `return-partial` requires at
-        # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-        # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-        # the whole request could not respond by the deadline.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+        # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+        # way.
         sig do
           returns(
             T.nilable(
@@ -229,7 +224,7 @@ module ContextDev
         end
         attr_writer :behavior
 
-        # Request deadline and what to return when it passes.
+        # How long to wait, and what to return when time runs out.
         sig do
           params(
             milliseconds: Integer,
@@ -238,13 +233,12 @@ module ContextDev
           ).returns(T.attached_class)
         end
         def self.new(
-          # Deadline in milliseconds.
+          # Time limit in milliseconds.
           milliseconds:,
-          # `fail` returns 408 at the deadline. `return-partial` returns the results
-          # collected so far and marks the response as partial. `return-partial` requires at
-          # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-          # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-          # the whole request could not respond by the deadline.
+          # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+          # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+          # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+          # way.
           behavior: nil
         )
         end
@@ -261,11 +255,10 @@ module ContextDev
         def to_hash
         end
 
-        # `fail` returns 408 at the deadline. `return-partial` returns the results
-        # collected so far and marks the response as partial. `return-partial` requires at
-        # least 5000 ms. On `POST /web/scrape`, an output that is not ready in time fails
-        # with `REQUEST_TIMEOUT` inside a 200 response under either behavior; 408 means
-        # the whole request could not respond by the deadline.
+        # `fail` returns 408 at the deadline. `return-partial` returns whatever finished
+        # in time. `return-partial` requires at least 5000 ms. On `POST /web/scrape`, a
+        # single late output fails with `REQUEST_TIMEOUT` inside a 200 response either
+        # way.
         module Behavior
           extend ContextDev::Internal::Type::Enum
 
@@ -301,9 +294,9 @@ module ContextDev
         end
       end
 
-      # `enabled` turns off request logs and traces and keeps request and response
-      # content out of usage logs. Brand data and hosted assets may still be stored.
-      # Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+      # `enabled` keeps this request out of logs and traces, and its content out of
+      # usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your
+      # organization, or returns 403 `ZDR_NOT_ENABLED`.
       module Zdr
         extend ContextDev::Internal::Type::Enum
 

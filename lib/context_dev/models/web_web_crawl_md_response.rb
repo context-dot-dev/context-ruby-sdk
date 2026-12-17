@@ -35,9 +35,8 @@ module ContextDev
       optional :key_metadata, -> { ContextDev::Models::WebWebCrawlMdResponse::KeyMetadata }
 
       # @!attribute partial
-      #   `true` when the deadline passed with `timeoutOpts.behavior` set to
-      #   `return-partial`. Only results finished in time are included. Partial results
-      #   are not cached.
+      #   `true` when time ran out with `return-partial`, so only the pages that finished
+      #   are included. Partial results are not cached.
       #
       #   @return [Boolean, nil]
       optional :partial, ContextDev::Internal::Type::Boolean
@@ -56,7 +55,7 @@ module ContextDev
       #
       #   @param key_metadata [ContextDev::Models::WebWebCrawlMdResponse::KeyMetadata] Credits this request used and your remaining balance.
       #
-      #   @param partial [Boolean] `true` when the deadline passed with `timeoutOpts.behavior` set to `return-parti
+      #   @param partial [Boolean] `true` when time ran out with `return-partial`, so only the pages that finished
 
       # @see ContextDev::Models::WebWebCrawlMdResponse#cache_metadata
       class CacheMetadata < ContextDev::Internal::Type::BaseModel
@@ -114,8 +113,7 @@ module ContextDev
         required :num_failed, Integer, api_name: :numFailed
 
         # @!attribute num_skipped
-        #   Number of URLs skipped: PDFs when `pdf.shouldParse` is `false`, URLs that do not
-        #   match `urlRegex`, and URLs that match `excludeUrlRegex`.
+        #   Number of URLs skipped by your PDF and regex settings.
         #
         #   @return [Integer]
         required :num_skipped, Integer, api_name: :numSkipped
@@ -133,14 +131,11 @@ module ContextDev
         required :num_urls, Integer, api_name: :numUrls
 
         # @!method initialize(max_crawl_depth:, num_failed:, num_skipped:, num_succeeded:, num_urls:)
-        #   Some parameter documentations has been truncated, see
-        #   {ContextDev::Models::WebWebCrawlMdResponse::Metadata} for more details.
-        #
         #   @param max_crawl_depth [Integer] Deepest link depth reached.
         #
         #   @param num_failed [Integer] Number of pages that failed.
         #
-        #   @param num_skipped [Integer] Number of URLs skipped: PDFs when `pdf.shouldParse` is `false`, URLs that do not
+        #   @param num_skipped [Integer] Number of URLs skipped by your PDF and regex settings.
         #
         #   @param num_succeeded [Integer] Number of pages crawled successfully.
         #
@@ -209,7 +204,7 @@ module ContextDev
           required :url, String
 
           # @!attribute additional_meta
-          #   Other non-social meta tags that don't have their own field.
+          #   Other meta tags that don't have their own field.
           #
           #   @return [Hash{Symbol=>String, Array<String>}, nil]
           optional :additional_meta,
@@ -236,16 +231,15 @@ module ContextDev
           optional :canonical_url, String, api_name: :canonicalUrl
 
           # @!attribute description
-          #   Best available description, from standard, Open Graph, or Twitter meta tags.
+          #   Best description found on the page.
           #
           #   @return [String, nil]
           optional :description, String
 
           # @!attribute error_code
-          #   Why the page failed. Present only when `success` is `false`: `WEBSITE_BLOCKED`
-          #   (the site served an anti-bot challenge or access wall), `WEBSITE_ACCESS_ERROR`
-          #   (the page could not be retrieved or had no usable content), `NOT_FOUND`,
-          #   `UNSUPPORTED_CONTENT`, `NO_PUBLISHED_MARKDOWN`, or `INTERNAL_ERROR`.
+          #   Why the page failed, such as `WEBSITE_BLOCKED` (an anti-bot or access wall),
+          #   `WEBSITE_ACCESS_ERROR` (the page couldn't be read), or `NOT_FOUND`. Present only
+          #   when `success` is `false`.
           #
           #   @return [String, nil]
           optional :error_code, String
@@ -257,15 +251,14 @@ module ContextDev
           optional :favicon, String
 
           # @!attribute headings
-          #   Headings (`h1` to `h6`) in document order, from the full page before any
-          #   filtering. Up to 500. Omitted when the page has none.
+          #   Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
           #
           #   @return [Array<ContextDev::Models::WebWebCrawlMdResponse::Result::Metadata::Heading>, nil]
           optional :headings,
                    -> { ContextDev::Internal::Type::ArrayOf[ContextDev::Models::WebWebCrawlMdResponse::Result::Metadata::Heading] }
 
           # @!attribute image
-          #   Main preview image URL, from Open Graph, Twitter, or image meta tags.
+          #   Main preview image URL.
           #
           #   @return [String, nil]
           optional :image, String
@@ -291,7 +284,7 @@ module ContextDev
           optional :language, String
 
           # @!attribute modified_time
-          #   Last-modified date or timestamp from page metadata, when present.
+          #   When the page was last modified, when present.
           #
           #   @return [String, nil]
           optional :modified_time, String, api_name: :modifiedTime
@@ -305,7 +298,7 @@ module ContextDev
                    api_name: :openGraph
 
           # @!attribute published_time
-          #   Publish date or timestamp from page metadata, when present.
+          #   When the page was published, when present.
           #
           #   @return [String, nil]
           optional :published_time, String, api_name: :publishedTime
@@ -317,7 +310,7 @@ module ContextDev
           optional :robots, String
 
           # @!attribute site_name
-          #   Site or app name from page metadata.
+          #   Name of the site or app.
           #
           #   @return [String, nil]
           optional :site_name, String, api_name: :siteName
@@ -347,7 +340,7 @@ module ContextDev
           #
           #   @param url [String] URL fetched for this page.
           #
-          #   @param additional_meta [Hash{Symbol=>String, Array<String>}] Other non-social meta tags that don't have their own field.
+          #   @param additional_meta [Hash{Symbol=>String, Array<String>}] Other meta tags that don't have their own field.
           #
           #   @param alternates [Array<ContextDev::Models::WebWebCrawlMdResponse::Result::Metadata::Alternate>] Alternate links from `link rel="alternate"` tags, as absolute URLs.
           #
@@ -355,15 +348,15 @@ module ContextDev
           #
           #   @param canonical_url [String] Absolute canonical URL, when present.
           #
-          #   @param description [String] Best available description, from standard, Open Graph, or Twitter meta tags.
+          #   @param description [String] Best description found on the page.
           #
-          #   @param error_code [String] Why the page failed. Present only when `success` is `false`: `WEBSITE_BLOCKED` (
+          #   @param error_code [String] Why the page failed, such as `WEBSITE_BLOCKED` (an anti-bot or access wall), `WE
           #
           #   @param favicon [String] Absolute favicon URL, when present.
           #
-          #   @param headings [Array<ContextDev::Models::WebWebCrawlMdResponse::Result::Metadata::Heading>] Headings (`h1` to `h6`) in document order, from the full page before any filteri
+          #   @param headings [Array<ContextDev::Models::WebWebCrawlMdResponse::Result::Metadata::Heading>] Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
           #
-          #   @param image [String] Main preview image URL, from Open Graph, Twitter, or image meta tags.
+          #   @param image [String] Main preview image URL.
           #
           #   @param json_ld [Array<Hash{Symbol=>Object}>] JSON-LD structured data blocks parsed from the page.
           #
@@ -371,15 +364,15 @@ module ContextDev
           #
           #   @param language [String] Page language, from the `html` `lang` attribute or language meta tags.
           #
-          #   @param modified_time [String] Last-modified date or timestamp from page metadata, when present.
+          #   @param modified_time [String] When the page was last modified, when present.
           #
           #   @param open_graph [Hash{Symbol=>String, Array<String>}] Open Graph tags, with the `og:` prefix removed and keys in camelCase.
           #
-          #   @param published_time [String] Publish date or timestamp from page metadata, when present.
+          #   @param published_time [String] When the page was published, when present.
           #
           #   @param robots [String] `robots` meta directive, when present.
           #
-          #   @param site_name [String] Site or app name from page metadata.
+          #   @param site_name [String] Name of the site or app.
           #
           #   @param twitter [Hash{Symbol=>String, Array<String>}] Twitter card tags, with the `twitter:` prefix removed and keys in camelCase.
 
