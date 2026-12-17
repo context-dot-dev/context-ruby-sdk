@@ -49,6 +49,7 @@ module ContextDev
           domain: String,
           email: String?,
           employees: ContextDev::Models::BrandLookupResponse::Brand::Employees,
+          favicon: ContextDev::Models::BrandLookupResponse::Brand::Favicon?,
           fonts: ::Array[ContextDev::Models::BrandLookupResponse::Brand::Font],
           icon: ContextDev::Models::BrandLookupResponse::Brand::Icon,
           industries: ::Array[ContextDev::Models::BrandLookupResponse::Brand::Industry],
@@ -79,6 +80,8 @@ module ContextDev
         attr_accessor email: String?
 
         attr_accessor employees: ContextDev::Models::BrandLookupResponse::Brand::Employees
+
+        attr_accessor favicon: ContextDev::Models::BrandLookupResponse::Brand::Favicon?
 
         attr_accessor fonts: ::Array[ContextDev::Models::BrandLookupResponse::Brand::Font]
 
@@ -116,6 +119,7 @@ module ContextDev
           domain: String,
           email: String?,
           employees: ContextDev::Models::BrandLookupResponse::Brand::Employees,
+          favicon: ContextDev::Models::BrandLookupResponse::Brand::Favicon?,
           fonts: ::Array[ContextDev::Models::BrandLookupResponse::Brand::Font],
           icon: ContextDev::Models::BrandLookupResponse::Brand::Icon,
           industries: ::Array[ContextDev::Models::BrandLookupResponse::Brand::Industry],
@@ -140,6 +144,7 @@ module ContextDev
           domain: String,
           email: String?,
           employees: ContextDev::Models::BrandLookupResponse::Brand::Employees,
+          favicon: ContextDev::Models::BrandLookupResponse::Brand::Favicon?,
           fonts: ::Array[ContextDev::Models::BrandLookupResponse::Brand::Font],
           icon: ContextDev::Models::BrandLookupResponse::Brand::Icon,
           industries: ::Array[ContextDev::Models::BrandLookupResponse::Brand::Industry],
@@ -333,6 +338,20 @@ module ContextDev
           ) -> void
 
           def to_hash: -> { count: Integer?, max: Integer?, min: Integer? }
+        end
+
+        type favicon = { height: Integer, url: String, width: Integer }
+
+        class Favicon < ContextDev::Internal::Type::BaseModel
+          attr_accessor height: Integer
+
+          attr_accessor url: String
+
+          attr_accessor width: Integer
+
+          def initialize: (height: Integer, url: String, width: Integer) -> void
+
+          def to_hash: -> { height: Integer, url: String, width: Integer }
         end
 
         type font =

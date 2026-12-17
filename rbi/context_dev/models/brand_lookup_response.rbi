@@ -175,6 +175,25 @@ module ContextDev
         end
         attr_writer :employees
 
+        # Icon browsers show in the tab of the brand's website. `null` when the website
+        # has none of its own.
+        sig do
+          returns(
+            T.nilable(ContextDev::Models::BrandLookupResponse::Brand::Favicon)
+          )
+        end
+        attr_reader :favicon
+
+        sig do
+          params(
+            favicon:
+              T.nilable(
+                ContextDev::Models::BrandLookupResponse::Brand::Favicon::OrHash
+              )
+          ).void
+        end
+        attr_writer :favicon
+
         # Fonts the website uses.
         sig do
           returns(
@@ -318,6 +337,10 @@ module ContextDev
             email: T.nilable(String),
             employees:
               ContextDev::Models::BrandLookupResponse::Brand::Employees::OrHash,
+            favicon:
+              T.nilable(
+                ContextDev::Models::BrandLookupResponse::Brand::Favicon::OrHash
+              ),
             fonts:
               T::Array[
                 ContextDev::Models::BrandLookupResponse::Brand::Font::OrHash
@@ -363,6 +386,9 @@ module ContextDev
           email:,
           # Employee headcount.
           employees:,
+          # Icon browsers show in the tab of the brand's website. `null` when the website
+          # has none of its own.
+          favicon:,
           # Fonts the website uses.
           fonts:,
           # Best square icon for each background.
@@ -412,6 +438,10 @@ module ContextDev
               email: T.nilable(String),
               employees:
                 ContextDev::Models::BrandLookupResponse::Brand::Employees,
+              favicon:
+                T.nilable(
+                  ContextDev::Models::BrandLookupResponse::Brand::Favicon
+                ),
               fonts:
                 T::Array[ContextDev::Models::BrandLookupResponse::Brand::Font],
               icon: ContextDev::Models::BrandLookupResponse::Brand::Icon,
@@ -849,6 +879,51 @@ module ContextDev
                 min: T.nilable(Integer)
               }
             )
+          end
+          def to_hash
+          end
+        end
+
+        class Favicon < ContextDev::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                ContextDev::Models::BrandLookupResponse::Brand::Favicon,
+                ContextDev::Internal::AnyHash
+              )
+            end
+
+          # Height, in pixels.
+          sig { returns(Integer) }
+          attr_accessor :height
+
+          # URL of the hosted image.
+          sig { returns(String) }
+          attr_accessor :url
+
+          # Width, in pixels.
+          sig { returns(Integer) }
+          attr_accessor :width
+
+          # Icon browsers show in the tab of the brand's website. `null` when the website
+          # has none of its own.
+          sig do
+            params(height: Integer, url: String, width: Integer).returns(
+              T.attached_class
+            )
+          end
+          def self.new(
+            # Height, in pixels.
+            height:,
+            # URL of the hosted image.
+            url:,
+            # Width, in pixels.
+            width:
+          )
+          end
+
+          sig do
+            override.returns({ height: Integer, url: String, width: Integer })
           end
           def to_hash
           end

@@ -96,6 +96,13 @@ module ContextDev
         #   @return [ContextDev::Models::BrandLookupResponse::Brand::Employees]
         required :employees, -> { ContextDev::Models::BrandLookupResponse::Brand::Employees }
 
+        # @!attribute favicon
+        #   Icon browsers show in the tab of the brand's website. `null` when the website
+        #   has none of its own.
+        #
+        #   @return [ContextDev::Models::BrandLookupResponse::Brand::Favicon, nil]
+        required :favicon, -> { ContextDev::Models::BrandLookupResponse::Brand::Favicon }, nil?: true
+
         # @!attribute fonts
         #   Fonts the website uses.
         #
@@ -183,7 +190,7 @@ module ContextDev
         #   @return [ContextDev::Models::BrandLookupResponse::Brand::Styleguide, nil]
         required :styleguide, -> { ContextDev::Models::BrandLookupResponse::Brand::Styleguide }, nil?: true
 
-        # @!method initialize(address:, backdrops:, colors:, description:, domain:, email:, employees:, fonts:, icon:, industries:, is_nsfw:, language:, links:, logo:, logos:, name:, phone:, slogan:, socials:, stock:, styleguide:)
+        # @!method initialize(address:, backdrops:, colors:, description:, domain:, email:, employees:, favicon:, fonts:, icon:, industries:, is_nsfw:, language:, links:, logo:, logos:, name:, phone:, slogan:, socials:, stock:, styleguide:)
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::BrandLookupResponse::Brand} for more details.
         #
@@ -203,6 +210,8 @@ module ContextDev
         #   @param email [String, nil] Contact email address.
         #
         #   @param employees [ContextDev::Models::BrandLookupResponse::Brand::Employees] Employee headcount.
+        #
+        #   @param favicon [ContextDev::Models::BrandLookupResponse::Brand::Favicon, nil] Icon browsers show in the tab of the brand's website. `null` when the website ha
         #
         #   @param fonts [Array<ContextDev::Models::BrandLookupResponse::Brand::Font>] Fonts the website uses.
         #
@@ -458,6 +467,37 @@ module ContextDev
           #   @param max [Integer, nil] Upper bound of the headcount range. `null` for open-ended ranges.
           #
           #   @param min [Integer, nil] Lower bound of the headcount range.
+        end
+
+        # @see ContextDev::Models::BrandLookupResponse::Brand#favicon
+        class Favicon < ContextDev::Internal::Type::BaseModel
+          # @!attribute height
+          #   Height, in pixels.
+          #
+          #   @return [Integer]
+          required :height, Integer
+
+          # @!attribute url
+          #   URL of the hosted image.
+          #
+          #   @return [String]
+          required :url, String
+
+          # @!attribute width
+          #   Width, in pixels.
+          #
+          #   @return [Integer]
+          required :width, Integer
+
+          # @!method initialize(height:, url:, width:)
+          #   Icon browsers show in the tab of the brand's website. `null` when the website
+          #   has none of its own.
+          #
+          #   @param height [Integer] Height, in pixels.
+          #
+          #   @param url [String] URL of the hosted image.
+          #
+          #   @param width [Integer] Width, in pixels.
         end
 
         class Font < ContextDev::Internal::Type::BaseModel
