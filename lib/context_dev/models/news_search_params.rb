@@ -368,6 +368,13 @@ module ContextDev
         #   @return [ContextDev::Models::NewsSearchParams::FilterBy::Date, nil]
         optional :date, -> { ContextDev::NewsSearchParams::FilterBy::Date }
 
+        # @!attribute primary_only
+        #   For company searches, return only articles with `match.level` set to `primary`.
+        #   Defaults to false.
+        #
+        #   @return [Boolean, nil]
+        optional :primary_only, ContextDev::Internal::Type::Boolean, api_name: :primaryOnly
+
         # @!attribute source_country
         #   Only return articles from publishers in these countries, as ISO 3166-1 alpha-2
         #   codes such as `us`.
@@ -385,7 +392,7 @@ module ContextDev
         #   @return [Array<String>, nil]
         optional :source_domain, ContextDev::Internal::Type::ArrayOf[String], api_name: :sourceDomain
 
-        # @!method initialize(article_language: nil, article_type: nil, date: nil, source_country: nil, source_domain: nil)
+        # @!method initialize(article_language: nil, article_type: nil, date: nil, primary_only: nil, source_country: nil, source_domain: nil)
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::NewsSearchParams::FilterBy} for more details.
         #
@@ -397,6 +404,8 @@ module ContextDev
         #   @param article_type [Array<Symbol, ContextDev::Models::NewsSearchParams::FilterBy::ArticleType>] Only return these types of coverage, such as `press_release`.
         #
         #   @param date [ContextDev::Models::NewsSearchParams::FilterBy::Date] Publish date range, in epoch milliseconds. `from` must not be later than `to`.
+        #
+        #   @param primary_only [Boolean] For company searches, return only articles with `match.level` set to `primary`.
         #
         #   @param source_country [Array<Symbol, ContextDev::Models::NewsSearchParams::FilterBy::SourceCountry>] Only return articles from publishers in these countries, as ISO 3166-1 alpha-2 c
         #

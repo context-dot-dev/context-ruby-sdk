@@ -894,6 +894,14 @@ module ContextDev
         end
         attr_writer :date
 
+        # For company searches, return only articles with `match.level` set to `primary`.
+        # Defaults to false.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :primary_only
+
+        sig { params(primary_only: T::Boolean).void }
+        attr_writer :primary_only
+
         # Only return articles from publishers in these countries, as ISO 3166-1 alpha-2
         # codes such as `us`.
         sig do
@@ -937,6 +945,7 @@ module ContextDev
                 ContextDev::NewsSearchParams::FilterBy::ArticleType::OrSymbol
               ],
             date: ContextDev::NewsSearchParams::FilterBy::Date::OrHash,
+            primary_only: T::Boolean,
             source_country:
               T::Array[
                 ContextDev::NewsSearchParams::FilterBy::SourceCountry::OrSymbol
@@ -951,6 +960,9 @@ module ContextDev
           article_type: nil,
           # Publish date range, in epoch milliseconds. `from` must not be later than `to`.
           date: nil,
+          # For company searches, return only articles with `match.level` set to `primary`.
+          # Defaults to false.
+          primary_only: nil,
           # Only return articles from publishers in these countries, as ISO 3166-1 alpha-2
           # codes such as `us`.
           source_country: nil,
@@ -971,6 +983,7 @@ module ContextDev
                   ContextDev::NewsSearchParams::FilterBy::ArticleType::OrSymbol
                 ],
               date: ContextDev::NewsSearchParams::FilterBy::Date,
+              primary_only: T::Boolean,
               source_country:
                 T::Array[
                   ContextDev::NewsSearchParams::FilterBy::SourceCountry::OrSymbol

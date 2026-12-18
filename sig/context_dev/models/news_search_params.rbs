@@ -347,6 +347,7 @@ module ContextDev
           article_language: ::Array[ContextDev::Models::NewsSearchParams::FilterBy::article_language],
           article_type: ::Array[ContextDev::Models::NewsSearchParams::FilterBy::article_type],
           date: ContextDev::NewsSearchParams::FilterBy::Date,
+          primary_only: bool,
           source_country: ::Array[ContextDev::Models::NewsSearchParams::FilterBy::source_country],
           source_domain: ::Array[String]
         }
@@ -370,6 +371,10 @@ module ContextDev
           ContextDev::NewsSearchParams::FilterBy::Date
         ) -> ContextDev::NewsSearchParams::FilterBy::Date
 
+        attr_reader primary_only: bool?
+
+        def primary_only=: (bool) -> bool
+
         attr_reader source_country: ::Array[ContextDev::Models::NewsSearchParams::FilterBy::source_country]?
 
         def source_country=: (
@@ -384,6 +389,7 @@ module ContextDev
           ?article_language: ::Array[ContextDev::Models::NewsSearchParams::FilterBy::article_language],
           ?article_type: ::Array[ContextDev::Models::NewsSearchParams::FilterBy::article_type],
           ?date: ContextDev::NewsSearchParams::FilterBy::Date,
+          ?primary_only: bool,
           ?source_country: ::Array[ContextDev::Models::NewsSearchParams::FilterBy::source_country],
           ?source_domain: ::Array[String]
         ) -> void
@@ -392,6 +398,7 @@ module ContextDev
           article_language: ::Array[ContextDev::Models::NewsSearchParams::FilterBy::article_language],
           article_type: ::Array[ContextDev::Models::NewsSearchParams::FilterBy::article_type],
           date: ContextDev::NewsSearchParams::FilterBy::Date,
+          primary_only: bool,
           source_country: ::Array[ContextDev::Models::NewsSearchParams::FilterBy::source_country],
           source_domain: ::Array[String]
         }
