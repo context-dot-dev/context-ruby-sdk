@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.50.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.50.0...v2.50.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **search:** improve quoted and OR queries, publication dates and company news ([#4190](https://github.com/context-dot-dev/context-ruby-sdk/issues/4190)) ([6b26881](https://github.com/context-dot-dev/context-ruby-sdk/commit/6b26881c8231360730bd4a98d9b7a168d1078861))
+
 ## [2.50.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.49.1...v2.50.0) (2026-12-17)
 
 
