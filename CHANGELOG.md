@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.51.2](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.51.1...v2.51.2) (2026-12-19)
+
+
+### Documentation
+
+* adopt the TypeScript README format and license the SDK under MIT ([eb28049](https://github.com/context-dot-dev/context-ruby-sdk/commit/eb280493ac0fb932a7a1f2aa61213d40b1c176b0))
+* direct security reports to security@context.dev ([e0ee99f](https://github.com/context-dot-dev/context-ruby-sdk/commit/e0ee99f6deab13ad7d369abcd07abcd7e34a8d7f))
+* explain Ruby connection pooling, Sorbet and request options ([f68aede](https://github.com/context-dot-dev/context-ruby-sdk/commit/f68aede36eb263400acb18496b5c4bfb7e147c77))
+
 ## [2.51.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.51.0...v2.51.1) (2026-12-19)
 
 
