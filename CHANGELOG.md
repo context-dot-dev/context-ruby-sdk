@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.52.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.52.0...v2.52.1) (2026-12-19)
+
+
+### Documentation
+
+* add Context.dev and social badges to the README ([60181e0](https://github.com/context-dot-dev/context-ruby-sdk/commit/60181e035ef901a699f4e6956b416ca59c2bdb9d))
+* center README badges and reorder social links ([1046cd3](https://github.com/context-dot-dev/context-ruby-sdk/commit/1046cd3699cb57ee0a0a93699f1ec77bde3d89ac))
+* fit all three README links on narrow mobile screens ([b4028d4](https://github.com/context-dot-dev/context-ruby-sdk/commit/b4028d4e3ede64db555c113e20a7bf8efacd0faf))
+
 ## [2.52.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.51.2...v2.52.0) (2026-12-19)
 
 
