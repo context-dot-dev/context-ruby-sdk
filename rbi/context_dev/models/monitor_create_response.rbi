@@ -1468,23 +1468,40 @@ module ContextDev
         sig { returns(Integer) }
         attr_accessor :credits_remaining
 
+        # True when this request ran above the normal concurrency limit at 2× the usual
+        # credit cost.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :burst
+
+        sig { params(burst: T::Boolean).void }
+        attr_writer :burst
+
         # Credits this request used and your remaining balance.
         sig do
-          params(credits_consumed: Integer, credits_remaining: Integer).returns(
-            T.attached_class
-          )
+          params(
+            credits_consumed: Integer,
+            credits_remaining: Integer,
+            burst: T::Boolean
+          ).returns(T.attached_class)
         end
         def self.new(
           # Credits charged for this request.
           credits_consumed:,
           # Credits your organization has left after this request.
-          credits_remaining:
+          credits_remaining:,
+          # True when this request ran above the normal concurrency limit at 2× the usual
+          # credit cost.
+          burst: nil
         )
         end
 
         sig do
           override.returns(
-            { credits_consumed: Integer, credits_remaining: Integer }
+            {
+              credits_consumed: Integer,
+              credits_remaining: Integer,
+              burst: T::Boolean
+            }
           )
         end
         def to_hash

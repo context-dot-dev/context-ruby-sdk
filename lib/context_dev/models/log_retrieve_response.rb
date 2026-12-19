@@ -113,6 +113,13 @@ module ContextDev
         #   @return [Boolean]
         required :zdr, ContextDev::Internal::Type::Boolean
 
+        # @!attribute burst
+        #   True when this request ran above the normal concurrency limit at 2× the usual
+        #   credit cost.
+        #
+        #   @return [Boolean, nil]
+        optional :burst, ContextDev::Internal::Type::Boolean
+
         # @!attribute response
         #   Retained JSON response with credentials redacted. `null` when unavailable, such
         #   as under ZDR.
@@ -120,7 +127,7 @@ module ContextDev
         #   @return [Object, nil]
         optional :response, ContextDev::Internal::Type::Unknown
 
-        # @!method initialize(credits_used:, error_code:, input:, key_id:, latency_ms:, method_:, path:, request_id:, status_code:, tags:, timestamp:, user_agent:, zdr:, response: nil)
+        # @!method initialize(credits_used:, error_code:, input:, key_id:, latency_ms:, method_:, path:, request_id:, status_code:, tags:, timestamp:, user_agent:, zdr:, burst: nil, response: nil)
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::LogRetrieveResponse::Data} for more details.
         #
@@ -149,6 +156,8 @@ module ContextDev
         #   @param user_agent [String, nil] The request's `User-Agent` header.
         #
         #   @param zdr [Boolean] Whether the request used zero data retention (ZDR).
+        #
+        #   @param burst [Boolean] True when this request ran above the normal concurrency limit at 2× the usual cr
         #
         #   @param response [Object] Retained JSON response with credentials redacted. `null` when unavailable, such
 
@@ -189,12 +198,24 @@ module ContextDev
         #   @return [Integer]
         required :credits_remaining, Integer
 
-        # @!method initialize(credits_consumed:, credits_remaining:)
+        # @!attribute burst
+        #   True when this request ran above the normal concurrency limit at 2× the usual
+        #   credit cost.
+        #
+        #   @return [Boolean, nil]
+        optional :burst, ContextDev::Internal::Type::Boolean
+
+        # @!method initialize(credits_consumed:, credits_remaining:, burst: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {ContextDev::Models::LogRetrieveResponse::KeyMetadata} for more details.
+        #
         #   Credits this request used and your remaining balance.
         #
         #   @param credits_consumed [Integer] Credits charged for this request.
         #
         #   @param credits_remaining [Integer] Credits your organization has left after this request.
+        #
+        #   @param burst [Boolean] True when this request ran above the normal concurrency limit at 2× the usual cr
       end
     end
   end

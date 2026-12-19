@@ -125,7 +125,14 @@ module ContextDev
         #   @return [Boolean]
         required :zdr, ContextDev::Internal::Type::Boolean
 
-        # @!method initialize(credits_used:, error_code:, key_id:, latency_ms:, method_:, path:, request_id:, status_code:, tags:, timestamp:, zdr:)
+        # @!attribute burst
+        #   True when this request ran above the normal concurrency limit at 2× the usual
+        #   credit cost.
+        #
+        #   @return [Boolean, nil]
+        optional :burst, ContextDev::Internal::Type::Boolean
+
+        # @!method initialize(credits_used:, error_code:, key_id:, latency_ms:, method_:, path:, request_id:, status_code:, tags:, timestamp:, zdr:, burst: nil)
         #   Some parameter documentations has been truncated, see
         #   {ContextDev::Models::LogListResponse::Data} for more details.
         #
@@ -150,6 +157,8 @@ module ContextDev
         #   @param timestamp [Time] When the request completed.
         #
         #   @param zdr [Boolean] Whether the request used zero data retention (ZDR).
+        #
+        #   @param burst [Boolean] True when this request ran above the normal concurrency limit at 2× the usual cr
       end
 
       # @see ContextDev::Models::LogListResponse#key_metadata
@@ -166,12 +175,24 @@ module ContextDev
         #   @return [Integer]
         required :credits_remaining, Integer
 
-        # @!method initialize(credits_consumed:, credits_remaining:)
+        # @!attribute burst
+        #   True when this request ran above the normal concurrency limit at 2× the usual
+        #   credit cost.
+        #
+        #   @return [Boolean, nil]
+        optional :burst, ContextDev::Internal::Type::Boolean
+
+        # @!method initialize(credits_consumed:, credits_remaining:, burst: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {ContextDev::Models::LogListResponse::KeyMetadata} for more details.
+        #
         #   Credits this request used and your remaining balance.
         #
         #   @param credits_consumed [Integer] Credits charged for this request.
         #
         #   @param credits_remaining [Integer] Credits your organization has left after this request.
+        #
+        #   @param burst [Boolean] True when this request ran above the normal concurrency limit at 2× the usual cr
       end
     end
   end

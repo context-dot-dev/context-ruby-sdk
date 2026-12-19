@@ -65,12 +65,24 @@ module ContextDev
         #   @return [Integer]
         required :credits_remaining, Integer
 
-        # @!method initialize(credits_consumed:, credits_remaining:)
+        # @!attribute burst
+        #   True when this request ran above the normal concurrency limit at 2× the usual
+        #   credit cost.
+        #
+        #   @return [Boolean, nil]
+        optional :burst, ContextDev::Internal::Type::Boolean
+
+        # @!method initialize(credits_consumed:, credits_remaining:, burst: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {ContextDev::Models::WebAnswersResponse::KeyMetadata} for more details.
+        #
         #   Credits this request used and your remaining balance.
         #
         #   @param credits_consumed [Integer] Credits charged for this request.
         #
         #   @param credits_remaining [Integer] Credits your organization has left after this request.
+        #
+        #   @param burst [Boolean] True when this request ran above the normal concurrency limit at 2× the usual cr
       end
     end
   end

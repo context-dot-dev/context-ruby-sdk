@@ -628,21 +628,27 @@ module ContextDev
       end
 
       type key_metadata =
-        { credits_consumed: Integer, credits_remaining: Integer }
+        { credits_consumed: Integer, credits_remaining: Integer, burst: bool }
 
       class KeyMetadata < ContextDev::Internal::Type::BaseModel
         attr_accessor credits_consumed: Integer
 
         attr_accessor credits_remaining: Integer
 
+        attr_reader burst: bool?
+
+        def burst=: (bool) -> bool
+
         def initialize: (
           credits_consumed: Integer,
-          credits_remaining: Integer
+          credits_remaining: Integer,
+          ?burst: bool
         ) -> void
 
         def to_hash: -> {
           credits_consumed: Integer,
-          credits_remaining: Integer
+          credits_remaining: Integer,
+          burst: bool
         }
       end
     end
