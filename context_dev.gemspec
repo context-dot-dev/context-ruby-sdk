@@ -5,6 +5,7 @@ require_relative "lib/context_dev/version"
 Gem::Specification.new do |s|
   s.name = "context.dev"
   s.version = ContextDev::VERSION
+  s.license = "MIT"
   s.summary = "Ruby library to access the Context Dev API"
   s.authors = ["Context Dev"]
   s.email = "hello@context.dev"
@@ -19,6 +20,7 @@ Gem::Specification.new do |s|
     "rbi/**/*.rbi",
     "sig/**/*.rbs",
     "manifest.yaml",
+    "LICENSE",
     "SECURITY.md",
     "CHANGELOG.md",
     ".ignore"
