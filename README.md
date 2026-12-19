@@ -12,11 +12,13 @@ With Ruby 3.2 or later, run this command in your project directory.
 gem install context.dev
 ```
 
+For Rails and other Bundler projects, use `bundle add context.dev` to add the gem to your Gemfile.
+
 ## Usage
 
 You can try Scrape and Search without an API key. These requests are free and rate limited. For the other examples, [get an API key](https://www.context.dev/dashboard/api-keys) and set `CONTEXT_DEV_API_KEY` on your server. The SDK reads it automatically.
 
-Save any example as `example.rb` and run `ruby example.rb`. If you use Bundler, install with `bundle add context.dev` and run `bundle exec ruby example.rb`. The examples load `cgi/core` for Ruby 4 compatibility.
+Save any example as `example.rb` and run `ruby example.rb`. In a Bundler project, run `bundle exec ruby example.rb`. The examples load `cgi/core` for Ruby 4 compatibility.
 
 ### Scrape
 
@@ -34,6 +36,43 @@ puts page.markdown.data
 ```
 
 `page.url` is the final URL after redirects. Each requested format has its own `success` flag. If `page.is_partial` is true, check each format’s `error_code` and `message` before using its data.
+
+Reuse a `ContextDev::Client` across threads so requests share a connection pool. In a prefork server, create a client in each worker after the fork. Time spent waiting for a connection counts toward the request timeout.
+
+<details>
+<summary>Typed parameters, response objects, and error handling</summary>
+
+The gem includes Sorbet RBI files. Use symbol keys in ordinary hashes, or construct typed parameters for editor and Sorbet checks. SDK enum constants are Ruby symbols at runtime.
+
+```ruby
+require "context_dev"
+require "cgi/core"
+
+client = ContextDev::Client.new(timeout: 120, max_retries: 2)
+formats = ContextDev::WebScrapeParams::Formats.new(markdown: true)
+
+begin
+  page = client.web.scrape(
+    url: "https://example.com",
+    formats: formats,
+    request_options: {timeout: 30, max_retries: 0}
+  )
+  raise page.markdown.message unless page.markdown.success
+  puts page.markdown.data
+rescue ContextDev::Errors::APIStatusError => error
+  warn "HTTP #{error.status}"
+  raise
+rescue ContextDev::Errors::APIConnectionError => error
+  warn error.message
+  raise
+end
+```
+
+Timeouts use seconds. The defaults are 120 seconds and two retries for transient failures. Here `request_options` overrides both for one call. Rescue `ContextDev::Errors::RateLimitError` before `APIStatusError` to handle HTTP 429 separately.
+
+Use `page[:url]` or `page.url` to read fields, `page.deep_to_h` for nested hashes, and `page.to_json` for JSON.
+
+</details>
 
 ### Search
 
