@@ -30,6 +30,16 @@ module ContextDev
       sig { params(policies: T::Array[String]).void }
       attr_writer :policies
 
+      # Amazon S3 destination for batch results. Allow the Context.dev delivery role to
+      # use `s3:PutObject` on the prefix only when `aws:PrincipalTag/organization_id`
+      # equals your Context.dev organization ID. Results remain available from
+      # `GET /batch/{batch_id}/results` even if an upload fails.
+      sig { returns(T.nilable(ContextDev::Storage)) }
+      attr_reader :storage
+
+      sig { params(storage: ContextDev::Storage::OrHash).void }
+      attr_writer :storage
+
       # Tags to store on the batch. Filter `GET /batch/list` by them later.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :tags
@@ -63,6 +73,7 @@ module ContextDev
               ContextDev::BatchSubmitParams::Input::Crawl::OrHash
             ),
           policies: T::Array[String],
+          storage: ContextDev::Storage::OrHash,
           tags: T::Array[String],
           webhook: ContextDev::BatchSubmitParams::Webhook::OrHash,
           idempotency_key: String,
@@ -75,6 +86,11 @@ module ContextDev
         # IDs of access policies to apply to every page. A URL must pass all of them.
         # Access policies must be enabled for your organization.
         policies: nil,
+        # Amazon S3 destination for batch results. Allow the Context.dev delivery role to
+        # use `s3:PutObject` on the prefix only when `aws:PrincipalTag/organization_id`
+        # equals your Context.dev organization ID. Results remain available from
+        # `GET /batch/{batch_id}/results` even if an upload fails.
+        storage: nil,
         # Tags to store on the batch. Filter `GET /batch/list` by them later.
         tags: nil,
         # Webhook to notify when the batch finishes. Pass `retry: {}` for automatic
@@ -96,6 +112,7 @@ module ContextDev
                 ContextDev::BatchSubmitParams::Input::Crawl
               ),
             policies: T::Array[String],
+            storage: ContextDev::Storage,
             tags: T::Array[String],
             webhook: ContextDev::BatchSubmitParams::Webhook,
             idempotency_key: String,
@@ -1907,9 +1924,15 @@ module ContextDev
                   #   postal code in that marketplace. Prices come back in the marketplace's
                   #   currency. Returns ranked results in `data.organic` and sponsored product ads
                   #   in `data.paid`, each with `pos`, `asin`, `title`, `url`, `price`, `currency`,
-                  #   `rating`, `reviews_count`, `is_prime`, and `url_image`, plus `delivery_zip`,
-                  #   `ads_rendered` (`false` when the page came back without sponsored results;
-                  #   such pages are not billed), and `html` (the localized raw page).
+                  #   `rating`, `reviews_count`, `is_prime`, and `url_image`; paid results also
+                  #   carry Amazon's `ad_id` and `placement` (such as `sp_atf`, top of search).
+                  #   `data.ads` lists every other ad unit on the page in page order: Sponsored
+                  #   Brands banners, Sponsored Brands videos, sponsored product carousels, and
+                  #   display ads, each with `pos`, `type`, `placement`, `brand`, `headline`,
+                  #   `campaign_id`, `ad_id`, `advertiser_id`, `video_url`, and the advertised
+                  #   `products` in the result shape. Also returns `delivery_zip`, `ads_rendered`
+                  #   (`false` when the page came back without any ads; such pages are not billed),
+                  #   and `html` (the localized raw page).
                   # - `amazon-product`: Amazon product URLs on amazon.com, amazon.ca, amazon.co.uk,
                   #   or amazon.de (`amazon.com/dp/{ASIN}`); the optional `zip` localizes price,
                   #   availability, and delivery to a delivery ZIP or postal code in that
@@ -2196,9 +2219,15 @@ module ContextDev
                     #   postal code in that marketplace. Prices come back in the marketplace's
                     #   currency. Returns ranked results in `data.organic` and sponsored product ads
                     #   in `data.paid`, each with `pos`, `asin`, `title`, `url`, `price`, `currency`,
-                    #   `rating`, `reviews_count`, `is_prime`, and `url_image`, plus `delivery_zip`,
-                    #   `ads_rendered` (`false` when the page came back without sponsored results;
-                    #   such pages are not billed), and `html` (the localized raw page).
+                    #   `rating`, `reviews_count`, `is_prime`, and `url_image`; paid results also
+                    #   carry Amazon's `ad_id` and `placement` (such as `sp_atf`, top of search).
+                    #   `data.ads` lists every other ad unit on the page in page order: Sponsored
+                    #   Brands banners, Sponsored Brands videos, sponsored product carousels, and
+                    #   display ads, each with `pos`, `type`, `placement`, `brand`, `headline`,
+                    #   `campaign_id`, `ad_id`, `advertiser_id`, `video_url`, and the advertised
+                    #   `products` in the result shape. Also returns `delivery_zip`, `ads_rendered`
+                    #   (`false` when the page came back without any ads; such pages are not billed),
+                    #   and `html` (the localized raw page).
                     # - `amazon-product`: Amazon product URLs on amazon.com, amazon.ca, amazon.co.uk,
                     #   or amazon.de (`amazon.com/dp/{ASIN}`); the optional `zip` localizes price,
                     #   availability, and delivery to a delivery ZIP or postal code in that
@@ -2458,9 +2487,15 @@ module ContextDev
                   #   postal code in that marketplace. Prices come back in the marketplace's
                   #   currency. Returns ranked results in `data.organic` and sponsored product ads
                   #   in `data.paid`, each with `pos`, `asin`, `title`, `url`, `price`, `currency`,
-                  #   `rating`, `reviews_count`, `is_prime`, and `url_image`, plus `delivery_zip`,
-                  #   `ads_rendered` (`false` when the page came back without sponsored results;
-                  #   such pages are not billed), and `html` (the localized raw page).
+                  #   `rating`, `reviews_count`, `is_prime`, and `url_image`; paid results also
+                  #   carry Amazon's `ad_id` and `placement` (such as `sp_atf`, top of search).
+                  #   `data.ads` lists every other ad unit on the page in page order: Sponsored
+                  #   Brands banners, Sponsored Brands videos, sponsored product carousels, and
+                  #   display ads, each with `pos`, `type`, `placement`, `brand`, `headline`,
+                  #   `campaign_id`, `ad_id`, `advertiser_id`, `video_url`, and the advertised
+                  #   `products` in the result shape. Also returns `delivery_zip`, `ads_rendered`
+                  #   (`false` when the page came back without any ads; such pages are not billed),
+                  #   and `html` (the localized raw page).
                   # - `amazon-product`: Amazon product URLs on amazon.com, amazon.ca, amazon.co.uk,
                   #   or amazon.de (`amazon.com/dp/{ASIN}`); the optional `zip` localizes price,
                   #   availability, and delivery to a delivery ZIP or postal code in that
@@ -10627,9 +10662,15 @@ module ContextDev
                   #   postal code in that marketplace. Prices come back in the marketplace's
                   #   currency. Returns ranked results in `data.organic` and sponsored product ads
                   #   in `data.paid`, each with `pos`, `asin`, `title`, `url`, `price`, `currency`,
-                  #   `rating`, `reviews_count`, `is_prime`, and `url_image`, plus `delivery_zip`,
-                  #   `ads_rendered` (`false` when the page came back without sponsored results;
-                  #   such pages are not billed), and `html` (the localized raw page).
+                  #   `rating`, `reviews_count`, `is_prime`, and `url_image`; paid results also
+                  #   carry Amazon's `ad_id` and `placement` (such as `sp_atf`, top of search).
+                  #   `data.ads` lists every other ad unit on the page in page order: Sponsored
+                  #   Brands banners, Sponsored Brands videos, sponsored product carousels, and
+                  #   display ads, each with `pos`, `type`, `placement`, `brand`, `headline`,
+                  #   `campaign_id`, `ad_id`, `advertiser_id`, `video_url`, and the advertised
+                  #   `products` in the result shape. Also returns `delivery_zip`, `ads_rendered`
+                  #   (`false` when the page came back without any ads; such pages are not billed),
+                  #   and `html` (the localized raw page).
                   # - `amazon-product`: Amazon product URLs on amazon.com, amazon.ca, amazon.co.uk,
                   #   or amazon.de (`amazon.com/dp/{ASIN}`); the optional `zip` localizes price,
                   #   availability, and delivery to a delivery ZIP or postal code in that
@@ -10916,9 +10957,15 @@ module ContextDev
                     #   postal code in that marketplace. Prices come back in the marketplace's
                     #   currency. Returns ranked results in `data.organic` and sponsored product ads
                     #   in `data.paid`, each with `pos`, `asin`, `title`, `url`, `price`, `currency`,
-                    #   `rating`, `reviews_count`, `is_prime`, and `url_image`, plus `delivery_zip`,
-                    #   `ads_rendered` (`false` when the page came back without sponsored results;
-                    #   such pages are not billed), and `html` (the localized raw page).
+                    #   `rating`, `reviews_count`, `is_prime`, and `url_image`; paid results also
+                    #   carry Amazon's `ad_id` and `placement` (such as `sp_atf`, top of search).
+                    #   `data.ads` lists every other ad unit on the page in page order: Sponsored
+                    #   Brands banners, Sponsored Brands videos, sponsored product carousels, and
+                    #   display ads, each with `pos`, `type`, `placement`, `brand`, `headline`,
+                    #   `campaign_id`, `ad_id`, `advertiser_id`, `video_url`, and the advertised
+                    #   `products` in the result shape. Also returns `delivery_zip`, `ads_rendered`
+                    #   (`false` when the page came back without any ads; such pages are not billed),
+                    #   and `html` (the localized raw page).
                     # - `amazon-product`: Amazon product URLs on amazon.com, amazon.ca, amazon.co.uk,
                     #   or amazon.de (`amazon.com/dp/{ASIN}`); the optional `zip` localizes price,
                     #   availability, and delivery to a delivery ZIP or postal code in that
@@ -11178,9 +11225,15 @@ module ContextDev
                   #   postal code in that marketplace. Prices come back in the marketplace's
                   #   currency. Returns ranked results in `data.organic` and sponsored product ads
                   #   in `data.paid`, each with `pos`, `asin`, `title`, `url`, `price`, `currency`,
-                  #   `rating`, `reviews_count`, `is_prime`, and `url_image`, plus `delivery_zip`,
-                  #   `ads_rendered` (`false` when the page came back without sponsored results;
-                  #   such pages are not billed), and `html` (the localized raw page).
+                  #   `rating`, `reviews_count`, `is_prime`, and `url_image`; paid results also
+                  #   carry Amazon's `ad_id` and `placement` (such as `sp_atf`, top of search).
+                  #   `data.ads` lists every other ad unit on the page in page order: Sponsored
+                  #   Brands banners, Sponsored Brands videos, sponsored product carousels, and
+                  #   display ads, each with `pos`, `type`, `placement`, `brand`, `headline`,
+                  #   `campaign_id`, `ad_id`, `advertiser_id`, `video_url`, and the advertised
+                  #   `products` in the result shape. Also returns `delivery_zip`, `ads_rendered`
+                  #   (`false` when the page came back without any ads; such pages are not billed),
+                  #   and `html` (the localized raw page).
                   # - `amazon-product`: Amazon product URLs on amazon.com, amazon.ca, amazon.co.uk,
                   #   or amazon.de (`amazon.com/dp/{ASIN}`); the optional `zip` localizes price,
                   #   availability, and delivery to a delivery ZIP or postal code in that

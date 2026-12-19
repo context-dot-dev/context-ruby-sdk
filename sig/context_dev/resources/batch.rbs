@@ -26,6 +26,10 @@ module ContextDev
         ?request_options: ContextDev::request_opts
       ) -> ContextDev::Models::BatchCancelResponse
 
+      def clear_storage: (
+        ?request_options: ContextDev::request_opts
+      ) -> ContextDev::Models::BatchClearStorageResponse
+
       def get_results: (
         String batch_id,
         ?cursor: String,
@@ -33,9 +37,16 @@ module ContextDev
         ?request_options: ContextDev::request_opts
       ) -> ContextDev::Models::BatchGetResultsResponse
 
+      def set_storage: (
+        type: ContextDev::Models::Storage::type_,
+        url: String,
+        ?request_options: ContextDev::request_opts
+      ) -> ContextDev::Models::BatchSetStorageResponse
+
       def submit: (
         input: ContextDev::Models::BatchSubmitParams::input,
         ?policies: ::Array[String],
+        ?storage: ContextDev::Storage,
         ?tags: ::Array[String],
         ?webhook: ContextDev::BatchSubmitParams::Webhook,
         ?idempotency_key: String,

@@ -103,6 +103,24 @@ class ContextDev::Test::Resources::BatchTest < ContextDev::Test::ResourceTest
     end
   end
 
+  def test_clear_storage
+    skip("Mock server tests are disabled")
+
+    response = @context_dev.batch.clear_storage
+
+    assert_pattern do
+      response => ContextDev::Models::BatchClearStorageResponse
+    end
+
+    assert_pattern do
+      response => {
+        request_id: String,
+        storage: NilClass,
+        key_metadata: ContextDev::Models::BatchClearStorageResponse::KeyMetadata | nil
+      }
+    end
+  end
+
   def test_get_results
     skip("Mock server tests are disabled")
 
@@ -119,6 +137,24 @@ class ContextDev::Test::Resources::BatchTest < ContextDev::Test::ResourceTest
         has_more: ContextDev::Internal::Type::Boolean | nil,
         key_metadata: ContextDev::Models::BatchGetResultsResponse::KeyMetadata | nil,
         next_cursor: String | nil
+      }
+    end
+  end
+
+  def test_set_storage_required_params
+    skip("Mock server tests are disabled")
+
+    response = @context_dev.batch.set_storage(type: :s3, url: "s3://my-bucket/context-dev/")
+
+    assert_pattern do
+      response => ContextDev::Models::BatchSetStorageResponse
+    end
+
+    assert_pattern do
+      response => {
+        request_id: String,
+        storage: ContextDev::Storage,
+        key_metadata: ContextDev::Models::BatchSetStorageResponse::KeyMetadata | nil
       }
     end
   end

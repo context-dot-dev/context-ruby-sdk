@@ -3,6 +3,8 @@
 module ContextDev
   BatchCancelParams = ContextDev::Models::BatchCancelParams
 
+  BatchClearStorageParams = ContextDev::Models::BatchClearStorageParams
+
   BatchDeleteParams = ContextDev::Models::BatchDeleteParams
 
   BatchGetResultsParams = ContextDev::Models::BatchGetResultsParams
@@ -10,6 +12,8 @@ module ContextDev
   BatchListParams = ContextDev::Models::BatchListParams
 
   BatchRetrieveParams = ContextDev::Models::BatchRetrieveParams
+
+  BatchSetStorageParams = ContextDev::Models::BatchSetStorageParams
 
   BatchSubmitParams = ContextDev::Models::BatchSubmitParams
 
@@ -87,6 +91,8 @@ module ContextDev
   RetryConfig = ContextDev::Models::RetryConfig
 
   ScholarSearchParams = ContextDev::Models::ScholarSearchParams
+
+  Storage = ContextDev::Models::Storage
 
   UtilityPrefetchParams = ContextDev::Models::UtilityPrefetchParams
 

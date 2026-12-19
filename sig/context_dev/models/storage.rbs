@@ -1,0 +1,28 @@
+module ContextDev
+  module Models
+    type storage = { type: ContextDev::Models::Storage::type_, url: String }
+
+    class Storage < ContextDev::Internal::Type::BaseModel
+      attr_accessor type: ContextDev::Models::Storage::type_
+
+      attr_accessor url: String
+
+      def initialize: (
+        type: ContextDev::Models::Storage::type_,
+        url: String
+      ) -> void
+
+      def to_hash: -> { type: ContextDev::Models::Storage::type_, url: String }
+
+      type type_ = :s3
+
+      module Type
+        extend ContextDev::Internal::Type::Enum
+
+        S3: :s3
+
+        def self?.values: -> ::Array[ContextDev::Models::Storage::type_]
+      end
+    end
+  end
+end

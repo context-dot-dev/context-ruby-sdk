@@ -104,6 +104,26 @@ module ContextDev
         )
       end
 
+      # Remove the organization default. Batches can still specify their own `storage`.
+      # This leaves files in S3 and destinations for already prepared batches unchanged.
+      # Requires `batches:write`.
+      #
+      # @overload clear_storage(request_options: {})
+      #
+      # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [ContextDev::Models::BatchClearStorageResponse]
+      #
+      # @see ContextDev::Models::BatchClearStorageParams
+      def clear_storage(params = {})
+        @client.request(
+          method: :delete,
+          path: "batch/storage",
+          model: ContextDev::Models::BatchClearStorageResponse,
+          options: params[:request_options]
+        )
+      end
+
       # Some parameter documentations has been truncated, see
       # {ContextDev::Models::BatchGetResultsParams} for more details.
       #
@@ -136,20 +156,56 @@ module ContextDev
       end
 
       # Some parameter documentations has been truncated, see
+      # {ContextDev::Models::BatchSetStorageParams} for more details.
+      #
+      # Save or replace the S3 destination for batches in your organization. Context.dev
+      # writes `.context-dev-write-check` under the prefix before saving. Batches
+      # without an explicit `storage` use this default when prepared. Requires
+      # `batches:write`.
+      #
+      # @overload set_storage(type:, url:, request_options: {})
+      #
+      # @param type [Symbol, ContextDev::Models::Storage::Type] Destination service for batch result files.
+      #
+      # @param url [String] S3 bucket and optional prefix. Each gzipped NDJSON file is written under the bat
+      #
+      # @param request_options [ContextDev::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [ContextDev::Models::BatchSetStorageResponse]
+      #
+      # @see ContextDev::Models::BatchSetStorageParams
+      def set_storage(params)
+        parsed, options = ContextDev::BatchSetStorageParams.dump_request(params)
+        @client.request(
+          method: :put,
+          path: "batch/storage",
+          body: parsed,
+          model: ContextDev::Models::BatchSetStorageResponse,
+          options: options
+        )
+      end
+
+      # Some parameter documentations has been truncated, see
       # {ContextDev::Models::BatchSubmitParams} for more details.
       #
       # Scrape up to 100,000 URLs or crawl a whole site in one request, with every
       # Scrape Anything format. Get a webhook when it's done.
       #
+      # Pass `storage` to send results to S3 for this batch only. It overrides the
+      # organization default set with `PUT /batch/storage`. If S3 refuses the test
+      # write, submission returns 400. Omit `storage` to use the default, if configured.
+      #
       # Pass `webhook` to get notified, or track progress with `GET /batch/{batch_id}`.
       # URLs and credits are checked after the batch is accepted, so a batch that fails
       # those checks ends as `failed` with a `failure` code.
       #
-      # @overload submit(input:, policies: nil, tags: nil, webhook: nil, idempotency_key: nil, request_options: {})
+      # @overload submit(input:, policies: nil, storage: nil, tags: nil, webhook: nil, idempotency_key: nil, request_options: {})
       #
       # @param input [ContextDev::Models::BatchSubmitParams::Input::Scrape, ContextDev::Models::BatchSubmitParams::Input::Crawl] Body param: What to scrape: a list of URLs (`scrape`) or a site crawl (`crawl`).
       #
       # @param policies [Array<String>] Body param: IDs of access policies to apply to every page. A URL must pass all o
+      #
+      # @param storage [ContextDev::Models::Storage] Body param: Amazon S3 destination for batch results. Allow the Context.dev deliv
       #
       # @param tags [Array<String>] Body param: Tags to store on the batch. Filter `GET /batch/list` by them later.
       #

@@ -4,6 +4,7 @@ module ContextDev
       {
         input: ContextDev::Models::BatchSubmitParams::input,
         policies: ::Array[String],
+        storage: ContextDev::Storage,
         tags: ::Array[String],
         webhook: ContextDev::BatchSubmitParams::Webhook,
         idempotency_key: String
@@ -19,6 +20,10 @@ module ContextDev
       attr_reader policies: ::Array[String]?
 
       def policies=: (::Array[String]) -> ::Array[String]
+
+      attr_reader storage: ContextDev::Storage?
+
+      def storage=: (ContextDev::Storage) -> ContextDev::Storage
 
       attr_reader tags: ::Array[String]?
 
@@ -37,6 +42,7 @@ module ContextDev
       def initialize: (
         input: ContextDev::Models::BatchSubmitParams::input,
         ?policies: ::Array[String],
+        ?storage: ContextDev::Storage,
         ?tags: ::Array[String],
         ?webhook: ContextDev::BatchSubmitParams::Webhook,
         ?idempotency_key: String,
@@ -46,6 +52,7 @@ module ContextDev
       def to_hash: -> {
         input: ContextDev::Models::BatchSubmitParams::input,
         policies: ::Array[String],
+        storage: ContextDev::Storage,
         tags: ::Array[String],
         webhook: ContextDev::BatchSubmitParams::Webhook,
         idempotency_key: String,
