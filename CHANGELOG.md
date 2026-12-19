@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.52.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.51.2...v2.52.0) (2026-12-19)
+
+
+### Features
+
+* **batch:** publish S3 delivery and organization defaults in OpenAPI and SDKs ([#4265](https://github.com/context-dot-dev/context-ruby-sdk/issues/4265)) ([490bc0f](https://github.com/context-dot-dev/context-ruby-sdk/commit/490bc0fef26362dcf301f89a13bc14954a0ec950))
+* **batch:** support S3 delivery and organization defaults ([022d390](https://github.com/context-dot-dev/context-ruby-sdk/commit/022d39058aeaaf0141c22437841c166ab7740388))
+* **scrape:** return every ad on amazon search pages with Amazon's ad, campaign and advertiser IDs ([#4246](https://github.com/context-dot-dev/context-ruby-sdk/issues/4246)) ([490bc0f](https://github.com/context-dot-dev/context-ruby-sdk/commit/490bc0fef26362dcf301f89a13bc14954a0ec950))
+
 ## [2.51.2](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.51.1...v2.51.2) (2026-12-19)
 
 
