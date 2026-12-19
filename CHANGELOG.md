@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.51.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.51.0...v2.51.1) (2026-12-19)
+
+
+### Documentation
+
+* update the Context.dev Ruby SDK README banner ([d2cbf3d](https://github.com/context-dot-dev/context-ruby-sdk/commit/d2cbf3dfeef7cf33556c90e9326919376f519f7f))
+
 ## [2.51.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.50.1...v2.51.0) (2026-12-19)
 
 
