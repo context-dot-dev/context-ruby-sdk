@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.51.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.50.1...v2.51.0) (2026-12-19)
+
+
+### Features
+
+* **api:** enable burst concurrency at signup and charge 2× for burst requests ([#4243](https://github.com/context-dot-dev/context-ruby-sdk/issues/4243)) ([b3cb1fd](https://github.com/context-dot-dev/context-ruby-sdk/commit/b3cb1fd1a73beebdb126034e6337364510f78b09))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-bestsellers ([#4170](https://github.com/context-dot-dev/context-ruby-sdk/issues/4170)) ([308c08f](https://github.com/context-dot-dev/context-ruby-sdk/commit/308c08ff7ff2f5316738e33e3f7ba3da7555b55c))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-pricing ([#4167](https://github.com/context-dot-dev/context-ruby-sdk/issues/4167)) ([308c08f](https://github.com/context-dot-dev/context-ruby-sdk/commit/308c08ff7ff2f5316738e33e3f7ba3da7555b55c))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-product ([#4161](https://github.com/context-dot-dev/context-ruby-sdk/issues/4161)) ([308c08f](https://github.com/context-dot-dev/context-ruby-sdk/commit/308c08ff7ff2f5316738e33e3f7ba3da7555b55c))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-reviews ([#4171](https://github.com/context-dot-dev/context-ruby-sdk/issues/4171)) ([308c08f](https://github.com/context-dot-dev/context-ruby-sdk/commit/308c08ff7ff2f5316738e33e3f7ba3da7555b55c))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-search ([#4160](https://github.com/context-dot-dev/context-ruby-sdk/issues/4160)) ([308c08f](https://github.com/context-dot-dev/context-ruby-sdk/commit/308c08ff7ff2f5316738e33e3f7ba3da7555b55c))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-seller ([#4172](https://github.com/context-dot-dev/context-ruby-sdk/issues/4172)) ([308c08f](https://github.com/context-dot-dev/context-ruby-sdk/commit/308c08ff7ff2f5316738e33e3f7ba3da7555b55c))
+
+
+### Bug Fixes
+
+* **reddit:** build reddit-user profiles without the about endpoint Reddit now refuses ([#4155](https://github.com/context-dot-dev/context-ruby-sdk/issues/4155)) ([308c08f](https://github.com/context-dot-dev/context-ruby-sdk/commit/308c08ff7ff2f5316738e33e3f7ba3da7555b55c))
+* **scrape:** read google play apps missing from the requested storefront from another one ([#4156](https://github.com/context-dot-dev/context-ruby-sdk/issues/4156)) ([308c08f](https://github.com/context-dot-dev/context-ruby-sdk/commit/308c08ff7ff2f5316738e33e3f7ba3da7555b55c))
+* **scrape:** return amazon search html, report ads from paid results, and rotate checkpointed sessions ([#4148](https://github.com/context-dot-dev/context-ruby-sdk/issues/4148)) ([308c08f](https://github.com/context-dot-dev/context-ruby-sdk/commit/308c08ff7ff2f5316738e33e3f7ba3da7555b55c))
+
 ## [2.50.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.50.0...v2.50.1) (2026-12-18)
 
 
