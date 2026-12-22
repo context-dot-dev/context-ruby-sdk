@@ -13,6 +13,15 @@ module ContextDev
       #   @return [String]
       required :url, String
 
+      # @!attribute allow_partial_formats
+      #   When keyless, return requested Markdown, HTML or custom parse results and report
+      #   a per-output error for screenshots, images, bytes, JSON, highlights or product
+      #   data. Requires at least one supported output. Other restrictions and
+      #   authenticated requests are unchanged.
+      #
+      #   @return [Boolean, nil]
+      optional :allow_partial_formats, ContextDev::Internal::Type::Boolean, api_name: :allowPartialFormats
+
       # @!attribute changes_params
       #   Options for the `changes` output. Use with `formats.changes: true`.
       #
@@ -120,11 +129,13 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::WebScrapeParams::Zdr, nil]
       optional :zdr, enum: -> { ContextDev::WebScrapeParams::Zdr }
 
-      # @!method initialize(url:, changes_params: nil, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
+      # @!method initialize(url:, allow_partial_formats: nil, changes_params: nil, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::WebScrapeParams} for more details.
       #
       #   @param url [String] Public HTTP or HTTPS URL to scrape.
+      #
+      #   @param allow_partial_formats [Boolean] When keyless, return requested Markdown, HTML or custom parse results and report
       #
       #   @param changes_params [ContextDev::Models::WebScrapeParams::ChangesParams] Options for the `changes` output. Use with `formats.changes: true`.
       #

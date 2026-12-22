@@ -190,6 +190,7 @@ module ContextDev
       sig do
         params(
           url: String,
+          allow_partial_formats: T::Boolean,
           changes_params: ContextDev::WebScrapeParams::ChangesParams::OrHash,
           formats: ContextDev::WebScrapeParams::Formats::OrHash,
           highlights_params:
@@ -218,6 +219,11 @@ module ContextDev
       def scrape(
         # Public HTTP or HTTPS URL to scrape.
         url:,
+        # When keyless, return requested Markdown, HTML or custom parse results and report
+        # a per-output error for screenshots, images, bytes, JSON, highlights or product
+        # data. Requires at least one supported output. Other restrictions and
+        # authenticated requests are unchanged.
+        allow_partial_formats: nil,
         # Options for the `changes` output. Use with `formats.changes: true`.
         changes_params: nil,
         # Outputs to return. Turn on as many as you need in one request. Defaults to

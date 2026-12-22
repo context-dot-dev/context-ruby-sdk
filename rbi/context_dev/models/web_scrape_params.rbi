@@ -15,6 +15,16 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :url
 
+      # When keyless, return requested Markdown, HTML or custom parse results and report
+      # a per-output error for screenshots, images, bytes, JSON, highlights or product
+      # data. Requires at least one supported output. Other restrictions and
+      # authenticated requests are unchanged.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :allow_partial_formats
+
+      sig { params(allow_partial_formats: T::Boolean).void }
+      attr_writer :allow_partial_formats
+
       # Options for the `changes` output. Use with `formats.changes: true`.
       sig { returns(T.nilable(ContextDev::WebScrapeParams::ChangesParams)) }
       attr_reader :changes_params
@@ -196,6 +206,7 @@ module ContextDev
       sig do
         params(
           url: String,
+          allow_partial_formats: T::Boolean,
           changes_params: ContextDev::WebScrapeParams::ChangesParams::OrHash,
           formats: ContextDev::WebScrapeParams::Formats::OrHash,
           highlights_params:
@@ -224,6 +235,11 @@ module ContextDev
       def self.new(
         # Public HTTP or HTTPS URL to scrape.
         url:,
+        # When keyless, return requested Markdown, HTML or custom parse results and report
+        # a per-output error for screenshots, images, bytes, JSON, highlights or product
+        # data. Requires at least one supported output. Other restrictions and
+        # authenticated requests are unchanged.
+        allow_partial_formats: nil,
         # Options for the `changes` output. Use with `formats.changes: true`.
         changes_params: nil,
         # Outputs to return. Turn on as many as you need in one request. Defaults to
@@ -271,6 +287,7 @@ module ContextDev
         override.returns(
           {
             url: String,
+            allow_partial_formats: T::Boolean,
             changes_params: ContextDev::WebScrapeParams::ChangesParams,
             formats: ContextDev::WebScrapeParams::Formats,
             highlights_params: ContextDev::WebScrapeParams::HighlightsParams,

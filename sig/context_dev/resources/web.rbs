@@ -54,6 +54,7 @@ module ContextDev
 
       def scrape: (
         url: String,
+        ?allow_partial_formats: bool,
         ?changes_params: ContextDev::WebScrapeParams::ChangesParams,
         ?formats: ContextDev::WebScrapeParams::Formats,
         ?highlights_params: ContextDev::WebScrapeParams::HighlightsParams,
