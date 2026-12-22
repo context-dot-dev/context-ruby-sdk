@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.54.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.53.0...v2.54.0) (2026-12-22)
+
+
+### Features
+
+* **scrape:** return supported keyless formats on opt-in mixed requests ([c557fcc](https://github.com/context-dot-dev/context-ruby-sdk/commit/c557fcc4fb08eedb8688ff6097498ad4d8ddd89c))
+
+
+### Bug Fixes
+
+* **api:** keep keyless guidance additive for existing error clients ([c557fcc](https://github.com/context-dot-dev/context-ruby-sdk/commit/c557fcc4fb08eedb8688ff6097498ad4d8ddd89c))
+* **keyless:** distinguish daily exhaustion from temporary 429s across the API and edge ([c557fcc](https://github.com/context-dot-dev/context-ruby-sdk/commit/c557fcc4fb08eedb8688ff6097498ad4d8ddd89c))
+
 ## [2.53.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.52.1...v2.53.0) (2026-12-22)
 
 
