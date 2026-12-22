@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.53.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.52.1...v2.53.0) (2026-12-22)
+
+
+### Features
+
+* **api:** allow browser actions, login profiles and prefetch on PAYG ([#4349](https://github.com/context-dot-dev/context-ruby-sdk/issues/4349)) ([4d0bf4a](https://github.com/context-dot-dev/context-ruby-sdk/commit/4d0bf4a886bd9344860c79b1fbeacaba51d5ee56))
+* **batch:** add scraped_at to every batch result row ([#4388](https://github.com/context-dot-dev/context-ruby-sdk/issues/4388)) ([4d0bf4a](https://github.com/context-dot-dev/context-ruby-sdk/commit/4d0bf4a886bd9344860c79b1fbeacaba51d5ee56))
+
+
+### Chores
+
+* **crawler:** reconcile worker writes with shared Parquet rules ([4d0bf4a](https://github.com/context-dot-dev/context-ruby-sdk/commit/4d0bf4a886bd9344860c79b1fbeacaba51d5ee56))
+
 ## [2.52.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.52.0...v2.52.1) (2026-12-19)
 
 
