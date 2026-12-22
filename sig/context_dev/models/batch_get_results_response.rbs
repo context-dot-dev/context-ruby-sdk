@@ -61,7 +61,8 @@ module ContextDev
             url: String,
             item_id: String,
             meta: ::Hash[Symbol, top],
-            ocr_pages: Integer
+            ocr_pages: Integer,
+            scraped_at: Time
           }
 
         class Ok < ContextDev::Internal::Type::BaseModel
@@ -85,6 +86,10 @@ module ContextDev
 
           def ocr_pages=: (Integer) -> Integer
 
+          attr_reader scraped_at: Time?
+
+          def scraped_at=: (Time) -> Time
+
           def initialize: (
             credits_used: Integer,
             result: ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result,
@@ -92,6 +97,7 @@ module ContextDev
             ?item_id: String,
             ?meta: ::Hash[Symbol, top],
             ?ocr_pages: Integer,
+            ?scraped_at: Time,
             ?status: :ok
           ) -> void
 
@@ -102,7 +108,8 @@ module ContextDev
             url: String,
             item_id: String,
             meta: ::Hash[Symbol, top],
-            ocr_pages: Integer
+            ocr_pages: Integer,
+            scraped_at: Time
           }
 
           type result =
@@ -1623,7 +1630,8 @@ module ContextDev
             item_id: String,
             meta: ::Hash[Symbol, top],
             ocr_pages: Integer,
-            result: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result
+            result: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result,
+            scraped_at: Time
           }
 
         class Error < ContextDev::Internal::Type::BaseModel
@@ -1657,6 +1665,10 @@ module ContextDev
             ContextDev::Models::BatchGetResultsResponse::Data::Error::Result
           ) -> ContextDev::Models::BatchGetResultsResponse::Data::Error::Result
 
+          attr_reader scraped_at: Time?
+
+          def scraped_at=: (Time) -> Time
+
           def initialize: (
             error_code: String,
             message: String,
@@ -1666,6 +1678,7 @@ module ContextDev
             ?meta: ::Hash[Symbol, top],
             ?ocr_pages: Integer,
             ?result: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result,
+            ?scraped_at: Time,
             ?status: :error
           ) -> void
 
@@ -1678,7 +1691,8 @@ module ContextDev
             item_id: String,
             meta: ::Hash[Symbol, top],
             ocr_pages: Integer,
-            result: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result
+            result: ContextDev::Models::BatchGetResultsResponse::Data::Error::Result,
+            scraped_at: Time
           }
 
           type result =

@@ -520,8 +520,8 @@ module ContextDev
           sig { returns(String) }
           attr_accessor :url
 
-          # Browser actions to run, in order, before each check. Requires a paid plan.
-          # Changing it resets the baseline.
+          # Browser actions to run, in order, before each check. Requires pay as you go or a
+          # subscription. Changing it resets the baseline.
           sig do
             returns(
               T.nilable(
@@ -589,8 +589,8 @@ module ContextDev
           def self.new(
             # Public HTTP(S) URL of the page to watch.
             url:,
-            # Browser actions to run, in order, before each check. Requires a paid plan.
-            # Changing it resets the baseline.
+            # Browser actions to run, in order, before each check. Requires pay as you go or a
+            # subscription. Changing it resets the baseline.
             actions: nil,
             # CSS selectors for the parts of the page to ignore. Changing it resets the
             # baseline.

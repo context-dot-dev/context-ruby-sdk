@@ -1360,8 +1360,8 @@ module ContextDev
 
       class SharedParams < ContextDev::Internal::Type::BaseModel
         # @!attribute actions
-        #   Browser steps to run, in order, before capture. Requires a paid plan. Skips the
-        #   cache.
+        #   Browser steps to run, in order, before capture. Requires pay as you go or a
+        #   subscription. Skips the cache.
         #
         #   @return [Array<ContextDev::Models::WebScrapeParams::SharedParams::Action::Perform, ContextDev::Models::WebScrapeParams::SharedParams::Action::Scroll, ContextDev::Models::WebScrapeParams::SharedParams::Action::Wait, ContextDev::Models::WebScrapeParams::SharedParams::Action::WaitFor>, nil]
         optional :actions,
@@ -1438,9 +1438,10 @@ module ContextDev
 
         # @!attribute profile
         #   Scrape as a signed-in user. Create a profile with `type: "new"` and your
-        #   credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-        #   HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-        #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+        #   credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+        #   either pay as you go or a subscription. Can't be combined with ZDR, custom
+        #   headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+        #   `phone-numbers`, and `links`.
         #
         #   @return [ContextDev::Models::WebScrapeParams::SharedParams::Profile::Existing, ContextDev::Models::WebScrapeParams::SharedParams::Profile::New, nil]
         optional :profile, union: -> { ContextDev::WebScrapeParams::SharedParams::Profile }
@@ -1482,7 +1483,7 @@ module ContextDev
         #
         #   Browser and content settings for every output.
         #
-        #   @param actions [Array<ContextDev::Models::WebScrapeParams::SharedParams::Action::Perform, ContextDev::Models::WebScrapeParams::SharedParams::Action::Scroll, ContextDev::Models::WebScrapeParams::SharedParams::Action::Wait, ContextDev::Models::WebScrapeParams::SharedParams::Action::WaitFor>] Browser steps to run, in order, before capture. Requires a paid plan. Skips the
+        #   @param actions [Array<ContextDev::Models::WebScrapeParams::SharedParams::Action::Perform, ContextDev::Models::WebScrapeParams::SharedParams::Action::Scroll, ContextDev::Models::WebScrapeParams::SharedParams::Action::Wait, ContextDev::Models::WebScrapeParams::SharedParams::Action::WaitFor>] Browser steps to run, in order, before capture. Requires pay as you go or a subs
         #
         #   @param country [String] Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
         #
@@ -1818,9 +1819,10 @@ module ContextDev
         end
 
         # Scrape as a signed-in user. Create a profile with `type: "new"` and your
-        # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-        # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-        # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+        # credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+        # either pay as you go or a subscription. Can't be combined with ZDR, custom
+        # headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+        # `phone-numbers`, and `links`.
         #
         # @see ContextDev::Models::WebScrapeParams::SharedParams#profile
         module Profile

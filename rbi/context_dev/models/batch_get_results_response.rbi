@@ -188,6 +188,16 @@ module ContextDev
           sig { params(ocr_pages: Integer).void }
           attr_writer :ocr_pages
 
+          # When the page was fetched, in UTC. For a cache hit, when the cached copy was
+          # fetched; otherwise, when this batch finished fetching the page, including
+          # attempts that failed. Omitted when the batch never attempted the page, such as
+          # when it ran out of time or browser capacity first.
+          sig { returns(T.nilable(Time)) }
+          attr_reader :scraped_at
+
+          sig { params(scraped_at: Time).void }
+          attr_writer :scraped_at
+
           # A page where at least one requested format succeeded. Check `result.isPartial`
           # and each format's `success` for incomplete results.
           sig do
@@ -199,6 +209,7 @@ module ContextDev
               item_id: String,
               meta: T::Hash[Symbol, T.anything],
               ocr_pages: Integer,
+              scraped_at: Time,
               status: Symbol
             ).returns(T.attached_class)
           end
@@ -215,6 +226,11 @@ module ContextDev
             meta: nil,
             # Number of PDF pages read with OCR. Omitted when OCR did not run.
             ocr_pages: nil,
+            # When the page was fetched, in UTC. For a cache hit, when the cached copy was
+            # fetched; otherwise, when this batch finished fetching the page, including
+            # attempts that failed. Omitted when the batch never attempted the page, such as
+            # when it ran out of time or browser capacity first.
+            scraped_at: nil,
             # The page was scraped.
             status: :ok
           )
@@ -230,7 +246,8 @@ module ContextDev
                 url: String,
                 item_id: String,
                 meta: T::Hash[Symbol, T.anything],
-                ocr_pages: Integer
+                ocr_pages: Integer,
+                scraped_at: Time
               }
             )
           end
@@ -3944,6 +3961,16 @@ module ContextDev
           end
           attr_writer :result
 
+          # When the page was fetched, in UTC. For a cache hit, when the cached copy was
+          # fetched; otherwise, when this batch finished fetching the page, including
+          # attempts that failed. Omitted when the batch never attempted the page, such as
+          # when it ran out of time or browser capacity first.
+          sig { returns(T.nilable(Time)) }
+          attr_reader :scraped_at
+
+          sig { params(scraped_at: Time).void }
+          attr_writer :scraped_at
+
           # A page that could not be scraped.
           sig do
             params(
@@ -3956,6 +3983,7 @@ module ContextDev
               ocr_pages: Integer,
               result:
                 ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::OrHash,
+              scraped_at: Time,
               status: Symbol
             ).returns(T.attached_class)
           end
@@ -3976,6 +4004,11 @@ module ContextDev
             ocr_pages: nil,
             # Errors for each format. Omitted when the page couldn't be scraped at all.
             result: nil,
+            # When the page was fetched, in UTC. For a cache hit, when the cached copy was
+            # fetched; otherwise, when this batch finished fetching the page, including
+            # attempts that failed. Omitted when the batch never attempted the page, such as
+            # when it ran out of time or browser capacity first.
+            scraped_at: nil,
             # The page could not be scraped.
             status: :error
           )
@@ -3993,7 +4026,8 @@ module ContextDev
                 meta: T::Hash[Symbol, T.anything],
                 ocr_pages: Integer,
                 result:
-                  ContextDev::Models::BatchGetResultsResponse::Data::Error::Result
+                  ContextDev::Models::BatchGetResultsResponse::Data::Error::Result,
+                scraped_at: Time
               }
             )
           end

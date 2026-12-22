@@ -106,7 +106,19 @@ module ContextDev
           #   @return [Integer, nil]
           optional :ocr_pages, Integer
 
-          # @!method initialize(credits_used:, result:, url:, item_id: nil, meta: nil, ocr_pages: nil, status: :ok)
+          # @!attribute scraped_at
+          #   When the page was fetched, in UTC. For a cache hit, when the cached copy was
+          #   fetched; otherwise, when this batch finished fetching the page, including
+          #   attempts that failed. Omitted when the batch never attempted the page, such as
+          #   when it ran out of time or browser capacity first.
+          #
+          #   @return [Time, nil]
+          optional :scraped_at, Time
+
+          # @!method initialize(credits_used:, result:, url:, item_id: nil, meta: nil, ocr_pages: nil, scraped_at: nil, status: :ok)
+          #   Some parameter documentations has been truncated, see
+          #   {ContextDev::Models::BatchGetResultsResponse::Data::Ok} for more details.
+          #
           #   A page where at least one requested format succeeded. Check `result.isPartial`
           #   and each format's `success` for incomplete results.
           #
@@ -121,6 +133,8 @@ module ContextDev
           #   @param meta [Hash{Symbol=>Object}] The `meta` you submitted with this URL.
           #
           #   @param ocr_pages [Integer] Number of PDF pages read with OCR. Omitted when OCR did not run.
+          #
+          #   @param scraped_at [Time] When the page was fetched, in UTC. For a cache hit, when the cached copy was fet
           #
           #   @param status [Symbol, :ok] The page was scraped.
 
@@ -2023,7 +2037,19 @@ module ContextDev
           #   @return [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result, nil]
           optional :result, -> { ContextDev::Models::BatchGetResultsResponse::Data::Error::Result }
 
-          # @!method initialize(error_code:, message:, url:, credits_used: nil, item_id: nil, meta: nil, ocr_pages: nil, result: nil, status: :error)
+          # @!attribute scraped_at
+          #   When the page was fetched, in UTC. For a cache hit, when the cached copy was
+          #   fetched; otherwise, when this batch finished fetching the page, including
+          #   attempts that failed. Omitted when the batch never attempted the page, such as
+          #   when it ran out of time or browser capacity first.
+          #
+          #   @return [Time, nil]
+          optional :scraped_at, Time
+
+          # @!method initialize(error_code:, message:, url:, credits_used: nil, item_id: nil, meta: nil, ocr_pages: nil, result: nil, scraped_at: nil, status: :error)
+          #   Some parameter documentations has been truncated, see
+          #   {ContextDev::Models::BatchGetResultsResponse::Data::Error} for more details.
+          #
           #   A page that could not be scraped.
           #
           #   @param error_code [String] Machine-readable error code, such as `NOT_FOUND`.
@@ -2041,6 +2067,8 @@ module ContextDev
           #   @param ocr_pages [Integer] Number of PDF pages read with OCR. Omitted when OCR did not run.
           #
           #   @param result [ContextDev::Models::BatchGetResultsResponse::Data::Error::Result] Errors for each format. Omitted when the page couldn't be scraped at all.
+          #
+          #   @param scraped_at [Time] When the page was fetched, in UTC. For a cache hit, when the cached copy was fet
           #
           #   @param status [Symbol, :error] The page could not be scraped.
 

@@ -395,8 +395,8 @@ module ContextDev
             required :url, String
 
             # @!attribute actions
-            #   Browser actions to run, in order, before each check. Requires a paid plan.
-            #   Changing it resets the baseline.
+            #   Browser actions to run, in order, before each check. Requires pay as you go or a
+            #   subscription. Changing it resets the baseline.
             #
             #   @return [Array<ContextDev::Models::MonitorListResponse::Data::Target::Page::Action::Wait, ContextDev::Models::MonitorListResponse::Data::Target::Page::Action::Perform, ContextDev::Models::MonitorListResponse::Data::Target::Page::Action::Scroll>, nil]
             optional :actions,
@@ -439,7 +439,7 @@ module ContextDev
             #
             #   @param url [String] Public HTTP(S) URL of the page to watch.
             #
-            #   @param actions [Array<ContextDev::Models::MonitorListResponse::Data::Target::Page::Action::Wait, ContextDev::Models::MonitorListResponse::Data::Target::Page::Action::Perform, ContextDev::Models::MonitorListResponse::Data::Target::Page::Action::Scroll>, nil] Browser actions to run, in order, before each check. Requires a paid plan. Chang
+            #   @param actions [Array<ContextDev::Models::MonitorListResponse::Data::Target::Page::Action::Wait, ContextDev::Models::MonitorListResponse::Data::Target::Page::Action::Perform, ContextDev::Models::MonitorListResponse::Data::Target::Page::Action::Scroll>, nil] Browser actions to run, in order, before each check. Requires pay as you go or a
             #
             #   @param exclude_selectors [Array<String>] CSS selectors for the parts of the page to ignore. Changing it resets the baseli
             #

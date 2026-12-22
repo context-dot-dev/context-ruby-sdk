@@ -3133,8 +3133,8 @@ module ContextDev
                     )
                   end
 
-                # Browser steps to run, in order, before capture. Requires a paid plan. Skips the
-                # cache.
+                # Browser steps to run, in order, before capture. Requires pay as you go or a
+                # subscription. Skips the cache.
                 sig do
                   returns(
                     T.nilable(
@@ -3281,9 +3281,10 @@ module ContextDev
                 attr_writer :parsers
 
                 # Scrape as a signed-in user. Create a profile with `type: "new"` and your
-                # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-                # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                # credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+                # either pay as you go or a subscription. Can't be combined with ZDR, custom
+                # headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+                # `phone-numbers`, and `links`.
                 sig do
                   returns(
                     T.nilable(
@@ -3414,8 +3415,8 @@ module ContextDev
                   ).returns(T.attached_class)
                 end
                 def self.new(
-                  # Browser steps to run, in order, before capture. Requires a paid plan. Skips the
-                  # cache.
+                  # Browser steps to run, in order, before capture. Requires pay as you go or a
+                  # subscription. Skips the cache.
                   actions: nil,
                   # Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
                   country: nil,
@@ -3443,9 +3444,10 @@ module ContextDev
                   # Options for parsing documents such as PDFs.
                   parsers: nil,
                   # Scrape as a signed-in user. Create a profile with `type: "new"` and your
-                  # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                  # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-                  # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                  # credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+                  # either pay as you go or a subscription. Can't be combined with ZDR, custom
+                  # headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+                  # `phone-numbers`, and `links`.
                   profile: nil,
                   # Let CSS animations finish before capture. Defaults to `true` for screenshots.
                   settle_animations: nil,
@@ -4129,9 +4131,10 @@ module ContextDev
                 end
 
                 # Scrape as a signed-in user. Create a profile with `type: "new"` and your
-                # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-                # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                # credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+                # either pay as you go or a subscription. Can't be combined with ZDR, custom
+                # headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+                # `phone-numbers`, and `links`.
                 module Profile
                   extend ContextDev::Internal::Type::Union
 
@@ -11871,8 +11874,8 @@ module ContextDev
                     )
                   end
 
-                # Browser steps to run, in order, before capture. Requires a paid plan. Skips the
-                # cache.
+                # Browser steps to run, in order, before capture. Requires pay as you go or a
+                # subscription. Skips the cache.
                 sig do
                   returns(
                     T.nilable(
@@ -12019,9 +12022,10 @@ module ContextDev
                 attr_writer :parsers
 
                 # Scrape as a signed-in user. Create a profile with `type: "new"` and your
-                # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-                # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                # credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+                # either pay as you go or a subscription. Can't be combined with ZDR, custom
+                # headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+                # `phone-numbers`, and `links`.
                 sig do
                   returns(
                     T.nilable(
@@ -12152,8 +12156,8 @@ module ContextDev
                   ).returns(T.attached_class)
                 end
                 def self.new(
-                  # Browser steps to run, in order, before capture. Requires a paid plan. Skips the
-                  # cache.
+                  # Browser steps to run, in order, before capture. Requires pay as you go or a
+                  # subscription. Skips the cache.
                   actions: nil,
                   # Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
                   country: nil,
@@ -12181,9 +12185,10 @@ module ContextDev
                   # Options for parsing documents such as PDFs.
                   parsers: nil,
                   # Scrape as a signed-in user. Create a profile with `type: "new"` and your
-                  # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                  # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-                  # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                  # credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+                  # either pay as you go or a subscription. Can't be combined with ZDR, custom
+                  # headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+                  # `phone-numbers`, and `links`.
                   profile: nil,
                   # Let CSS animations finish before capture. Defaults to `true` for screenshots.
                   settle_animations: nil,
@@ -12867,9 +12872,10 @@ module ContextDev
                 end
 
                 # Scrape as a signed-in user. Create a profile with `type: "new"` and your
-                # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-                # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                # credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+                # either pay as you go or a subscription. Can't be combined with ZDR, custom
+                # headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+                # `phone-numbers`, and `links`.
                 module Profile
                   extend ContextDev::Internal::Type::Union
 

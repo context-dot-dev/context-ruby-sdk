@@ -11,7 +11,7 @@ GIT
 PATH
   remote: .
   specs:
-    context.dev (2.51.2)
+    context.dev (2.52.1)
       cgi
       connection_pool
 

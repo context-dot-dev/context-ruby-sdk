@@ -1568,8 +1568,8 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData#shared_params
               class SharedParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute actions
-                #   Browser steps to run, in order, before capture. Requires a paid plan. Skips the
-                #   cache.
+                #   Browser steps to run, in order, before capture. Requires pay as you go or a
+                #   subscription. Skips the cache.
                 #
                 #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::WaitFor>, nil]
                 optional :actions,
@@ -1655,9 +1655,10 @@ module ContextDev
 
                 # @!attribute profile
                 #   Scrape as a signed-in user. Create a profile with `type: "new"` and your
-                #   credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                #   HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-                #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                #   credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+                #   either pay as you go or a subscription. Can't be combined with ZDR, custom
+                #   headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+                #   `phone-numbers`, and `links`.
                 #
                 #   @return [ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Profile::Existing, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Profile::New, nil]
                 optional :profile,
@@ -1703,7 +1704,7 @@ module ContextDev
                 #
                 #   Browser and content settings for every output.
                 #
-                #   @param actions [Array<ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::WaitFor>] Browser steps to run, in order, before capture. Requires a paid plan. Skips the
+                #   @param actions [Array<ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::WaitFor>] Browser steps to run, in order, before capture. Requires pay as you go or a subs
                 #
                 #   @param country [String] Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
                 #
@@ -2057,9 +2058,10 @@ module ContextDev
                 end
 
                 # Scrape as a signed-in user. Create a profile with `type: "new"` and your
-                # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-                # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                # credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+                # either pay as you go or a subscription. Can't be combined with ZDR, custom
+                # headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+                # `phone-numbers`, and `links`.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams#profile
                 module Profile
@@ -5222,8 +5224,8 @@ module ContextDev
               # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData#shared_params
               class SharedParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute actions
-                #   Browser steps to run, in order, before capture. Requires a paid plan. Skips the
-                #   cache.
+                #   Browser steps to run, in order, before capture. Requires pay as you go or a
+                #   subscription. Skips the cache.
                 #
                 #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::WaitFor>, nil]
                 optional :actions,
@@ -5309,9 +5311,10 @@ module ContextDev
 
                 # @!attribute profile
                 #   Scrape as a signed-in user. Create a profile with `type: "new"` and your
-                #   credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                #   HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-                #   prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                #   credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+                #   either pay as you go or a subscription. Can't be combined with ZDR, custom
+                #   headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+                #   `phone-numbers`, and `links`.
                 #
                 #   @return [ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Profile::Existing, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Profile::New, nil]
                 optional :profile,
@@ -5357,7 +5360,7 @@ module ContextDev
                 #
                 #   Browser and content settings for every output.
                 #
-                #   @param actions [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::WaitFor>] Browser steps to run, in order, before capture. Requires a paid plan. Skips the
+                #   @param actions [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::WaitFor>] Browser steps to run, in order, before capture. Requires pay as you go or a subs
                 #
                 #   @param country [String] Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
                 #
@@ -5711,9 +5714,10 @@ module ContextDev
                 end
 
                 # Scrape as a signed-in user. Create a profile with `type: "new"` and your
-                # credentials, then reuse it with `type: "existing"`. Requires a paid plan and an
-                # HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or
-                # prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+                # credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and
+                # either pay as you go or a subscription. Can't be combined with ZDR, custom
+                # headers, `formats.bytes`, or prebuilt parsers other than `emails`,
+                # `phone-numbers`, and `links`.
                 #
                 # @see ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams#profile
                 module Profile
