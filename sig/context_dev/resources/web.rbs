@@ -68,6 +68,7 @@ module ContextDev
         ?product_params: ContextDev::WebScrapeParams::ProductParams,
         ?screenshot_params: ContextDev::WebScrapeParams::ScreenshotParams,
         ?shared_params: ContextDev::WebScrapeParams::SharedParams,
+        ?swarm: ContextDev::WebScrapeParams::Swarm,
         ?tags: ::Array[String],
         ?timeout_opts: ContextDev::WebScrapeParams::TimeoutOpts,
         ?zdr: ContextDev::Models::WebScrapeParams::zdr,

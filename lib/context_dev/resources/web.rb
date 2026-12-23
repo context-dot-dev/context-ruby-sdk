@@ -198,7 +198,7 @@ module ContextDev
       #
       # Basic HTML and Markdown scrapes work without an API key, with rate limits.
       #
-      # @overload scrape(url:, allow_partial_formats: nil, changes_params: nil, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
+      # @overload scrape(url:, allow_partial_formats: nil, changes_params: nil, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, swarm: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #
       # @param url [String] Public HTTP or HTTPS URL to scrape.
       #
@@ -229,6 +229,8 @@ module ContextDev
       # @param screenshot_params [ContextDev::Models::WebScrapeParams::ScreenshotParams] Options for the `screenshot` output. Use with `formats.screenshot: true`.
       #
       # @param shared_params [ContextDev::Models::WebScrapeParams::SharedParams] Browser and content settings for every output.
+      #
+      # @param swarm [ContextDev::Models::WebScrapeParams::Swarm] Reuse equivalent successful public scrapes at no additional charge for up to 24
       #
       # @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #

@@ -41,6 +41,13 @@ module ContextDev
       #   @return [Array<String>, nil]
       optional :policies, ContextDev::Internal::Type::ArrayOf[String]
 
+      # @!attribute swarm
+      #   Return only results not yet claimed by this swarm in the last 24 hours. Requires
+      #   authentication and is unavailable with zero data retention.
+      #
+      #   @return [ContextDev::Models::ClientSearchParams::Swarm, nil]
+      optional :swarm, -> { ContextDev::ClientSearchParams::Swarm }
+
       # @!attribute tags
       #   Labels for this request. Filter usage and logs by them in the dashboard or with
       #   `GET /org/logs`.
@@ -61,7 +68,7 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::ClientSearchParams::Zdr, nil]
       optional :zdr, enum: -> { ContextDev::ClientSearchParams::Zdr }
 
-      # @!method initialize(query:, cursor: nil, index: nil, limit: nil, policies: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
+      # @!method initialize(query:, cursor: nil, index: nil, limit: nil, policies: nil, swarm: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::ClientSearchParams} for more details.
       #
@@ -74,6 +81,8 @@ module ContextDev
       #   @param limit [Integer] Results per page.
       #
       #   @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
+      #
+      #   @param swarm [ContextDev::Models::ClientSearchParams::Swarm] Return only results not yet claimed by this swarm in the last 24 hours. Requires
       #
       #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
@@ -771,6 +780,24 @@ module ContextDev
 
         # @!method self.variants
         #   @return [Array(ContextDev::Models::ClientSearchParams::Index::Web, ContextDev::Models::ClientSearchParams::Index::News, ContextDev::Models::ClientSearchParams::Index::Scholar, ContextDev::Models::ClientSearchParams::Index::People, ContextDev::Models::ClientSearchParams::Index::Companies)]
+      end
+
+      class Swarm < ContextDev::Internal::Type::BaseModel
+        # @!attribute id
+        #   Share this ID across agents in the same organization. Use a new ID for each
+        #   research run.
+        #
+        #   @return [String]
+        required :id, String
+
+        # @!method initialize(id:)
+        #   Some parameter documentations has been truncated, see
+        #   {ContextDev::Models::ClientSearchParams::Swarm} for more details.
+        #
+        #   Return only results not yet claimed by this swarm in the last 24 hours. Requires
+        #   authentication and is unavailable with zero data retention.
+        #
+        #   @param id [String] Share this ID across agents in the same organization. Use a new ID for each rese
       end
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel

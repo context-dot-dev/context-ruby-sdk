@@ -38,12 +38,21 @@ module ContextDev
       end
       attr_writer :key_metadata
 
+      sig { returns(T.nilable(ContextDev::Models::SearchResponse::Swarm)) }
+      attr_reader :swarm
+
+      sig do
+        params(swarm: ContextDev::Models::SearchResponse::Swarm::OrHash).void
+      end
+      attr_writer :swarm
+
       sig do
         params(
           next_cursor: T.nilable(String),
           request_id: String,
           results: T::Array[ContextDev::Models::SearchResponse::Result::OrHash],
-          key_metadata: ContextDev::Models::SearchResponse::KeyMetadata::OrHash
+          key_metadata: ContextDev::Models::SearchResponse::KeyMetadata::OrHash,
+          swarm: ContextDev::Models::SearchResponse::Swarm::OrHash
         ).returns(T.attached_class)
       end
       def self.new(
@@ -56,7 +65,8 @@ module ContextDev
         # Results, best match first.
         results:,
         # Credits this request used and your remaining balance.
-        key_metadata: nil
+        key_metadata: nil,
+        swarm: nil
       )
       end
 
@@ -66,7 +76,8 @@ module ContextDev
             next_cursor: T.nilable(String),
             request_id: String,
             results: T::Array[ContextDev::Models::SearchResponse::Result],
-            key_metadata: ContextDev::Models::SearchResponse::KeyMetadata
+            key_metadata: ContextDev::Models::SearchResponse::KeyMetadata,
+            swarm: ContextDev::Models::SearchResponse::Swarm
           }
         )
       end
@@ -1721,6 +1732,53 @@ module ContextDev
               credits_remaining: Integer,
               burst: T::Boolean
             }
+          )
+        end
+        def to_hash
+        end
+      end
+
+      class Swarm < ContextDev::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              ContextDev::Models::SearchResponse::Swarm,
+              ContextDev::Internal::AnyHash
+            )
+          end
+
+        # Share this ID across agents in the same organization. Use a new ID for each
+        # research run.
+        sig { returns(String) }
+        attr_accessor :id
+
+        sig { returns(Integer) }
+        attr_accessor :duplicates_skipped
+
+        # No remaining candidates in this retrieval window and no next page.
+        sig { returns(T::Boolean) }
+        attr_accessor :exhausted
+
+        sig do
+          params(
+            id: String,
+            duplicates_skipped: Integer,
+            exhausted: T::Boolean
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # Share this ID across agents in the same organization. Use a new ID for each
+          # research run.
+          id:,
+          duplicates_skipped:,
+          # No remaining candidates in this retrieval window and no next page.
+          exhausted:
+        )
+        end
+
+        sig do
+          override.returns(
+            { id: String, duplicates_skipped: Integer, exhausted: T::Boolean }
           )
         end
         def to_hash

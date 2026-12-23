@@ -70,6 +70,14 @@ module ContextDev
       sig { params(policies: T::Array[String]).void }
       attr_writer :policies
 
+      # Return only results not yet claimed by this swarm in the last 24 hours. Requires
+      # authentication and is unavailable with zero data retention.
+      sig { returns(T.nilable(ContextDev::ClientSearchParams::Swarm)) }
+      attr_reader :swarm
+
+      sig { params(swarm: ContextDev::ClientSearchParams::Swarm::OrHash).void }
+      attr_writer :swarm
+
       # Labels for this request. Filter usage and logs by them in the dashboard or with
       # `GET /org/logs`.
       sig { returns(T.nilable(T::Array[String])) }
@@ -111,6 +119,7 @@ module ContextDev
             ),
           limit: Integer,
           policies: T::Array[String],
+          swarm: ContextDev::ClientSearchParams::Swarm::OrHash,
           tags: T::Array[String],
           timeout_opts: ContextDev::ClientSearchParams::TimeoutOpts::OrHash,
           zdr: ContextDev::ClientSearchParams::Zdr::OrSymbol,
@@ -132,6 +141,9 @@ module ContextDev
         # IDs of access policies to apply. A URL must pass all of them. Access policies
         # must be enabled for your organization.
         policies: nil,
+        # Return only results not yet claimed by this swarm in the last 24 hours. Requires
+        # authentication and is unavailable with zero data retention.
+        swarm: nil,
         # Labels for this request. Filter usage and logs by them in the dashboard or with
         # `GET /org/logs`.
         tags: nil,
@@ -159,6 +171,7 @@ module ContextDev
               ),
             limit: Integer,
             policies: T::Array[String],
+            swarm: ContextDev::ClientSearchParams::Swarm,
             tags: T::Array[String],
             timeout_opts: ContextDev::ClientSearchParams::TimeoutOpts,
             zdr: ContextDev::ClientSearchParams::Zdr::OrSymbol,
@@ -2259,6 +2272,35 @@ module ContextDev
           )
         end
         def self.variants
+        end
+      end
+
+      class Swarm < ContextDev::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              ContextDev::ClientSearchParams::Swarm,
+              ContextDev::Internal::AnyHash
+            )
+          end
+
+        # Share this ID across agents in the same organization. Use a new ID for each
+        # research run.
+        sig { returns(String) }
+        attr_accessor :id
+
+        # Return only results not yet claimed by this swarm in the last 24 hours. Requires
+        # authentication and is unavailable with zero data retention.
+        sig { params(id: String).returns(T.attached_class) }
+        def self.new(
+          # Share this ID across agents in the same organization. Use a new ID for each
+          # research run.
+          id:
+        )
+        end
+
+        sig { override.returns({ id: String }) }
+        def to_hash
         end
       end
 

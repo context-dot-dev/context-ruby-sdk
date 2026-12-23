@@ -5,7 +5,8 @@ module ContextDev
         next_cursor: String?,
         request_id: String,
         results: ::Array[ContextDev::Models::SearchResponse::Result],
-        key_metadata: ContextDev::Models::SearchResponse::KeyMetadata
+        key_metadata: ContextDev::Models::SearchResponse::KeyMetadata,
+        swarm: ContextDev::Models::SearchResponse::Swarm
       }
 
     class SearchResponse < ContextDev::Internal::Type::BaseModel
@@ -21,18 +22,26 @@ module ContextDev
         ContextDev::Models::SearchResponse::KeyMetadata
       ) -> ContextDev::Models::SearchResponse::KeyMetadata
 
+      attr_reader swarm: ContextDev::Models::SearchResponse::Swarm?
+
+      def swarm=: (
+        ContextDev::Models::SearchResponse::Swarm
+      ) -> ContextDev::Models::SearchResponse::Swarm
+
       def initialize: (
         next_cursor: String?,
         request_id: String,
         results: ::Array[ContextDev::Models::SearchResponse::Result],
-        ?key_metadata: ContextDev::Models::SearchResponse::KeyMetadata
+        ?key_metadata: ContextDev::Models::SearchResponse::KeyMetadata,
+        ?swarm: ContextDev::Models::SearchResponse::Swarm
       ) -> void
 
       def to_hash: -> {
         next_cursor: String?,
         request_id: String,
         results: ::Array[ContextDev::Models::SearchResponse::Result],
-        key_metadata: ContextDev::Models::SearchResponse::KeyMetadata
+        key_metadata: ContextDev::Models::SearchResponse::KeyMetadata,
+        swarm: ContextDev::Models::SearchResponse::Swarm
       }
 
       type result =
@@ -747,6 +756,28 @@ module ContextDev
           credits_consumed: Integer,
           credits_remaining: Integer,
           burst: bool
+        }
+      end
+
+      type swarm = { id: String, duplicates_skipped: Integer, exhausted: bool }
+
+      class Swarm < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor duplicates_skipped: Integer
+
+        attr_accessor exhausted: bool
+
+        def initialize: (
+          id: String,
+          duplicates_skipped: Integer,
+          exhausted: bool
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          duplicates_skipped: Integer,
+          exhausted: bool
         }
       end
     end

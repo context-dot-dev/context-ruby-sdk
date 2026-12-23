@@ -176,6 +176,15 @@ module ContextDev
       end
       attr_writer :shared_params
 
+      # Reuse equivalent successful public scrapes at no additional charge for up to 24
+      # hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR,
+      # credentials, custom proxies, actions, network capture or change detection.
+      sig { returns(T.nilable(ContextDev::WebScrapeParams::Swarm)) }
+      attr_reader :swarm
+
+      sig { params(swarm: ContextDev::WebScrapeParams::Swarm::OrHash).void }
+      attr_writer :swarm
+
       # Labels for this request. Filter usage and logs by them in the dashboard or with
       # `GET /org/logs`.
       sig { returns(T.nilable(T::Array[String])) }
@@ -226,6 +235,7 @@ module ContextDev
           screenshot_params:
             ContextDev::WebScrapeParams::ScreenshotParams::OrHash,
           shared_params: ContextDev::WebScrapeParams::SharedParams::OrHash,
+          swarm: ContextDev::WebScrapeParams::Swarm::OrHash,
           tags: T::Array[String],
           timeout_opts: ContextDev::WebScrapeParams::TimeoutOpts::OrHash,
           zdr: ContextDev::WebScrapeParams::Zdr::OrSymbol,
@@ -271,6 +281,10 @@ module ContextDev
         screenshot_params: nil,
         # Browser and content settings for every output.
         shared_params: nil,
+        # Reuse equivalent successful public scrapes at no additional charge for up to 24
+        # hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR,
+        # credentials, custom proxies, actions, network capture or change detection.
+        swarm: nil,
         # Labels for this request. Filter usage and logs by them in the dashboard or with
         # `GET /org/logs`.
         tags: nil,
@@ -305,6 +319,7 @@ module ContextDev
             product_params: ContextDev::WebScrapeParams::ProductParams,
             screenshot_params: ContextDev::WebScrapeParams::ScreenshotParams,
             shared_params: ContextDev::WebScrapeParams::SharedParams,
+            swarm: ContextDev::WebScrapeParams::Swarm,
             tags: T::Array[String],
             timeout_opts: ContextDev::WebScrapeParams::TimeoutOpts,
             zdr: ContextDev::WebScrapeParams::Zdr::OrSymbol,
@@ -3939,6 +3954,45 @@ module ContextDev
           end
           def self.variants
           end
+        end
+      end
+
+      class Swarm < ContextDev::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              ContextDev::WebScrapeParams::Swarm,
+              ContextDev::Internal::AnyHash
+            )
+          end
+
+        # Share this ID across agents in the same organization. Use a new ID for each
+        # research run.
+        sig { returns(String) }
+        attr_accessor :id
+
+        # For a repeat, return only the swarm acknowledgment instead of the page.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :once
+
+        sig { params(once: T::Boolean).void }
+        attr_writer :once
+
+        # Reuse equivalent successful public scrapes at no additional charge for up to 24
+        # hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR,
+        # credentials, custom proxies, actions, network capture or change detection.
+        sig { params(id: String, once: T::Boolean).returns(T.attached_class) }
+        def self.new(
+          # Share this ID across agents in the same organization. Use a new ID for each
+          # research run.
+          id:,
+          # For a repeat, return only the swarm acknowledgment instead of the page.
+          once: nil
+        )
+        end
+
+        sig { override.returns({ id: String, once: T::Boolean }) }
+        def to_hash
         end
       end
 

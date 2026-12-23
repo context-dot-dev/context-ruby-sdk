@@ -85,7 +85,7 @@ module ContextDev
     # Basic web searches, up to 10 results without highlights, work without an API
     # key, with rate limits.
     #
-    # @overload search(query:, cursor: nil, index: nil, limit: nil, policies: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
+    # @overload search(query:, cursor: nil, index: nil, limit: nil, policies: nil, swarm: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
     #
     # @param query [String] What to search for, in plain language. Up to 500 characters, or 5000 in `ultra`
     #
@@ -96,6 +96,8 @@ module ContextDev
     # @param limit [Integer] Results per page.
     #
     # @param policies [Array<String>] IDs of access policies to apply. A URL must pass all of them. Access policies mu
+    #
+    # @param swarm [ContextDev::Models::ClientSearchParams::Swarm] Return only results not yet claimed by this swarm in the last 24 hours. Requires
     #
     # @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
     #

@@ -17,6 +17,7 @@ module ContextDev
         product_params: ContextDev::WebScrapeParams::ProductParams,
         screenshot_params: ContextDev::WebScrapeParams::ScreenshotParams,
         shared_params: ContextDev::WebScrapeParams::SharedParams,
+        swarm: ContextDev::WebScrapeParams::Swarm,
         tags: ::Array[String],
         timeout_opts: ContextDev::WebScrapeParams::TimeoutOpts,
         zdr: ContextDev::Models::WebScrapeParams::zdr
@@ -107,6 +108,12 @@ module ContextDev
         ContextDev::WebScrapeParams::SharedParams
       ) -> ContextDev::WebScrapeParams::SharedParams
 
+      attr_reader swarm: ContextDev::WebScrapeParams::Swarm?
+
+      def swarm=: (
+        ContextDev::WebScrapeParams::Swarm
+      ) -> ContextDev::WebScrapeParams::Swarm
+
       attr_reader tags: ::Array[String]?
 
       def tags=: (::Array[String]) -> ::Array[String]
@@ -139,6 +146,7 @@ module ContextDev
         ?product_params: ContextDev::WebScrapeParams::ProductParams,
         ?screenshot_params: ContextDev::WebScrapeParams::ScreenshotParams,
         ?shared_params: ContextDev::WebScrapeParams::SharedParams,
+        ?swarm: ContextDev::WebScrapeParams::Swarm,
         ?tags: ::Array[String],
         ?timeout_opts: ContextDev::WebScrapeParams::TimeoutOpts,
         ?zdr: ContextDev::Models::WebScrapeParams::zdr,
@@ -161,6 +169,7 @@ module ContextDev
         product_params: ContextDev::WebScrapeParams::ProductParams,
         screenshot_params: ContextDev::WebScrapeParams::ScreenshotParams,
         shared_params: ContextDev::WebScrapeParams::SharedParams,
+        swarm: ContextDev::WebScrapeParams::Swarm,
         tags: ::Array[String],
         timeout_opts: ContextDev::WebScrapeParams::TimeoutOpts,
         zdr: ContextDev::Models::WebScrapeParams::zdr,
@@ -1289,6 +1298,20 @@ module ContextDev
 
           def self?.variants: -> ::Array[ContextDev::Models::WebScrapeParams::SharedParams::wait_for]
         end
+      end
+
+      type swarm = { id: String, once: bool }
+
+      class Swarm < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_reader once: bool?
+
+        def once=: (bool) -> bool
+
+        def initialize: (id: String, ?once: bool) -> void
+
+        def to_hash: -> { id: String, once: bool }
       end
 
       type timeout_opts =

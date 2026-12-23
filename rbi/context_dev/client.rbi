@@ -90,6 +90,7 @@ module ContextDev
           ),
         limit: Integer,
         policies: T::Array[String],
+        swarm: ContextDev::ClientSearchParams::Swarm::OrHash,
         tags: T::Array[String],
         timeout_opts: ContextDev::ClientSearchParams::TimeoutOpts::OrHash,
         zdr: ContextDev::ClientSearchParams::Zdr::OrSymbol,
@@ -111,6 +112,9 @@ module ContextDev
       # IDs of access policies to apply. A URL must pass all of them. Access policies
       # must be enabled for your organization.
       policies: nil,
+      # Return only results not yet claimed by this swarm in the last 24 hours. Requires
+      # authentication and is unavailable with zero data retention.
+      swarm: nil,
       # Labels for this request. Filter usage and logs by them in the dashboard or with
       # `GET /org/logs`.
       tags: nil,

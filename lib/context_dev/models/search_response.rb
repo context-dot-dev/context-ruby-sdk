@@ -30,7 +30,12 @@ module ContextDev
       #   @return [ContextDev::Models::SearchResponse::KeyMetadata, nil]
       optional :key_metadata, -> { ContextDev::Models::SearchResponse::KeyMetadata }
 
-      # @!method initialize(next_cursor:, request_id:, results:, key_metadata: nil)
+      # @!attribute swarm
+      #
+      #   @return [ContextDev::Models::SearchResponse::Swarm, nil]
+      optional :swarm, -> { ContextDev::Models::SearchResponse::Swarm }
+
+      # @!method initialize(next_cursor:, request_id:, results:, key_metadata: nil, swarm: nil)
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::SearchResponse} for more details.
       #
@@ -41,6 +46,8 @@ module ContextDev
       #   @param results [Array<ContextDev::Models::SearchResponse::Result>] Results, best match first.
       #
       #   @param key_metadata [ContextDev::Models::SearchResponse::KeyMetadata] Credits this request used and your remaining balance.
+      #
+      #   @param swarm [ContextDev::Models::SearchResponse::Swarm]
 
       class Result < ContextDev::Internal::Type::BaseModel
         # @!attribute description
@@ -960,6 +967,37 @@ module ContextDev
         #   @param credits_remaining [Integer] Credits your organization has left after this request.
         #
         #   @param burst [Boolean] True when this request ran above the normal concurrency limit at 2× the usual cr
+      end
+
+      # @see ContextDev::Models::SearchResponse#swarm
+      class Swarm < ContextDev::Internal::Type::BaseModel
+        # @!attribute id
+        #   Share this ID across agents in the same organization. Use a new ID for each
+        #   research run.
+        #
+        #   @return [String]
+        required :id, String
+
+        # @!attribute duplicates_skipped
+        #
+        #   @return [Integer]
+        required :duplicates_skipped, Integer
+
+        # @!attribute exhausted
+        #   No remaining candidates in this retrieval window and no next page.
+        #
+        #   @return [Boolean]
+        required :exhausted, ContextDev::Internal::Type::Boolean
+
+        # @!method initialize(id:, duplicates_skipped:, exhausted:)
+        #   Some parameter documentations has been truncated, see
+        #   {ContextDev::Models::SearchResponse::Swarm} for more details.
+        #
+        #   @param id [String] Share this ID across agents in the same organization. Use a new ID for each rese
+        #
+        #   @param duplicates_skipped [Integer]
+        #
+        #   @param exhausted [Boolean] No remaining candidates in this retrieval window and no next page.
       end
     end
   end

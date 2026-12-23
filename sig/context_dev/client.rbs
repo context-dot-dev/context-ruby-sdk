@@ -44,6 +44,7 @@ module ContextDev
       ?index: ContextDev::Models::ClientSearchParams::index,
       ?limit: Integer,
       ?policies: ::Array[String],
+      ?swarm: ContextDev::ClientSearchParams::Swarm,
       ?tags: ::Array[String],
       ?timeout_opts: ContextDev::ClientSearchParams::TimeoutOpts,
       ?zdr: ContextDev::Models::ClientSearchParams::zdr,

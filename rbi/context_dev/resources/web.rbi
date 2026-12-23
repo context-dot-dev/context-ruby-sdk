@@ -210,6 +210,7 @@ module ContextDev
           screenshot_params:
             ContextDev::WebScrapeParams::ScreenshotParams::OrHash,
           shared_params: ContextDev::WebScrapeParams::SharedParams::OrHash,
+          swarm: ContextDev::WebScrapeParams::Swarm::OrHash,
           tags: T::Array[String],
           timeout_opts: ContextDev::WebScrapeParams::TimeoutOpts::OrHash,
           zdr: ContextDev::WebScrapeParams::Zdr::OrSymbol,
@@ -255,6 +256,10 @@ module ContextDev
         screenshot_params: nil,
         # Browser and content settings for every output.
         shared_params: nil,
+        # Reuse equivalent successful public scrapes at no additional charge for up to 24
+        # hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR,
+        # credentials, custom proxies, actions, network capture or change detection.
+        swarm: nil,
         # Labels for this request. Filter usage and logs by them in the dashboard or with
         # `GET /org/logs`.
         tags: nil,

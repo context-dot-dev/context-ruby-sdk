@@ -109,6 +109,14 @@ module ContextDev
       #   @return [ContextDev::Models::WebScrapeParams::SharedParams, nil]
       optional :shared_params, -> { ContextDev::WebScrapeParams::SharedParams }, api_name: :sharedParams
 
+      # @!attribute swarm
+      #   Reuse equivalent successful public scrapes at no additional charge for up to 24
+      #   hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR,
+      #   credentials, custom proxies, actions, network capture or change detection.
+      #
+      #   @return [ContextDev::Models::WebScrapeParams::Swarm, nil]
+      optional :swarm, -> { ContextDev::WebScrapeParams::Swarm }
+
       # @!attribute tags
       #   Labels for this request. Filter usage and logs by them in the dashboard or with
       #   `GET /org/logs`.
@@ -129,7 +137,7 @@ module ContextDev
       #   @return [Symbol, ContextDev::Models::WebScrapeParams::Zdr, nil]
       optional :zdr, enum: -> { ContextDev::WebScrapeParams::Zdr }
 
-      # @!method initialize(url:, allow_partial_formats: nil, changes_params: nil, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
+      # @!method initialize(url:, allow_partial_formats: nil, changes_params: nil, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, swarm: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {ContextDev::Models::WebScrapeParams} for more details.
       #
@@ -162,6 +170,8 @@ module ContextDev
       #   @param screenshot_params [ContextDev::Models::WebScrapeParams::ScreenshotParams] Options for the `screenshot` output. Use with `formats.screenshot: true`.
       #
       #   @param shared_params [ContextDev::Models::WebScrapeParams::SharedParams] Browser and content settings for every output.
+      #
+      #   @param swarm [ContextDev::Models::WebScrapeParams::Swarm] Reuse equivalent successful public scrapes at no additional charge for up to 24
       #
       #   @param tags [Array<String>] Labels for this request. Filter usage and logs by them in the dashboard or with
       #
@@ -1956,6 +1966,33 @@ module ContextDev
           # @!method self.variants
           #   @return [Array(Integer, String)]
         end
+      end
+
+      class Swarm < ContextDev::Internal::Type::BaseModel
+        # @!attribute id
+        #   Share this ID across agents in the same organization. Use a new ID for each
+        #   research run.
+        #
+        #   @return [String]
+        required :id, String
+
+        # @!attribute once
+        #   For a repeat, return only the swarm acknowledgment instead of the page.
+        #
+        #   @return [Boolean, nil]
+        optional :once, ContextDev::Internal::Type::Boolean
+
+        # @!method initialize(id:, once: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {ContextDev::Models::WebScrapeParams::Swarm} for more details.
+        #
+        #   Reuse equivalent successful public scrapes at no additional charge for up to 24
+        #   hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR,
+        #   credentials, custom proxies, actions, network capture or change detection.
+        #
+        #   @param id [String] Share this ID across agents in the same organization. Use a new ID for each rese
+        #
+        #   @param once [Boolean] For a repeat, return only the swarm acknowledgment instead of the page.
       end
 
       class TimeoutOpts < ContextDev::Internal::Type::BaseModel
