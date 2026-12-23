@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.55.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.54.0...v2.55.0) (2026-12-23)
+
+
+### Features
+
+* **swarm:** distribute search results and reuse equivalent scrapes across agents ([#4245](https://github.com/context-dot-dev/context-ruby-sdk/issues/4245)) ([239c8c9](https://github.com/context-dot-dev/context-ruby-sdk/commit/239c8c92fd889ac7523f3f78b8bf38ee9876affb))
+
 ## [2.54.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.53.0...v2.54.0) (2026-12-22)
 
 
