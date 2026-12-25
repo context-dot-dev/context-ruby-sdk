@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.56.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.55.0...v2.56.0) (2026-12-25)
+
+
+### Features
+
+* **web-search:** return each result's publication date as published_at ([#4468](https://github.com/context-dot-dev/context-ruby-sdk/issues/4468)) ([477f8c3](https://github.com/context-dot-dev/context-ruby-sdk/commit/477f8c3d7b6490d439b94be1ab0186b42c32f2ee))
+
+
+### Documentation
+
+* **scholar:** name the sources searched by abstract only ([#4031](https://github.com/context-dot-dev/context-ruby-sdk/issues/4031)) ([06bd0f4](https://github.com/context-dot-dev/context-ruby-sdk/commit/06bd0f4f42a96d73c07bced0146157a9cceb53ea))
+
 ## [2.55.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.54.0...v2.55.0) (2026-12-23)
 
 
