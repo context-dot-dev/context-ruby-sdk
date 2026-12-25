@@ -55,7 +55,8 @@ module ContextDev
     sig { returns(ContextDev::Resources::News) }
     attr_reader :news
 
-    # Search the full text of research papers from arXiv and Europe PMC.
+    # Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and
+    # PubMed.
     sig { returns(ContextDev::Resources::Scholar) }
     attr_reader :scholar
 

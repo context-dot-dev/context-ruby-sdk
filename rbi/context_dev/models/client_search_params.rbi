@@ -1843,7 +1843,8 @@ module ContextDev
               )
             end
 
-          # Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
+          # Research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed. 1
+          # credit per 10 results.
           sig { returns(Symbol) }
           attr_accessor :id
 
@@ -1896,7 +1897,8 @@ module ContextDev
             # `relevance` puts the closest matches first. `date_desc` puts the newest first
             # and undated papers last. Both cover the top 250 matches.
             sort: nil,
-            # Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
+            # Research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed. 1
+            # credit per 10 results.
             id: :scholar
           )
           end

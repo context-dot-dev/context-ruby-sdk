@@ -2,10 +2,12 @@
 
 module ContextDev
   module Resources
-    # Search the full text of research papers from arXiv and Europe PMC.
+    # Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and
+    # PubMed.
     class Scholar
-      # Search the full text of research papers from arXiv and Europe PMC. Get the
-      # passage that matches your question and a direct link to the full paper.
+      # Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and
+      # PubMed. Search covers the full text when available and the abstract otherwise.
+      # Each result includes a matching passage and a link to the paper.
       sig do
         params(
           query: String,

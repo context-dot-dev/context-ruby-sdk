@@ -601,7 +601,8 @@ module ContextDev
 
         class Scholar < ContextDev::Internal::Type::BaseModel
           # @!attribute id
-          #   Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
+          #   Research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed. 1
+          #   credit per 10 results.
           #
           #   @return [Symbol, :scholar]
           required :id, const: :scholar
@@ -627,7 +628,7 @@ module ContextDev
           #
           #   @param sort [Symbol, ContextDev::Models::ClientSearchParams::Index::Scholar::Sort] `relevance` puts the closest matches first. `date_desc` puts the newest first an
           #
-          #   @param id [Symbol, :scholar] Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
+          #   @param id [Symbol, :scholar] Research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed. 1
 
           # @see ContextDev::Models::ClientSearchParams::Index::Scholar#date
           class Date < ContextDev::Internal::Type::BaseModel
