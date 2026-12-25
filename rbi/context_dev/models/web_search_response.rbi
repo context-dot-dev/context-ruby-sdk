@@ -235,6 +235,10 @@ module ContextDev
         end
         attr_writer :markdown
 
+        # Publish date, in ISO 8601. `null` when unknown.
+        sig { returns(T.nilable(Time)) }
+        attr_accessor :published_at
+
         # How relevant the result is to the query.
         sig do
           returns(
@@ -258,6 +262,7 @@ module ContextDev
               ContextDev::Models::WebSearchResponse::Result::Highlights::OrHash,
             markdown:
               ContextDev::Models::WebSearchResponse::Result::Markdown::OrHash,
+            published_at: T.nilable(Time),
             relevance:
               ContextDev::Models::WebSearchResponse::Result::Relevance::OrSymbol,
             title: String,
@@ -271,6 +276,8 @@ module ContextDev
           highlights:,
           # Markdown scrape status and content for this result.
           markdown:,
+          # Publish date, in ISO 8601. `null` when unknown.
+          published_at:,
           # How relevant the result is to the query.
           relevance:,
           # Page title.
@@ -287,6 +294,7 @@ module ContextDev
               highlights:
                 ContextDev::Models::WebSearchResponse::Result::Highlights,
               markdown: ContextDev::Models::WebSearchResponse::Result::Markdown,
+              published_at: T.nilable(Time),
               relevance:
                 ContextDev::Models::WebSearchResponse::Result::Relevance::TaggedSymbol,
               title: String,

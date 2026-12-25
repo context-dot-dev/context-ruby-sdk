@@ -118,6 +118,12 @@ module ContextDev
         #   @return [ContextDev::Models::WebSearchResponse::Result::Markdown]
         required :markdown, -> { ContextDev::Models::WebSearchResponse::Result::Markdown }
 
+        # @!attribute published_at
+        #   Publish date, in ISO 8601. `null` when unknown.
+        #
+        #   @return [Time, nil]
+        required :published_at, Time, nil?: true
+
         # @!attribute relevance
         #   How relevant the result is to the query.
         #
@@ -136,12 +142,14 @@ module ContextDev
         #   @return [String]
         required :url, String
 
-        # @!method initialize(description:, highlights:, markdown:, relevance:, title:, url:)
+        # @!method initialize(description:, highlights:, markdown:, published_at:, relevance:, title:, url:)
         #   @param description [String] Snippet from the page. Empty string when no snippet is available.
         #
         #   @param highlights [ContextDev::Models::WebSearchResponse::Result::Highlights] Highlights status and passages for this result.
         #
         #   @param markdown [ContextDev::Models::WebSearchResponse::Result::Markdown] Markdown scrape status and content for this result.
+        #
+        #   @param published_at [Time, nil] Publish date, in ISO 8601. `null` when unknown.
         #
         #   @param relevance [Symbol, ContextDev::Models::WebSearchResponse::Result::Relevance] How relevant the result is to the query.
         #
