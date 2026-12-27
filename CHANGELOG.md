@@ -1,5 +1,27 @@
 # Changelog
 
+## [2.57.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.56.0...v2.57.0) (2026-12-27)
+
+
+### Features
+
+* **scrape:** add farfetch-product and farfetch-search prebuilt parsers ([cfcdb67](https://github.com/context-dot-dev/context-ruby-sdk/commit/cfcdb67284c3d5fda2b4e37b9e8ad9acba4b85f3))
+* **scrape:** add goat-product and goat-search prebuilt parsers ([e9fcaf0](https://github.com/context-dot-dev/context-ruby-sdk/commit/e9fcaf04084d791d0f659447cd52cfb553a18165))
+* **scrape:** add poshmark-listing and poshmark-search prebuilt parsers ([27311ce](https://github.com/context-dot-dev/context-ruby-sdk/commit/27311cea9dcb3475cfab4250999cd7aaba767627))
+* **scrape:** add shopgoodwill-item and shopgoodwill-search prebuilt parsers ([e9fcaf0](https://github.com/context-dot-dev/context-ruby-sdk/commit/e9fcaf04084d791d0f659447cd52cfb553a18165))
+* **scrape:** add stockx-product and stockx-search prebuilt parsers ([cfcdb67](https://github.com/context-dot-dev/context-ruby-sdk/commit/cfcdb67284c3d5fda2b4e37b9e8ad9acba4b85f3))
+* **scrape:** add the eBay listing parser after the other marketplace parsers ([cfcdb67](https://github.com/context-dot-dev/context-ruby-sdk/commit/cfcdb67284c3d5fda2b4e37b9e8ad9acba4b85f3))
+* **scrape:** add the ebay-search parser for eBay result pages ([5806b59](https://github.com/context-dot-dev/context-ruby-sdk/commit/5806b5954c610de6b235f5e554c174598c1fe4a9))
+* **scrape:** support amazon.co.jp in the Amazon search and product parsers ([#4823](https://github.com/context-dot-dev/context-ruby-sdk/issues/4823)) ([cab9394](https://github.com/context-dot-dev/context-ruby-sdk/commit/cab9394529f64e429a60e0ff5132cdffd3878166))
+
+
+### Refactors
+
+* **crawler:** preserve external link admission across scheduler partitions ([cab9394](https://github.com/context-dot-dev/context-ruby-sdk/commit/cab9394529f64e429a60e0ff5132cdffd3878166))
+* **crawler:** retain scheduler limits with playback transitions ([cab9394](https://github.com/context-dot-dev/context-ruby-sdk/commit/cab9394529f64e429a60e0ff5132cdffd3878166))
+* **infra:** integrate the crawler external link changes ([cab9394](https://github.com/context-dot-dev/context-ruby-sdk/commit/cab9394529f64e429a60e0ff5132cdffd3878166))
+* **infra:** read scheduler runs from the selected workload ([cab9394](https://github.com/context-dot-dev/context-ruby-sdk/commit/cab9394529f64e429a60e0ff5132cdffd3878166))
+
 ## [2.56.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.55.0...v2.56.0) (2026-12-25)
 
 
