@@ -2571,6 +2571,16 @@ module ContextDev
               :"amazon-reviews",
               ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
             )
+          POSHMARK_LISTING =
+            T.let(
+              :"poshmark-listing",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          POSHMARK_SEARCH =
+            T.let(
+              :"poshmark-search",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
           EMAILS =
             T.let(
               :emails,

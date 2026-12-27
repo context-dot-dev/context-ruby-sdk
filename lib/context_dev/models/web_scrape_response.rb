@@ -1293,6 +1293,8 @@ module ContextDev
           AMAZON_BESTSELLERS = :"amazon-bestsellers"
           AMAZON_SELLER = :"amazon-seller"
           AMAZON_REVIEWS = :"amazon-reviews"
+          POSHMARK_LISTING = :"poshmark-listing"
+          POSHMARK_SEARCH = :"poshmark-search"
           EMAILS = :emails
           PHONE_NUMBERS = :"phone-numbers"
           LINKS = :links

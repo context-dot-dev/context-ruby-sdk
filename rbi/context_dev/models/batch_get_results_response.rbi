@@ -2975,6 +2975,16 @@ module ContextDev
                     :"amazon-reviews",
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
                   )
+                POSHMARK_LISTING =
+                  T.let(
+                    :"poshmark-listing",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                POSHMARK_SEARCH =
+                  T.let(
+                    :"poshmark-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
                 EMAILS =
                   T.let(
                     :emails,
@@ -6753,6 +6763,16 @@ module ContextDev
                 AMAZON_REVIEWS =
                   T.let(
                     :"amazon-reviews",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                POSHMARK_LISTING =
+                  T.let(
+                    :"poshmark-listing",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                POSHMARK_SEARCH =
+                  T.let(
+                    :"poshmark-search",
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
                   )
                 EMAILS =

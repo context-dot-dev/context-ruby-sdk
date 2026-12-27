@@ -1059,6 +1059,24 @@ module ContextDev
                   #     through `one_star`), `summary` (the "Customers say" overview), and `aspects`,
                   #     each with `name`, `sentiment`, `summary`, `mentions`, `sentiment_mentions`,
                   #     and `excerpts` (review quotes with `review_id` and `text`).
+                  #   - `poshmark-listing`: Poshmark listing URLs on poshmark.com or poshmark.ca
+                  #     (`poshmark.com/listing/{slug}-{listing ID}`). Returns `id`, `url`, `title`,
+                  #     `description`, `brand`, `department`, `category`, `subcategories`, `size`,
+                  #     `size_system`, `condition` (Poshmark's code, such as `nwt` or `ug`) and
+                  #     `condition_label`, `colors`, `style_tags`, `currency`, `price` (the current
+                  #     asking price, which for sold listings is the last asking price, not an
+                  #     accepted offer), `original_price`, `first_listed_price`, `price_drop_percent`,
+                  #     `status` (`available`, `sold_out`, or `not_for_sale`), `status_changed_at`,
+                  #     `sold_at`, `is_multi_item`, `quantity_available`, `quantity_sold`,
+                  #     `like_count`, `comment_count`, `share_count`, `has_offer`, `created_at`,
+                  #     `first_published_at`, `updated_at`, `images`, and `seller` (`username`,
+                  #     `display_handle`).
+                  #   - `poshmark-search`: Poshmark search URLs on poshmark.com or poshmark.ca
+                  #     (`poshmark.com/search?query={terms}`). Reads `query`, `availability`
+                  #     (`available` or `sold_out`), `sort_by` (such as `added_desc`, `price_asc`, or
+                  #     `price_desc`), and `brand`; other filters are ignored. Returns `query`,
+                  #     `total_count`, up to 48 `listings` with the same fields as `poshmark-listing`
+                  #     except `price_drop_percent`, and `next_page_url` for the next page.
                   #   - `emails`: Any page. Returns its email addresses in `data.emails`
                   #     (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
                   #     and visible text.
@@ -1344,6 +1362,24 @@ module ContextDev
                   #   through `one_star`), `summary` (the "Customers say" overview), and `aspects`,
                   #   each with `name`, `sentiment`, `summary`, `mentions`, `sentiment_mentions`,
                   #   and `excerpts` (review quotes with `review_id` and `text`).
+                  # - `poshmark-listing`: Poshmark listing URLs on poshmark.com or poshmark.ca
+                  #   (`poshmark.com/listing/{slug}-{listing ID}`). Returns `id`, `url`, `title`,
+                  #   `description`, `brand`, `department`, `category`, `subcategories`, `size`,
+                  #   `size_system`, `condition` (Poshmark's code, such as `nwt` or `ug`) and
+                  #   `condition_label`, `colors`, `style_tags`, `currency`, `price` (the current
+                  #   asking price, which for sold listings is the last asking price, not an
+                  #   accepted offer), `original_price`, `first_listed_price`, `price_drop_percent`,
+                  #   `status` (`available`, `sold_out`, or `not_for_sale`), `status_changed_at`,
+                  #   `sold_at`, `is_multi_item`, `quantity_available`, `quantity_sold`,
+                  #   `like_count`, `comment_count`, `share_count`, `has_offer`, `created_at`,
+                  #   `first_published_at`, `updated_at`, `images`, and `seller` (`username`,
+                  #   `display_handle`).
+                  # - `poshmark-search`: Poshmark search URLs on poshmark.com or poshmark.ca
+                  #   (`poshmark.com/search?query={terms}`). Reads `query`, `availability`
+                  #   (`available` or `sold_out`), `sort_by` (such as `added_desc`, `price_asc`, or
+                  #   `price_desc`), and `brand`; other filters are ignored. Returns `query`,
+                  #   `total_count`, up to 48 `listings` with the same fields as `poshmark-listing`
+                  #   except `price_drop_percent`, and `next_page_url` for the next page.
                   # - `emails`: Any page. Returns its email addresses in `data.emails`
                   #   (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
                   #   and visible text.
@@ -1389,6 +1425,8 @@ module ContextDev
                     AMAZON_BESTSELLERS = :"amazon-bestsellers"
                     AMAZON_SELLER = :"amazon-seller"
                     AMAZON_REVIEWS = :"amazon-reviews"
+                    POSHMARK_LISTING = :"poshmark-listing"
+                    POSHMARK_SEARCH = :"poshmark-search"
                     EMAILS = :emails
                     PHONE_NUMBERS = :"phone-numbers"
                     LINKS = :links
@@ -4715,6 +4753,24 @@ module ContextDev
                   #     through `one_star`), `summary` (the "Customers say" overview), and `aspects`,
                   #     each with `name`, `sentiment`, `summary`, `mentions`, `sentiment_mentions`,
                   #     and `excerpts` (review quotes with `review_id` and `text`).
+                  #   - `poshmark-listing`: Poshmark listing URLs on poshmark.com or poshmark.ca
+                  #     (`poshmark.com/listing/{slug}-{listing ID}`). Returns `id`, `url`, `title`,
+                  #     `description`, `brand`, `department`, `category`, `subcategories`, `size`,
+                  #     `size_system`, `condition` (Poshmark's code, such as `nwt` or `ug`) and
+                  #     `condition_label`, `colors`, `style_tags`, `currency`, `price` (the current
+                  #     asking price, which for sold listings is the last asking price, not an
+                  #     accepted offer), `original_price`, `first_listed_price`, `price_drop_percent`,
+                  #     `status` (`available`, `sold_out`, or `not_for_sale`), `status_changed_at`,
+                  #     `sold_at`, `is_multi_item`, `quantity_available`, `quantity_sold`,
+                  #     `like_count`, `comment_count`, `share_count`, `has_offer`, `created_at`,
+                  #     `first_published_at`, `updated_at`, `images`, and `seller` (`username`,
+                  #     `display_handle`).
+                  #   - `poshmark-search`: Poshmark search URLs on poshmark.com or poshmark.ca
+                  #     (`poshmark.com/search?query={terms}`). Reads `query`, `availability`
+                  #     (`available` or `sold_out`), `sort_by` (such as `added_desc`, `price_asc`, or
+                  #     `price_desc`), and `brand`; other filters are ignored. Returns `query`,
+                  #     `total_count`, up to 48 `listings` with the same fields as `poshmark-listing`
+                  #     except `price_drop_percent`, and `next_page_url` for the next page.
                   #   - `emails`: Any page. Returns its email addresses in `data.emails`
                   #     (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
                   #     and visible text.
@@ -5000,6 +5056,24 @@ module ContextDev
                   #   through `one_star`), `summary` (the "Customers say" overview), and `aspects`,
                   #   each with `name`, `sentiment`, `summary`, `mentions`, `sentiment_mentions`,
                   #   and `excerpts` (review quotes with `review_id` and `text`).
+                  # - `poshmark-listing`: Poshmark listing URLs on poshmark.com or poshmark.ca
+                  #   (`poshmark.com/listing/{slug}-{listing ID}`). Returns `id`, `url`, `title`,
+                  #   `description`, `brand`, `department`, `category`, `subcategories`, `size`,
+                  #   `size_system`, `condition` (Poshmark's code, such as `nwt` or `ug`) and
+                  #   `condition_label`, `colors`, `style_tags`, `currency`, `price` (the current
+                  #   asking price, which for sold listings is the last asking price, not an
+                  #   accepted offer), `original_price`, `first_listed_price`, `price_drop_percent`,
+                  #   `status` (`available`, `sold_out`, or `not_for_sale`), `status_changed_at`,
+                  #   `sold_at`, `is_multi_item`, `quantity_available`, `quantity_sold`,
+                  #   `like_count`, `comment_count`, `share_count`, `has_offer`, `created_at`,
+                  #   `first_published_at`, `updated_at`, `images`, and `seller` (`username`,
+                  #   `display_handle`).
+                  # - `poshmark-search`: Poshmark search URLs on poshmark.com or poshmark.ca
+                  #   (`poshmark.com/search?query={terms}`). Reads `query`, `availability`
+                  #   (`available` or `sold_out`), `sort_by` (such as `added_desc`, `price_asc`, or
+                  #   `price_desc`), and `brand`; other filters are ignored. Returns `query`,
+                  #   `total_count`, up to 48 `listings` with the same fields as `poshmark-listing`
+                  #   except `price_drop_percent`, and `next_page_url` for the next page.
                   # - `emails`: Any page. Returns its email addresses in `data.emails`
                   #   (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses,
                   #   and visible text.
@@ -5045,6 +5119,8 @@ module ContextDev
                     AMAZON_BESTSELLERS = :"amazon-bestsellers"
                     AMAZON_SELLER = :"amazon-seller"
                     AMAZON_REVIEWS = :"amazon-reviews"
+                    POSHMARK_LISTING = :"poshmark-listing"
+                    POSHMARK_SEARCH = :"poshmark-search"
                     EMAILS = :emails
                     PHONE_NUMBERS = :"phone-numbers"
                     LINKS = :links
