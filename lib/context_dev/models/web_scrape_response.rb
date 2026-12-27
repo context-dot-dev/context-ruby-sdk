@@ -1299,6 +1299,11 @@ module ContextDev
           SHOPGOODWILL_SEARCH = :"shopgoodwill-search"
           GOAT_PRODUCT = :"goat-product"
           GOAT_SEARCH = :"goat-search"
+          STOCKX_PRODUCT = :"stockx-product"
+          STOCKX_SEARCH = :"stockx-search"
+          FARFETCH_PRODUCT = :"farfetch-product"
+          FARFETCH_SEARCH = :"farfetch-search"
+          EBAY_LISTING = :"ebay-listing"
           EMAILS = :emails
           PHONE_NUMBERS = :"phone-numbers"
           LINKS = :links

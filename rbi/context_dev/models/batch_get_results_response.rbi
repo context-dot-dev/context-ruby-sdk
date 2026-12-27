@@ -3005,6 +3005,31 @@ module ContextDev
                     :"goat-search",
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
                   )
+                STOCKX_PRODUCT =
+                  T.let(
+                    :"stockx-product",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                STOCKX_SEARCH =
+                  T.let(
+                    :"stockx-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                FARFETCH_PRODUCT =
+                  T.let(
+                    :"farfetch-product",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                FARFETCH_SEARCH =
+                  T.let(
+                    :"farfetch-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                EBAY_LISTING =
+                  T.let(
+                    :"ebay-listing",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
                 EMAILS =
                   T.let(
                     :emails,
@@ -6813,6 +6838,31 @@ module ContextDev
                 GOAT_SEARCH =
                   T.let(
                     :"goat-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                STOCKX_PRODUCT =
+                  T.let(
+                    :"stockx-product",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                STOCKX_SEARCH =
+                  T.let(
+                    :"stockx-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                FARFETCH_PRODUCT =
+                  T.let(
+                    :"farfetch-product",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                FARFETCH_SEARCH =
+                  T.let(
+                    :"farfetch-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                EBAY_LISTING =
+                  T.let(
+                    :"ebay-listing",
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
                   )
                 EMAILS =

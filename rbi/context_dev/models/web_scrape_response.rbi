@@ -2601,6 +2601,31 @@ module ContextDev
               :"goat-search",
               ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
             )
+          STOCKX_PRODUCT =
+            T.let(
+              :"stockx-product",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          STOCKX_SEARCH =
+            T.let(
+              :"stockx-search",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          FARFETCH_PRODUCT =
+            T.let(
+              :"farfetch-product",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          FARFETCH_SEARCH =
+            T.let(
+              :"farfetch-search",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          EBAY_LISTING =
+            T.let(
+              :"ebay-listing",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
           EMAILS =
             T.let(
               :emails,
