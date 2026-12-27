@@ -3030,6 +3030,11 @@ module ContextDev
                     :"ebay-listing",
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
                   )
+                EBAY_SEARCH =
+                  T.let(
+                    :"ebay-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
                 EMAILS =
                   T.let(
                     :emails,
@@ -6863,6 +6868,11 @@ module ContextDev
                 EBAY_LISTING =
                   T.let(
                     :"ebay-listing",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                EBAY_SEARCH =
+                  T.let(
+                    :"ebay-search",
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
                   )
                 EMAILS =

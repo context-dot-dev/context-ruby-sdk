@@ -2626,6 +2626,11 @@ module ContextDev
               :"ebay-listing",
               ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
             )
+          EBAY_SEARCH =
+            T.let(
+              :"ebay-search",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
           EMAILS =
             T.let(
               :emails,

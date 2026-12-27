@@ -1475,6 +1475,7 @@ module ContextDev
                 FARFETCH_PRODUCT = :"farfetch-product"
                 FARFETCH_SEARCH = :"farfetch-search"
                 EBAY_LISTING = :"ebay-listing"
+                EBAY_SEARCH = :"ebay-search"
                 EMAILS = :emails
                 PHONE_NUMBERS = :"phone-numbers"
                 LINKS = :links
@@ -3422,6 +3423,7 @@ module ContextDev
                 FARFETCH_PRODUCT = :"farfetch-product"
                 FARFETCH_SEARCH = :"farfetch-search"
                 EBAY_LISTING = :"ebay-listing"
+                EBAY_SEARCH = :"ebay-search"
                 EMAILS = :emails
                 PHONE_NUMBERS = :"phone-numbers"
                 LINKS = :links
