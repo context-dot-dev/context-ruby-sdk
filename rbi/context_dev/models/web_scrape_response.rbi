@@ -2581,6 +2581,26 @@ module ContextDev
               :"poshmark-search",
               ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
             )
+          SHOPGOODWILL_ITEM =
+            T.let(
+              :"shopgoodwill-item",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          SHOPGOODWILL_SEARCH =
+            T.let(
+              :"shopgoodwill-search",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          GOAT_PRODUCT =
+            T.let(
+              :"goat-product",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
+          GOAT_SEARCH =
+            T.let(
+              :"goat-search",
+              ContextDev::Models::WebScrapeResponse::Parsed::Type::TaggedSymbol
+            )
           EMAILS =
             T.let(
               :emails,

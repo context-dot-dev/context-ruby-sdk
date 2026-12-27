@@ -2985,6 +2985,26 @@ module ContextDev
                     :"poshmark-search",
                     ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
                   )
+                SHOPGOODWILL_ITEM =
+                  T.let(
+                    :"shopgoodwill-item",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                SHOPGOODWILL_SEARCH =
+                  T.let(
+                    :"shopgoodwill-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                GOAT_PRODUCT =
+                  T.let(
+                    :"goat-product",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
+                GOAT_SEARCH =
+                  T.let(
+                    :"goat-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Ok::Result::Parsed::Type::TaggedSymbol
+                  )
                 EMAILS =
                   T.let(
                     :emails,
@@ -6773,6 +6793,26 @@ module ContextDev
                 POSHMARK_SEARCH =
                   T.let(
                     :"poshmark-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                SHOPGOODWILL_ITEM =
+                  T.let(
+                    :"shopgoodwill-item",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                SHOPGOODWILL_SEARCH =
+                  T.let(
+                    :"shopgoodwill-search",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                GOAT_PRODUCT =
+                  T.let(
+                    :"goat-product",
+                    ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
+                  )
+                GOAT_SEARCH =
+                  T.let(
+                    :"goat-search",
                     ContextDev::Models::BatchGetResultsResponse::Data::Error::Result::Parsed::Type::TaggedSymbol
                   )
                 EMAILS =

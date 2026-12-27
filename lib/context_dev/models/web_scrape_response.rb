@@ -1295,6 +1295,10 @@ module ContextDev
           AMAZON_REVIEWS = :"amazon-reviews"
           POSHMARK_LISTING = :"poshmark-listing"
           POSHMARK_SEARCH = :"poshmark-search"
+          SHOPGOODWILL_ITEM = :"shopgoodwill-item"
+          SHOPGOODWILL_SEARCH = :"shopgoodwill-search"
+          GOAT_PRODUCT = :"goat-product"
+          GOAT_SEARCH = :"goat-search"
           EMAILS = :emails
           PHONE_NUMBERS = :"phone-numbers"
           LINKS = :links
