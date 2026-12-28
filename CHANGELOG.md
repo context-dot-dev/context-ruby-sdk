@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.58.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.58.0...v2.58.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **scrape:** report ShopGoodwill shipping quoted at checkout as null ([f677910](https://github.com/context-dot-dev/context-ruby-sdk/commit/f677910eb2c7a1466151d6cc892f5118ead749a1))
+
+
+### Refactors
+
+* **scrape:** reuse positiveOrNull for ShopGoodwill shipping ([f677910](https://github.com/context-dot-dev/context-ruby-sdk/commit/f677910eb2c7a1466151d6cc892f5118ead749a1))
+
 ## [2.58.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.57.0...v2.58.0) (2026-12-28)
 
 
