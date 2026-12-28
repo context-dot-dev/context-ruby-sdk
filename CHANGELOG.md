@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.58.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.57.0...v2.58.0) (2026-12-28)
+
+
+### Features
+
+* **scrape:** return and bill requested captures after failed actions ([#4862](https://github.com/context-dot-dev/context-ruby-sdk/issues/4862)) ([1c42a30](https://github.com/context-dot-dev/context-ruby-sdk/commit/1c42a304e72f08aa4ee3c980f245dbca35e6ffb8))
+
+
+### Bug Fixes
+
+* **crawler:** apply split bandwidth bounds only to parallel Dev releases ([370212c](https://github.com/context-dot-dev/context-ruby-sdk/commit/370212c4bee524b22e51be7c282e0b4b6f1fd03a))
+
+
+### Chores
+
+* **crawler:** integrate playback state changes from main ([370212c](https://github.com/context-dot-dev/context-ruby-sdk/commit/370212c4bee524b22e51be7c282e0b4b6f1fd03a))
+
 ## [2.57.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.56.0...v2.57.0) (2026-12-27)
 
 
