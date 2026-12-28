@@ -198,6 +198,11 @@ module ContextDev
       #
       # Basic HTML and Markdown scrapes work without an API key, with rate limits.
       #
+      # If a browser action fails or is skipped, the server still returns and bills for
+      # any requested `formats.html` or `formats.screenshot` capture it can deliver.
+      # Normal burst pricing applies. Check `isPartial` and `actionsApplied` to confirm
+      # what ran. Omit both formats to avoid receiving and paying for a partial capture.
+      #
       # @overload scrape(url:, allow_partial_formats: nil, changes_params: nil, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, swarm: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #
       # @param url [String] Public HTTP or HTTPS URL to scrape.

@@ -3533,7 +3533,9 @@ module ContextDev
                   end
 
                 # Browser steps to run, in order, before capture. Requires pay as you go or a
-                # subscription. Skips the cache.
+                # subscription. Skips the cache. On synchronous scrapes, returning requested HTML,
+                # a screenshot, or both after a failed or skipped step incurs a single 2-credit
+                # base charge. Normal burst pricing and exemptions apply.
                 sig do
                   returns(
                     T.nilable(
@@ -3815,7 +3817,9 @@ module ContextDev
                 end
                 def self.new(
                   # Browser steps to run, in order, before capture. Requires pay as you go or a
-                  # subscription. Skips the cache.
+                  # subscription. Skips the cache. On synchronous scrapes, returning requested HTML,
+                  # a screenshot, or both after a failed or skipped step incurs a single 2-credit
+                  # base charge. Normal burst pricing and exemptions apply.
                   actions: nil,
                   # Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
                   country: nil,
@@ -12673,7 +12677,9 @@ module ContextDev
                   end
 
                 # Browser steps to run, in order, before capture. Requires pay as you go or a
-                # subscription. Skips the cache.
+                # subscription. Skips the cache. On synchronous scrapes, returning requested HTML,
+                # a screenshot, or both after a failed or skipped step incurs a single 2-credit
+                # base charge. Normal burst pricing and exemptions apply.
                 sig do
                   returns(
                     T.nilable(
@@ -12955,7 +12961,9 @@ module ContextDev
                 end
                 def self.new(
                   # Browser steps to run, in order, before capture. Requires pay as you go or a
-                  # subscription. Skips the cache.
+                  # subscription. Skips the cache. On synchronous scrapes, returning requested HTML,
+                  # a screenshot, or both after a failed or skipped step incurs a single 2-credit
+                  # base charge. Normal burst pricing and exemptions apply.
                   actions: nil,
                   # Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
                   country: nil,

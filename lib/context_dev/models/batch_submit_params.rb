@@ -1807,7 +1807,9 @@ module ContextDev
               class SharedParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute actions
                 #   Browser steps to run, in order, before capture. Requires pay as you go or a
-                #   subscription. Skips the cache.
+                #   subscription. Skips the cache. On synchronous scrapes, returning requested HTML,
+                #   a screenshot, or both after a failed or skipped step incurs a single 2-credit
+                #   base charge. Normal burst pricing and exemptions apply.
                 #
                 #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::SharedParams::Action::WaitFor>, nil]
                 optional :actions,
@@ -5701,7 +5703,9 @@ module ContextDev
               class SharedParams < ContextDev::Internal::Type::BaseModel
                 # @!attribute actions
                 #   Browser steps to run, in order, before capture. Requires pay as you go or a
-                #   subscription. Skips the cache.
+                #   subscription. Skips the cache. On synchronous scrapes, returning requested HTML,
+                #   a screenshot, or both after a failed or skipped step incurs a single 2-credit
+                #   base charge. Normal burst pricing and exemptions apply.
                 #
                 #   @return [Array<ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Perform, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Scroll, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::Wait, ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::SharedParams::Action::WaitFor>, nil]
                 optional :actions,

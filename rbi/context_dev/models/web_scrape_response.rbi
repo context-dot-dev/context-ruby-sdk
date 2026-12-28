@@ -178,8 +178,14 @@ module ContextDev
       sig { returns(String) }
       attr_accessor :url
 
-      # One outcome per browser action, in order. If any action isn't `applied`, every
-      # output fails with `ACTION_FAILED` and the request is free.
+      # One outcome per browser action, in order. If the browser reports a failed or
+      # skipped step, synchronous POST /v1/web/scrape returns any available HTML or
+      # screenshot you requested. Check `actionsApplied` before using the capture.
+      # Delivering one or both captures incurs a single 2-credit base charge. Normal
+      # burst pricing and exemptions apply. Failed extractions cost nothing. Other
+      # requested outputs report `ACTION_FAILED` unless the page was missing or the
+      # request timed out. Without a delivered capture, the action failure is free.
+      # Normal 404 billing still applies.
       sig do
         returns(
           T.nilable(
@@ -199,8 +205,9 @@ module ContextDev
       end
       attr_writer :actions_applied
 
-      # `true` when some outputs succeeded and others failed or are incomplete. Absent
-      # otherwise.
+      # `true` when at least one output succeeded and the request was incomplete. This
+      # includes a capture returned after a failed or skipped action, even if all
+      # requested formats succeeded. Absent otherwise.
       sig do
         returns(
           T.nilable(
@@ -304,11 +311,18 @@ module ContextDev
         # Final URL after redirects and browser actions, or the last one reached when the
         # site blocks the request.
         url:,
-        # One outcome per browser action, in order. If any action isn't `applied`, every
-        # output fails with `ACTION_FAILED` and the request is free.
+        # One outcome per browser action, in order. If the browser reports a failed or
+        # skipped step, synchronous POST /v1/web/scrape returns any available HTML or
+        # screenshot you requested. Check `actionsApplied` before using the capture.
+        # Delivering one or both captures incurs a single 2-credit base charge. Normal
+        # burst pricing and exemptions apply. Failed extractions cost nothing. Other
+        # requested outputs report `ACTION_FAILED` unless the page was missing or the
+        # request timed out. Without a delivered capture, the action failure is free.
+        # Normal 404 billing still applies.
         actions_applied: nil,
-        # `true` when some outputs succeeded and others failed or are incomplete. Absent
-        # otherwise.
+        # `true` when at least one output succeeded and the request was incomplete. This
+        # includes a capture returned after a failed or skipped action, even if all
+        # requested formats succeeded. Absent otherwise.
         is_partial: nil,
         # Credits this request used and your remaining balance.
         key_metadata: nil
@@ -3452,8 +3466,9 @@ module ContextDev
         end
       end
 
-      # `true` when some outputs succeeded and others failed or are incomplete. Absent
-      # otherwise.
+      # `true` when at least one output succeeded and the request was incomplete. This
+      # includes a capture returned after a failed or skipped action, even if all
+      # requested formats succeeded. Absent otherwise.
       module IsPartial
         extend ContextDev::Internal::Type::Enum
 

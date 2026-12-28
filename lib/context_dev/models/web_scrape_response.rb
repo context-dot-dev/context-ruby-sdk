@@ -110,8 +110,14 @@ module ContextDev
       required :url, String
 
       # @!attribute actions_applied
-      #   One outcome per browser action, in order. If any action isn't `applied`, every
-      #   output fails with `ACTION_FAILED` and the request is free.
+      #   One outcome per browser action, in order. If the browser reports a failed or
+      #   skipped step, synchronous POST /v1/web/scrape returns any available HTML or
+      #   screenshot you requested. Check `actionsApplied` before using the capture.
+      #   Delivering one or both captures incurs a single 2-credit base charge. Normal
+      #   burst pricing and exemptions apply. Failed extractions cost nothing. Other
+      #   requested outputs report `ACTION_FAILED` unless the page was missing or the
+      #   request timed out. Without a delivered capture, the action failure is free.
+      #   Normal 404 billing still applies.
       #
       #   @return [Array<ContextDev::Models::WebScrapeResponse::ActionsApplied>, nil]
       optional :actions_applied,
@@ -119,8 +125,9 @@ module ContextDev
                api_name: :actionsApplied
 
       # @!attribute is_partial
-      #   `true` when some outputs succeeded and others failed or are incomplete. Absent
-      #   otherwise.
+      #   `true` when at least one output succeeded and the request was incomplete. This
+      #   includes a capture returned after a failed or skipped action, even if all
+      #   requested formats succeeded. Absent otherwise.
       #
       #   @return [Boolean, ContextDev::Models::WebScrapeResponse::IsPartial, nil]
       optional :is_partial, enum: -> { ContextDev::Models::WebScrapeResponse::IsPartial }, api_name: :isPartial
@@ -167,9 +174,9 @@ module ContextDev
       #
       #   @param url [String] Final URL after redirects and browser actions, or the last one reached when the
       #
-      #   @param actions_applied [Array<ContextDev::Models::WebScrapeResponse::ActionsApplied>] One outcome per browser action, in order. If any action isn't `applied`, every o
+      #   @param actions_applied [Array<ContextDev::Models::WebScrapeResponse::ActionsApplied>] One outcome per browser action, in order. If the browser reports a failed or ski
       #
-      #   @param is_partial [Boolean, ContextDev::Models::WebScrapeResponse::IsPartial] `true` when some outputs succeeded and others failed or are incomplete. Absent o
+      #   @param is_partial [Boolean, ContextDev::Models::WebScrapeResponse::IsPartial] `true` when at least one output succeeded and the request was incomplete. This i
       #
       #   @param key_metadata [ContextDev::Models::WebScrapeResponse::KeyMetadata] Credits this request used and your remaining balance.
 
@@ -1762,8 +1769,9 @@ module ContextDev
         end
       end
 
-      # `true` when some outputs succeeded and others failed or are incomplete. Absent
-      # otherwise.
+      # `true` when at least one output succeeded and the request was incomplete. This
+      # includes a capture returned after a failed or skipped action, even if all
+      # requested formats succeeded. Absent otherwise.
       #
       # @see ContextDev::Models::WebScrapeResponse#is_partial
       module IsPartial
