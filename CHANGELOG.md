@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.58.2](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.58.1...v2.58.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **amazon:** fetch product pages on Amazon's mobile path and keep ZIP retries localized ([#4926](https://github.com/context-dot-dev/context-ruby-sdk/issues/4926)) ([a09bbce](https://github.com/context-dot-dev/context-ruby-sdk/commit/a09bbce831910cf195dc9162e3dca99d581865b8))
+
 ## [2.58.1](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.58.0...v2.58.1) (2026-12-28)
 
 
