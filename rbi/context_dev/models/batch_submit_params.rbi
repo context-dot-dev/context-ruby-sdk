@@ -1940,7 +1940,8 @@ module ContextDev
                   #   `price_regular`, `currency`, `availability`, `in_stock`, `rating`,
                   #   `reviews_count`, `seller`, `ships_from`, `delivery` (each with `date`,
                   #   `price`, and `condition`), `delivery_zip`, `category`, `bullet_points`,
-                  #   `images`, and the desktop product page as `html`.
+                  #   `images`, and the desktop product page as `html`, which can omit the reviews
+                  #   section and A+ content (use `amazon-reviews` for reviews).
                   # - `amazon-pricing`: every seller offer for an Amazon product URL on amazon.com,
                   #   amazon.ca, amazon.co.uk, or amazon.de (`amazon.com/dp/{ASIN}`), read from
                   #   Amazon's all-offers panel; the optional `zip` localizes the Buy Box winner and
@@ -2351,7 +2352,8 @@ module ContextDev
                     #   `price_regular`, `currency`, `availability`, `in_stock`, `rating`,
                     #   `reviews_count`, `seller`, `ships_from`, `delivery` (each with `date`,
                     #   `price`, and `condition`), `delivery_zip`, `category`, `bullet_points`,
-                    #   `images`, and the desktop product page as `html`.
+                    #   `images`, and the desktop product page as `html`, which can omit the reviews
+                    #   section and A+ content (use `amazon-reviews` for reviews).
                     # - `amazon-pricing`: every seller offer for an Amazon product URL on amazon.com,
                     #   amazon.ca, amazon.co.uk, or amazon.de (`amazon.com/dp/{ASIN}`), read from
                     #   Amazon's all-offers panel; the optional `zip` localizes the Buy Box winner and
@@ -2735,7 +2737,8 @@ module ContextDev
                   #   `price_regular`, `currency`, `availability`, `in_stock`, `rating`,
                   #   `reviews_count`, `seller`, `ships_from`, `delivery` (each with `date`,
                   #   `price`, and `condition`), `delivery_zip`, `category`, `bullet_points`,
-                  #   `images`, and the desktop product page as `html`.
+                  #   `images`, and the desktop product page as `html`, which can omit the reviews
+                  #   section and A+ content (use `amazon-reviews` for reviews).
                   # - `amazon-pricing`: every seller offer for an Amazon product URL on amazon.com,
                   #   amazon.ca, amazon.co.uk, or amazon.de (`amazon.com/dp/{ASIN}`), read from
                   #   Amazon's all-offers panel; the optional `zip` localizes the Buy Box winner and
@@ -11093,7 +11096,8 @@ module ContextDev
                   #   `price_regular`, `currency`, `availability`, `in_stock`, `rating`,
                   #   `reviews_count`, `seller`, `ships_from`, `delivery` (each with `date`,
                   #   `price`, and `condition`), `delivery_zip`, `category`, `bullet_points`,
-                  #   `images`, and the desktop product page as `html`.
+                  #   `images`, and the desktop product page as `html`, which can omit the reviews
+                  #   section and A+ content (use `amazon-reviews` for reviews).
                   # - `amazon-pricing`: every seller offer for an Amazon product URL on amazon.com,
                   #   amazon.ca, amazon.co.uk, or amazon.de (`amazon.com/dp/{ASIN}`), read from
                   #   Amazon's all-offers panel; the optional `zip` localizes the Buy Box winner and
@@ -11504,7 +11508,8 @@ module ContextDev
                     #   `price_regular`, `currency`, `availability`, `in_stock`, `rating`,
                     #   `reviews_count`, `seller`, `ships_from`, `delivery` (each with `date`,
                     #   `price`, and `condition`), `delivery_zip`, `category`, `bullet_points`,
-                    #   `images`, and the desktop product page as `html`.
+                    #   `images`, and the desktop product page as `html`, which can omit the reviews
+                    #   section and A+ content (use `amazon-reviews` for reviews).
                     # - `amazon-pricing`: every seller offer for an Amazon product URL on amazon.com,
                     #   amazon.ca, amazon.co.uk, or amazon.de (`amazon.com/dp/{ASIN}`), read from
                     #   Amazon's all-offers panel; the optional `zip` localizes the Buy Box winner and
@@ -11888,7 +11893,8 @@ module ContextDev
                   #   `price_regular`, `currency`, `availability`, `in_stock`, `rating`,
                   #   `reviews_count`, `seller`, `ships_from`, `delivery` (each with `date`,
                   #   `price`, and `condition`), `delivery_zip`, `category`, `bullet_points`,
-                  #   `images`, and the desktop product page as `html`.
+                  #   `images`, and the desktop product page as `html`, which can omit the reviews
+                  #   section and A+ content (use `amazon-reviews` for reviews).
                   # - `amazon-pricing`: every seller offer for an Amazon product URL on amazon.com,
                   #   amazon.ca, amazon.co.uk, or amazon.de (`amazon.com/dp/{ASIN}`), read from
                   #   Amazon's all-offers panel; the optional `zip` localizes the Buy Box winner and
