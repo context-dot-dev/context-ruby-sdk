@@ -841,11 +841,18 @@ module ContextDev
           #   - `amazon-product`: Amazon product URLs on amazon.com, amazon.ca, amazon.co.uk,
           #     amazon.de, or amazon.co.jp (`amazon.com/dp/{ASIN}`); the optional `zip`
           #     localizes price, availability, and delivery to a delivery ZIP or postal code
-          #     in that marketplace. Returns `asin`, `title`, `brand`, `price`,
-          #     `price_regular`, `currency`, `availability`, `in_stock`, `rating`,
+          #     in that marketplace. Add `keywords` to the URL
+          #     (`amazon.com/dp/{ASIN}?keywords=fish+oil`) to request the page as opened from
+          #     a search for that keyword; in a batch, each URL can carry its own. Amazon
+          #     often serves the page without its sponsored product carousels; set
+          #     `includeAds` to `true` to retry for them. Returns `asin`, `title`, `brand`,
+          #     `price`, `price_regular`, `currency`, `availability`, `in_stock`, `rating`,
           #     `reviews_count`, `seller`, `ships_from`, `delivery` (each with `date`,
           #     `price`, and `condition`), `delivery_zip`, `category`, `bullet_points`,
-          #     `images`, and the desktop product page as `html`, which can omit the reviews
+          #     `images`, `ads_rendered` (`false` when the returned page has no sponsored
+          #     product carousels; such pages are still billed), and the desktop product page
+          #     as `html`, whose sponsored carousels can come from a second request for the
+          #     same product when `includeAds` is `true`. The page can omit the reviews
           #     section and A+ content (use `amazon-reviews` for reviews).
           #   - `amazon-pricing`: every seller offer for an Amazon product URL on amazon.com,
           #     amazon.ca, amazon.co.uk, or amazon.de (`amazon.com/dp/{ASIN}`), read from
@@ -1016,6 +1023,14 @@ module ContextDev
           #   @return [Symbol, :prebuilt]
           required :type, const: :prebuilt
 
+          # @!attribute include_ads
+          #   Set to `true` to retry `amazon-product` pages that come back without sponsored
+          #   product carousels, which can add up to 40 seconds. Defaults to `false`. Only
+          #   this parser accepts it.
+          #
+          #   @return [Boolean, nil]
+          optional :include_ads, ContextDev::Internal::Type::Boolean, api_name: :includeAds
+
           # @!attribute limit
           #   Maximum number of reviews, comments, or posts to return. Defaults to 100. Works
           #   with `google-maps-reviews` and the Reddit parsers.
@@ -1041,12 +1056,14 @@ module ContextDev
           #   @return [String, nil]
           optional :zip, String
 
-          # @!method initialize(parser:, limit: nil, sort: nil, zip: nil, type: :prebuilt)
+          # @!method initialize(parser:, include_ads: nil, limit: nil, sort: nil, zip: nil, type: :prebuilt)
           #   Some parameter documentations has been truncated, see
           #   {ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser} for more
           #   details.
           #
           #   @param parser [Symbol, ContextDev::Models::WebScrapeParams::ParseParams::PrebuiltParser::Parser] Prebuilt parser to run. Each one accepts specific URLs and returns its result in
+          #
+          #   @param include_ads [Boolean] Set to `true` to retry `amazon-product` pages that come back without sponsored p
           #
           #   @param limit [Integer] Maximum number of reviews, comments, or posts to return. Defaults to 100. Works
           #
@@ -1241,11 +1258,18 @@ module ContextDev
           # - `amazon-product`: Amazon product URLs on amazon.com, amazon.ca, amazon.co.uk,
           #   amazon.de, or amazon.co.jp (`amazon.com/dp/{ASIN}`); the optional `zip`
           #   localizes price, availability, and delivery to a delivery ZIP or postal code
-          #   in that marketplace. Returns `asin`, `title`, `brand`, `price`,
-          #   `price_regular`, `currency`, `availability`, `in_stock`, `rating`,
+          #   in that marketplace. Add `keywords` to the URL
+          #   (`amazon.com/dp/{ASIN}?keywords=fish+oil`) to request the page as opened from
+          #   a search for that keyword; in a batch, each URL can carry its own. Amazon
+          #   often serves the page without its sponsored product carousels; set
+          #   `includeAds` to `true` to retry for them. Returns `asin`, `title`, `brand`,
+          #   `price`, `price_regular`, `currency`, `availability`, `in_stock`, `rating`,
           #   `reviews_count`, `seller`, `ships_from`, `delivery` (each with `date`,
           #   `price`, and `condition`), `delivery_zip`, `category`, `bullet_points`,
-          #   `images`, and the desktop product page as `html`, which can omit the reviews
+          #   `images`, `ads_rendered` (`false` when the returned page has no sponsored
+          #   product carousels; such pages are still billed), and the desktop product page
+          #   as `html`, whose sponsored carousels can come from a second request for the
+          #   same product when `includeAds` is `true`. The page can omit the reviews
           #   section and A+ content (use `amazon-reviews` for reviews).
           # - `amazon-pricing`: every seller offer for an Amazon product URL on amazon.com,
           #   amazon.ca, amazon.co.uk, or amazon.de (`amazon.com/dp/{ASIN}`), read from

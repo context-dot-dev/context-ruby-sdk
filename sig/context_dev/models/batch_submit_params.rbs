@@ -682,6 +682,7 @@ module ContextDev
                   {
                     parser: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::parser,
                     type: :prebuilt,
+                    include_ads: bool,
                     limit: Integer,
                     sort: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::sort,
                     zip: String
@@ -691,6 +692,10 @@ module ContextDev
                   attr_accessor parser: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::parser
 
                   attr_accessor type: :prebuilt
+
+                  attr_reader include_ads: bool?
+
+                  def include_ads=: (bool) -> bool
 
                   attr_reader limit: Integer?
 
@@ -708,6 +713,7 @@ module ContextDev
 
                   def initialize: (
                     parser: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::parser,
+                    ?include_ads: bool,
                     ?limit: Integer,
                     ?sort: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::sort,
                     ?zip: String,
@@ -717,6 +723,7 @@ module ContextDev
                   def to_hash: -> {
                     parser: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::parser,
                     type: :prebuilt,
+                    include_ads: bool,
                     limit: Integer,
                     sort: ContextDev::Models::BatchSubmitParams::Input::Scrape::Data::BatchUnifiedScrapeData::ParseParams::PrebuiltParser::sort,
                     zip: String
@@ -3836,6 +3843,7 @@ module ContextDev
                   {
                     parser: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::parser,
                     type: :prebuilt,
+                    include_ads: bool,
                     limit: Integer,
                     sort: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::sort,
                     zip: String
@@ -3845,6 +3853,10 @@ module ContextDev
                   attr_accessor parser: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::parser
 
                   attr_accessor type: :prebuilt
+
+                  attr_reader include_ads: bool?
+
+                  def include_ads=: (bool) -> bool
 
                   attr_reader limit: Integer?
 
@@ -3862,6 +3874,7 @@ module ContextDev
 
                   def initialize: (
                     parser: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::parser,
+                    ?include_ads: bool,
                     ?limit: Integer,
                     ?sort: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::sort,
                     ?zip: String,
@@ -3871,6 +3884,7 @@ module ContextDev
                   def to_hash: -> {
                     parser: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::parser,
                     type: :prebuilt,
+                    include_ads: bool,
                     limit: Integer,
                     sort: ContextDev::Models::BatchSubmitParams::Input::Crawl::Data::BatchUnifiedCrawlData::ParseParams::PrebuiltParser::sort,
                     zip: String
