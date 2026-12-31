@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.59.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.58.2...v2.59.0) (2026-12-31)
+
+
+### Features
+
+* **scrape:** add opt-in Amazon product ad retries and a search keyword ([#5138](https://github.com/context-dot-dev/context-ruby-sdk/issues/5138)) ([1437e2b](https://github.com/context-dot-dev/context-ruby-sdk/commit/1437e2ba615df70978f7f7838ca3619cf452d432))
+
 ## [2.58.2](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.58.1...v2.58.2) (2026-12-29)
 
 
