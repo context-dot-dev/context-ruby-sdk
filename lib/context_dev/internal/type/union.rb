@@ -4,6 +4,19 @@ module ContextDev
   module Internal
     module Type
       # @api private
+      #
+      # @example
+      #   # `agent_event` is a `ContextDev::AgentEvent`
+      #   case agent_event
+      #   when ContextDev::AgentEvent::UnionMember0
+      #     puts(agent_event.id)
+      #   when ContextDev::AgentEvent::UnionMember1
+      #     puts(agent_event.created_at)
+      #   when ContextDev::AgentEvent::UnionMember2
+      #     puts(agent_event.type)
+      #   else
+      #     puts(agent_event)
+      #   end
       module Union
         include ContextDev::Internal::Type::Converter
         include ContextDev::Internal::Util::SorbetRuntimeSupport
@@ -138,11 +151,11 @@ module ContextDev
         #
         # @return [Object]
         def coerce(value, state:)
+          strictness = state.fetch(:strictness)
           if (target = resolve_variant(value))
             return ContextDev::Internal::Type::Converter.coerce(target, value, state: state)
           end
 
-          strictness = state.fetch(:strictness)
           exactness = state.fetch(:exactness)
 
           alternatives = []
@@ -150,6 +163,7 @@ module ContextDev
             target = variant_fn.call
             exact = state[:exactness] = {yes: 0, no: 0, maybe: 0}
             state[:branched] += 1
+            state[:error] = nil
 
             coerced = ContextDev::Internal::Type::Converter.coerce(target, value, state: state)
             yes, no, maybe = exact.values
@@ -158,7 +172,7 @@ module ContextDev
               state[:exactness] = exactness
               return coerced
             elsif maybe.positive?
-              alternatives << [[-yes, -maybe, no], exact, coerced]
+              alternatives << [[-yes, -maybe, no], exact, coerced, state[:error]]
             end
           end
 
@@ -167,7 +181,8 @@ module ContextDev
             exactness[:no] += 1
             state[:error] = ArgumentError.new("no matching variant for #{value.inspect}")
             value
-          in [[_, exact, coerced], *]
+          in [[_, exact, coerced, error], *]
+            state[:error] = error
             exact.each { exactness[_1] += _2 }
             coerced
           end

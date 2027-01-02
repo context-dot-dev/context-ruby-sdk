@@ -39,6 +39,20 @@ module ContextDev
     mod.define_sorbet_constant!(const) { T.type_alias { mod.to_sorbet_type } }
   end
 
+  AgentCancelParams = ContextDev::Models::AgentCancelParams
+
+  AgentCreateParams = ContextDev::Models::AgentCreateParams
+
+  AgentEvent = ContextDev::Models::AgentEvent
+
+  AgentEventsParams = ContextDev::Models::AgentEventsParams
+
+  AgentListParams = ContextDev::Models::AgentListParams
+
+  AgentPreviewParams = ContextDev::Models::AgentPreviewParams
+
+  AgentRetrieveParams = ContextDev::Models::AgentRetrieveParams
+
   BatchCancelParams = ContextDev::Models::BatchCancelParams
 
   BatchClearStorageParams = ContextDev::Models::BatchClearStorageParams

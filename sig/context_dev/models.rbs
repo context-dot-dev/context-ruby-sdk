@@ -1,4 +1,18 @@
 module ContextDev
+  class AgentCancelParams = ContextDev::Models::AgentCancelParams
+
+  class AgentCreateParams = ContextDev::Models::AgentCreateParams
+
+  module AgentEvent = ContextDev::Models::AgentEvent
+
+  class AgentEventsParams = ContextDev::Models::AgentEventsParams
+
+  class AgentListParams = ContextDev::Models::AgentListParams
+
+  class AgentPreviewParams = ContextDev::Models::AgentPreviewParams
+
+  class AgentRetrieveParams = ContextDev::Models::AgentRetrieveParams
+
   class BatchCancelParams = ContextDev::Models::BatchCancelParams
 
   class BatchClearStorageParams = ContextDev::Models::BatchClearStorageParams

@@ -13,6 +13,10 @@ module ContextDev
     sig { returns(T.nilable(String)) }
     attr_reader :api_key
 
+    # Give an agent a task and collect an answer or a list as it researches the web.
+    sig { returns(ContextDev::Resources::Agent) }
+    attr_reader :agent
+
     # Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean
     # Markdown.
     sig { returns(ContextDev::Resources::Parse) }

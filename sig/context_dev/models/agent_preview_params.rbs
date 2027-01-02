@@ -1,0 +1,193 @@
+module ContextDev
+  module Models
+    type agent_preview_params =
+      {
+        task: String,
+        effort: ContextDev::Models::AgentPreviewParams::effort,
+        follow_up: ContextDev::AgentPreviewParams::FollowUp,
+        inputs: ::Array[ContextDev::Models::AgentPreviewParams::input],
+        max_credits: Integer,
+        output: ContextDev::AgentPreviewParams::Output
+      }
+      & ContextDev::Internal::Type::request_parameters
+
+    class AgentPreviewParams < ContextDev::Internal::Type::BaseModel
+      extend ContextDev::Internal::Type::RequestParameters::Converter
+      include ContextDev::Internal::Type::RequestParameters
+
+      attr_accessor task: String
+
+      attr_reader effort: ContextDev::Models::AgentPreviewParams::effort?
+
+      def effort=: (
+        ContextDev::Models::AgentPreviewParams::effort
+      ) -> ContextDev::Models::AgentPreviewParams::effort
+
+      attr_reader follow_up: ContextDev::AgentPreviewParams::FollowUp?
+
+      def follow_up=: (
+        ContextDev::AgentPreviewParams::FollowUp
+      ) -> ContextDev::AgentPreviewParams::FollowUp
+
+      attr_reader inputs: ::Array[ContextDev::Models::AgentPreviewParams::input]?
+
+      def inputs=: (
+        ::Array[ContextDev::Models::AgentPreviewParams::input]
+      ) -> ::Array[ContextDev::Models::AgentPreviewParams::input]
+
+      attr_reader max_credits: Integer?
+
+      def max_credits=: (Integer) -> Integer
+
+      attr_reader output: ContextDev::AgentPreviewParams::Output?
+
+      def output=: (
+        ContextDev::AgentPreviewParams::Output
+      ) -> ContextDev::AgentPreviewParams::Output
+
+      def initialize: (
+        task: String,
+        ?effort: ContextDev::Models::AgentPreviewParams::effort,
+        ?follow_up: ContextDev::AgentPreviewParams::FollowUp,
+        ?inputs: ::Array[ContextDev::Models::AgentPreviewParams::input],
+        ?max_credits: Integer,
+        ?output: ContextDev::AgentPreviewParams::Output,
+        ?request_options: ContextDev::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        task: String,
+        effort: ContextDev::Models::AgentPreviewParams::effort,
+        follow_up: ContextDev::AgentPreviewParams::FollowUp,
+        inputs: ::Array[ContextDev::Models::AgentPreviewParams::input],
+        max_credits: Integer,
+        output: ContextDev::AgentPreviewParams::Output,
+        request_options: ContextDev::RequestOptions
+      }
+
+      type effort = :fast | :ultra | :max
+
+      module Effort
+        extend ContextDev::Internal::Type::Enum
+
+        FAST: :fast
+        ULTRA: :ultra
+        MAX: :max
+
+        def self?.values: -> ::Array[ContextDev::Models::AgentPreviewParams::effort]
+      end
+
+      type follow_up =
+        {
+          run_id: String,
+          action: ContextDev::Models::AgentPreviewParams::FollowUp::action
+        }
+
+      class FollowUp < ContextDev::Internal::Type::BaseModel
+        attr_accessor run_id: String
+
+        attr_reader action: ContextDev::Models::AgentPreviewParams::FollowUp::action?
+
+        def action=: (
+          ContextDev::Models::AgentPreviewParams::FollowUp::action
+        ) -> ContextDev::Models::AgentPreviewParams::FollowUp::action
+
+        def initialize: (
+          run_id: String,
+          ?action: ContextDev::Models::AgentPreviewParams::FollowUp::action
+        ) -> void
+
+        def to_hash: -> {
+          run_id: String,
+          action: ContextDev::Models::AgentPreviewParams::FollowUp::action
+        }
+
+        type action = :answer | :expand | :enrich
+
+        module Action
+          extend ContextDev::Internal::Type::Enum
+
+          ANSWER: :answer
+          EXPAND: :expand
+          ENRICH: :enrich
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentPreviewParams::FollowUp::action]
+        end
+      end
+
+      type input =
+        String
+        | ::Hash[Symbol, ContextDev::Models::AgentPreviewParams::Input::union_member1?]
+
+      module Input
+        extend ContextDev::Internal::Type::Union
+
+        type union_member1 = String | Float | bool
+
+        module UnionMember1
+          extend ContextDev::Internal::Type::Union
+
+          def self?.variants: -> ::Array[ContextDev::Models::AgentPreviewParams::Input::union_member1]
+        end
+
+        def self?.variants: -> ::Array[ContextDev::Models::AgentPreviewParams::input]
+
+        UnionMember1Map: ContextDev::Internal::Type::Converter
+      end
+
+      type output =
+        {
+          count: Integer,
+          entity: String,
+          schema: ::Hash[Symbol, top],
+          type: ContextDev::Models::AgentPreviewParams::Output::type_
+        }
+
+      class Output < ContextDev::Internal::Type::BaseModel
+        attr_reader count: Integer?
+
+        def count=: (Integer) -> Integer
+
+        attr_reader entity: String?
+
+        def entity=: (String) -> String
+
+        attr_reader schema: ::Hash[Symbol, top]?
+
+        def schema=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+
+        attr_reader type: ContextDev::Models::AgentPreviewParams::Output::type_?
+
+        def type=: (
+          ContextDev::Models::AgentPreviewParams::Output::type_
+        ) -> ContextDev::Models::AgentPreviewParams::Output::type_
+
+        def initialize: (
+          ?count: Integer,
+          ?entity: String,
+          ?schema: ::Hash[Symbol, top],
+          ?type: ContextDev::Models::AgentPreviewParams::Output::type_
+        ) -> void
+
+        def to_hash: -> {
+          count: Integer,
+          entity: String,
+          schema: ::Hash[Symbol, top],
+          type: ContextDev::Models::AgentPreviewParams::Output::type_
+        }
+
+        type type_ = :auto | :answer | :list
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          AUTO: :auto
+          ANSWER: :answer
+          LIST: :list
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentPreviewParams::Output::type_]
+        end
+      end
+    end
+  end
+end

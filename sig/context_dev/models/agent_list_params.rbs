@@ -1,0 +1,93 @@
+module ContextDev
+  module Models
+    type agent_list_params =
+      {
+        cursor: String,
+        limit: Integer,
+        search: String,
+        status: ContextDev::Models::AgentListParams::status,
+        tags: ContextDev::Models::AgentListParams::tags
+      }
+      & ContextDev::Internal::Type::request_parameters
+
+    class AgentListParams < ContextDev::Internal::Type::BaseModel
+      extend ContextDev::Internal::Type::RequestParameters::Converter
+      include ContextDev::Internal::Type::RequestParameters
+
+      attr_reader cursor: String?
+
+      def cursor=: (String) -> String
+
+      attr_reader limit: Integer?
+
+      def limit=: (Integer) -> Integer
+
+      attr_reader search: String?
+
+      def search=: (String) -> String
+
+      attr_reader status: ContextDev::Models::AgentListParams::status?
+
+      def status=: (
+        ContextDev::Models::AgentListParams::status
+      ) -> ContextDev::Models::AgentListParams::status
+
+      attr_reader tags: ContextDev::Models::AgentListParams::tags?
+
+      def tags=: (
+        ContextDev::Models::AgentListParams::tags
+      ) -> ContextDev::Models::AgentListParams::tags
+
+      def initialize: (
+        ?cursor: String,
+        ?limit: Integer,
+        ?search: String,
+        ?status: ContextDev::Models::AgentListParams::status,
+        ?tags: ContextDev::Models::AgentListParams::tags,
+        ?request_options: ContextDev::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        cursor: String,
+        limit: Integer,
+        search: String,
+        status: ContextDev::Models::AgentListParams::status,
+        tags: ContextDev::Models::AgentListParams::tags,
+        request_options: ContextDev::RequestOptions
+      }
+
+      type status =
+        :queued
+        | :running
+        | :cancelling
+        | :completed
+        | :incomplete
+        | :cancelled
+        | :failed
+
+      module Status
+        extend ContextDev::Internal::Type::Enum
+
+        QUEUED: :queued
+        RUNNING: :running
+        CANCELLING: :cancelling
+        COMPLETED: :completed
+        INCOMPLETE: :incomplete
+        CANCELLED: :cancelled
+        FAILED: :failed
+
+        def self?.values: -> ::Array[ContextDev::Models::AgentListParams::status]
+      end
+
+      type tags = String | ::Array[String]
+
+      module Tags
+        extend ContextDev::Internal::Type::Union
+
+        def self?.variants: -> ::Array[ContextDev::Models::AgentListParams::tags]
+
+        StringArray: ContextDev::Internal::Type::Converter
+      end
+    end
+  end
+end

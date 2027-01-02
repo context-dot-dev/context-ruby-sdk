@@ -49,7 +49,15 @@ module ContextDev
                     ]
                   ]
                 ),
-              stream: T.nilable(T::Class[T.anything]),
+              stream:
+                T.nilable(
+                  T::Class[
+                    ContextDev::Internal::Type::BaseStream[
+                      T.anything,
+                      ContextDev::Internal::Type::BaseModel
+                    ]
+                  ]
+                ),
               model: T.nilable(ContextDev::Internal::Type::Converter::Input),
               options: T.nilable(ContextDev::RequestOptions::OrHash)
             }
@@ -271,7 +279,15 @@ module ContextDev
                   ]
                 ]
               ),
-            stream: T.nilable(T::Class[T.anything]),
+            stream:
+              T.nilable(
+                T::Class[
+                  ContextDev::Internal::Type::BaseStream[
+                    T.anything,
+                    ContextDev::Internal::Type::BaseModel
+                  ]
+                ]
+              ),
             model: T.nilable(ContextDev::Internal::Type::Converter::Input),
             options: T.nilable(ContextDev::RequestOptions::OrHash)
           ).returns(T.anything)

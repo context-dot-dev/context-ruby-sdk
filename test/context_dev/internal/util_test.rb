@@ -636,13 +636,11 @@ class ContextDev::Test::UtilSseTest < Minitest::Test
           {data: "hello world\n leading space\n"}
         ]
       },
-      "no final newline" => {
+      "discard a torn event on disconnect" => {
         [
           "data: hello\n",
           "id: 1"
-        ] => [
-          {data: "hello\n", id: "1"}
-        ]
+        ] => []
       },
       "multiple empty lines" => {
         [
@@ -658,7 +656,7 @@ class ContextDev::Test::UtilSseTest < Minitest::Test
       },
       "multibyte unicode" => {
         [
-          "data: \u1F62E\u200D\u1F4A8\n"
+          "data: \u1F62E\u200D\u1F4A8\n", "\n"
         ] => [
           {data: "\u1F62E\u200D\u1F4A8\n"}
         ]

@@ -1,0 +1,9 @@
+module ContextDev
+  module Internal
+    class Stream[Elem]
+      include ContextDev::Internal::Type::BaseStream[ContextDev::Internal::Util::server_sent_event, Elem]
+
+      private def iterator: -> Enumerable[Elem]
+    end
+  end
+end

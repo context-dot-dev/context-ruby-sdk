@@ -18,6 +18,10 @@ module ContextDev
     # @return [String, nil]
     attr_reader :api_key
 
+    # Give an agent a task and collect an answer or a list as it researches the web.
+    # @return [ContextDev::Resources::Agent]
+    attr_reader :agent
+
     # Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean
     # Markdown.
     # @return [ContextDev::Resources::Parse]
@@ -179,6 +183,7 @@ module ContextDev
         headers: headers
       )
 
+      @agent = ContextDev::Resources::Agent.new(client: self)
       @parse = ContextDev::Resources::Parse.new(client: self)
       @web = ContextDev::Resources::Web.new(client: self)
       @brand = ContextDev::Resources::Brand.new(client: self)

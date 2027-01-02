@@ -1,0 +1,75 @@
+module ContextDev
+  module Resources
+    class Agent
+      def stream: (String run_id) -> ::Enumerator[ContextDev::Models::agent_event, void]
+                | (String run_id) { (ContextDev::Models::agent_event) -> void } -> void
+
+      def create: (
+        task: String,
+        ?effort: ContextDev::Models::AgentCreateParams::effort,
+        ?follow_up: ContextDev::AgentCreateParams::FollowUp,
+        ?inputs: ::Array[ContextDev::Models::AgentCreateParams::input],
+        ?max_credits: Integer,
+        ?output: ContextDev::AgentCreateParams::Output,
+        ?policies: ::Array[String],
+        ?tags: ::Array[String],
+        ?webhook: ContextDev::AgentCreateParams::Webhook,
+        ?idempotency_key: String,
+        ?request_options: ContextDev::request_opts
+      ) -> ContextDev::Models::AgentCreateResponse
+
+      def retrieve: (
+        String run_id,
+        ?cursor: String,
+        ?include_inputs: bool,
+        ?include_schema: bool,
+        ?limit: Integer,
+        ?request_options: ContextDev::request_opts
+      ) -> ContextDev::Models::AgentRetrieveResponse
+
+      def list: (
+        ?cursor: String,
+        ?limit: Integer,
+        ?search: String,
+        ?status: ContextDev::Models::AgentListParams::status,
+        ?tags: ContextDev::Models::AgentListParams::tags,
+        ?request_options: ContextDev::request_opts
+      ) -> ContextDev::Models::AgentListResponse
+
+      def cancel: (
+        String run_id,
+        ?request_options: ContextDev::request_opts
+      ) -> ContextDev::Models::AgentCancelResponse
+
+      def events: (
+        String run_id,
+        ?cursor: String,
+        ?limit: Integer,
+        ?order: ContextDev::Models::AgentEventsParams::order,
+        ?last_event_id: String,
+        ?request_options: ContextDev::request_opts
+      ) -> ContextDev::Models::AgentEventsResponse
+
+      def events_streaming: (
+        String run_id,
+        ?cursor: String,
+        ?limit: Integer,
+        ?order: ContextDev::Models::AgentEventsParams::order,
+        ?last_event_id: String,
+        ?request_options: ContextDev::request_opts
+      ) -> ContextDev::Internal::Stream[ContextDev::Models::agent_event]
+
+      def preview: (
+        task: String,
+        ?effort: ContextDev::Models::AgentPreviewParams::effort,
+        ?follow_up: ContextDev::AgentPreviewParams::FollowUp,
+        ?inputs: ::Array[ContextDev::Models::AgentPreviewParams::input],
+        ?max_credits: Integer,
+        ?output: ContextDev::AgentPreviewParams::Output,
+        ?request_options: ContextDev::request_opts
+      ) -> ContextDev::Models::AgentPreviewResponse
+
+      def initialize: (client: ContextDev::Client) -> void
+    end
+  end
+end

@@ -1,0 +1,69 @@
+module ContextDev
+  module Models
+    type agent_events_response =
+      {
+        data: ::Array[ContextDev::Models::agent_event],
+        has_more: bool,
+        next_cursor: String?,
+        request_id: String,
+        key_metadata: ContextDev::Models::AgentEventsResponse::KeyMetadata
+      }
+
+    class AgentEventsResponse < ContextDev::Internal::Type::BaseModel
+      attr_accessor data: ::Array[ContextDev::Models::agent_event]
+
+      attr_accessor has_more: bool
+
+      attr_accessor next_cursor: String?
+
+      attr_accessor request_id: String
+
+      attr_reader key_metadata: ContextDev::Models::AgentEventsResponse::KeyMetadata?
+
+      def key_metadata=: (
+        ContextDev::Models::AgentEventsResponse::KeyMetadata
+      ) -> ContextDev::Models::AgentEventsResponse::KeyMetadata
+
+      def initialize: (
+        data: ::Array[ContextDev::Models::agent_event],
+        has_more: bool,
+        next_cursor: String?,
+        request_id: String,
+        ?key_metadata: ContextDev::Models::AgentEventsResponse::KeyMetadata
+      ) -> void
+
+      def to_hash: -> {
+        data: ::Array[ContextDev::Models::agent_event],
+        has_more: bool,
+        next_cursor: String?,
+        request_id: String,
+        key_metadata: ContextDev::Models::AgentEventsResponse::KeyMetadata
+      }
+
+      type key_metadata =
+        { credits_consumed: Integer, credits_remaining: Integer, burst: bool }
+
+      class KeyMetadata < ContextDev::Internal::Type::BaseModel
+        attr_accessor credits_consumed: Integer
+
+        attr_accessor credits_remaining: Integer
+
+        attr_reader burst: bool?
+
+        def burst=: (bool) -> bool
+
+        def initialize: (
+          credits_consumed: Integer,
+          credits_remaining: Integer,
+          ?burst: bool
+        ) -> void
+
+        def to_hash: -> {
+          credits_consumed: Integer,
+          credits_remaining: Integer,
+          burst: bool
+        }
+      end
+    end
+  end
+end

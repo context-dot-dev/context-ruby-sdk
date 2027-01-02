@@ -1,0 +1,258 @@
+module ContextDev
+  module Models
+    type agent_create_params =
+      {
+        task: String,
+        effort: ContextDev::Models::AgentCreateParams::effort,
+        follow_up: ContextDev::AgentCreateParams::FollowUp,
+        inputs: ::Array[ContextDev::Models::AgentCreateParams::input],
+        max_credits: Integer,
+        output: ContextDev::AgentCreateParams::Output,
+        policies: ::Array[String],
+        tags: ::Array[String],
+        webhook: ContextDev::AgentCreateParams::Webhook,
+        idempotency_key: String
+      }
+      & ContextDev::Internal::Type::request_parameters
+
+    class AgentCreateParams < ContextDev::Internal::Type::BaseModel
+      extend ContextDev::Internal::Type::RequestParameters::Converter
+      include ContextDev::Internal::Type::RequestParameters
+
+      attr_accessor task: String
+
+      attr_reader effort: ContextDev::Models::AgentCreateParams::effort?
+
+      def effort=: (
+        ContextDev::Models::AgentCreateParams::effort
+      ) -> ContextDev::Models::AgentCreateParams::effort
+
+      attr_reader follow_up: ContextDev::AgentCreateParams::FollowUp?
+
+      def follow_up=: (
+        ContextDev::AgentCreateParams::FollowUp
+      ) -> ContextDev::AgentCreateParams::FollowUp
+
+      attr_reader inputs: ::Array[ContextDev::Models::AgentCreateParams::input]?
+
+      def inputs=: (
+        ::Array[ContextDev::Models::AgentCreateParams::input]
+      ) -> ::Array[ContextDev::Models::AgentCreateParams::input]
+
+      attr_reader max_credits: Integer?
+
+      def max_credits=: (Integer) -> Integer
+
+      attr_reader output: ContextDev::AgentCreateParams::Output?
+
+      def output=: (
+        ContextDev::AgentCreateParams::Output
+      ) -> ContextDev::AgentCreateParams::Output
+
+      attr_reader policies: ::Array[String]?
+
+      def policies=: (::Array[String]) -> ::Array[String]
+
+      attr_reader tags: ::Array[String]?
+
+      def tags=: (::Array[String]) -> ::Array[String]
+
+      attr_reader webhook: ContextDev::AgentCreateParams::Webhook?
+
+      def webhook=: (
+        ContextDev::AgentCreateParams::Webhook
+      ) -> ContextDev::AgentCreateParams::Webhook
+
+      attr_reader idempotency_key: String?
+
+      def idempotency_key=: (String) -> String
+
+      def initialize: (
+        task: String,
+        ?effort: ContextDev::Models::AgentCreateParams::effort,
+        ?follow_up: ContextDev::AgentCreateParams::FollowUp,
+        ?inputs: ::Array[ContextDev::Models::AgentCreateParams::input],
+        ?max_credits: Integer,
+        ?output: ContextDev::AgentCreateParams::Output,
+        ?policies: ::Array[String],
+        ?tags: ::Array[String],
+        ?webhook: ContextDev::AgentCreateParams::Webhook,
+        ?idempotency_key: String,
+        ?request_options: ContextDev::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        task: String,
+        effort: ContextDev::Models::AgentCreateParams::effort,
+        follow_up: ContextDev::AgentCreateParams::FollowUp,
+        inputs: ::Array[ContextDev::Models::AgentCreateParams::input],
+        max_credits: Integer,
+        output: ContextDev::AgentCreateParams::Output,
+        policies: ::Array[String],
+        tags: ::Array[String],
+        webhook: ContextDev::AgentCreateParams::Webhook,
+        idempotency_key: String,
+        request_options: ContextDev::RequestOptions
+      }
+
+      type effort = :fast | :ultra | :max
+
+      module Effort
+        extend ContextDev::Internal::Type::Enum
+
+        FAST: :fast
+        ULTRA: :ultra
+        MAX: :max
+
+        def self?.values: -> ::Array[ContextDev::Models::AgentCreateParams::effort]
+      end
+
+      type follow_up =
+        {
+          run_id: String,
+          action: ContextDev::Models::AgentCreateParams::FollowUp::action
+        }
+
+      class FollowUp < ContextDev::Internal::Type::BaseModel
+        attr_accessor run_id: String
+
+        attr_reader action: ContextDev::Models::AgentCreateParams::FollowUp::action?
+
+        def action=: (
+          ContextDev::Models::AgentCreateParams::FollowUp::action
+        ) -> ContextDev::Models::AgentCreateParams::FollowUp::action
+
+        def initialize: (
+          run_id: String,
+          ?action: ContextDev::Models::AgentCreateParams::FollowUp::action
+        ) -> void
+
+        def to_hash: -> {
+          run_id: String,
+          action: ContextDev::Models::AgentCreateParams::FollowUp::action
+        }
+
+        type action = :answer | :expand | :enrich
+
+        module Action
+          extend ContextDev::Internal::Type::Enum
+
+          ANSWER: :answer
+          EXPAND: :expand
+          ENRICH: :enrich
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentCreateParams::FollowUp::action]
+        end
+      end
+
+      type input =
+        String
+        | ::Hash[Symbol, ContextDev::Models::AgentCreateParams::Input::union_member1?]
+
+      module Input
+        extend ContextDev::Internal::Type::Union
+
+        type union_member1 = String | Float | bool
+
+        module UnionMember1
+          extend ContextDev::Internal::Type::Union
+
+          def self?.variants: -> ::Array[ContextDev::Models::AgentCreateParams::Input::union_member1]
+        end
+
+        def self?.variants: -> ::Array[ContextDev::Models::AgentCreateParams::input]
+
+        UnionMember1Map: ContextDev::Internal::Type::Converter
+      end
+
+      type output =
+        {
+          count: Integer,
+          entity: String,
+          schema: ::Hash[Symbol, top],
+          type: ContextDev::Models::AgentCreateParams::Output::type_
+        }
+
+      class Output < ContextDev::Internal::Type::BaseModel
+        attr_reader count: Integer?
+
+        def count=: (Integer) -> Integer
+
+        attr_reader entity: String?
+
+        def entity=: (String) -> String
+
+        attr_reader schema: ::Hash[Symbol, top]?
+
+        def schema=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+
+        attr_reader type: ContextDev::Models::AgentCreateParams::Output::type_?
+
+        def type=: (
+          ContextDev::Models::AgentCreateParams::Output::type_
+        ) -> ContextDev::Models::AgentCreateParams::Output::type_
+
+        def initialize: (
+          ?count: Integer,
+          ?entity: String,
+          ?schema: ::Hash[Symbol, top],
+          ?type: ContextDev::Models::AgentCreateParams::Output::type_
+        ) -> void
+
+        def to_hash: -> {
+          count: Integer,
+          entity: String,
+          schema: ::Hash[Symbol, top],
+          type: ContextDev::Models::AgentCreateParams::Output::type_
+        }
+
+        type type_ = :auto | :answer | :list
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          AUTO: :auto
+          ANSWER: :answer
+          LIST: :list
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentCreateParams::Output::type_]
+        end
+      end
+
+      type webhook =
+        { url: String, retry_: ContextDev::AgentCreateParams::Webhook::Retry }
+
+      class Webhook < ContextDev::Internal::Type::BaseModel
+        attr_accessor url: String
+
+        attr_reader retry_: ContextDev::AgentCreateParams::Webhook::Retry?
+
+        def retry_=: (
+          ContextDev::AgentCreateParams::Webhook::Retry
+        ) -> ContextDev::AgentCreateParams::Webhook::Retry
+
+        def initialize: (
+          url: String,
+          ?retry_: ContextDev::AgentCreateParams::Webhook::Retry
+        ) -> void
+
+        def to_hash: -> {
+          url: String,
+          retry_: ContextDev::AgentCreateParams::Webhook::Retry
+        }
+
+        type retry_ = { delays_seconds: ::Array[Integer] }
+
+        class Retry < ContextDev::Internal::Type::BaseModel
+          attr_reader delays_seconds: ::Array[Integer]?
+
+          def delays_seconds=: (::Array[Integer]) -> ::Array[Integer]
+
+          def initialize: (?delays_seconds: ::Array[Integer]) -> void
+
+          def to_hash: -> { delays_seconds: ::Array[Integer] }
+        end
+      end
+    end
+  end
+end

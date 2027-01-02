@@ -201,7 +201,12 @@ module ContextDev
       # If a browser action fails or is skipped, the server still returns and bills for
       # any requested `formats.html` or `formats.screenshot` capture it can deliver.
       # Normal burst pricing applies. Check `isPartial` and `actionsApplied` to confirm
-      # what ran. Omit both formats to avoid receiving and paying for a partial capture.
+      # what ran. Even without a capture, the same charge applies if any step failed and
+      # a `perform` step was applied or failed. On timeout, the same charge applies if a
+      # `perform` step was applied or failed, or a browser request containing one was
+      # still in flight. If the browser reports a page or action failure and no attempt
+      # captures the page, the same charge applies when the API cancels another attempt
+      # containing a `perform`, even before that step starts.
       #
       # @overload scrape(url:, allow_partial_formats: nil, changes_params: nil, formats: nil, highlights_params: nil, image_params: nil, json_params: nil, markdown_params: nil, max_age_ms: nil, network_params: nil, parse_params: nil, policies: nil, product_params: nil, screenshot_params: nil, shared_params: nil, swarm: nil, tags: nil, timeout_opts: nil, zdr: nil, request_options: {})
       #

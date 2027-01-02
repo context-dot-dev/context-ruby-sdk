@@ -1,0 +1,480 @@
+module ContextDev
+  module Models
+    type agent_retrieve_response =
+      {
+        id: String,
+        completed_at: Time?,
+        created_at: Time,
+        effort: ContextDev::Models::AgentRetrieveResponse::effort,
+        failure: ContextDev::Models::AgentRetrieveResponse::Failure?,
+        output: ContextDev::Models::AgentRetrieveResponse::output,
+        progress: ContextDev::Models::AgentRetrieveResponse::Progress,
+        request_id: String,
+        status: ContextDev::Models::AgentRetrieveResponse::status,
+        tags: ::Array[String],
+        task: String,
+        usage: ContextDev::Models::AgentRetrieveResponse::Usage,
+        follow_up: ContextDev::Models::AgentRetrieveResponse::FollowUp,
+        incomplete_reason: ContextDev::Models::AgentRetrieveResponse::incomplete_reason,
+        input_count: Integer,
+        inputs: ::Array[ContextDev::Models::AgentRetrieveResponse::input],
+        key_metadata: ContextDev::Models::AgentRetrieveResponse::KeyMetadata
+      }
+
+    class AgentRetrieveResponse < ContextDev::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor completed_at: Time?
+
+      attr_accessor created_at: Time
+
+      attr_accessor effort: ContextDev::Models::AgentRetrieveResponse::effort
+
+      attr_accessor failure: ContextDev::Models::AgentRetrieveResponse::Failure?
+
+      attr_accessor output: ContextDev::Models::AgentRetrieveResponse::output
+
+      attr_accessor progress: ContextDev::Models::AgentRetrieveResponse::Progress
+
+      attr_accessor request_id: String
+
+      attr_accessor status: ContextDev::Models::AgentRetrieveResponse::status
+
+      attr_accessor tags: ::Array[String]
+
+      attr_accessor task: String
+
+      attr_accessor usage: ContextDev::Models::AgentRetrieveResponse::Usage
+
+      attr_reader follow_up: ContextDev::Models::AgentRetrieveResponse::FollowUp?
+
+      def follow_up=: (
+        ContextDev::Models::AgentRetrieveResponse::FollowUp
+      ) -> ContextDev::Models::AgentRetrieveResponse::FollowUp
+
+      attr_reader incomplete_reason: ContextDev::Models::AgentRetrieveResponse::incomplete_reason?
+
+      def incomplete_reason=: (
+        ContextDev::Models::AgentRetrieveResponse::incomplete_reason
+      ) -> ContextDev::Models::AgentRetrieveResponse::incomplete_reason
+
+      attr_reader input_count: Integer?
+
+      def input_count=: (Integer) -> Integer
+
+      attr_reader inputs: ::Array[ContextDev::Models::AgentRetrieveResponse::input]?
+
+      def inputs=: (
+        ::Array[ContextDev::Models::AgentRetrieveResponse::input]
+      ) -> ::Array[ContextDev::Models::AgentRetrieveResponse::input]
+
+      attr_reader key_metadata: ContextDev::Models::AgentRetrieveResponse::KeyMetadata?
+
+      def key_metadata=: (
+        ContextDev::Models::AgentRetrieveResponse::KeyMetadata
+      ) -> ContextDev::Models::AgentRetrieveResponse::KeyMetadata
+
+      def initialize: (
+        id: String,
+        completed_at: Time?,
+        created_at: Time,
+        effort: ContextDev::Models::AgentRetrieveResponse::effort,
+        failure: ContextDev::Models::AgentRetrieveResponse::Failure?,
+        output: ContextDev::Models::AgentRetrieveResponse::output,
+        progress: ContextDev::Models::AgentRetrieveResponse::Progress,
+        request_id: String,
+        status: ContextDev::Models::AgentRetrieveResponse::status,
+        tags: ::Array[String],
+        task: String,
+        usage: ContextDev::Models::AgentRetrieveResponse::Usage,
+        ?follow_up: ContextDev::Models::AgentRetrieveResponse::FollowUp,
+        ?incomplete_reason: ContextDev::Models::AgentRetrieveResponse::incomplete_reason,
+        ?input_count: Integer,
+        ?inputs: ::Array[ContextDev::Models::AgentRetrieveResponse::input],
+        ?key_metadata: ContextDev::Models::AgentRetrieveResponse::KeyMetadata
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        completed_at: Time?,
+        created_at: Time,
+        effort: ContextDev::Models::AgentRetrieveResponse::effort,
+        failure: ContextDev::Models::AgentRetrieveResponse::Failure?,
+        output: ContextDev::Models::AgentRetrieveResponse::output,
+        progress: ContextDev::Models::AgentRetrieveResponse::Progress,
+        request_id: String,
+        status: ContextDev::Models::AgentRetrieveResponse::status,
+        tags: ::Array[String],
+        task: String,
+        usage: ContextDev::Models::AgentRetrieveResponse::Usage,
+        follow_up: ContextDev::Models::AgentRetrieveResponse::FollowUp,
+        incomplete_reason: ContextDev::Models::AgentRetrieveResponse::incomplete_reason,
+        input_count: Integer,
+        inputs: ::Array[ContextDev::Models::AgentRetrieveResponse::input],
+        key_metadata: ContextDev::Models::AgentRetrieveResponse::KeyMetadata
+      }
+
+      type effort = :fast | :ultra | :max
+
+      module Effort
+        extend ContextDev::Internal::Type::Enum
+
+        FAST: :fast
+        ULTRA: :ultra
+        MAX: :max
+
+        def self?.values: -> ::Array[ContextDev::Models::AgentRetrieveResponse::effort]
+      end
+
+      type failure = { code: String, message: String }
+
+      class Failure < ContextDev::Internal::Type::BaseModel
+        attr_accessor code: String
+
+        attr_accessor message: String
+
+        def initialize: (code: String, message: String) -> void
+
+        def to_hash: -> { code: String, message: String }
+      end
+
+      type output =
+        ContextDev::Models::AgentRetrieveResponse::Output::Auto
+        | ContextDev::Models::AgentRetrieveResponse::Output::Answer
+        | ContextDev::Models::AgentRetrieveResponse::Output::List
+
+      module Output
+        extend ContextDev::Internal::Type::Union
+
+        type auto = { type: :auto }
+
+        class Auto < ContextDev::Internal::Type::BaseModel
+          attr_accessor type: :auto
+
+          def initialize: (?type: :auto) -> void
+
+          def to_hash: -> { type: :auto }
+        end
+
+        type answer =
+          {
+            data: ContextDev::Models::AgentRetrieveResponse::Output::Answer::data?,
+            sources: ::Array[String],
+            type: :answer,
+            coverage_warning: String,
+            schema: ::Hash[Symbol, top]
+          }
+
+        class Answer < ContextDev::Internal::Type::BaseModel
+          attr_accessor data: ContextDev::Models::AgentRetrieveResponse::Output::Answer::data?
+
+          attr_accessor sources: ::Array[String]
+
+          attr_accessor type: :answer
+
+          attr_reader coverage_warning: String?
+
+          def coverage_warning=: (String) -> String
+
+          attr_reader schema: ::Hash[Symbol, top]?
+
+          def schema=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+
+          def initialize: (
+            data: ContextDev::Models::AgentRetrieveResponse::Output::Answer::data?,
+            sources: ::Array[String],
+            ?coverage_warning: String,
+            ?schema: ::Hash[Symbol, top],
+            ?type: :answer
+          ) -> void
+
+          def to_hash: -> {
+            data: ContextDev::Models::AgentRetrieveResponse::Output::Answer::data?,
+            sources: ::Array[String],
+            type: :answer,
+            coverage_warning: String,
+            schema: ::Hash[Symbol, top]
+          }
+
+          type data = String | ::Hash[Symbol, top]
+
+          module Data
+            extend ContextDev::Internal::Type::Union
+
+            def self?.variants: -> ::Array[ContextDev::Models::AgentRetrieveResponse::Output::Answer::data]
+
+            UnionMember1Map: ContextDev::Internal::Type::Converter
+          end
+        end
+
+        type list =
+          {
+            count: Integer?,
+            has_more: bool,
+            items: ::Array[ContextDev::Models::AgentRetrieveResponse::Output::List::Item],
+            next_cursor: String?,
+            total: Integer,
+            type: :list,
+            coverage_warning: String,
+            entity: String,
+            schema: ::Hash[Symbol, top]
+          }
+
+        class List < ContextDev::Internal::Type::BaseModel
+          attr_accessor count: Integer?
+
+          attr_accessor has_more: bool
+
+          attr_accessor items: ::Array[ContextDev::Models::AgentRetrieveResponse::Output::List::Item]
+
+          attr_accessor next_cursor: String?
+
+          attr_accessor total: Integer
+
+          attr_accessor type: :list
+
+          attr_reader coverage_warning: String?
+
+          def coverage_warning=: (String) -> String
+
+          attr_reader entity: String?
+
+          def entity=: (String) -> String
+
+          attr_reader schema: ::Hash[Symbol, top]?
+
+          def schema=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+
+          def initialize: (
+            count: Integer?,
+            has_more: bool,
+            items: ::Array[ContextDev::Models::AgentRetrieveResponse::Output::List::Item],
+            next_cursor: String?,
+            total: Integer,
+            ?coverage_warning: String,
+            ?entity: String,
+            ?schema: ::Hash[Symbol, top],
+            ?type: :list
+          ) -> void
+
+          def to_hash: -> {
+            count: Integer?,
+            has_more: bool,
+            items: ::Array[ContextDev::Models::AgentRetrieveResponse::Output::List::Item],
+            next_cursor: String?,
+            total: Integer,
+            type: :list,
+            coverage_warning: String,
+            entity: String,
+            schema: ::Hash[Symbol, top]
+          }
+
+          type item =
+            {
+              data: ContextDev::Models::AgentRetrieveResponse::Output::List::Item::data?,
+              sources: ::Array[String],
+              coverage_warning: String,
+              input_index: Integer,
+              reason: ContextDev::Models::AgentRetrieveResponse::Output::List::Item::reason
+            }
+
+          class Item < ContextDev::Internal::Type::BaseModel
+            attr_accessor data: ContextDev::Models::AgentRetrieveResponse::Output::List::Item::data?
+
+            attr_accessor sources: ::Array[String]
+
+            attr_reader coverage_warning: String?
+
+            def coverage_warning=: (String) -> String
+
+            attr_reader input_index: Integer?
+
+            def input_index=: (Integer) -> Integer
+
+            attr_reader reason: ContextDev::Models::AgentRetrieveResponse::Output::List::Item::reason?
+
+            def reason=: (
+              ContextDev::Models::AgentRetrieveResponse::Output::List::Item::reason
+            ) -> ContextDev::Models::AgentRetrieveResponse::Output::List::Item::reason
+
+            def initialize: (
+              data: ContextDev::Models::AgentRetrieveResponse::Output::List::Item::data?,
+              sources: ::Array[String],
+              ?coverage_warning: String,
+              ?input_index: Integer,
+              ?reason: ContextDev::Models::AgentRetrieveResponse::Output::List::Item::reason
+            ) -> void
+
+            def to_hash: -> {
+              data: ContextDev::Models::AgentRetrieveResponse::Output::List::Item::data?,
+              sources: ::Array[String],
+              coverage_warning: String,
+              input_index: Integer,
+              reason: ContextDev::Models::AgentRetrieveResponse::Output::List::Item::reason
+            }
+
+            type data = String | ::Hash[Symbol, top]
+
+            module Data
+              extend ContextDev::Internal::Type::Union
+
+              def self?.variants: -> ::Array[ContextDev::Models::AgentRetrieveResponse::Output::List::Item::data]
+
+              UnionMember1Map: ContextDev::Internal::Type::Converter
+            end
+
+            type reason = :unverified | :research_failed
+
+            module Reason
+              extend ContextDev::Internal::Type::Enum
+
+              UNVERIFIED: :unverified
+              RESEARCH_FAILED: :research_failed
+
+              def self?.values: -> ::Array[ContextDev::Models::AgentRetrieveResponse::Output::List::Item::reason]
+            end
+          end
+        end
+
+        def self?.variants: -> ::Array[ContextDev::Models::AgentRetrieveResponse::output]
+      end
+
+      type progress = { completed: Integer, total: Integer? }
+
+      class Progress < ContextDev::Internal::Type::BaseModel
+        attr_accessor completed: Integer
+
+        attr_accessor total: Integer?
+
+        def initialize: (completed: Integer, total: Integer?) -> void
+
+        def to_hash: -> { completed: Integer, total: Integer? }
+      end
+
+      type status =
+        :queued
+        | :running
+        | :cancelling
+        | :completed
+        | :incomplete
+        | :cancelled
+        | :failed
+
+      module Status
+        extend ContextDev::Internal::Type::Enum
+
+        QUEUED: :queued
+        RUNNING: :running
+        CANCELLING: :cancelling
+        COMPLETED: :completed
+        INCOMPLETE: :incomplete
+        CANCELLED: :cancelled
+        FAILED: :failed
+
+        def self?.values: -> ::Array[ContextDev::Models::AgentRetrieveResponse::status]
+      end
+
+      type usage = { credits: Integer, max_credits: Integer? }
+
+      class Usage < ContextDev::Internal::Type::BaseModel
+        attr_accessor credits: Integer
+
+        attr_accessor max_credits: Integer?
+
+        def initialize: (credits: Integer, max_credits: Integer?) -> void
+
+        def to_hash: -> { credits: Integer, max_credits: Integer? }
+      end
+
+      type follow_up =
+        {
+          action: ContextDev::Models::AgentRetrieveResponse::FollowUp::action,
+          run_id: String
+        }
+
+      class FollowUp < ContextDev::Internal::Type::BaseModel
+        attr_accessor action: ContextDev::Models::AgentRetrieveResponse::FollowUp::action
+
+        attr_accessor run_id: String
+
+        def initialize: (
+          action: ContextDev::Models::AgentRetrieveResponse::FollowUp::action,
+          run_id: String
+        ) -> void
+
+        def to_hash: -> {
+          action: ContextDev::Models::AgentRetrieveResponse::FollowUp::action,
+          run_id: String
+        }
+
+        type action = :answer | :expand | :enrich
+
+        module Action
+          extend ContextDev::Internal::Type::Enum
+
+          ANSWER: :answer
+          EXPAND: :expand
+          ENRICH: :enrich
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentRetrieveResponse::FollowUp::action]
+        end
+      end
+
+      type incomplete_reason = :credit_limit | :insufficient_results
+
+      module IncompleteReason
+        extend ContextDev::Internal::Type::Enum
+
+        CREDIT_LIMIT: :credit_limit
+        INSUFFICIENT_RESULTS: :insufficient_results
+
+        def self?.values: -> ::Array[ContextDev::Models::AgentRetrieveResponse::incomplete_reason]
+      end
+
+      type input =
+        String
+        | ::Hash[Symbol, ContextDev::Models::AgentRetrieveResponse::Input::union_member1?]
+
+      module Input
+        extend ContextDev::Internal::Type::Union
+
+        type union_member1 = String | Float | bool
+
+        module UnionMember1
+          extend ContextDev::Internal::Type::Union
+
+          def self?.variants: -> ::Array[ContextDev::Models::AgentRetrieveResponse::Input::union_member1]
+        end
+
+        def self?.variants: -> ::Array[ContextDev::Models::AgentRetrieveResponse::input]
+
+        UnionMember1Map: ContextDev::Internal::Type::Converter
+      end
+
+      type key_metadata =
+        { credits_consumed: Integer, credits_remaining: Integer, burst: bool }
+
+      class KeyMetadata < ContextDev::Internal::Type::BaseModel
+        attr_accessor credits_consumed: Integer
+
+        attr_accessor credits_remaining: Integer
+
+        attr_reader burst: bool?
+
+        def burst=: (bool) -> bool
+
+        def initialize: (
+          credits_consumed: Integer,
+          credits_remaining: Integer,
+          ?burst: bool
+        ) -> void
+
+        def to_hash: -> {
+          credits_consumed: Integer,
+          credits_remaining: Integer,
+          burst: bool
+        }
+      end
+    end
+  end
+end

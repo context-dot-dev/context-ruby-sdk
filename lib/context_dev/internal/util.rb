@@ -868,8 +868,6 @@ module ContextDev
               end
             end
             # rubocop:enable Metrics/BlockLength
-
-            y << {**blank, **current} unless current.empty?
           end
         end
       end

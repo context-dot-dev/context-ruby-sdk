@@ -1,0 +1,199 @@
+module ContextDev
+  module Models
+    type agent_preview_response =
+      {
+        credit_ceiling: Integer,
+        output: ContextDev::Models::AgentPreviewResponse::Output,
+        planned_results: Integer,
+        request_id: String,
+        follow_up: ContextDev::Models::AgentPreviewResponse::FollowUp,
+        key_metadata: ContextDev::Models::AgentPreviewResponse::KeyMetadata
+      }
+
+    class AgentPreviewResponse < ContextDev::Internal::Type::BaseModel
+      attr_accessor credit_ceiling: Integer
+
+      attr_accessor output: ContextDev::Models::AgentPreviewResponse::Output
+
+      attr_accessor planned_results: Integer
+
+      attr_accessor request_id: String
+
+      attr_reader follow_up: ContextDev::Models::AgentPreviewResponse::FollowUp?
+
+      def follow_up=: (
+        ContextDev::Models::AgentPreviewResponse::FollowUp
+      ) -> ContextDev::Models::AgentPreviewResponse::FollowUp
+
+      attr_reader key_metadata: ContextDev::Models::AgentPreviewResponse::KeyMetadata?
+
+      def key_metadata=: (
+        ContextDev::Models::AgentPreviewResponse::KeyMetadata
+      ) -> ContextDev::Models::AgentPreviewResponse::KeyMetadata
+
+      def initialize: (
+        credit_ceiling: Integer,
+        output: ContextDev::Models::AgentPreviewResponse::Output,
+        planned_results: Integer,
+        request_id: String,
+        ?follow_up: ContextDev::Models::AgentPreviewResponse::FollowUp,
+        ?key_metadata: ContextDev::Models::AgentPreviewResponse::KeyMetadata
+      ) -> void
+
+      def to_hash: -> {
+        credit_ceiling: Integer,
+        output: ContextDev::Models::AgentPreviewResponse::Output,
+        planned_results: Integer,
+        request_id: String,
+        follow_up: ContextDev::Models::AgentPreviewResponse::FollowUp,
+        key_metadata: ContextDev::Models::AgentPreviewResponse::KeyMetadata
+      }
+
+      type output =
+        {
+          count: Integer?,
+          entity: String?,
+          fields: ::Array[ContextDev::Models::AgentPreviewResponse::Output::Field],
+          type: ContextDev::Models::AgentPreviewResponse::Output::type_,
+          schema: ::Hash[Symbol, top]
+        }
+
+      class Output < ContextDev::Internal::Type::BaseModel
+        attr_accessor count: Integer?
+
+        attr_accessor entity: String?
+
+        attr_accessor fields: ::Array[ContextDev::Models::AgentPreviewResponse::Output::Field]
+
+        attr_accessor type: ContextDev::Models::AgentPreviewResponse::Output::type_
+
+        attr_reader schema: ::Hash[Symbol, top]?
+
+        def schema=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+
+        def initialize: (
+          count: Integer?,
+          entity: String?,
+          fields: ::Array[ContextDev::Models::AgentPreviewResponse::Output::Field],
+          type: ContextDev::Models::AgentPreviewResponse::Output::type_,
+          ?schema: ::Hash[Symbol, top]
+        ) -> void
+
+        def to_hash: -> {
+          count: Integer?,
+          entity: String?,
+          fields: ::Array[ContextDev::Models::AgentPreviewResponse::Output::Field],
+          type: ContextDev::Models::AgentPreviewResponse::Output::type_,
+          schema: ::Hash[Symbol, top]
+        }
+
+        type field =
+          {
+            description: String?,
+            name: String,
+            phrase: String?,
+            required: bool,
+            type: String
+          }
+
+        class Field < ContextDev::Internal::Type::BaseModel
+          attr_accessor description: String?
+
+          attr_accessor name: String
+
+          attr_accessor phrase: String?
+
+          attr_accessor required: bool
+
+          attr_accessor type: String
+
+          def initialize: (
+            description: String?,
+            name: String,
+            phrase: String?,
+            required: bool,
+            type: String
+          ) -> void
+
+          def to_hash: -> {
+            description: String?,
+            name: String,
+            phrase: String?,
+            required: bool,
+            type: String
+          }
+        end
+
+        type type_ = :answer | :list
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          ANSWER: :answer
+          LIST: :list
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentPreviewResponse::Output::type_]
+        end
+      end
+
+      type follow_up =
+        {
+          action: ContextDev::Models::AgentPreviewResponse::FollowUp::action,
+          run_id: String
+        }
+
+      class FollowUp < ContextDev::Internal::Type::BaseModel
+        attr_accessor action: ContextDev::Models::AgentPreviewResponse::FollowUp::action
+
+        attr_accessor run_id: String
+
+        def initialize: (
+          action: ContextDev::Models::AgentPreviewResponse::FollowUp::action,
+          run_id: String
+        ) -> void
+
+        def to_hash: -> {
+          action: ContextDev::Models::AgentPreviewResponse::FollowUp::action,
+          run_id: String
+        }
+
+        type action = :answer | :expand | :enrich
+
+        module Action
+          extend ContextDev::Internal::Type::Enum
+
+          ANSWER: :answer
+          EXPAND: :expand
+          ENRICH: :enrich
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentPreviewResponse::FollowUp::action]
+        end
+      end
+
+      type key_metadata =
+        { credits_consumed: Integer, credits_remaining: Integer, burst: bool }
+
+      class KeyMetadata < ContextDev::Internal::Type::BaseModel
+        attr_accessor credits_consumed: Integer
+
+        attr_accessor credits_remaining: Integer
+
+        attr_reader burst: bool?
+
+        def burst=: (bool) -> bool
+
+        def initialize: (
+          credits_consumed: Integer,
+          credits_remaining: Integer,
+          ?burst: bool
+        ) -> void
+
+        def to_hash: -> {
+          credits_consumed: Integer,
+          credits_remaining: Integer,
+          burst: bool
+        }
+      end
+    end
+  end
+end

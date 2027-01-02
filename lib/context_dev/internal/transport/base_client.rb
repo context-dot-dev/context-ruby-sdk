@@ -554,7 +554,9 @@ module ContextDev
                 )
               ),
               page: T.nilable(T::Class[ContextDev::Internal::Type::BasePage[ContextDev::Internal::Type::BaseModel]]),
-              stream: T.nilable(T::Class[T.anything]),
+              stream: T.nilable(
+                T::Class[ContextDev::Internal::Type::BaseStream[T.anything, ContextDev::Internal::Type::BaseModel]]
+              ),
               model: T.nilable(ContextDev::Internal::Type::Converter::Input),
               options: T.nilable(ContextDev::RequestOptions::OrHash)
             }

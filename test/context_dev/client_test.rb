@@ -6,6 +6,50 @@ class ContextDevTest < Minitest::Test
   extend Minitest::Serial
   include WebMock::API
 
+  def test_agent_stream_propagates_a_rate_limit_from_the_consumer
+    url = "http://localhost/agent/run/events"
+    request = stub_request(:get, url).to_return(
+      {
+        headers: {"Content-Type" => "text/event-stream"},
+        body: "data: {\"id\":\"row\",\"type\":\"results.updated\"}\n\n"
+      },
+      {status: 204}
+    )
+    stub_request(:get, "http://localhost/agent/run").to_return_json(status: 429, body: {})
+    client = ContextDev::Client.new(base_url: "http://localhost", api_key: "fixture", max_retries: 0)
+
+    assert_raises(ContextDev::Errors::RateLimitError) do
+      client.agent.stream("run") { client.agent.retrieve("run") }
+    end
+    assert_requested(request, times: 1)
+  end
+
+  def test_agent_structured_results
+    client = ContextDev::Client.new(base_url: "http://localhost", api_key: "fixture")
+    result = {data: {year: 2026}, sources: []}
+    answer = {type: "answer", **result}
+    list = {type: "list", items: [result]}
+    stub_request(:get, "http://localhost/agent/run").to_return_json(
+      {body: {output: answer}}, {body: {output: list}}
+    )
+    assert_equal({year: 2026}, client.agent.retrieve("run").output.data)
+    assert_equal({year: 2026}, client.agent.retrieve("run").output.items.first.data)
+  end
+
+  def test_agent_stream
+    url = "http://localhost/agent/run/events"
+    headers = {"Content-Type" => "text/event-stream"}
+    stub_request(:get, url).to_return(
+      headers: headers,
+      body: "data: {\"id\":\"queued\",\"type\":\"run.queued\"}\n\n: keep-alive\n\ndata: {"
+    )
+    stub_request(:get, url).with(headers: {"Last-Event-ID" => "queued"}).to_return(
+      headers: headers, body: "data: {\"id\":\"end\",\"type\":\"run.finished\"}\n\n"
+    )
+    client = ContextDev::Client.new(base_url: "http://localhost", api_key: "fixture")
+    assert_equal(%w[queued end], client.agent.stream("run").take(3).map(&:id))
+  end
+
   def before_all
     super
     WebMock.enable!

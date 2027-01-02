@@ -1,0 +1,508 @@
+module ContextDev
+  module Models
+    type agent_event =
+      ContextDev::AgentEvent::UnionMember0
+      | ContextDev::AgentEvent::UnionMember1
+      | ContextDev::AgentEvent::UnionMember2
+      | ContextDev::AgentEvent::UnionMember3
+      | ContextDev::AgentEvent::UnionMember4
+      | ContextDev::AgentEvent::UnionMember5
+      | ContextDev::AgentEvent::UnionMember6
+      | ContextDev::AgentEvent::UnionMember7
+      | ContextDev::AgentEvent::UnionMember8
+      | ContextDev::AgentEvent::UnionMember9
+
+    module AgentEvent
+      extend ContextDev::Internal::Type::Union
+
+      type union_member0 =
+        {
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember0::type_
+        }
+
+      class UnionMember0 < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor type: ContextDev::Models::AgentEvent::UnionMember0::type_
+
+        def initialize: (
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember0::type_
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember0::type_
+        }
+
+        type type_ = :"run.queued"
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          RUN_QUEUED: :"run.queued"
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember0::type_]
+        end
+      end
+
+      type union_member1 =
+        {
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember1::type_
+        }
+
+      class UnionMember1 < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor type: ContextDev::Models::AgentEvent::UnionMember1::type_
+
+        def initialize: (
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember1::type_
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember1::type_
+        }
+
+        type type_ = :"run.started"
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          RUN_STARTED: :"run.started"
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember1::type_]
+        end
+      end
+
+      type union_member2 =
+        {
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember2::type_
+        }
+
+      class UnionMember2 < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor type: ContextDev::Models::AgentEvent::UnionMember2::type_
+
+        def initialize: (
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember2::type_
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember2::type_
+        }
+
+        type type_ = :"run.cancelling"
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          RUN_CANCELLING: :"run.cancelling"
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember2::type_]
+        end
+      end
+
+      type union_member3 =
+        {
+          id: String,
+          created_at: Time,
+          scope: ContextDev::Models::AgentEvent::UnionMember3::scope,
+          type: ContextDev::Models::AgentEvent::UnionMember3::type_
+        }
+
+      class UnionMember3 < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor scope: ContextDev::Models::AgentEvent::UnionMember3::scope
+
+        attr_accessor type: ContextDev::Models::AgentEvent::UnionMember3::type_
+
+        def initialize: (
+          id: String,
+          created_at: Time,
+          scope: ContextDev::Models::AgentEvent::UnionMember3::scope,
+          type: ContextDev::Models::AgentEvent::UnionMember3::type_
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          created_at: Time,
+          scope: ContextDev::Models::AgentEvent::UnionMember3::scope,
+          type: ContextDev::Models::AgentEvent::UnionMember3::type_
+        }
+
+        type scope = :web | :companies | :people
+
+        module Scope
+          extend ContextDev::Internal::Type::Enum
+
+          WEB: :web
+          COMPANIES: :companies
+          PEOPLE: :people
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember3::scope]
+        end
+
+        type type_ = :"search.started"
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          SEARCH_STARTED: :"search.started"
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember3::type_]
+        end
+      end
+
+      type union_member4 =
+        {
+          id: String,
+          candidates: Integer,
+          created_at: Time,
+          scope: ContextDev::Models::AgentEvent::UnionMember4::scope,
+          type: ContextDev::Models::AgentEvent::UnionMember4::type_
+        }
+
+      class UnionMember4 < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor candidates: Integer
+
+        attr_accessor created_at: Time
+
+        attr_accessor scope: ContextDev::Models::AgentEvent::UnionMember4::scope
+
+        attr_accessor type: ContextDev::Models::AgentEvent::UnionMember4::type_
+
+        def initialize: (
+          id: String,
+          candidates: Integer,
+          created_at: Time,
+          scope: ContextDev::Models::AgentEvent::UnionMember4::scope,
+          type: ContextDev::Models::AgentEvent::UnionMember4::type_
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          candidates: Integer,
+          created_at: Time,
+          scope: ContextDev::Models::AgentEvent::UnionMember4::scope,
+          type: ContextDev::Models::AgentEvent::UnionMember4::type_
+        }
+
+        type scope = :web | :companies | :people
+
+        module Scope
+          extend ContextDev::Internal::Type::Enum
+
+          WEB: :web
+          COMPANIES: :companies
+          PEOPLE: :people
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember4::scope]
+        end
+
+        type type_ = :"search.completed"
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          SEARCH_COMPLETED: :"search.completed"
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember4::type_]
+        end
+      end
+
+      type union_member5 =
+        {
+          id: String,
+          created_at: Time,
+          domain: String,
+          type: ContextDev::Models::AgentEvent::UnionMember5::type_
+        }
+
+      class UnionMember5 < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor domain: String
+
+        attr_accessor type: ContextDev::Models::AgentEvent::UnionMember5::type_
+
+        def initialize: (
+          id: String,
+          created_at: Time,
+          domain: String,
+          type: ContextDev::Models::AgentEvent::UnionMember5::type_
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          created_at: Time,
+          domain: String,
+          type: ContextDev::Models::AgentEvent::UnionMember5::type_
+        }
+
+        type type_ = :"source.read"
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          SOURCE_READ: :"source.read"
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember5::type_]
+        end
+      end
+
+      type union_member6 =
+        {
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember6::type_
+        }
+
+      class UnionMember6 < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor type: ContextDev::Models::AgentEvent::UnionMember6::type_
+
+        def initialize: (
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember6::type_
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember6::type_
+        }
+
+        type type_ = :"research.started"
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          RESEARCH_STARTED: :"research.started"
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember6::type_]
+        end
+      end
+
+      type union_member7 =
+        {
+          id: String,
+          count: Integer,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember7::type_
+        }
+
+      class UnionMember7 < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor count: Integer
+
+        attr_accessor created_at: Time
+
+        attr_accessor type: ContextDev::Models::AgentEvent::UnionMember7::type_
+
+        def initialize: (
+          id: String,
+          count: Integer,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember7::type_
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          count: Integer,
+          created_at: Time,
+          type: ContextDev::Models::AgentEvent::UnionMember7::type_
+        }
+
+        type type_ = :"results.checking"
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          RESULTS_CHECKING: :"results.checking"
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember7::type_]
+        end
+      end
+
+      type union_member8 =
+        {
+          id: String,
+          added: Integer,
+          created_at: Time,
+          credits_used: Integer,
+          duplicates: Integer,
+          result_count: Integer,
+          type: ContextDev::Models::AgentEvent::UnionMember8::type_
+        }
+
+      class UnionMember8 < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor added: Integer
+
+        attr_accessor created_at: Time
+
+        attr_accessor credits_used: Integer
+
+        attr_accessor duplicates: Integer
+
+        attr_accessor result_count: Integer
+
+        attr_accessor type: ContextDev::Models::AgentEvent::UnionMember8::type_
+
+        def initialize: (
+          id: String,
+          added: Integer,
+          created_at: Time,
+          credits_used: Integer,
+          duplicates: Integer,
+          result_count: Integer,
+          type: ContextDev::Models::AgentEvent::UnionMember8::type_
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          added: Integer,
+          created_at: Time,
+          credits_used: Integer,
+          duplicates: Integer,
+          result_count: Integer,
+          type: ContextDev::Models::AgentEvent::UnionMember8::type_
+        }
+
+        type type_ = :"results.updated"
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          RESULTS_UPDATED: :"results.updated"
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember8::type_]
+        end
+      end
+
+      type union_member9 =
+        {
+          id: String,
+          created_at: Time,
+          credits_used: Integer,
+          result_count: Integer,
+          status: ContextDev::Models::AgentEvent::UnionMember9::status,
+          type: ContextDev::Models::AgentEvent::UnionMember9::type_,
+          incomplete_reason: ContextDev::Models::AgentEvent::UnionMember9::incomplete_reason
+        }
+
+      class UnionMember9 < ContextDev::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor credits_used: Integer
+
+        attr_accessor result_count: Integer
+
+        attr_accessor status: ContextDev::Models::AgentEvent::UnionMember9::status
+
+        attr_accessor type: ContextDev::Models::AgentEvent::UnionMember9::type_
+
+        attr_reader incomplete_reason: ContextDev::Models::AgentEvent::UnionMember9::incomplete_reason?
+
+        def incomplete_reason=: (
+          ContextDev::Models::AgentEvent::UnionMember9::incomplete_reason
+        ) -> ContextDev::Models::AgentEvent::UnionMember9::incomplete_reason
+
+        def initialize: (
+          id: String,
+          created_at: Time,
+          credits_used: Integer,
+          result_count: Integer,
+          status: ContextDev::Models::AgentEvent::UnionMember9::status,
+          type: ContextDev::Models::AgentEvent::UnionMember9::type_,
+          ?incomplete_reason: ContextDev::Models::AgentEvent::UnionMember9::incomplete_reason
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          created_at: Time,
+          credits_used: Integer,
+          result_count: Integer,
+          status: ContextDev::Models::AgentEvent::UnionMember9::status,
+          type: ContextDev::Models::AgentEvent::UnionMember9::type_,
+          incomplete_reason: ContextDev::Models::AgentEvent::UnionMember9::incomplete_reason
+        }
+
+        type status = :completed | :incomplete | :cancelled | :failed
+
+        module Status
+          extend ContextDev::Internal::Type::Enum
+
+          COMPLETED: :completed
+          INCOMPLETE: :incomplete
+          CANCELLED: :cancelled
+          FAILED: :failed
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember9::status]
+        end
+
+        type type_ = :"run.finished"
+
+        module Type
+          extend ContextDev::Internal::Type::Enum
+
+          RUN_FINISHED: :"run.finished"
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember9::type_]
+        end
+
+        type incomplete_reason = :credit_limit | :insufficient_results
+
+        module IncompleteReason
+          extend ContextDev::Internal::Type::Enum
+
+          CREDIT_LIMIT: :credit_limit
+          INSUFFICIENT_RESULTS: :insufficient_results
+
+          def self?.values: -> ::Array[ContextDev::Models::AgentEvent::UnionMember9::incomplete_reason]
+        end
+      end
+
+      def self?.variants: -> ::Array[ContextDev::Models::agent_event]
+    end
+  end
+end
