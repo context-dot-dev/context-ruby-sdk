@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.60.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.59.0...v2.60.0) (2027-01-02)
+
+
+### Features
+
+* **agent:** publish the Agent API in OpenAPI and five SDKs ([#4912](https://github.com/context-dot-dev/context-ruby-sdk/issues/4912)) ([74ebef0](https://github.com/context-dot-dev/context-ruby-sdk/commit/74ebef01b8d2db25d1a32d4b3c8a5819f50697c1))
+* **scrape:** bill failed and timed-out requests whose perform action ran ([#5263](https://github.com/context-dot-dev/context-ruby-sdk/issues/5263)) ([74ebef0](https://github.com/context-dot-dev/context-ruby-sdk/commit/74ebef01b8d2db25d1a32d4b3c8a5819f50697c1))
+
+
+### Bug Fixes
+
+* **scrape:** bill failed scrapes whose cancelled browser attempt contained a perform ([#5283](https://github.com/context-dot-dev/context-ruby-sdk/issues/5283)) ([74ebef0](https://github.com/context-dot-dev/context-ruby-sdk/commit/74ebef01b8d2db25d1a32d4b3c8a5819f50697c1))
+
 ## [2.59.0](https://github.com/context-dot-dev/context-ruby-sdk/compare/v2.58.2...v2.59.0) (2026-12-31)
 
 
